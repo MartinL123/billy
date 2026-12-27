@@ -1,10 +1,9 @@
-import { deleteDoc, getDocsFromServer, writeBatch, type DocumentReference } from 'firebase/firestore'
-import { collection } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDocFromServer, getDocsFromServer, query, where, writeBatch, type DocumentReference } from 'firebase/firestore'
 import { db } from './app'
-import { accountDoc, userCol } from './paths'
+import { accountDoc, selfUid, userCol, userDoc } from './paths'
 
 /** Toutes les collections d’un compte, sous users/{uid}/… */
-export const USER_COLLECTIONS = ['dog', 'events', 'weights', 'entries', 'documents', 'sessions', 'exposures', 'bossProgress', 'places', 'xpLog', 'quests', 'dailyQuest', 'push', 'routes', 'exploration', 'fog', 'fog25', 'communes', 'walks', 'bones', 'inventory', 'files']
+export const USER_COLLECTIONS = ['dog', 'events', 'weights', 'entries', 'documents', 'sessions', 'exposures', 'bossProgress', 'places', 'xpLog', 'quests', 'dailyQuest', 'push', 'routes', 'exploration', 'fog', 'fog25', 'communes', 'walks', 'bones', 'inventory', 'files', 'journal', 'private']
 
 // Pendant la suppression du compte, l’app ne doit pas recréer un profil vide en voyant le sien disparaître.
 let closing = false
@@ -25,10 +24,28 @@ async function deleteAll(refs: DocumentReference[]): Promise<void> {
 }
 
 /**
+ * Ce que le compte a laissé hors de users/{uid} : les liens « Suivre » (balades partagées en direct), les proches qui
+ * regardent et les invitations. À faire avant d’effacer `private`, qui garde les jetons des partages.
+ */
+async function eraseShared(): Promise<void> {
+  const shares: unknown = (await getDocFromServer(userDoc('private', 'live'))).data()?.liveShares
+  const tokens = Array.isArray(shares) ? shares.map((s: { token?: unknown }) => s.token).filter((t): t is string => typeof t === 'string') : []
+  // Un par un : un partage déjà effacé est refusé par les règles, et ferait échouer tout un lot.
+  for (const token of tokens) {
+    const live = doc(db, 'live', token)
+    if ((await getDocFromServer(live)).exists()) await deleteDoc(live)
+  }
+  for (const name of ['viewers', 'invites']) {
+    await deleteAll((await getDocsFromServer(query(collection(db, name), where('owner', '==', selfUid())))).docs.map((d) => d.ref))
+  }
+}
+
+/**
  * Supprime tout ce que le compte a enregistré : profil, calendrier, carnet, progression, photos et documents
  * (y compris les morceaux de PDF). Lu sur le serveur pour ne rien oublier. Demande du réseau.
  */
 export async function eraseUserData(): Promise<void> {
+  await eraseShared()
   for (const name of USER_COLLECTIONS) {
     const snap = await getDocsFromServer(userCol(name))
     if (name === 'files') {

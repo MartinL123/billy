@@ -1,4 +1,4 @@
-import { Bytes, collection, deleteDoc, doc, getDocs, onSnapshot, query, setDoc, where, writeBatch } from 'firebase/firestore'
+import { Bytes, collection, deleteDoc, doc, getDocFromServer, getDocs, onSnapshot, query, setDoc, where, writeBatch } from 'firebase/firestore'
 import type { BoneWithId } from '../lib/bones'
 import type { CalmLevel, CalmSlot, SpotCategory } from '../lib/community'
 import type { ISODate } from '../lib/dates'
@@ -141,11 +141,20 @@ export function shareMoment(entryId: string, item: Omit<FeedItem, 'uid'>): void 
   send(setDoc(packDoc('feed', feedId(entryId)), { ...item, uid: uid() } satisfies FeedItem))
 }
 
-/** Supprimer un compte retire de la meute son profil, ses marques, ses moments partagés, ses avis et ses lignes de défi. */
+/** Les semaines où les défis de la meute ont existé (gelés depuis, T-072) : les règles ne permettent pas de les lister. */
+const CHALLENGE_WEEKS = ['2026-10-05', '2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02']
+
+/**
+ * Supprimer un compte retire de la meute ses marques, ses moments partagés, ses avis, ses lignes de défi, puis son
+ * profil. Le profil en dernier : c’est lui qui donne accès à la meute (firestore.rules, T-126), un nouvel essai après
+ * une coupure reprend donc là où on s’était arrêté. Un compte qui n’a jamais été dans la meute n’a rien à retirer.
+ */
 export async function leavePack(me: string): Promise<void> {
+  if (!(await getDocFromServer(packDoc('members', me))).exists()) return
   const mine = async (name: string) => (await getDocs(query(packCol(name), where('uid', '==', me)))).docs.map((d) => d.ref)
-  const refs = [...(await mine('marks')), ...(await mine('feed')), packDoc('members', me)]
+  const refs = [...(await mine('marks')), ...(await mine('feed'))]
   for (const spot of (await getDocs(packCol('spots'))).docs) refs.push(doc(db, 'community', 'meute', 'spots', spot.id, 'calm', me))
-  for (const week of (await getDocs(collection(db, 'community', 'meute', 'challenges'))).docs) refs.push(doc(db, 'community', 'meute', 'challenges', week.id, 'rows', me))
-  for (const ref of refs) await deleteDoc(ref).catch(() => undefined)
+  for (const week of CHALLENGE_WEEKS) refs.push(doc(db, 'community', 'meute', 'challenges', week, 'rows', me))
+  for (const ref of refs) await deleteDoc(ref)
+  await deleteDoc(packDoc('members', me))
 }

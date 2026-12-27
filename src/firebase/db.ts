@@ -25,6 +25,7 @@ import type { BillyDocument, BillyEvent, Dog, Entry, EntryPhoto, Weight, WithId 
 import { diffDays, todayISO, type ISODate } from '../lib/dates'
 import { nextAfterDone, nextOccurrence } from '../lib/recurrence'
 import { logEvent } from './journal'
+import { isSelfMade } from './auth'
 
 // ——— Écoute en direct ———
 
@@ -73,7 +74,7 @@ export async function ensureProfile(): Promise<void> {
   // l’écriture n’a lieu que si le profil n’y est vraiment pas.
   await runTransaction(db, async (transaction) => {
     if ((await transaction.get(dogRef)).exists()) return
-    transaction.set(dogRef, { name: '', birthDate: '', breed: '', adoptionDate: '', seedVersion: SEED_VERSION } satisfies Dog)
+    transaction.set(dogRef, { name: '', birthDate: '', breed: '', adoptionDate: '', seedVersion: SEED_VERSION, ...(isSelfMade() ? { passwordPromptDone: true } : {}) } satisfies Dog)
   })
 }
 

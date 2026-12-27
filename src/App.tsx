@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { TabLayout } from './components/TabBar'
 import { ToastProvider } from './components/Toast'
-import Login from './features/auth/Login'
+import Door from './features/auth/Door'
+import { Privacy } from './features/auth/Privacy'
 import { Splash } from './features/auth/Splash'
 import Calendar from './features/calendar/Calendar'
 import EventForm from './features/calendar/EventForm'
@@ -140,6 +141,11 @@ function InstallRoute() {
   return <InstallGuide onBack={back} />
 }
 
+function PrivacyRoute() {
+  const back = useBack('/profil')
+  return <Privacy onBack={back} />
+}
+
 export default function App() {
   // undefined = session en cours de restauration
   const [user, setUser] = useState<User | null>()
@@ -181,7 +187,7 @@ export default function App() {
 
   if (followToken !== undefined) return <Follow token={followToken} />
   if (user === undefined || (user && owner === undefined)) return <Splash />
-  if (!user) return <Login />
+  if (!user) return <Door />
   const visitor = Boolean(owner)
 
   return (
@@ -260,6 +266,7 @@ export default function App() {
             <Route path="balade-en-cours" element={<LiveWalk />} />
             <Route path="boucle/:id" element={<LoopScreen />} />
             <Route path="installer" element={<InstallRoute />} />
+            <Route path="confidentialite" element={<PrivacyRoute />} />
             <Route path="profil" element={<Profile />} />
             <Route path="profil/modifier" element={<ProfileEditScreen />} />
             {/* Anciennes adresses : rien n’est perdu, tout a une nouvelle place. */}

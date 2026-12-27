@@ -21,6 +21,8 @@ export const tabBar = (page: Page) => page.getByRole('navigation', { name: 'Navi
 /** Se connecter avec un compte de l'émulateur, puis attendre l'accueil (le premier lancement prépare l'espace, en ligne). */
 export async function login(page: Page, user: TestUser) {
   await page.goto('./')
+  // La création de compte est ouverte dans ces tests (T-126) : on passe par « J'ai déjà un compte ».
+  await page.getByRole('button', { name: 'J’ai déjà un compte' }).click()
   await page.getByLabel('E-mail').fill(user.email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(user.password)
   await page.getByRole('button', { name: 'Se connecter' }).click()

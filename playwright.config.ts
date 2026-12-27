@@ -28,7 +28,7 @@ export default defineConfig({
   projects: [{ name: 'webkit-iphone' }],
   webServer: {
     // Un build branché sur les émulateurs, dans son propre dossier (dist reste celui de la production).
-    command: `VITE_USE_EMULATORS=true npx vite build --outDir .e2e-dist --emptyOutDir && npx vite preview --outDir .e2e-dist --host 127.0.0.1 --port ${PORT} --strictPort`,
+    command: `VITE_USE_EMULATORS=true VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist --emptyOutDir && npx vite preview --outDir .e2e-dist --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: `http://127.0.0.1:${PORT}/billy/`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,

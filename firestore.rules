@@ -48,34 +48,39 @@ service cloud.firestore {
       allow delete: if isOwner(viewerId) || (signedIn() && resource.data.owner == request.auth.uid);
     }
 
-    // La meute (docs/specs/communaute.md) : lisible par tout compte connecté de l'app, jamais par un visiteur.
+    // La meute (docs/specs/communaute.md) : gelée (T-072). T-126 : lisible et modifiable
+    // seulement par les comptes qui y étaient déjà (leur profil existe dans members) ; aucun nouveau membre. Un inconnu
+    // qui crée son compte n'y lit et n'y écrit donc rien.
     // Chacun ne crée ou ne modifie que ce qui porte son uid. Les données privées restent sous users/{uid}.
+    function inPack() {
+      return signedIn() && exists(/databases/$(database)/documents/community/meute/members/$(request.auth.uid));
+    }
     match /community/meute/members/{memberId} {
-      allow read: if signedIn();
-      allow write: if isOwner(memberId);
+      allow read: if isOwner(memberId) || inPack();
+      allow update, delete: if isOwner(memberId);
     }
     match /community/meute/spots/{spotId} {
-      allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.createdBy == request.auth.uid;
-      allow update, delete: if signedIn() && resource.data.createdBy == request.auth.uid;
+      allow read: if inPack();
+      allow create: if inPack() && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if inPack() && resource.data.createdBy == request.auth.uid;
       match /calm/{memberId} {
-        allow read: if signedIn();
-        allow write: if isOwner(memberId);
+        allow read: if inPack();
+        allow write: if isOwner(memberId) && inPack();
       }
     }
     match /community/meute/marks/{markId} {
-      allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow read: if inPack();
+      allow create: if inPack() && request.resource.data.uid == request.auth.uid;
+      allow delete: if inPack() && resource.data.uid == request.auth.uid;
     }
     match /community/meute/feed/{itemId} {
-      allow read: if signedIn();
-      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow read: if inPack();
+      allow create, update: if inPack() && request.resource.data.uid == request.auth.uid;
+      allow delete: if inPack() && resource.data.uid == request.auth.uid;
     }
     match /community/meute/challenges/{week}/rows/{memberId} {
-      allow read: if signedIn();
-      allow write: if isOwner(memberId);
+      allow read: if inPack();
+      allow write: if isOwner(memberId) && inPack();
     }
 
     // Partage en direct (T-087, spec V6 § 7) : live/{jeton}, lu sans compte par qui a le lien (le jeton de 128 bits

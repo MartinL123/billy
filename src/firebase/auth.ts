@@ -1,4 +1,4 @@
-import { deleteUser, updatePassword, EmailAuthProvider, onAuthStateChanged, reauthenticateWithCredential, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth'
+import { createUserWithEmailAndPassword, deleteUser, updatePassword, EmailAuthProvider, onAuthStateChanged, reauthenticateWithCredential, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth'
 import { FirebaseError } from 'firebase/app'
 import { auth } from './app'
 
@@ -8,9 +8,27 @@ export const watchUser = (onUser: (user: User | null) => void) => onAuthStateCha
 
 export const signIn = (email: string, password: string) => signInWithEmailAndPassword(auth, email.trim(), password)
 
+let selfMade = false
+/** Ce compte vient d’être créé ici : son mot de passe a été choisi, pas donné (l’accueil ne propose pas de le changer). */
+export const isSelfMade = () => selfMade
+
+/** Créer son compte soi-même. Firebase connecte tout de suite ; le profil vide est préparé ensuite (`ensureProfile`). */
+export async function signUp(email: string, password: string): Promise<void> {
+  selfMade = true
+  try {
+    await createUserWithEmailAndPassword(auth, email.trim(), password)
+  } catch (error) {
+    selfMade = false
+    throw error
+  }
+}
+
 export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email.trim())
 
-export const logOut = () => signOut(auth)
+export const logOut = () => {
+  selfMade = false
+  return signOut(auth)
+}
 
 /** L’e-mail du compte connecté (pour le trousseau iCloud, R-067). */
 export const currentEmail = () => auth.currentUser?.email ?? ''
@@ -36,6 +54,7 @@ export const MIN_PASSWORD = 8
 /** Supprime le compte lui-même. Les données doivent déjà avoir été supprimées. */
 export async function deleteAccount(): Promise<void> {
   if (auth.currentUser) await deleteUser(auth.currentUser)
+  selfMade = false
 }
 
 export interface AuthMessage {
@@ -63,6 +82,12 @@ export function authErrorMessage(error: unknown, signedIn = false): AuthMessage 
       return { field: 'password', text: 'Pas de réseau. La première connexion a besoin d’Internet.' }
     case 'auth/weak-password':
       return { field: 'password', text: 'Mot de passe trop court : 8 caractères au moins.' }
+    case 'auth/email-already-in-use':
+      return { field: 'email', text: 'Un compte existe déjà avec cette adresse. Connectez-vous.' }
+    // Créations fermées dans la console Firebase.
+    case 'auth/operation-not-allowed':
+    case 'auth/admin-restricted-operation':
+      return { field: 'email', text: 'La création de compte est fermée pour le moment.' }
     case 'auth/requires-recent-login':
       return { field: 'password', text: 'Par sécurité, reconnectez-vous puis réessayez.' }
     case 'auth/user-disabled':

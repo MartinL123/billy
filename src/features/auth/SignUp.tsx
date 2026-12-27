@@ -1,0 +1,79 @@
+import { useId, useState, type FormEvent } from 'react'
+import { BackLink } from '../../components/BackLink'
+import { PasswordField } from '../../components/PasswordField'
+import { authErrorMessage, MIN_PASSWORD, signUp, type AuthMessage } from '../../firebase/auth'
+import { signupError } from '../../lib/signup'
+
+/** Créer son compte (T-126) : un e-mail, un mot de passe, rien d’autre. Le chien vient juste après, au questionnaire. */
+export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { initialEmail: string; onBack: () => void; onSignIn: (email: string) => void; onPrivacy: () => void }) {
+  const id = useId()
+  const [email, setEmail] = useState(initialEmail)
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<AuthMessage | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    if (busy) return
+    const problem = signupError(email, password, MIN_PASSWORD)
+    setError(problem ?? null)
+    if (problem) return
+    setBusy(true)
+    try {
+      // Connecté dans la foulée : App affiche la suite.
+      await signUp(email, password)
+    } catch (err) {
+      setError(authErrorMessage(err))
+      setBusy(false)
+    }
+  }
+
+  const emailError = error?.field === 'email' ? error.text : undefined
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-6 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
+      <div className="-ml-2 flex">
+        <BackLink label="Retour" onClick={onBack} />
+      </div>
+      <h1 className="title-screen mt-3">Créer mon compte</h1>
+      <p className="mt-2 text-[1rem] leading-snug text-[#3F4946]">Ensuite, quelques questions sur votre chien et c’est parti.</p>
+      <form onSubmit={submit} noValidate className="mt-7 flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={id} className="text-[0.8824rem] font-semibold">
+            E-mail
+          </label>
+          <input
+            id={id}
+            type="email"
+            inputMode="email"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={emailError ? true : undefined}
+            aria-describedby={emailError ? `${id}-err` : undefined}
+            className={`field ${emailError ? 'border-danger' : ''}`}
+          />
+          {emailError && (
+            <div id={`${id}-err`} role="alert" className="text-sm font-medium text-danger">
+              {emailError}
+            </div>
+          )}
+        </div>
+        <PasswordField label={`Mot de passe (${MIN_PASSWORD} caractères au moins)`} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={error?.field === 'password' ? error.text : undefined} />
+        <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main mt-2">
+          {busy ? 'Création…' : 'Créer mon compte'}
+        </button>
+        <button type="button" onClick={() => onSignIn(email)} className="btn-text min-h-11 self-center px-3">
+          J’ai déjà un compte
+        </button>
+      </form>
+      <div className="mt-auto flex flex-col items-center pt-8 text-center text-[0.8235rem] leading-snug text-muted">
+        <p>Votre e-mail sert seulement à vous connecter et à retrouver votre mot de passe.</p>
+        <button type="button" onClick={onPrivacy} className="btn-text min-h-11 px-3 text-[0.8824rem]">
+          Vos données et vous
+        </button>
+      </div>
+    </main>
+  )
+}

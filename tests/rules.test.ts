@@ -78,10 +78,15 @@ describe('firestore.rules : deux comptes', () => {
     await assertFails(getDocs(collection(alice, 'users')))
   })
 
-  it('la meute : lisible par les comptes connectés, chacun ne modifie que ce qu’il a créé', async () => {
+  it('la meute : lisible par ses membres, chacun ne modifie que ce qu’il a créé', async () => {
     const alice = env.authenticatedContext('alice').firestore()
     const bob = env.authenticatedContext('bob').firestore()
     const visitor = env.unauthenticatedContext().firestore()
+    // T-126 : gelée, elle ne garde que ses membres d'avant.
+    await env.withSecurityRulesDisabled(async (admin) => {
+      await setDoc(doc(admin.firestore(), 'community/meute/members/alice'), { dogName: 'Rex' })
+      await setDoc(doc(admin.firestore(), 'community/meute/members/bob'), { dogName: 'Luna' })
+    })
     await assertSucceeds(setDoc(doc(alice, 'community/meute/members/alice'), { dogName: 'Rex' }))
     await assertFails(setDoc(doc(alice, 'community/meute/members/bob'), { dogName: 'Piraté' }))
     await assertSucceeds(getDoc(doc(bob, 'community/meute/members/alice')))
@@ -101,6 +106,28 @@ describe('firestore.rules : deux comptes', () => {
     await assertSucceeds(setDoc(doc(alice, 'community/meute/challenges/2026-10-12/rows/alice'), { days: [] }))
     await assertFails(setDoc(doc(alice, 'community/meute/challenges/2026-10-12/rows/bob'), { days: [] }))
     await assertFails(getDocs(collection(visitor, 'community/meute/spots')))
+  })
+
+  it('T-126 : un compte créé par un inconnu ne voit rien de la meute et ne peut pas y entrer', async () => {
+    await env.withSecurityRulesDisabled(async (admin) => {
+      await setDoc(doc(admin.firestore(), 'community/meute/members/alice'), { dogName: 'Rex' })
+      await setDoc(doc(admin.firestore(), 'community/meute/spots/parc'), { name: 'Parc', createdBy: 'alice' })
+    })
+    const stranger = env.authenticatedContext('inconnu').firestore()
+    // Son propre profil (absent) se lit : la suppression du compte s'en sert pour savoir s'il y a quelque chose à retirer.
+    await assertSucceeds(getDoc(doc(stranger, 'community/meute/members/inconnu')))
+    await assertFails(setDoc(doc(stranger, 'community/meute/members/inconnu'), { dogName: 'Intrus' }))
+    await assertFails(getDoc(doc(stranger, 'community/meute/members/alice')))
+    for (const name of ['members', 'spots', 'marks', 'feed']) await assertFails(getDocs(collection(stranger, `community/meute/${name}`)))
+    await assertFails(getDocs(collection(stranger, 'community/meute/spots/parc/calm')))
+    await assertFails(setDoc(doc(stranger, 'community/meute/spots/faux'), { name: 'Faux', createdBy: 'inconnu' }))
+    await assertFails(setDoc(doc(stranger, 'community/meute/marks/m1'), { uid: 'inconnu', spotId: 'parc', date: '2026-12-27' }))
+    await assertFails(setDoc(doc(stranger, 'community/meute/feed/f1'), { uid: 'inconnu', text: 'Pub' }))
+  })
+
+  it('les semaines de défi ne se listent pas : la suppression du compte ne doit pas s’appuyer dessus', async () => {
+    const alice = env.authenticatedContext('alice').firestore()
+    await assertFails(getDocs(collection(alice, 'community/meute/challenges')))
   })
 })
 

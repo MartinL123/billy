@@ -20,6 +20,7 @@ import { formatLong, formatShort, isValidISO } from '../../lib/dates'
 import { questionnaireStatus, reactionsFromFears, statusLabel, worryPills } from '../../lib/questionnaire'
 import { useBack } from '../../lib/useBack'
 import { useToday } from '../../lib/useToday'
+import { MANAGER_NOTE } from '../../lib/signup'
 import { DogPhoto } from '../shop/DogPhoto'
 import { NotificationSettings } from '../notifications/NotificationSettings'
 import { WalkSettings } from './WalkSettings'
@@ -320,7 +321,10 @@ export default function Profile() {
           Se déconnecter
         </button>
         <DangerButton onClick={() => setDeleting(true)}>Supprimer mon compte et mes données</DangerButton>
-        <p className="text-[0.7647rem] leading-snug text-muted">Vos données restent privées. Martin, qui gère l’app, peut techniquement y accéder.</p>
+        <Link to="/confidentialite" className="btn-text min-h-11 self-center px-4">
+          Vos données et vous
+        </Link>
+        <p className="text-[0.7647rem] leading-snug text-muted">{MANAGER_NOTE}</p>
       </section>
 
         </>

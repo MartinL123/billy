@@ -2,7 +2,7 @@ rules_version = '2';
 
 // Billy — règles de sécurité Firestore.
 // Chaque utilisateur ne peut lire et écrire que ses propres données, sous users/{uid}/…
-// Exceptions : la meute, les invitations de la famille et le partage en direct (live/{jeton}, T-087).
+// Exceptions : la meute, les invitations de la famille, le test privé (testWeeks, T-139) et le partage en direct (live/{jeton}, T-087).
 // Tout le reste est refusé.
 
 service cloud.firestore {
@@ -110,6 +110,23 @@ service cloud.firestore {
         && request.resource.data.ownerUid == request.auth.uid
         && validLive(request.resource.data);
       allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Test privé (T-139) : qui revient. Chaque testeur qui a dit oui écrit sa ligne, et rien d'autre que ces trois
+    // champs ; il peut l'effacer. Seul un compte inscrit dans admins/{uid} lit la liste. Personne n'écrit dans admins
+    // depuis l'app : ce document se crée à la main dans la console Firebase.
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /testWeeks/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['email', 'startedOn', 'weeks'])
+        && request.resource.data.keys().hasAll(['email', 'startedOn', 'weeks'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.startedOn is string && request.resource.data.startedOn.size() == 10
+        && request.resource.data.weeks is list && request.resource.data.weeks.hasOnly([1, 2, 3, 4]);
+      allow delete: if isOwner(uid);
     }
 
     // Le compte lui-même (users/{uid}) : son propriétaire, et ses spectateurs en lecture.

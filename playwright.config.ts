@@ -40,5 +40,5 @@ export default defineConfig({
     { name: 'v1', testIgnore: MAP_SPECS, use: { baseURL: url(PORTS.v1) } },
     { name: 'carte', testMatch: MAP_SPECS, use: { baseURL: url(PORTS.carte) } },
   ],
-  webServer: [server('v1'), server('carte', 'VITE_CARTE=1')],
+  webServer: [server('v1', 'VITE_TEST_PRIVE=1'), server('carte', 'VITE_CARTE=1')],
 })

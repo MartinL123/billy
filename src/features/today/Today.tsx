@@ -26,6 +26,7 @@ import { useCurrentWalk } from '../balades/useCurrentWalk'
 import { useToggleDone } from '../calendar/EventRows'
 import { DetectedBanner } from '../detected/DetectedOutings'
 import { DogPhoto } from '../shop/DogPhoto'
+import { TestConsentCard } from '../testers/TestConsent'
 import { TerrainScene } from '../training/Illustration'
 import { NoteSheet, type ToNote } from './NoteSheet'
 import { useOutingStops } from './Outings'
@@ -251,6 +252,7 @@ export default function Today() {
         <MissionTop allDone={allDone} note={!fresh} />
       )}
       {!readOnly && <UnfinishedWalk />}
+      <TestConsentCard />
       {fresh ? <NextSteps onNote={() => note(firstOuting)} /> : <DayStops outings={outings} allDone={allDone} />}
       {!fresh && !readOnly && allDone && (
         <RowCard label="Demain">

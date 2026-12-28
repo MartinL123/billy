@@ -61,6 +61,8 @@ import { ReadOnlyContext, useReadOnly, viewedOwnerOf } from './firebase/viewer'
 import { isWriteRoute } from './lib/visitor'
 import { withoutMap } from './lib/mapPanel'
 import Invitation from './features/visitor/Invitation'
+import { TestConsentSetting, TestSync } from './features/testers/TestConsent'
+import Testers from './features/testers/Testers'
 import Mesure, { JournalOpen } from './features/mesure/Mesure'
 import { SkeletonScreen } from './components/Skeleton'
 import Follow from './features/live/Follow'
@@ -164,6 +166,7 @@ function PrivacyRoute() {
   const back = useBack('/profil')
   return (
     <Privacy onBack={back} backLabel="Profil">
+      <TestConsentSetting />
       <DataAccount />
     </Privacy>
   )
@@ -241,6 +244,7 @@ export default function App() {
             )}
             <FilesKindBackfill />
             <JournalOpen />
+            <TestSync />
             <MilestonesFix />
           </>
         )}
@@ -281,6 +285,8 @@ export default function App() {
             <Route path="invitation/:code" element={<Invitation />} />
             {/* T-066 : la mesure, sans lien dans l’app (journal privé ; « journal » est une ancienne adresse). */}
             <Route path="mesure" element={<Mesure />} />
+            {/* T-139 : qui revient pendant le test privé, sans lien dans l’app ; pour Martin seul (firestore.rules). */}
+            <Route path="testeurs" element={<Testers />} />
             <Route path="questionnaire" element={<Start />} />
             <Route path="bienvenue" element={<Welcome />} />
             <Route path="noter" element={<Noter />} />

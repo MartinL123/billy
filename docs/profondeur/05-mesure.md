@@ -30,6 +30,7 @@ comme le reste. Jamais en mode visiteur.
 | `walk_discarded` | `at`, `min` | « Ne pas la garder » (volontaire) |
 | `care_done` | `at`, `eventId`, `lateDays` | indicateur 2 |
 | `session_start` / `session_done` | `at`, `skill`, `sec` | indicateur 3 |
+| `noted` | `at`, `what` (souvenir, poids, document, repos) | test privé : une activité (T-139) |
 | `app_open` | `at`, `native` (oui/non) | contexte (au plus 1 par heure) |
 | `crash_reload` | `at`, `reason` (`firestoreCrash`) | R-042 et suivants |
 

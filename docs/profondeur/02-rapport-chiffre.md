@@ -104,5 +104,5 @@ de crash, événements mémoire). Ils couvrent le 14 au 20 octobre ; Flair y app
 | Balades perdues sur 30 (critère) | feuille de pointage + nouvel export + journaux iPhone | à la fin de la campagne T-064 |
 | Écrans ouverts sans écriture | journal T-066 (`app_open`) ; l'export ne voit que ce qui écrit | après T-066 |
 
-Pour refaire ce rapport : Profil › Compte › « Exporter mes données », et l'export Santé de l'iPhone, déposés sur le
+Pour refaire ce rapport : Profil › Compte › « Exporter mes données » (dans le .zip, ne donner que `mesure.json`), et l'export Santé de l'iPhone, déposés sur le
 Bureau (hors du projet) ; plus l'iPhone branché et déverrouillé pour les journaux.

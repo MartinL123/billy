@@ -1,4 +1,4 @@
-// T-065 : « Exporter mes données » (Profil › Compte). Un fichier JSON pour mesurer l'usage réel de Flair
+// T-065 : `mesure.json`, dans l'export du profil (T-140, exportArchive.ts). Un fichier JSON pour mesurer l'usage réel de Flair
 // (docs/profondeur/02-rapport-chiffre.md) : dates, durées, sources, compteurs. Jamais de position, de texte libre,
 // de photo, de nom de lieu ni de contact. Rien n'est envoyé : le fichier reste chez l'utilisateur.
 

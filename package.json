@@ -13,8 +13,10 @@
     "test:e2e": "playwright test",
     "emulators": "firebase emulators:start --project demo-billy",
     "demo": "node scripts/demo.mjs",
+    "sauvegarde": "node scripts/sauvegarde.mjs",
+    "restaurer": "node scripts/restaurer.mjs",
     "emulators:user": "node scripts/create-emulator-user.mjs",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-billy \"vitest run --config vitest.rules.config.ts\""
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-billy \"vitest run --config vitest.rules.config.ts\""
   },
   "dependencies": {
     "@capacitor/core": "^8.5.3",

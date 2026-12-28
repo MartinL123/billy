@@ -27,11 +27,11 @@ const SECTIONS = [
   POSITION,
   {
     title: 'Où c’est rangé',
-    text: [`Chez Google (Firebase). Vous seul et les proches que vous invitez le voient. Martin, qui gère ${APP_NAME}, peut techniquement y accéder.`],
+    text: [`Chez Google (Firebase). Vous seul et les proches que vous invitez le voient. Martin, qui gère ${APP_NAME}, peut techniquement y accéder.`, 'Martin en garde aussi des copies de secours sur son ordinateur, pour pouvoir tout remettre en cas de panne.'],
   },
   {
     title: 'Tout effacer',
-    text: ['Dans son profil, « Supprimer mon compte » efface tout, tout de suite et pour toujours. Vous pouvez aussi modifier ou supprimer chaque élément un par un.'],
+    text: ['Dans son profil, « Supprimer mon compte » efface tout ce qui est en ligne, tout de suite et pour toujours. Les copies de secours sont remplacées ensuite, ou effacées si vous le demandez. Vous pouvez aussi modifier ou supprimer chaque élément un par un.'],
   },
 ]
 

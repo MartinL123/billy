@@ -106,7 +106,7 @@ export function DataAccount() {
           <div className={`h-full rounded-full ${ok ? 'bg-primary' : 'bg-milestone'}`} style={{ width: `${Math.min(100, Math.max(2, (space / quota) * 100))}%` }} />
         </div>
       </div>
-      {/* T-065 : dates, durées, sources et compteurs, sans lieux ni textes ; le fichier reste sur l’appareil. */}
+      {/* T-140 : tout le compte, textes, photos et documents compris ; le fichier reste sur l’appareil. */}
       <ExportButton />
     </section>
   )

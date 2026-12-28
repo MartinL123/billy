@@ -17,3 +17,9 @@ docs/maquettes/prive/
 playwright-report/
 test-results/
 .e2e-dist/
+
+# Sauvegardes et clé de service (T-140) : jamais dans ce dépôt public
+*.jsonl.gz
+*.jsonl.gz.en-cours
+cle.json
+*firebase-adminsdk*.json

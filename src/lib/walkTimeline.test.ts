@@ -35,14 +35,14 @@ describe('la frise « Ce qui s’est passé » (V6 § 6.2)', () => {
       startTime: '2026-10-22T06:12:00Z',
       weather: { tempC: 14, source: 'open-meteo' },
       moments: [{ lat: latAt(140), lng: 2.35, type: 'jeu' }, { lat: latAt(120), lng: 2.35, type: 'peur' }],
-      stops: [{ at: 120, durS: 60, lat: latAt(120), lng: 2.35, street: 'Square Ampère', momentIndex: 1 }],
+      stops: [{ at: 120, durS: 60, lat: latAt(120), lng: 2.35, street: 'Square des Tilleuls', momentIndex: 1 }],
     }
-    const events = walkTimeline(route, { startStreet: 'Rue Anselme' })
+    const events = walkTimeline(route, { startStreet: 'Rue des Lilas' })
     expect(events.map((e) => e.kind)).toEqual(['depart', 'stop', 'moment', 'fast', 'retour'])
     const stop = events[1]!
     expect(stop.kind === 'stop' && stop.moment?.type).toBe('peur')
-    expect(timelineText(events[0]!, route.startTime)).toEqual({ title: 'Départ', clock: '8 h 12', detail: 'Rue Anselme · 14 °C' })
-    expect(timelineText(stop, route.startTime)).toEqual({ title: 'Arrêt de 1 min', clock: '8 h 14', detail: 'Square Ampère' })
+    expect(timelineText(events[0]!, route.startTime)).toEqual({ title: 'Départ', clock: '8 h 12', detail: 'Rue des Lilas · 14 °C' })
+    expect(timelineText(stop, route.startTime)).toEqual({ title: 'Arrêt de 1 min', clock: '8 h 14', detail: 'Square des Tilleuls' })
     expect(timelineText(events[2]!, route.startTime).title).toBe('Jeu')
     expect(timelineText(events[3]!).detail).toMatch(/^7,\d km\/h sur \d+ m · il a tiré \?$/)
     expect(timelineText(events[4]!, route.startTime)).toEqual({ title: 'Retour', clock: '8 h 20' })

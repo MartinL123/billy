@@ -101,7 +101,7 @@ describe('R-108 · des titres d’idées qui se distinguent', () => {
   it('sinon le lieu marquant, une rue, la commune, puis la date', () => {
     expect(ideaTitle(idea('Balade de l’après-midi', '2026-10-27', { places: [{ name: 'Le Bocage', kind: 'lieu' }, { name: 'Square des Tilleuls', kind: 'square' }] }))).toBe('Square des Tilleuls')
     expect(ideaTitle(idea('Balade du matin', '2026-10-27', { streets: [{ name: 'Rue de la Paix' }] }))).toBe('Rue de la Paix')
-    expect(ideaTitle(idea('Balade du soir', '2026-10-27', {}, 'Saint-Briac-sur-Mer'))).toBe('Saint-Briac-sur-Mer')
+    expect(ideaTitle(idea('Balade du soir', '2026-10-27', {}, 'Pornic'))).toBe('Pornic')
     expect(ideaTitle(idea('Balade du soir', '2026-10-27'))).toBe('Balade du 27 oct.')
   })
 

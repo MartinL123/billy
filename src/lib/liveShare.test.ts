@@ -107,16 +107,16 @@ describe('les partages du compte', () => {
 
 describe('T-123 · le tracé derrière le point', () => {
   /** Une marche vers le nord, un point tous les `m` mètres. */
-  const walk = (count: number, m: number) => Array.from({ length: count }, (_, i) => ({ lat: 48.9 + (i * m) / 111_195, lng: 2.333333333 }))
+  const walk = (count: number, m: number) => Array.from({ length: count }, (_, i) => ({ lat: 47.2 + (i * m) / 111_195, lng: -1.553333333 }))
 
   it('simplifié à 10 m, 5 décimales, du départ au dernier point', () => {
     const t = liveTrack(walk(101, 2))
     // 200 m : un point tous les 10 à 12 m (pas de 2 m), plus le dernier.
     expect(t.lat.length).toBeGreaterThanOrEqual(17)
     expect(t.lat.length).toBeLessThanOrEqual(21)
-    expect(t.lng.every((x) => x === 2.33333)).toBe(true)
-    expect(t.lat[0]).toBe(48.9)
-    expect(t.lat[t.lat.length - 1]).toBeCloseTo(48.9 + 200 / 111_195, 5)
+    expect(t.lng.every((x) => x === -1.55333)).toBe(true)
+    expect(t.lat[0]).toBe(47.2)
+    expect(t.lat[t.lat.length - 1]).toBeCloseTo(47.2 + 200 / 111_195, 5)
   })
 
   it('au-delà de 4 000 points : simplifié plus fort ; reste loin de 900 Ko', () => {
@@ -130,8 +130,8 @@ describe('T-123 · le tracé derrière le point', () => {
   })
 
   it('montré pendant la balade, puis 1 h après la fin', () => {
-    const track = { lat: [48.9, 48.901], lng: [2.33, 2.33] }
-    expect(trackShown({ track, status: 'en cours' }, NOW)).toEqual([[48.9, 2.33], [48.901, 2.33]])
+    const track = { lat: [47.2, 47.201], lng: [-1.55, -1.55] }
+    expect(trackShown({ track, status: 'en cours' }, NOW)).toEqual([[47.2, -1.55], [47.201, -1.55]])
     expect(trackShown({ track, status: 'terminée', endsAt: ago(59 * 60_000) }, NOW)).toHaveLength(2)
     expect(trackShown({ track, status: 'terminée', endsAt: ago(60 * 60_000) }, NOW)).toEqual([])
     expect(trackShown({ status: 'en cours' }, NOW)).toEqual([])
@@ -149,21 +149,21 @@ describe('T-123 · le tracé derrière le point', () => {
 })
 
 describe('T-124 · « Vous passez près de chez… »', () => {
-  const coralie = { id: 'c', name: 'Coralie', contact: '06 12 34 56 78', home: { lat: 48.9116, lng: 2.3338 } }
-  const paul = { id: 'p', name: 'Paul', home: { lat: 48.915, lng: 2.3338 } }
+  const coralie = { id: 'c', name: 'Coralie', contact: '06 12 34 56 78', home: { lat: 47.2184, lng: -1.5536 } }
+  const paul = { id: 'p', name: 'Paul', home: { lat: 47.2218, lng: -1.5536 } }
   const sansAdresse = { id: 's', name: 'Sam' }
   // ~330 m au sud de Coralie.
-  const here = { lat: 48.9086, lng: 2.3338 }
+  const here = { lat: 47.2154, lng: -1.5536 }
 
   it('à 500 m ou moins de chez un proche, adresse connue', () => {
     expect(nearProche(here, [sansAdresse, coralie])?.id).toBe('c')
     // ~560 m : trop loin.
-    expect(nearProche({ lat: 48.9066, lng: 2.3338 }, [coralie])).toBeUndefined()
+    expect(nearProche({ lat: 47.2134, lng: -1.5536 }, [coralie])).toBeUndefined()
     expect(nearProche(here, [sansAdresse])).toBeUndefined()
   })
 
   it('le plus proche d’abord, une seule fois par balade et par proche', () => {
-    const near = { lat: 48.913, lng: 2.3338 }
+    const near = { lat: 47.2198, lng: -1.5536 }
     expect(nearProche(near, [coralie, paul])?.id).toBe('c')
     expect(nearProche(near, [coralie, paul], ['c'])?.id).toBe('p')
     expect(nearProche(near, [coralie, paul], ['c', 'p'])).toBeUndefined()

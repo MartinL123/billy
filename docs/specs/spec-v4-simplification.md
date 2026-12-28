@@ -57,7 +57,7 @@ Données : rien n'est supprimé. Niveaux, badges et étapes restent calculés si
 - C'est l'écran de `carte-a-decouvrir.md` (carte qui se découvre, import Strava, idées, liste des balades), avec :
   - satellite par défaut, interrupteurs Plan / Satellite et 2D / 3D, brouillard en nuages blancs (§ 2 bis) ;
   - filtres en haut : « Mes balades · 12 », « Spots de la meute », « Ce mois » ;
-  - panneau du bas : phrase « Chaque balade lève le brouillard. 2 % de Saint-Briac découvert », barre, dernière
+  - panneau du bas : phrase « Chaque balade lève le brouillard. 2 % de Pornic découvert », barre, dernière
     balade (→ liste `V3-Balades`), bouton « Ajouter mes balades Strava » ; on le glisse vers le bas pour la carte en
     plein écran (barre de 72 px restante).
 - Les souvenirs sans trajet (une photo, une note) apparaissent dans la liste des balades, à leur date.

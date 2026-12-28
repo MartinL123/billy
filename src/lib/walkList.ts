@@ -5,7 +5,7 @@ import { walkSourceLabel } from './walkSource'
 // Toutes les balades et leurs filtres (carte-a-decouvrir.md § 7 bis). Un filtre change les trajets dessinés et la
 // liste ; le brouillard, lui, reste calculé sur toutes les balades (on ne « reperd » jamais un territoire).
 
-/** Les filtres ; `commune:Saint-Briac` pour une commune visitée. V6.1 § 3 : « 24 h » et « Cette semaine » en plus. */
+/** Les filtres ; `commune:Pornic` pour une commune visitée. V6.1 § 3 : « 24 h » et « Cette semaine » en plus. */
 export type WalkFilter = 'toutes' | '24h' | 'semaine' | 'mois' | 'peur' | 'long' | `commune:${string}`
 
 export interface WalkItem {
@@ -134,7 +134,7 @@ export function walkColors(items: WalkItem[]): Map<string, string> {
   return new Map(oldestFirst.map((w, i) => [w.id, WALK_COLORS[i % WALK_COLORS.length]!]))
 }
 
-/** Rayon d’un « coin » de balades (Saint-Ouen, la Bretagne…), en mètres (T-020). */
+/** Rayon d’un « coin » de balades (Nantes, la Bretagne…), en mètres (T-020). */
 export const AREA_RADIUS_M = 25_000
 
 const metersBetween = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {

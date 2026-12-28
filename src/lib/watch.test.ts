@@ -8,8 +8,8 @@ const walk = (start: string, type: WatchWalk['type'] = 'walking'): WatchWalk => 
   end: start,
   type,
   points: [
-    { lat: 48.633, lng: -2.06, time: start },
-    { lat: 48.634, lng: -2.06, time: new Date(Date.parse(start) + 600_000).toISOString() },
+    { lat: 47.115, lng: -2.1, time: start },
+    { lat: 47.116, lng: -2.1, time: new Date(Date.parse(start) + 600_000).toISOString() },
   ],
 })
 

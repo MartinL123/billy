@@ -22,7 +22,7 @@ panneau de la carte (§ 1 à § 4) ; en cas d'écart avec le texte, la maquette 
   (pas de bloc Stats, jugé trop lourd) : « **12** balades · **18,4 km** · **9 h 40** de balade », chiffres en gras,
   les trois valeurs réparties sur toute la largeur (`justify-content: space-between`). Les trois valeurs suivent le
   filtre choisi.
-- Partout ailleurs : retirer « % découvert » / « % de Saint-Ouen » (accueil « Sa vie avec vous », tuiles de Billy,
+- Partout ailleurs : retirer « % découvert » / « % de Nantes » (accueil « Sa vie avec vous », tuiles de Billy,
   bilan de Ses balades, récap « Belle balade ! », fiche, carte postale, pastille « + 1 % »). Remplacer par ce qui est
   concret : « 3 nouvelles rues » quand on le sait (§ 7), sinon rien.
 - « ensemble » → « de balade » partout où il suit une durée (« 1 h 10 de balade »).
@@ -66,7 +66,7 @@ Contenu, de haut en bas :
    - mini-carte sur vrai fond (130 px de haut), trajet vert, arrêts en points, **les photos posées là où elles ont été
      prises** (ronds de 30 px bordés de blanc ; position de la photo, sinon son heure recoupée avec le tracé) ;
      pastille dorée « N à raconter » en haut à droite s'il reste des arrêts sans repère ;
-   - nom avec le lieu marquant (« Balade du matin au square Ampère ») ;
+   - nom avec le lieu marquant (« Balade du matin au square des Tilleuls ») ;
    - **durée · distance · arrêts** (pas d'heures de départ ni d'arrivée : elles sont dans la fiche) ;
    - pastilles des repères et « 3 nouvelles rues » **sur une seule ligne**, la dernière coupée en fondu au bord.
    - Un souvenir sans trajet du même jour : petite ligne (vignette, texte, « Souvenir · 14 h »).
@@ -123,7 +123,7 @@ longue montre ses 5 premières lignes + « Voir tout »). Chaque bloc n'apparaî
 - Pendant une balade lancée (GPS de Flair, iOS) : au départ, Flair charge les parcs et squares à moins de 2 km
   (OpenStreetMap `leisure=park|dog_park|garden`, et les spots « Parc » de la meute), gardés 7 jours.
 - Quand la position entre dans l'un d'eux et y reste 30 s, **si la mission du jour n'est pas faite** : bandeau en haut
-  de « Balade en cours » « Vous êtes au square Ampère. 3 min de « [titre de la mission] » ici ? » + « Commencer »
+  de « Balade en cours » « Vous êtes au square des Tilleuls. 3 min de « [titre de la mission] » ici ? » + « Commencer »
   (ouvre la mission par-dessus, la balade continue) et « Plus tard » (texte). Écran verrouillé : la même chose en
   notification locale. **Une seule fois par balade.**
 - Si la mission du jour est faite : rien. Jamais de reproche.
@@ -132,7 +132,7 @@ longue montre ses 5 premières lignes + « Voir tout »). Chaque bloc n'apparaî
 ## 9. T-103 — Souvenirs automatiques
 
 Chaque balade crée déjà son souvenir. En plus, sans action :
-- **Nom** : moment + lieu marquant traversé (« Balade du matin au square Ampère ») ; un nom choisi par Martin reste.
+- **Nom** : moment + lieu marquant traversé (« Balade du matin au square des Tilleuls ») ; un nom choisi par Martin reste.
 - **Photos de la balade** : avec l'accord de Martin (une fois, depuis le récap ou le réglage « Retrouver les photos de
   mes balades », accès Photos limité ou complet d'iOS ; jamais l'appareil photo), Flair cherche dans la photothèque
   les photos prises entre le départ et l'arrivée, les ajoute au souvenir (compression habituelle) et le récap dit

@@ -5,7 +5,7 @@ import type { WatchWalk } from './watch'
 const start = '2026-10-18T17:00:00.000Z'
 const at = (minutes: number) => new Date(Date.parse(start) + minutes * 60_000).toISOString()
 /** Une ligne droite vers le nord, un point par minute, `step` mètres entre deux points. */
-const line = (count: number, step = 100): GpsPoint[] => Array.from({ length: count }, (_, i) => ({ lat: 48.6 + (i * step) / 111_000, lng: -2.06, time: at(i) }))
+const line = (count: number, step = 100): GpsPoint[] => Array.from({ length: count }, (_, i) => ({ lat: 47.1 + (i * step) / 111_000, lng: -2.1, time: at(i) }))
 
 describe('balade enregistrée par l’iPhone (T-036)', () => {
   it('le chrono et la durée de la carte', () => {

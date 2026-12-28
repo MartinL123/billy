@@ -5,7 +5,7 @@ const at = (day: number, h: number, m: number, s = 0) => new Date(2026, 10, day,
 
 /** Un tracé vers le nord, un point par `stepS` secondes, `metersPerStep` m entre deux points. */
 function line(day: number, h: number, m: number, count: number, stepS: number, metersPerStep: number): AutoPoint[] {
-  return Array.from({ length: count }, (_, i) => ({ lat: 48.9 + (i * metersPerStep) / 111_195, lng: 2.33, time: new Date(new Date(2026, 10, day, h, m).getTime() + i * stepS * 1000).toISOString() }))
+  return Array.from({ length: count }, (_, i) => ({ lat: 47.2 + (i * metersPerStep) / 111_195, lng: -1.55, time: new Date(new Date(2026, 10, day, h, m).getTime() + i * stepS * 1000).toISOString() }))
 }
 
 // Le 10 nov. : départ 17 h 20, retour 17 h 52, ~1,9 km à pied (1,2 m/s).
@@ -67,10 +67,10 @@ describe('T-122 · balade enregistrée seule', () => {
 
   it('les points de départ proposés : les 2 plus fréquents, nommés par leur commune', () => {
     const w = (lat: number, lng: number, commune?: string) => ({ route: { points: [[lat, lng]] as [number, number][] }, ...(commune ? { commune } : {}) })
-    const walks = [w(48.9116, 2.3338, 'Saint-Ouen-sur-Seine'), w(48.9118, 2.334, 'Saint-Ouen-sur-Seine'), w(48.9115, 2.3335, 'Paris'), w(48.632, -2.17, 'Saint-Briac-sur-Mer'), w(48.6321, -2.1702, 'Saint-Briac-sur-Mer'), w(45.76, 4.83, 'Lyon')]
+    const walks = [w(47.2184, -1.5536, 'Nantes'), w(47.2186, -1.5534, 'Nantes'), w(47.2183, -1.5539, 'Paris'), w(47.115, -2.102, 'Pornic'), w(47.1151, -2.1022, 'Pornic'), w(45.76, 4.83, 'Lyon')]
     const homes = homeSuggestions(walks)
-    expect(homes.map((h) => h.name)).toEqual(['Saint-Ouen-sur-Seine', 'Saint-Briac-sur-Mer'])
-    expect(homes[0]!.lat).toBeCloseTo(48.9116, 3)
+    expect(homes.map((h) => h.name)).toEqual(['Nantes', 'Pornic'])
+    expect(homes[0]!.lat).toBeCloseTo(47.2184, 3)
     expect(homeSuggestions([w(45.76, 4.83)])[0]!.name).toBe('Point de départ 1')
   })
 

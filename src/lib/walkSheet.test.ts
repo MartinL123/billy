@@ -124,8 +124,8 @@ describe('l’allure', () => {
 
   it('le doigt sur la courbe : heure, vitesse, rue de l’arrêt de cette minute', () => {
     const track = trackOf([[120, 1.2], [60, 0], [60, 1.2]])
-    const r = route({ track, pace: [4.3, 4.3, 0, 4.3], startTime: '2026-10-22T06:12:00Z', stops: [{ at: 120, durS: 60, lat: 48.8513, lng: 2.35, street: 'Square Ampère' }] })
-    expect(paceAt(r, 2)).toMatchObject({ clock: '8 h 14', kmh: 0, category: 'arret', street: 'Square Ampère' })
+    const r = route({ track, pace: [4.3, 4.3, 0, 4.3], startTime: '2026-10-22T06:12:00Z', stops: [{ at: 120, durS: 60, lat: 48.8513, lng: 2.35, street: 'Square des Tilleuls' }] })
+    expect(paceAt(r, 2)).toMatchObject({ clock: '8 h 14', kmh: 0, category: 'arret', street: 'Square des Tilleuls' })
     expect(paceAt(r, 9)).toBeUndefined()
     expect(paceAt(route(), 0)).toBeUndefined()
   })

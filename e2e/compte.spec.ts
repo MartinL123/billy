@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { goHash, tabBar } from './app'
-import { AUTH_URL, FIRESTORE_URL, newUser } from './emulator'
+import { AUTH_URL, FIRESTORE_URL, addTester, newUser } from './emulator'
 
 // T-126 : un inconnu arrive seul, crée son compte, puis l'efface sans rien laisser.
 
@@ -39,13 +39,34 @@ async function leftovers(uid: string): Promise<string[]> {
   return ((await response.json()) as { collectionIds?: string[] }).collectionIds ?? []
 }
 
+/** Crée le compte, puis l'autorise (T-127), jusqu'aux questions du départ. */
+async function signUpAsTester(page: Page, email: string): Promise<string> {
+  await signUp(page, email)
+  await expect(page.getByRole('heading', { name: 'Flair est en test privé' })).toBeVisible({ timeout: 30_000 })
+  const uid = (await uidOf(email))!
+  await addTester(uid)
+  await page.getByRole('button', { name: 'Réessayer' }).click()
+  await expect(page).toHaveURL(/#\/questionnaire/, { timeout: 30_000 })
+  return uid
+}
+
+test('T-127 · un compte que Martin n’a pas choisi ne voit que « test privé » et n’écrit rien au serveur', async ({ page }) => {
+  const email = newEmail()
+  await signUp(page, email)
+  await expect(page.getByRole('heading', { name: 'Flair est en test privé' })).toBeVisible({ timeout: 30_000 })
+  await goHash(page, '#/profil')
+  await expect(page.getByRole('heading', { name: 'Flair est en test privé' })).toBeVisible()
+  expect(await leftovers((await uidOf(email))!)).toEqual([])
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await expect(page.getByRole('button', { name: 'Créer mon compte' })).toBeVisible()
+})
+
 test('T-126 · un inconnu comprend l’app, crée son compte et arrive aux questions', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByText('Toute la vie de votre chien au même endroit.')).toBeVisible()
   // L'action principale est visible sans défiler.
   await expect(page.getByRole('button', { name: 'Créer mon compte' })).toBeInViewport()
-  await signUp(page, newEmail())
-  await expect(page).toHaveURL(/#\/questionnaire/, { timeout: 30_000 })
+  await signUpAsTester(page, newEmail())
   await page.getByRole('button', { name: 'Continuer plus tard' }).click()
   await expect(tabBar(page)).toBeVisible()
   await expect(page.getByText('Votre mot de passe vous a été donné')).toHaveCount(0)
@@ -73,9 +94,7 @@ test('T-126 · les erreurs disent quoi faire, et la page sur les données ne vid
 for (const inPack of [false, true]) {
   test(`T-126 · supprimer son compte efface tout${inPack ? ' (ancien membre de la meute)' : ''}`, async ({ page }) => {
     const email = newEmail()
-    await signUp(page, email)
-    await expect(page).toHaveURL(/#\/questionnaire/, { timeout: 30_000 })
-    const uid = (await uidOf(email))!
+    const uid = await signUpAsTester(page, email)
     const token = `jeton-e2e-${uid}`.padEnd(24, 'x')
     const text = (stringValue: string) => ({ stringValue })
     await put(`users/${uid}/journal/2026-12-27`, { date: text('2026-12-27') })

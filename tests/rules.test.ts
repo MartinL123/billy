@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing'
-import { deleteDoc, deleteField, doc, getDoc, getDocs, collection, query, setDoc, Timestamp, updateDoc, where } from 'firebase/firestore'
+import { collectionGroup, writeBatch, deleteDoc, deleteField, doc, getDoc, getDocs, collection, query, setDoc, Timestamp, updateDoc, where } from 'firebase/firestore'
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest'
 
 // Règles de sécurité : chaque compte ne lit et n'écrit que users/{son uid}/…
 // À lancer avec `npm run test:rules` (démarre l'émulateur Firestore).
 
 let env: RulesTestEnvironment
+/** Les comptes choisis. « intrus-non-choisi » n'y est jamais. */
+const TESTERS = ['alice', 'bob', 'cousin', 'inconnu', 'intrus', 'parent']
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({
@@ -20,6 +22,8 @@ beforeEach(async () => {
   await env.clearFirestore()
   // Des données existent déjà chez les deux comptes.
   await env.withSecurityRulesDisabled(async (admin) => {
+    // T-127 : la liste des testeurs, tenue par Martin dans la console.
+    for (const uid of TESTERS) await setDoc(doc(admin.firestore(), `testeurs/${uid}`), {})
     await setDoc(doc(admin.firestore(), 'users/alice/dog/billy'), { name: 'Rex' })
     await setDoc(doc(admin.firestore(), 'users/alice/entries/e1'), { date: '2026-10-13', text: 'Balade' })
     await setDoc(doc(admin.firestore(), 'users/bob/dog/billy'), { name: 'Luna' })
@@ -318,5 +322,73 @@ describe('T-087 : partage en direct (live/{jeton})', () => {
     })
     const parent = env.authenticatedContext('parent').firestore()
     await assertFails(setDoc(doc(parent, 'live/ParentParentParentPare'), live({ ownerUid: 'parent' })))
+  })
+})
+
+describe('firestore.rules : app de test privée (T-127)', () => {
+  const OUT = 'intrus-non-choisi'
+  /** Tout ce qui existe, posé par l'administrateur, y compris au nom de l'intrus. */
+  const fill = () =>
+    env.withSecurityRulesDisabled(async (admin) => {
+      const db = admin.firestore()
+      await setDoc(doc(db, `users/${OUT}/dog/billy`), { name: 'Rex' })
+      await setDoc(doc(db, `community/meute/members/${OUT}`), { dogName: 'Rex' })
+      await setDoc(doc(db, 'community/meute/members/alice'), { dogName: 'Rex' })
+      await setDoc(doc(db, `viewers/${OUT}`), { owner: 'alice', code: 'abcdefghjkmn' })
+      await setDoc(doc(db, 'invites/abcdefghjkmn'), { owner: 'alice', expiresAt: Timestamp.fromMillis(Date.now() + 86_400_000) })
+    })
+
+  it('un compte non choisi ne lit rien : ni ses données, ni la meute, ni une invitation, ni le compte qu’il suivait', async () => {
+    await fill()
+    // Même avec un e-mail vérifié ou un faux rôle : seule la liste compte.
+    const out = env.authenticatedContext(OUT, { email: 'intrus@billy.test', email_verified: true, admin: true }).firestore()
+    for (const path of [`users/${OUT}`, `users/${OUT}/dog/billy`, 'users/alice/dog/billy', 'users/alice/entries/e1', `community/meute/members/${OUT}`, 'community/meute/members/alice', `viewers/${OUT}`, 'invites/abcdefghjkmn', 'testeurs/alice']) {
+      await assertFails(getDoc(doc(out, path)))
+    }
+    for (const path of ['users', 'testeurs', 'live', 'viewers', 'invites', 'community/meute/members', 'community/meute/spots', 'users/alice/entries', `users/${OUT}/dog`]) {
+      await assertFails(getDocs(collection(out, path)))
+    }
+    for (const name of ['dog', 'entries', 'files', 'members']) await assertFails(getDocs(collectionGroup(out, name)))
+  })
+
+  it('un compte non choisi n’écrit rien et ne peut pas s’ajouter à la liste', async () => {
+    await fill()
+    const out = env.authenticatedContext(OUT).firestore()
+    await assertSucceeds(getDoc(doc(out, `testeurs/${OUT}`)))
+    await assertFails(setDoc(doc(out, `testeurs/${OUT}`), {}))
+    await assertFails(setDoc(doc(out, `users/${OUT}/dog/billy`), { name: 'Rex' }))
+    await assertFails(setDoc(doc(out, `community/meute/members/${OUT}`), { dogName: 'Rex' }))
+    await assertFails(setDoc(doc(out, 'invites/zzzzzzzzzzzz'), { owner: OUT, expiresAt: Timestamp.fromMillis(Date.now() + 86_400_000) }))
+    await assertFails(setDoc(doc(out, `live/${'j'.repeat(24)}`), { ownerUid: OUT, dogName: 'Rex', startedAt: 'x', updatedAt: 'x', distanceM: 0, status: 'en cours' }))
+    // Tout dans un seul lot : l'ajout à la liste ne donne pas droit au reste.
+    const batch = writeBatch(out)
+    batch.set(doc(out, `testeurs/${OUT}`), {})
+    batch.set(doc(out, `users/${OUT}/dog/billy`), { name: 'Rex' })
+    await assertFails(batch.commit())
+  })
+
+  it('un testeur ne modifie pas la liste, ne la lit pas en entier, et perd l’accès dès qu’il en est retiré', async () => {
+    const alice = env.authenticatedContext('alice').firestore()
+    await assertFails(setDoc(doc(alice, `testeurs/${OUT}`), {}))
+    await assertFails(deleteDoc(doc(alice, 'testeurs/bob')))
+    await assertFails(getDoc(doc(alice, 'testeurs/bob')))
+    await assertFails(getDocs(collection(alice, 'testeurs')))
+    await assertSucceeds(getDoc(doc(alice, 'users/alice/dog/billy')))
+    await env.withSecurityRulesDisabled((admin) => deleteDoc(doc(admin.firestore(), 'testeurs/alice')))
+    await assertFails(getDoc(doc(alice, 'users/alice/dog/billy')))
+    await assertFails(setDoc(doc(alice, 'users/alice/dog/billy'), { name: 'Rex' }))
+  })
+
+  it('sans compte, la liste est fermée', async () => {
+    const visitor = env.unauthenticatedContext().firestore()
+    await assertFails(getDoc(doc(visitor, 'testeurs/alice')))
+    await assertFails(getDocs(collection(visitor, 'testeurs')))
+  })
+
+  it('un lot de 400 écritures passe toujours (suppression du compte)', async () => {
+    const alice = env.authenticatedContext('alice').firestore()
+    const batch = writeBatch(alice)
+    for (let i = 0; i < 400; i++) batch.set(doc(alice, `users/alice/bones/b${i}`), { amount: 1 })
+    await assertSucceeds(batch.commit())
   })
 })

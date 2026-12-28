@@ -27,7 +27,8 @@ jobs:
         with:
           node-version: 24
       # Ces deux paquets ne servent qu'ici : ils ne font pas partie de l'app.
-      - run: npm install --no-save --no-package-lock firebase-admin web-push
+      # T-127 : versions fixes et sans scripts d'installation, car cette tâche a la clé de toute la base.
+      - run: npm install --no-save --no-package-lock --ignore-scripts firebase-admin@14.7.0 web-push@4.0.0
       - run: node scripts/rappel-soir.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

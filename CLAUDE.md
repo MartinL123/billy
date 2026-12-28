@@ -142,6 +142,8 @@ docs/
 - **Affichage** : `Bytes` → `Blob` → `URL.createObjectURL`, libérée au démontage du composant.
   Les listes chargent seulement les miniatures ; l'image pleine résolution à l'ouverture.
 - **Sécurité** : tout sous `users/{uid}/…` ; `firestore.rules` n'autorise que le propriétaire. Rien n'est public.
+  App de test privée (T-127, `docs/setup/test-prive.md`) : un compte absent de `testeurs/{uid}` n'a accès à rien. Toute
+  nouvelle règle passe par `isOwner()` ou `signedIn()`.
 - **Hors ligne** : les écritures faites hors ligne partent seules au retour du réseau ; afficher
   « en attente d'envoi » sur les éléments concernés (`hasPendingWrites`).
 - **Dates** : stockées en ISO `YYYY-MM-DD` (sans heure) ; toute la logique d'âge et de récurrence

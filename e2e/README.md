@@ -48,3 +48,10 @@ l'arrêter après un changement du code de l'app pour que les tests voient la no
   coupée), 12 (GPS faible en vrai), 15 (relance depuis Xcode), 16 (stockage presque plein).
 - Le vrai GPS de tous les cas : ici les points sont inventés (20 m plus au nord toutes les 15 s).
 - Le code Swift lui-même (`FlairNativePlugin.swift`) : le faux pont reproduit son comportement, il ne le teste pas.
+
+## Sans Safari sur sa machine (T-142)
+
+- Sur GitHub, `.github/workflows/tests.yml` lance les tests unitaires et tous les parcours dans WebKit, le moteur de Safari, à chaque
+  branche poussée (sauf `main`). Le détail d’un échec est dans l’archive `playwright-report` de l’exécution.
+- En local avec Chromium : `E2E_NAVIGATEUR=chromium E2E_CHEMIN=/chemin/vers/chrome npm run test:e2e`.
+- Les émulateurs de `firebase-tools` 14 marchent avec Java 21 ; les versions récentes demandent une version de Java plus récente.

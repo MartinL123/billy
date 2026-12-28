@@ -109,7 +109,7 @@ npm run build              # build de production
 npm run preview            # tester le build (et la PWA)
 npm test                   # tests unitaires
 npm run emulators          # Auth + Firestore en local (demande Java 21+)
-npm run test:e2e           # parcours Playwright (deux builds : v1 et carte, voir e2e/README.md)
+npm run test:e2e           # parcours Playwright (deux builds : v1 et carte, voir e2e/README.md) ; dans Safari (WebKit) sur GitHub à chaque branche poussée
 npm run emulators:user     # crée le compte de test de l'émulateur
 npm run dev:emu            # serveur local branché sur les émulateurs
 npm run demo               # compte de démonstration Oslo, dans les émulateurs
@@ -151,7 +151,7 @@ docs/
   Chaque image va dans son propre document Firestore `files/{id}` en `Bytes`, toujours < 900 Ko.
   Si une image compressée dépasse 900 Ko, réduire encore la qualité.
 - **PDF** : découpés en morceaux de 750 Ko dans `files/{id}/chunks/{n}` et recollés à l'ouverture.
-  Taille max d'un PDF importé : 8 Mo (message clair au-delà).
+  Taille max d'un PDF importé : 5 Mo (message clair au-delà).
 - **Affichage** : `Bytes` → `Blob` → `URL.createObjectURL`, libérée au démontage du composant.
   Les listes chargent seulement les miniatures ; l'image pleine résolution à l'ouverture.
 - **Sécurité** : tout sous `users/{uid}/…` ; `firestore.rules` n'autorise que le propriétaire. Rien n'est public.

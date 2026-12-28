@@ -210,13 +210,12 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
         </div>
 
         {mastered && <p className="rounded-card bg-gold-soft px-4 py-3 text-[1rem] leading-snug font-semibold text-gold-ink">À entretenir : elle revient de temps en temps dans la mission du jour.</p>}
+        {actions && (
+          <div className="dock md:hidden">
+            <div className="dock-in">{actions}</div>
+          </div>
+        )}
       </main>
-
-      {actions && (
-        <div className="dock md:hidden">
-          <div className="dock-in">{actions}</div>
-        </div>
-      )}
 
       {opened !== null &&
         (opened <= progress.level ? (

@@ -5,7 +5,7 @@ import { activeSkills } from '../../lib/active'
 import { addDays } from '../../lib/dates'
 import { dailyQuest, MAX_SKIPS, questMission, questNote } from '../../lib/quest'
 import { weekId } from '../../lib/rhythm'
-import { currentExercise, sessionMinutes } from '../../lib/training-plan'
+import { currentExercise, SESSION_MINUTES } from '../../lib/training-plan'
 import { weekChallenge } from '../../lib/challenge'
 import { useToday } from '../../lib/useToday'
 
@@ -29,7 +29,7 @@ export function useQuest() {
     const context = { active, progress: bossProgress, moments: entries, rests, avoidExerciseId, firstDay }
     const quest = dailyQuest({ ...context, today, first }, skips)
     const tomorrow = dailyQuest({ ...context, today: addDays(today, 1) })
-    const minutes = sessionMinutes(dog.birthDate, today)
+    const minutes = SESSION_MINUTES
     // Une fois faite, la carte garde l’exercice réalisé, même si l’étape a avancé depuis.
     const doneName = stored?.done ? (stored.kind === 'repos' ? 'Journée de repos' : exerciseById(stored.exerciseId ?? '')?.name) : undefined
     const mission = doneName ? { title: doneName, detail: 'Bravo à vous deux.' } : questMission(quest)

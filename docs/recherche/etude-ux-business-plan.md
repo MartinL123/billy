@@ -1,5 +1,8 @@
 # Billy — étude UX et business plan
 
+> **Étude d'octobre, dépassée sur trois points (28 décembre 2026)** : Flair est gratuite (plus de formule à 29 €), c'est un
+> site web et non une app iPhone, et Zigzag existe en français. Les concurrents à jour sont dans le plan marketing.
+
 Oct 15, 2026 · @Martin
 
 ## Résumé

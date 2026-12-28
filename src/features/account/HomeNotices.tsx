@@ -57,8 +57,9 @@ export function InstallBanner() {
     setVisible(false)
   }
   return (
-    <aside className="flex items-center gap-2 rounded-card border border-solid border-divider bg-surface shadow-card py-1.5 pr-1.5 pl-4">
-      <span className="flex-1 text-[0.8824rem] leading-snug">Ajoutez {APP_NAME} à votre écran d’accueil</span>
+    <aside className="flex flex-wrap items-center justify-end gap-2 rounded-card border border-solid border-divider bg-surface shadow-card py-1.5 pr-1.5 pl-4">
+      {/* R-056 : en texte agrandi, le bouton passe sous le texte au lieu de pousser « Fermer » hors de la carte. */}
+      <span className="min-w-[7.5em] flex-1 text-[0.8824rem] leading-snug">Ajoutez {APP_NAME} à votre écran d’accueil</span>
       <Link to="/installer" className="btn btn-tertiary min-h-11 shrink-0 px-3.5 text-[0.8824rem]">
         Comment ?
       </Link>

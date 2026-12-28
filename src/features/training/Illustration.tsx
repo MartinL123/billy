@@ -359,10 +359,21 @@ export const hasScene = (scene: string) => scene in SCENES
 /** Illustration d’un exercice, d’un jeu ou d’une chose à mâcher. Décorative : le texte dit la même chose. */
 export function Illustration({ scene, className = '' }: { scene: string; className?: string }) {
   const { dog } = useData()
+  return <Scene scene={scene} name={dog.unnamed ? 'Viens' : dog.name} className={`rounded-field bg-bg ${className}`} />
+}
+
+/** La même scène posée sur un terrain (« La piste ») : sans cadre, sur un sol en pointillés qui va jusqu’aux bords. */
+export function TerrainScene({ scene, className = '', clair = false }: { scene: string; className?: string; /** Sur le vert foncé de « Bravo ». */ clair?: boolean }) {
+  const { dog } = useData()
+  return <Scene scene={scene} name={dog.unnamed ? 'Viens' : dog.name} ground={clair ? 'rgba(255,255,255,.75)' : 'rgba(20,63,56,.32)'} className={`overflow-visible ${className}`} />
+}
+
+/** Le dessin lui-même, sans rien lire des données : il sert aussi avant la connexion. `ground` : la couleur du sol en pointillés. */
+export function Scene({ scene, name, ground, className = '' }: { scene: string; name: string; ground?: string; className?: string }) {
   const draw = SCENES[scene]
   if (!draw) return null
   return (
-    <svg viewBox="0 0 200 112" aria-hidden="true" className={`block w-full rounded-field bg-bg ${className}`}>
+    <svg viewBox="0 0 200 112" aria-hidden="true" className={`block w-full ${className}`}>
       <defs>
         <marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M1,1 L9,5 L1,9" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -371,8 +382,8 @@ export function Illustration({ scene, className = '' }: { scene: string; classNa
           <path d="M9,1 L1,5 L9,9" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </marker>
       </defs>
-      <line x1="0" y1={GROUND} x2="200" y2={GROUND} stroke="#D3D9D6" strokeWidth="2" />
-      {draw(dog.unnamed ? 'Viens' : dog.name)}
+      {ground ? <line x1="-400" y1={GROUND} x2="600" y2={GROUND} stroke={ground} strokeWidth="2" strokeLinecap="round" strokeDasharray="0.1 5" /> : <line x1="0" y1={GROUND} x2="200" y2={GROUND} stroke="#D3D9D6" strokeWidth="2" />}
+      {draw(name)}
     </svg>
   )
 }

@@ -67,7 +67,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div aria-live="polite" className="pointer-events-none fixed inset-x-4 top-[calc(env(safe-area-inset-top)+12px)] z-40 flex justify-center">
         {toast?.bones && body}
       </div>
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+112px)] z-40 flex justify-center">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+112px)] md:bottom-8 z-40 flex justify-center">
         {toast && !toast.bones && body}
       </div>
     </ToastContext.Provider>

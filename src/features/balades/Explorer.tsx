@@ -7,7 +7,7 @@ import { MapButton } from '../../components/Buttons'
 import { useToast } from '../../components/Toast'
 import { ofDog } from '../../lib/dogName'
 import { emptyPillText, isJournalPill, JOURNAL_PILLS, journalGroups, journalItems, weekSummary, type JournalItem, type JournalPill } from '../../lib/dogJournal'
-import { ICONS } from '../today/LifeTiles'
+import { ICONS } from './journalIcons'
 import { pickLoops, type Loop } from '../../lib/loops'
 import { ideaTitle, ideaTitles } from '../../lib/walkRecos'
 import { JournalWalkCard } from './JournalWalkCard'
@@ -453,7 +453,7 @@ export default function Explorer() {
         aria-label={kind === 'journal' ? 'Son journal' : kind === 'sheet' ? 'La balade' : kind === 'outing' ? 'La sortie' : kind === 'idea' ? 'Idée de balade' : 'Revoir la balade'}
         {...sheet.handlers}
         style={sheet.style}
-        className={`absolute inset-x-0 top-[calc(env(safe-area-inset-top)+62px)] bottom-0 z-10 mx-auto flex max-w-[430px] ${selected ? 'invisible' : ''} flex-col rounded-t-panel bg-surface px-4 shadow-[0_-6px_20px_rgba(0,0,0,0.10)]`}
+        className={`absolute inset-x-0 top-[calc(env(safe-area-inset-top)+62px)] bottom-0 z-10 mx-auto flex max-w-page ${selected ? 'invisible' : ''} flex-col rounded-t-panel bg-surface px-4 shadow-[0_-6px_20px_rgba(0,0,0,0.10)]`}
       >
         {/* La poignée : 36 × 5 px, 14 px d’air dessus et dessous (marge intérieure : pas de fusion de marges) ; sa zone
             tactile descend jusqu’à 44 px. Réduit → moitié → haut → moitié. */}
@@ -542,7 +542,7 @@ export default function Explorer() {
         <div
           aria-hidden="true"
           style={{ height: HOME_CLEARANCE + SNAP_GAP }}
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[11] mx-auto max-w-[430px] bg-gradient-to-b from-transparent to-surface to-[12px] ${selected ? 'invisible' : ''}`}
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[11] mx-auto max-w-page bg-gradient-to-b from-transparent to-surface to-[12px] ${selected ? 'invisible' : ''}`}
         />
       )}
       {/* L’action principale, fixée en bas au-dessus des onglets (le contenu passe dessous en fondu) : « Partir en balade »
@@ -553,15 +553,15 @@ export default function Explorer() {
           ref={footerRef}
           aria-hidden={!footerShown || undefined}
           inert={!footerShown || undefined}
-          className={`absolute inset-x-0 bottom-0 z-[11] mx-auto flex max-w-[430px] flex-col gap-2 bg-gradient-to-b from-transparent to-surface to-[22px] px-4 pt-6 pb-9 transition-opacity duration-150 motion-reduce:transition-none ${selected ? 'invisible' : ''} ${footerShown ? '' : 'pointer-events-none opacity-0'}`}
+          className={`absolute inset-x-0 bottom-0 z-[11] mx-auto flex max-w-page flex-col gap-2 bg-gradient-to-b from-transparent to-surface to-[22px] px-4 pt-6 pb-9 transition-opacity duration-150 motion-reduce:transition-none ${selected ? 'invisible' : ''} ${footerShown ? '' : 'pointer-events-none opacity-0'}`}
         >
           {idea && <IdeaLine idea={idea} title={loopTitles[loops.findIndex((l) => l.item.id === idea.item.id)] ?? ideaTitle(idea.item)} onClose={() => setIdea(undefined)} />}
           {isNative() ? (
-            <Link to={`/balade-en-cours?depart=1${idea ? `&boucle=${encodeURIComponent(idea.item.id)}` : ''}`} className="tap btn btn-main min-h-[56px]">
+            <Link to={`/balade-en-cours?depart=1${idea ? `&boucle=${encodeURIComponent(idea.item.id)}` : ''}`} className="tap btn btn-main">
               {idea ? 'Partir sur cette boucle' : 'Partir en balade'}
             </Link>
           ) : (
-            <Link to="/noter" className="tap btn btn-main min-h-[56px]">
+            <Link to="/noter" className="tap btn btn-main">
               Noter un souvenir
             </Link>
           )}
@@ -612,7 +612,7 @@ function JournalHead({ peekRef }: { peekRef: RefObject<HTMLDivElement | null> })
 function WeekLine({ items, today }: { items: JournalItem<WalkItem>[]; today: string }) {
   const parts = weekSummary(items, today)
   return (
-    <p className="text-[0.8824rem] leading-snug text-[#3F4946] tabular-nums" aria-live="polite">
+    <p className="text-[0.8824rem] leading-snug text-body tabular-nums" aria-live="polite">
       {parts.length === 0
         ? 'Rien de noté cette semaine.'
         : parts.map((part, i) => (
@@ -637,7 +637,7 @@ function Switch({ label, hint, on, onChange }: { label: string; hint: string; on
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex min-h-11 w-[16.5rem] max-w-full items-center gap-3 rounded-field border-0 bg-transparent px-2 py-1.5 text-left text-text">
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-[0.8824rem] font-bold whitespace-nowrap">{label}</span>
-        <span className="text-[0.7647rem] leading-snug text-[#3F4946]">{hint}</span>
+        <span className="text-[0.7647rem] leading-snug text-body">{hint}</span>
       </span>
       <span aria-hidden="true" className={`relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors duration-150 motion-reduce:transition-none ${on ? 'bg-primary' : 'bg-line-strong'}`}>
         <span className={`absolute top-[2px] left-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-transform duration-150 motion-reduce:transition-none ${on ? 'translate-x-5' : ''}`} />
@@ -652,11 +652,11 @@ function IdeaLine({ idea, title, onClose }: { idea: Loop; title: string; onClose
     <div className="anim-pop -mx-1 flex min-h-12 items-center gap-2.5 rounded-field bg-bg py-1 pl-3 text-[0.9412rem]">
       <span className="flex min-w-0 flex-1 gap-1">
         <span className="min-w-0 truncate font-bold">{title}</span>
-        <span className="shrink-0 text-[#3F4946]">
+        <span className="shrink-0 text-body">
           · ≈{'\u00a0'}{idea.duration}{'\u00a0'}min · {formatRouteDistance(idea.item.route.distanceM)}
         </span>
       </span>
-      <button type="button" onClick={onClose} aria-label="Retirer cette idée de la carte" className="flex size-11 shrink-0 items-center justify-center border-0 bg-transparent text-[#3F4946]">
+      <button type="button" onClick={onClose} aria-label="Retirer cette idée de la carte" className="flex size-11 shrink-0 items-center justify-center border-0 bg-transparent text-body">
         <CloseIcon size={18} />
       </button>
     </div>
@@ -709,7 +709,7 @@ function Journal({ items, pill, today, filter, empty }: { items: JournalItem<Wal
     return (
       <div className="flex flex-col gap-3 pt-1">
         {!readOnly && <WatchStale />}
-        <p className="text-[0.9412rem] leading-snug text-[#3F4946]">{filter !== 'toutes' && pill === 'balades' ? 'Aucune balade pour ce filtre.' : emptyPillText(pill)}</p>
+        <p className="text-[0.9412rem] leading-snug text-body">{filter !== 'toutes' && pill === 'balades' ? 'Aucune balade pour ce filtre.' : emptyPillText(pill)}</p>
         {action && (
           <Link to={action.to} className="btn-text -ml-1 self-start">
             {action.label}
@@ -760,7 +760,7 @@ function JournalRow({ item, filter }: { item: Exclude<JournalItem<WalkItem>, { k
       )}
       <span className="flex min-w-0 flex-col">
         <b className="text-[0.9412rem] leading-snug">{item.title}</b>
-        {item.line && <span className="text-[0.8235rem] leading-snug text-[#3F4946]">{item.line}</span>}
+        {item.line && <span className="text-[0.8235rem] leading-snug text-body">{item.line}</span>}
       </span>
     </Link>
   )

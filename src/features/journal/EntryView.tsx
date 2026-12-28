@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Stats } from '../../components/Stats'
+import { WALK_MAP } from '../../features'
 import { FileImage } from '../../components/FileImage'
 import { Pending } from '../../components/Pending'
 import { Bytes } from 'firebase/firestore'
@@ -8,7 +11,8 @@ import { shareMoment, unshareMoment, watchShared } from '../../firebase/communit
 import { loadFile } from '../../firebase/files'
 import { useData } from '../../firebase/store'
 import { modernCard } from '../../lib/carnet'
-import { formatLong } from '../../lib/dates'
+import { formatDayHeading, formatLong } from '../../lib/dates'
+import { walkStats } from '../../lib/journalTab'
 import { useBack } from '../../lib/useBack'
 import { MomentChips } from './EntryCard'
 import { PhotoViewer } from './PhotoViewer'
@@ -21,57 +25,73 @@ export default function EntryView() {
   const readOnly = useReadOnly()
   const { id } = useParams()
   const { entries } = useData()
-  const back = useBack('/territoire')
+  const back = useBack('/journal')
   // Ouvert depuis la page Billy (T-104) : le retour dit d’où l’on vient (« Billy », « Sa journée »), comme la fiche d’une balade.
   const location = useLocation()
-  const backLabel = (location.state as { retour?: string } | null)?.retour ?? 'La carte'
+  const backLabel = (location.state as { retour?: string } | null)?.retour ?? 'Journal'
   const [viewer, setViewer] = useState<number | null>(null)
   const found = entries.find((e) => e.id === id)
 
   if (!found) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col items-center justify-center gap-4 px-6 text-center">
+      <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="text-[1rem] text-muted">Ce moment n’existe plus.</p>
         <button type="button" onClick={back} className="btn btn-main">
-          Retour à ses balades
+          Retour au journal
         </button>
       </main>
     )
   }
   const entry = modernCard(found)
   const route = readRoute(entry.route)
-  // Une balade a sa fiche (V6 § 6.1), dans le panneau de la carte de l’onglet Balades (R-094 « Une seule carte ») : on
-  // y va, avec l’écran d’où l’on vient (« ‹ Accueil ») ; une photo ou une note garde ce détail simple.
-  if (route) return <Navigate to={walkOnMap(entry.id)} replace state={location.state} />
+  // Avec la carte, une balade a sa fiche dans le panneau de l’onglet Balades (R-094). Sans elle (T-136), elle garde ce
+  // détail simple, avec ses chiffres : le tracé reste enregistré, il n’est pas dessiné.
+  if (route && WALK_MAP) return <Navigate to={walkOnMap(entry.id)} replace state={location.state} />
+  const [title, ...words] = route ? entry.text.split('\n') : ['']
+  const text = route ? words.join('\n').trim() : entry.text
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+    <div className="mx-auto min-h-dvh max-w-page">
+      <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label={backLabel} onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)]">
-        <h1 className="title-screen">Le {formatLong(entry.date)}</h1>
-        <Pending show={entry.pending} />
-        {entry.text && <p className="text-[1.1176rem] leading-[1.45] whitespace-pre-wrap">{entry.text}</p>}
-        <MomentChips entry={entry} />
-        {entry.photos.length > 0 && (
-          <div className={`grid gap-1.5 ${entry.photos.length > 1 ? 'grid-cols-2' : ''}`}>
-            {entry.photos.map((photo, i) => (
-              <button key={photo.fileId} type="button" aria-label={`Voir la photo ${i + 1} en plein écran`} onClick={() => setViewer(i)} className="block overflow-hidden rounded-field border-0 bg-transparent p-0">
-                <FileImage fileId={photo.thumbFileId} alt="" className={entry.photos.length > 1 ? 'aspect-square w-full' : 'h-[260px] w-full'} hideMissing />
-              </button>
-            ))}
+      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+        <Terrain>
+          {route && <p className="text-[0.9412rem] text-body">{formatDayHeading(entry.date)}</p>}
+          <h1 className="title-screen [overflow-wrap:anywhere]">{route ? title || 'Balade' : `Le ${formatLong(entry.date)}`}</h1>
+        </Terrain>
+        <div className="cols">
+          {entry.photos.length > 0 && <div className="col">
+            {entry.photos.length > 0 && (
+              <div className={`order-1 grid gap-1.5 md:order-none ${entry.photos.length > 1 ? 'grid-cols-2' : ''}`}>
+                {entry.photos.map((photo, i) => (
+                  <button key={photo.fileId} type="button" aria-label={`Voir la photo ${i + 1} en plein écran`} onClick={() => setViewer(i)} className="block overflow-hidden rounded-field border-0 bg-transparent p-0">
+                    <FileImage fileId={photo.thumbFileId} alt="" className={entry.photos.length > 1 ? 'aspect-square w-full' : 'h-[260px] w-full md:h-[380px]'} hideMissing />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>}
+          <div className="col">
+            {route && (
+              <section aria-label="En chiffres" className="card p-[18px]">
+                <Stats items={walkStats(route)} />
+              </section>
+            )}
+            <Pending show={entry.pending} />
+            {text && <p className="text-[1.1176rem] leading-[1.45] whitespace-pre-wrap">{text}</p>}
+            <MomentChips entry={entry} />
+            {/* Visiteur (T-048) : il regarde le souvenir, sans le partager ni le modifier. */}
+            {!readOnly && (
+              <>
+                {/* Gelé (T-072) : « Partager avec la meute » n’est plus proposé (SharedWithPack reste plus bas). */}
+                <Link to={`/souvenir/${entry.id}/modifier`} className="btn btn-tertiary order-2 mt-2 md:order-none">
+                  Modifier
+                </Link>
+              </>
+            )}
           </div>
-        )}
-        {/* Visiteur (T-048) : il regarde le souvenir, sans le partager ni le modifier. */}
-        {!readOnly && (
-          <>
-            {/* Gelé (T-072) : « Partager avec la meute » n’est plus proposé (SharedWithPack reste plus bas). */}
-            <Link to={`/souvenir/${entry.id}/modifier`} className="btn btn-tertiary mt-2">
-              Modifier
-            </Link>
-          </>
-        )}
+        </div>
       </main>
       {viewer !== null && <PhotoViewer photos={entry.photos} start={viewer} onClose={() => setViewer(null)} />}
     </div>

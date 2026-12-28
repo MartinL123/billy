@@ -133,7 +133,7 @@ export default function Follow({ token }: { token: string }) {
     return (
       <main className="flex min-h-dvh flex-col justify-center gap-3 bg-bg px-6 text-center">
         <h1 className="title-screen">Ce lien ne mène plus à une balade</h1>
-        <p className="text-[1rem] leading-snug text-[#3F4946]">Le partage est terminé depuis un moment, ou le lien est incomplet. Demandez-en un nouveau à la personne qui vous l’a envoyé.</p>
+        <p className="text-[1rem] leading-snug text-body">Le partage est terminé depuis un moment, ou le lien est incomplet. Demandez-en un nouveau à la personne qui vous l’a envoyé.</p>
       </main>
     )
 
@@ -151,8 +151,8 @@ export default function Follow({ token }: { token: string }) {
         <h1 className="title-section" aria-live="polite">
           {followSentence(live, now)}
         </h1>
-        {!ended && <p className="text-[0.9412rem] text-[#3F4946]">{updatedSentence(live.updatedAt, now)}</p>}
-        {ended && <p className="text-[0.9412rem] text-[#3F4946]">{track.length > 1 ? 'La position n’est plus partagée. Le trajet reste visible 1\u00a0h.' : 'La position n’est plus partagée.'}</p>}
+        {!ended && <p className="text-[0.9412rem] text-body">{updatedSentence(live.updatedAt, now)}</p>}
+        {ended && <p className="text-[0.9412rem] text-body">{track.length > 1 ? 'La position n’est plus partagée. Le trajet reste visible 1\u00a0h.' : 'La position n’est plus partagée.'}</p>}
       </section>
     </main>
   )

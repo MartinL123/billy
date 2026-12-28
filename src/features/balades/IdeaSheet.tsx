@@ -38,14 +38,14 @@ export function IdeaSheet({ item, title, backLabel, onBack, weatherAt, halfRef }
         <dl className="m-0 grid grid-cols-2 gap-2">
           {rows.map((row) => (
             <div key={row.label} className="flex min-w-0 flex-col gap-0.5 rounded-field bg-bg px-3 py-2.5">
-              <dt className="text-[0.7647rem] font-bold text-[#3F4946]">{row.label}</dt>
+              <dt className="text-[0.7647rem] font-bold text-body">{row.label}</dt>
               <dd className="m-0 text-[0.9412rem] leading-snug font-bold">{row.value}</dd>
             </div>
           ))}
         </dl>
       )}
       {isNative() && (
-        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main min-h-[56px]">
+        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main">
           Partir en balade
         </Link>
       )}

@@ -36,14 +36,7 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
   }
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="title-section">Repas</h2>
-        <span className="text-sm text-muted">
-          {feeding.gramsPerDay} g par jour{grams ? ` · ${grams} g par repas` : ''}
-        </span>
-      </div>
-      <div className="card flex flex-col gap-3 p-4">
+      <section aria-label="Repas" className="card flex flex-col gap-3 p-4">
         <ul className="m-0 grid list-none gap-2 p-0" style={{ gridTemplateColumns: `repeat(${Math.max(1, meals.length)}, minmax(0, 1fr))` }}>
           {meals.map((meal, i) => {
             const isNext = i === next
@@ -57,14 +50,13 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
           })}
         </ul>
         <button type="button" onClick={() => void installReminders()} className="btn btn-tertiary">
-          Recevoir les rappels sur l’iPhone
+          Recevoir les rappels
         </button>
         {message && (
           <p role="status" className="text-sm text-muted">
             {message}
           </p>
         )}
-      </div>
-    </section>
+      </section>
   )
 }

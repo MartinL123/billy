@@ -57,7 +57,16 @@ async function swipe(page: Page, from: number, to: number, steps = 12, label = J
   )
 }
 
-const settle = (page: Page) => page.waitForTimeout(600)
+/** Attendre que le panneau soit vraiment arrêté : sur une machine chargée, l'animation peut dépasser 600 ms. */
+async function settle(page: Page) {
+  await page.waitForTimeout(600)
+  await page.waitForFunction(() => {
+    const now = [...document.querySelectorAll('section[aria-label]')].map((el) => getComputedStyle(el).transform).join()
+    const w = window as unknown as { settled?: { now: string; since: number } }
+    if (w.settled?.now !== now) w.settled = { now, since: performance.now() }
+    return performance.now() - w.settled!.since > 150
+  })
+}
 
 test('R-099 · le panneau et sa liste se partagent le geste du doigt (cran du milieu, haut, réduit, toucher)', async ({ context }) => {
   await skipOpening(context)
@@ -141,7 +150,7 @@ test('R-099 · le panneau et sa liste se partagent le geste du doigt (cran du mi
 })
 
 test('R-099 · à la souris (site sur ordinateur), glisser le panneau et sa poignée ne la « touche » pas', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false, isMobile: false, baseURL: 'http://127.0.0.1:4179/billy/', locale: 'fr-FR', serviceWorkers: 'block' })
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false, isMobile: false, baseURL: 'http://127.0.0.1:4180/billy/', locale: 'fr-FR', serviceWorkers: 'block' })
   await skipOpening(context)
   const user = await newUser()
   await seedProfile(user.uid)

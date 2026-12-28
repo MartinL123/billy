@@ -99,26 +99,17 @@ export const STEPS: Step[] = [
 
 export const isSkillStep = (step: string) => SKILLS.some((s) => s.id === step)
 
-// ——— Questionnaire en deux temps (T-012) ———
-// Au départ, 9 questions pour démarrer : ce qui sert tout de suite (nom, âge, soins à rappeler, récompense, peurs).
-// Le reste vient ensuite, une partie à la fois, en missions « Compléter son profil » qui rapportent des os.
+// ——— Le départ, puis le reste (T-012, T-136) ———
+// Trois questions au départ (Depart.tsx) ; le reste vient ensuite, une partie à la fois, depuis son profil. Les neuf
+// questions de l’ancien départ comptent toujours : un compte qui y a répondu n’est jamais réinterrogé.
 
 export const ESSENTIALS = ['nom', 'photo', 'naissance', 'sexe', 'poids', 'vaccin', 'vermifuge', 'friandises', 'reactions']
-
-/** Les écrans essentiels, dans l’ordre du questionnaire. */
-export const essentialIndexes = (): number[] => STEPS.flatMap((s, i) => (ESSENTIALS.includes(s.id) ? [i] : []))
 
 /** Les questions du départ sont-elles faites ? (un questionnaire déjà terminé compte aussi) */
 export function essentialsDone(questionnaire: Questionnaire | undefined): boolean {
   if (questionnaire?.essentialsAt || questionnaire?.completedAt) return true
   const answers = normalizeAnswers(questionnaire?.answers ?? {})
   return ESSENTIALS.every((id) => answers[id] !== undefined)
-}
-
-/** Combien de questions du départ sont encore sans réponse. */
-export function essentialsLeft(questionnaire: Questionnaire | undefined): number {
-  const answers = normalizeAnswers(questionnaire?.answers ?? {})
-  return ESSENTIALS.filter((id) => answers[id] === undefined).length
 }
 
 /** Les écrans d’une partie (1 à 5), hors écran de fin. */

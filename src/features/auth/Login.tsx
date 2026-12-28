@@ -1,17 +1,17 @@
 import { useState, type FormEvent } from 'react'
 import { PawIcon } from '../../components/Icons'
 import { PasswordField } from '../../components/PasswordField'
+import { Terrain } from '../../components/Terrain'
 import { InstallGuide } from '../account/Install'
 import { authErrorMessage, resetPassword, signIn, type AuthMessage } from '../../firebase/auth'
 import { BackLink } from '../../components/BackLink'
-import { MANAGER_NOTE } from '../../lib/signup'
-import { APP_NAME, APP_TAGLINE } from '../../appName'
+import { APP_NAME } from '../../appName'
 import { isNative } from '../../native'
 
 export function Logo() {
   return (
-    <div className="flex size-24 items-center justify-center rounded-[28px] bg-primary shadow-[0_8px_20px_rgba(30,90,80,0.28)]">
-      <PawIcon />
+    <div className="flex size-14 items-center justify-center rounded-[17px] bg-primary">
+      <PawIcon size={32} />
     </div>
   )
 }
@@ -58,19 +58,18 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
   const fieldClass = (field: AuthMessage['field']) => `field ${error?.field === field ? 'border-danger' : ''}`
 
   return (
-    <main className={`mx-auto flex min-h-dvh max-w-[430px] flex-col px-6 ${onBack ? 'pt-[calc(env(safe-area-inset-top)+4px)]' : 'pt-[calc(env(safe-area-inset-top)+72px)]'} pb-[calc(env(safe-area-inset-bottom)+32px)]`}>
+    <main className={`mx-auto flex min-h-dvh max-w-page flex-col px-5 ${onBack ? 'pt-[calc(env(safe-area-inset-top)+4px)]' : 'pt-[calc(env(safe-area-inset-top)+72px)]'} pb-[calc(env(safe-area-inset-bottom)+32px)]`}>
       {onBack && (
-        <div className="-ml-2 mb-6 flex">
+        <div className="-ml-2 mb-3 flex">
           <BackLink label="Retour" onClick={onBack} />
         </div>
       )}
-      <div className="flex flex-col items-center gap-4 text-center">
-        <Logo />
-        <h1 className="font-display text-[2rem] font-semibold tracking-[-0.5px]">{APP_NAME}</h1>
-        <p className="text-base text-muted">{APP_TAGLINE}</p>
-      </div>
+      <Terrain className="terrain-tel">
+        <h1 className="title-screen">Bon retour</h1>
+        <p className="mt-2 text-[1rem] leading-[1.4] text-body">Votre chien vous attend.</p>
+      </Terrain>
 
-      <form onSubmit={submit} noValidate className="mt-12 flex flex-col gap-4">
+      <form onSubmit={submit} noValidate className="mt-5 flex flex-1 flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="email" className="text-[0.8824rem] font-semibold">
             E-mail
@@ -95,38 +94,34 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
           )}
         </div>
         <PasswordField label="Mot de passe" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} error={error?.field === 'password' ? error.text : undefined} />
-        <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main mt-2">
-          {busy ? 'Connexion…' : 'Se connecter'}
-        </button>
-        <button type="button" onClick={forgot} className="btn btn-tertiary self-center p-3">
-          Mot de passe oublié ?
+        <button type="button" onClick={forgot} className="btn-text -mt-2 min-h-11 self-end px-1">
+          Mot de passe oublié{'\u00a0'}?
         </button>
         {info && (
-          <p role="status" className="rounded-field bg-info-soft px-3.5 py-3 text-sm leading-snug text-[#1D3F73]">
+          <p role="status" className="rounded-field bg-info-soft px-3.5 py-3 text-sm leading-snug text-info-ink">
             {info}
           </p>
         )}
+        <div className="mt-auto flex flex-col gap-2 pt-4">
+          <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main">
+            {busy ? 'Connexion…' : 'Se connecter'}
+          </button>
+          {onCreate && (
+            <button type="button" onClick={() => onCreate(email)} className="btn-text min-h-11 self-center px-3">
+              Pas encore de compte{'\u00a0'}? Le créer
+            </button>
+          )}
+          {/* Dans l’app iOS, elle est déjà installée. */}
+          {!onCreate && !isNative() && (
+            <button type="button" onClick={() => setInstalling(true)} className="btn-text min-h-11 self-center px-3">
+              Mettre {APP_NAME} sur mon téléphone
+            </button>
+          )}
+          <button type="button" onClick={onPrivacy} className="btn-text min-h-11 self-center px-3 text-[0.8824rem]">
+            Vos données et vous
+          </button>
+        </div>
       </form>
-
-      {onCreate && (
-        <button type="button" onClick={() => onCreate(email)} className="btn btn-tertiary mt-2">
-          Créer mon compte
-        </button>
-      )}
-      {/* Dans l’app iOS, elle est déjà installée. */}
-      {!isNative() && (
-        <button type="button" onClick={() => setInstalling(true)} className={onCreate ? 'btn-text mt-2 min-h-11 self-center px-3' : 'btn btn-tertiary mt-6'}>
-          Mettre l’app sur mon téléphone
-        </button>
-      )}
-
-      <div className="mt-auto flex flex-col gap-3 pt-8 text-center text-[0.7647rem] leading-snug text-muted">
-        <p>{MANAGER_NOTE}</p>
-        <button type="button" onClick={onPrivacy} className="btn-text min-h-11 self-center px-3 text-[0.8824rem]">
-          Vos données et vous
-        </button>
-        <p>Une seule connexion : l’app reste ouverte ensuite.</p>
-      </div>
     </main>
   )
 }

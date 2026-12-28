@@ -18,7 +18,7 @@ export default function ImportStrava() {
   const back = useBack('/territoire')
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <BackLink label="La carte" onClick={back} />
       </header>
@@ -33,7 +33,7 @@ export default function ImportStrava() {
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[1rem] font-bold text-white">{i + 1}</span>
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="title-card">{step.title}</span>
-                <span className="text-[0.8824rem] leading-snug text-[#3F4946]">{step.text}</span>
+                <span className="text-[0.8824rem] leading-snug text-body">{step.text}</span>
                 {step.link && (
                   <a href={step.link.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 self-start font-bold text-primary underline">
                     {step.link.label}

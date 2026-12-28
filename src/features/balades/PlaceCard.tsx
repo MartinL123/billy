@@ -24,7 +24,7 @@ export function PlaceCard({ selected, here, me, votes = [], dogs = 0, onClose, o
   const at = selected.spot
 
   return (
-    <section aria-label={at.name} className="panel absolute inset-x-0 bottom-0 z-20 mx-auto flex max-h-[85%] max-w-[430px] animate-sheet flex-col gap-2.5 overflow-y-auto px-5 pt-2 pb-9">
+    <section aria-label={at.name} className="panel absolute inset-x-0 bottom-0 z-20 mx-auto flex max-h-[85%] max-w-page animate-sheet flex-col gap-2.5 overflow-y-auto px-5 pt-2 pb-9">
       <div className="flex justify-end">
         <button type="button" onClick={onClose} aria-label="Fermer" className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-[1.2941rem] text-muted">
           ×

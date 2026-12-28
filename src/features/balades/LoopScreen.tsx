@@ -30,7 +30,7 @@ export default function LoopScreen() {
   const level = loopLevel(item.route.distanceM, dog.birthDate, today)
 
   return (
-    <main className="fixed inset-0 mx-auto flex max-w-[430px] flex-col bg-bg">
+    <main className="fixed inset-0 mx-auto flex max-w-page flex-col bg-bg">
       <div className="relative min-h-0 flex-1">
         <WalkMap route={path} className="h-full" />
         <div className="absolute top-0 left-0 z-10 px-4 pt-[calc(env(safe-area-inset-top)+4px)]">
@@ -46,8 +46,8 @@ export default function LoopScreen() {
           <p className="text-[0.9412rem] text-muted">{level} · déjà faite ensemble</p>
         </div>
         <Stats items={[{ value: formatRouteDistance(item.route.distanceM), label: 'Distance' }, { value: formatDuration(minutes), label: 'Durée' }]} />
-        <p className="text-[0.8824rem] leading-snug text-[#3F4946]">Le chemin reste affiché en pointillés pendant la balade.</p>
-        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main min-h-[56px]">
+        <p className="text-[0.8824rem] leading-snug text-body">Le chemin reste affiché en pointillés pendant la balade.</p>
+        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main">
           Partir en balade
         </Link>
       </section>

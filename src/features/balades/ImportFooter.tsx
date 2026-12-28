@@ -24,7 +24,7 @@ export function ImportFooter({ label, multiple = true }: { label: string; multip
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-      <div className="mx-auto flex max-w-[430px] flex-col gap-2 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="mx-auto flex max-w-page flex-col gap-2 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
         {progress ? (
           <div role="status" className="flex flex-col gap-2">
             <span className="text-[1rem] font-bold">
@@ -35,7 +35,7 @@ export function ImportFooter({ label, multiple = true }: { label: string; multip
             </span>
           </div>
         ) : (
-          <FilePicker accept={ACCEPT} multiple={multiple} onFiles={(files) => void start(files)} className="btn btn-main min-h-[56px] w-full">
+          <FilePicker accept={ACCEPT} multiple={multiple} onFiles={(files) => void start(files)} className="btn btn-main w-full">
             {label}
           </FilePicker>
         )}

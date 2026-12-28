@@ -130,6 +130,47 @@ export default function DocumentForm() {
         busy={saving || Boolean(progress)}
         onCancel={back}
         onSubmit={() => void save()}
+        side={
+          <>
+            <TextField label="Titre" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Carnet de santé, compte rendu…" enterKeyHint="done" />
+
+            <Segmented legend="Catégorie" options={CATEGORIES.map((c) => ({ value: c.value, label: c.short }))} value={category} onChange={setCategory} />
+
+            <TextField label="Date du document" type="date" max={today} value={date} onChange={(e) => setDate(e.target.value)} className="px-3" />
+
+            <div className="flex flex-col gap-1.5">
+              <span id="lien-label" className="text-[0.8824rem] font-semibold">
+                Lier à un événement
+                <Optional />
+              </span>
+              <button
+                type="button"
+                aria-describedby="lien-label"
+                onClick={() => setPicking(true)}
+                className="flex min-h-14 items-center gap-3 rounded-field border-[1.5px] border-border bg-surface px-4 text-left"
+              >
+                {linkedEvent ? (
+                  <>
+                    <span className="size-2.5 shrink-0 rounded-full" style={{ background: typeInfo(linkedEvent.type).color }} />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-base font-semibold text-text">{linkedEvent.title}</span>
+                      <span className="text-[0.7647rem] text-muted">{formatLong(linkedEvent.date)}</span>
+                    </span>
+                  </>
+                ) : (
+                  <span className="flex-1 text-base text-muted">Aucun</span>
+                )}
+                <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
+              </button>
+            </div>
+
+            {error && (
+              <div role="alert" className="rounded-field bg-danger-soft px-3.5 py-3 text-sm leading-snug font-medium text-danger">
+                {error}
+              </div>
+            )}
+          </>
+        }
       >
         {picked && badge ? (
           <div className="card flex items-center gap-3.5 p-3.5">
@@ -167,46 +208,8 @@ export default function DocumentForm() {
 
         <div className="flex items-start gap-2.5 rounded-field bg-info-soft px-3.5 py-3">
           <InfoIcon size={20} className="mt-px shrink-0 text-info" />
-          <p className="text-sm leading-[1.4] text-[#1D3F73]">Pour scanner un papier, utilisez l’app Notes ou Fichiers de votre iPhone, puis importez le PDF ici.</p>
+          <p className="text-sm leading-[1.4] text-info-ink">Pour scanner un papier, utilisez l’app Notes ou Fichiers de votre téléphone, puis importez le PDF ici.</p>
         </div>
-
-        <TextField label="Titre" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Carnet de santé, compte rendu…" enterKeyHint="done" />
-
-        <Segmented legend="Catégorie" options={CATEGORIES.map((c) => ({ value: c.value, label: c.short }))} value={category} onChange={setCategory} />
-
-        <TextField label="Date du document" type="date" max={today} value={date} onChange={(e) => setDate(e.target.value)} className="px-3" />
-
-        <div className="flex flex-col gap-1.5">
-          <span id="lien-label" className="text-[0.8824rem] font-semibold">
-            Lier à un événement
-            <Optional />
-          </span>
-          <button
-            type="button"
-            aria-describedby="lien-label"
-            onClick={() => setPicking(true)}
-            className="flex min-h-14 items-center gap-3 rounded-field border-[1.5px] border-border bg-surface px-4 text-left"
-          >
-            {linkedEvent ? (
-              <>
-                <span className="size-2.5 shrink-0 rounded-full" style={{ background: typeInfo(linkedEvent.type).color }} />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-base font-semibold text-text">{linkedEvent.title}</span>
-                  <span className="text-[0.7647rem] text-muted">{formatLong(linkedEvent.date)}</span>
-                </span>
-              </>
-            ) : (
-              <span className="flex-1 text-base text-muted">Aucun</span>
-            )}
-            <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
-          </button>
-        </div>
-
-        {error && (
-          <div role="alert" className="rounded-field bg-danger-soft px-3.5 py-3 text-sm leading-snug font-medium text-danger">
-            {error}
-          </div>
-        )}
       </FormScreen>
 
       {picking && (

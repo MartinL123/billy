@@ -49,8 +49,9 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
   const save = async () => {
     const found: typeof errors = {}
     if (!name.trim()) found.name = 'Le nom ne peut pas être vide.'
-    if (!isValidISO(birthDate)) found.birthDate = 'Choisissez une date.'
-    if (!isValidISO(adoptionDate)) found.adoptionDate = 'Choisissez une date.'
+    // Les dates sont facultatives (T-136) : le départ ne demande plus celle de l’adoption.
+    if (birthDate && !isValidISO(birthDate)) found.birthDate = 'Choisissez une date.'
+    if (adoptionDate && !isValidISO(adoptionDate)) found.adoptionDate = 'Choisissez une date.'
     setErrors(found)
     if (Object.keys(found).length) return
     const gramsPerDay = Math.max(0, Math.round(Number(grams.replace(',', '.')) || 0))
@@ -78,7 +79,63 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
   }
 
   return (
-    <FormScreen title="Modifier le profil" submitLabel={saving ? 'Enregistrement…' : 'Enregistrer'} busy={saving} onCancel={onClose} onSubmit={() => void save()}>
+    <FormScreen title="Modifier le profil" submitLabel={saving ? 'Enregistrement…' : 'Enregistrer'} busy={saving} onCancel={onClose} onSubmit={() => void save()} long side={
+        <>
+          <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+            <legend className="mb-2.5 p-0 text-[1.1176rem] font-bold">Alimentation</legend>
+            <TextField label="Ration par jour (grammes)" inputMode="numeric" autoComplete="off" value={grams} onChange={(e) => setGrams(e.target.value.replace(/[^\d]/g, ''))} />
+            {meals.map((meal, i) => (
+              <div key={i} className="grid grid-cols-[minmax(0,1fr)_130px] items-end gap-2">
+                <TextField
+                  label={`Repas ${i + 1}`}
+                  value={meal.label}
+                  autoComplete="off"
+                  onChange={(e) => setMeals(meals.map((m, j) => (j === i ? { ...m, label: e.target.value } : m)))}
+                />
+                <TextField
+                  label="Heure"
+                  type="time"
+                  value={meal.time}
+                  className="px-3"
+                  onChange={(e) => setMeals(meals.map((m, j) => (j === i ? { ...m, time: e.target.value } : m)))}
+                />
+                <button
+                  type="button"
+                  aria-label={`Retirer le repas ${i + 1}`}
+                  onClick={() => setMeals(meals.filter((_, j) => j !== i))}
+                  className="btn btn-tertiary col-span-2 min-h-12"
+                >
+                  <TrashIcon size={20} />
+                  Retirer ce repas
+                </button>
+              </div>
+            ))}
+            {meals.length < 4 && (
+              <button
+                type="button"
+                onClick={() => setMeals([...meals, { label: 'Repas', time: '12:00' }])}
+                className="h-12 rounded-full border-[1.5px] border-dashed border-line-strong bg-transparent text-[0.8824rem] font-semibold text-primary"
+              >
+                Ajouter un repas
+              </button>
+            )}
+            <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, touchez à nouveau « Recevoir les rappels » dans Santé, Repas.</p>
+          </fieldset>
+
+          <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+            <legend className="mb-2.5 p-0 text-[1.1176rem] font-bold">Vétérinaire</legend>
+            <TextField label="Nom" value={vetName} onChange={(e) => setVetName(e.target.value)} autoComplete="off" placeholder="Dr…, clinique…" />
+            <TextField label="Téléphone" type="tel" inputMode="tel" autoComplete="off" value={vetPhone} onChange={(e) => setVetPhone(e.target.value)} />
+          </fieldset>
+
+          <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+            <legend className="mb-2.5 p-0 text-[1.1176rem] font-bold">Éducateur</legend>
+            <TextField label="Nom" value={trainerName} onChange={(e) => setTrainerName(e.target.value)} autoComplete="off" />
+            <TextField label="Téléphone" type="tel" inputMode="tel" autoComplete="off" value={trainerPhone} onChange={(e) => setTrainerPhone(e.target.value)} />
+          </fieldset>
+        </>
+      }
+    >
       <div className="flex flex-col items-center gap-2">
         {photo ? (
           <img src={photo.previewUrl} alt="Nouvelle photo" className="size-[120px] rounded-full border-4 border-white object-cover shadow-[0_2px_8px_rgba(24,32,30,0.12)]" />
@@ -118,59 +175,6 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
         value={chip}
         onChange={(e) => setChip(e.target.value)}
       />
-
-      <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-        <legend className="mb-2.5 p-0 text-[1.1176rem] font-bold">Alimentation</legend>
-        <TextField label="Ration par jour (grammes)" inputMode="numeric" autoComplete="off" value={grams} onChange={(e) => setGrams(e.target.value.replace(/[^\d]/g, ''))} />
-        {meals.map((meal, i) => (
-          <div key={i} className="grid grid-cols-[minmax(0,1fr)_130px] items-end gap-2">
-            <TextField
-              label={`Repas ${i + 1}`}
-              value={meal.label}
-              autoComplete="off"
-              onChange={(e) => setMeals(meals.map((m, j) => (j === i ? { ...m, label: e.target.value } : m)))}
-            />
-            <TextField
-              label="Heure"
-              type="time"
-              value={meal.time}
-              className="px-3"
-              onChange={(e) => setMeals(meals.map((m, j) => (j === i ? { ...m, time: e.target.value } : m)))}
-            />
-            <button
-              type="button"
-              aria-label={`Retirer le repas ${i + 1}`}
-              onClick={() => setMeals(meals.filter((_, j) => j !== i))}
-              className="btn btn-tertiary col-span-2 min-h-12"
-            >
-              <TrashIcon size={20} />
-              Retirer ce repas
-            </button>
-          </div>
-        ))}
-        {meals.length < 4 && (
-          <button
-            type="button"
-            onClick={() => setMeals([...meals, { label: 'Repas', time: '12:00' }])}
-            className="h-12 rounded-full border-[1.5px] border-dashed border-line-strong bg-transparent text-[0.8824rem] font-semibold text-primary"
-          >
-            Ajouter un repas
-          </button>
-        )}
-        <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, retouche « Recevoir les rappels sur l’iPhone » sur l’accueil pour mettre les rappels à jour.</p>
-      </fieldset>
-
-      <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-        <legend className="mb-2.5 p-0 text-[1.1176rem] font-bold">Vétérinaire</legend>
-        <TextField label="Nom" value={vetName} onChange={(e) => setVetName(e.target.value)} autoComplete="off" placeholder="Dr…, clinique…" />
-        <TextField label="Téléphone" type="tel" inputMode="tel" autoComplete="off" value={vetPhone} onChange={(e) => setVetPhone(e.target.value)} />
-      </fieldset>
-
-      <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-        <legend className="mb-2.5 p-0 text-[1.1176rem] font-bold">Éducateur</legend>
-        <TextField label="Nom" value={trainerName} onChange={(e) => setTrainerName(e.target.value)} autoComplete="off" />
-        <TextField label="Téléphone" type="tel" inputMode="tel" autoComplete="off" value={trainerPhone} onChange={(e) => setTrainerPhone(e.target.value)} />
-      </fieldset>
     </FormScreen>
   )
 }

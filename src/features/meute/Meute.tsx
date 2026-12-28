@@ -140,7 +140,7 @@ export default function Meute() {
     return (
       <div className="flex flex-col gap-5 px-5">
         <h1 className="title-screen">La meute</h1>
-        <p className="text-[1rem] leading-snug text-[#3F4946]">La meute, ce sont les amis qui ont un compte {APP_NAME}. Pas d’invitation, pas de classement.</p>
+        <p className="text-[1rem] leading-snug text-body">La meute, ce sont les amis qui ont un compte {APP_NAME}. Pas d’invitation, pas de classement.</p>
         <ul className="card m-0 flex list-none flex-col gap-3.5 p-4">
           {[
             ['Les bons spots', 'Les balades, parcs et cafés que la meute aime, avec leur niveau de calme.'],
@@ -195,7 +195,7 @@ export default function Meute() {
         <Link to="/territoire?meute=1" className="btn btn-tertiary min-h-14 flex-1">
           Voir sur la carte
         </Link>
-        <button type="button" onClick={() => setMarking(true)} className="btn btn-main min-h-14 flex-1 gap-2">
+        <button type="button" onClick={() => setMarking(true)} className="btn btn-main flex-1 gap-2">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" />
           </svg>
@@ -218,7 +218,7 @@ export default function Meute() {
 
       <section aria-label="Les spots" className="flex flex-col gap-2 px-5">
         {shown.length === 0 ? (
-          <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-[#1D3F73]">Aucun spot ici. Touchez « Marquer » puis « Nouveau spot ici » pendant une balade.</p>
+          <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Aucun spot ici. Touchez « Marquer » puis « Nouveau spot ici » pendant une balade.</p>
         ) : (
           <ul className="card m-0 flex list-none flex-col p-0">
             {(position ? shown.map((s) => ({ ...s, meters: distanceMeters(position, s) })).sort((a, b) => a.meters - b.meters) : [...shown].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({ ...s, meters: NaN }))).map((s, i) => (
@@ -280,7 +280,7 @@ export default function Meute() {
 
       <section className="flex flex-col gap-2.5 px-5">
         <h2 className="title-section">La meute</h2>
-        {others.length === 0 && <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-[#1D3F73]">Vous êtes seul pour l’instant. Martin peut créer un compte pour un ami.</p>}
+        {others.length === 0 && <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Vous êtes seul pour l’instant. Martin peut créer un compte pour un ami.</p>}
         <div className="flex flex-col gap-2">
           {members.map((m) => (
             <Link key={m.id} to={`/meute/chien/${m.id}`} className="card-link">

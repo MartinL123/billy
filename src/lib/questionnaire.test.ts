@@ -2,14 +2,11 @@ import { describe, expect, it } from 'vitest'
 import * as q from './questionnaire'
 
 
-describe('questionnaire en deux temps (T-012)', () => {
-  it('9 questions pour démarrer, puis une partie à la fois', () => {
-    expect(q.essentialIndexes()).toHaveLength(9)
+describe('les questions du départ, puis une partie à la fois', () => {
+  it('un ancien départ complet compte toujours (T-136 : il n’est jamais redemandé)', () => {
     const answers = Object.fromEntries(q.ESSENTIALS.map((id) => [id, 'ok']))
     expect(q.essentialsDone({ answers: {} })).toBe(false)
-    // Le nombre annoncé sur l’accueil est celui du parcours du départ.
-    expect(q.essentialsLeft(undefined)).toBe(q.essentialIndexes().length)
-    expect(q.essentialsLeft({ answers })).toBe(0)
+    expect(q.essentialsDone({ answers: { nom: 'ok' }, essentialsAt: '2026-12-28T10:00:00Z' })).toBe(true)
     expect(q.essentialsDone({ answers })).toBe(true)
     // La partie 1 a encore des questions (stérilisé, race, adoption…).
     expect(q.nextPart({ answers })?.part).toBe(1)

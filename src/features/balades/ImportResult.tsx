@@ -31,7 +31,7 @@ export default function ImportResult() {
   const nothing = result.walks.length === 0
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <main className="flex flex-col gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+120px)]">
         <div className="flex flex-col gap-1">
           <h1 className="title-screen">{nothing ? `Tout était déjà dans ${APP_NAME}` : result.walks.length > 1 ? 'Balades ajoutées !' : 'Balade ajoutée !'}</h1>
@@ -47,7 +47,7 @@ export default function ImportResult() {
                 ...(newStreets !== undefined ? [{ value: newStreets ? `+${newStreets}` : '0', label: newStreets > 1 ? 'Nouvelles rues' : 'Nouvelle rue', spoken: `${newStreets} nouvelle${newStreets > 1 ? 's' : ''} rue${newStreets > 1 ? 's' : ''}` }] : []),
               ]}
             />
-            {notice && <p className="rounded-field bg-info-soft px-4 py-3 text-[1rem] leading-snug text-[#1D3F73]">{notice}</p>}
+            {notice && <p className="rounded-field bg-info-soft px-4 py-3 text-[1rem] leading-snug text-info-ink">{notice}</p>}
             <ul className="card m-0 flex list-none flex-col p-0">
               {result.walks.slice(0, 30).map((w, i) => (
                 <li key={w.entryId} className={i ? 'border-t border-divider' : ''}>
@@ -68,8 +68,8 @@ export default function ImportResult() {
         {result.line && <p className="text-[0.8824rem] text-muted">{result.line}</p>}
       </main>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-[430px] px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
-          <Link to="/territoire" replace className="btn btn-main min-h-[56px] w-full">
+        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+          <Link to="/territoire" replace className="btn btn-main w-full">
             Voir la carte
           </Link>
         </div>

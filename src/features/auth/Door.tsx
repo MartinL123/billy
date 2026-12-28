@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { signupOpen } from '../../lib/signup'
 import { isNative } from '../../native'
+import { AuthFrame } from './AuthFrame'
 import Login from './Login'
 import { Presentation } from './Presentation'
 import { Privacy } from './Privacy'
@@ -34,11 +35,13 @@ export default function Door() {
     <>
       {privacy && <Privacy onBack={() => setPrivacy(false)} />}
       <div hidden={privacy}>
+        <AuthFrame>
         {screen === 'presentation' && <Presentation onCreate={open ? () => setScreen('creation') : undefined} onSignIn={() => setScreen('connexion')} />}
         {screen === 'creation' && <SignUp initialEmail={email} onBack={() => setScreen('presentation')} onSignIn={go('connexion')} onPrivacy={() => setPrivacy(true)} />}
         {screen === 'connexion' && (
           <Login initialEmail={email} onBack={presented ? () => setScreen('presentation') : undefined} onCreate={open ? go('creation') : undefined} onPrivacy={() => setPrivacy(true)} />
         )}
+        </AuthFrame>
       </div>
     </>
   )

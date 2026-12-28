@@ -9,7 +9,7 @@ const newEmail = () => `e2e-inscription-${Date.now()}-${Math.random().toString(3
 
 async function signUp(page: Page, email: string) {
   await page.goto('./')
-  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  await page.getByRole('button', { name: 'Commencer' }).click()
   await page.getByLabel('E-mail').fill(email)
   await page.getByLabel(/^Mot de passe \(/).fill(PASSWORD)
   await page.getByRole('button', { name: 'Créer mon compte' }).click()
@@ -41,20 +41,22 @@ async function leftovers(uid: string): Promise<string[]> {
 
 test('T-126 · un inconnu comprend l’app, crée son compte et arrive aux questions', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByText('Toute la vie de votre chien au même endroit.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Toute la vie de votre chien au même endroit' })).toBeVisible()
   // L'action principale est visible sans défiler.
-  await expect(page.getByRole('button', { name: 'Créer mon compte' })).toBeInViewport()
+  await expect(page.getByRole('button', { name: 'Commencer' })).toBeInViewport()
   await signUp(page, newEmail())
   await expect(page).toHaveURL(/#\/questionnaire/, { timeout: 30_000 })
-  await page.getByRole('button', { name: 'Continuer plus tard' }).click()
+  await expect(page.getByRole('heading', { name: /Comment s’appelle votre chien/ })).toBeVisible()
+  // On peut regarder l’app avant de répondre : les questions restent proposées.
+  await page.getByRole('button', { name: 'Retour' }).click()
   await expect(tabBar(page)).toBeVisible()
-  await expect(page.getByText('Votre mot de passe vous a été donné')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /Présenter votre chien/ })).toBeVisible()
 })
 
 test('T-126 · les erreurs disent quoi faire, et la page sur les données ne vide pas le formulaire', async ({ page }) => {
   const known = await newUser()
   await page.goto('./')
-  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  await page.getByRole('button', { name: 'Commencer' }).click()
   const submit = page.getByRole('button', { name: 'Créer mon compte' })
   await page.getByLabel('E-mail').fill(known.email)
   await page.getByLabel(/^Mot de passe \(/).fill('court')
@@ -91,11 +93,11 @@ for (const inPack of [false, true]) {
     }
 
     await goHash(page, '#/profil')
-    await page.getByRole('button', { name: 'Supprimer mon compte et mes données' }).click()
+    await page.getByRole('button', { name: 'Supprimer mon compte' }).click()
     await page.getByLabel(/Votre mot de passe, pour confirmer/).fill(PASSWORD)
     await page.getByRole('button', { name: 'Tout supprimer définitivement' }).click()
     // De retour devant la porte, comme un inconnu.
-    await expect(page.getByRole('button', { name: 'Créer mon compte' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('button', { name: 'Commencer' })).toBeVisible({ timeout: 30_000 })
 
     expect(await uidOf(email)).toBeUndefined()
     expect(await leftovers(uid)).toEqual([])

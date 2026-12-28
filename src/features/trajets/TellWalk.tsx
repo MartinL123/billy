@@ -60,12 +60,12 @@ export default function TellWalk() {
 
   if (done)
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+      <main className="mx-auto flex min-h-dvh max-w-page flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
         <span className="anim-pop flex size-16 items-center justify-center self-center rounded-full bg-primary text-white">
           <CheckIcon size={34} />
         </span>
         <h1 className="title-screen text-center">C’est raconté !</h1>
-        <p className="text-center text-[0.9412rem] text-[#3F4946]">{placed.current ? `Ses arrêts ont leur histoire. Vous les retrouvez dans la fiche de la balade.` : `Rien de noté cette fois. Vous pourrez y revenir depuis la fiche de la balade.`}</p>
+        <p className="text-center text-[0.9412rem] text-body">{placed.current ? `Ses arrêts ont leur histoire. Vous les retrouvez dans la fiche de la balade.` : `Rien de noté cette fois. Vous pourrez y revenir depuis la fiche de la balade.`}</p>
         {SHOW_BONES && gained > 0 && <Stats items={[{ value: String(placed.current), label: placed.current > 1 ? 'Arrêts racontés' : 'Arrêt raconté' }, { value: `+${gained}`, label: 'Os gagnés' }]} className="self-stretch" />}
         <button type="button" onClick={back} className="btn btn-main mt-2 min-h-14">
           Voir la balade
@@ -92,7 +92,7 @@ export default function TellWalk() {
   }
   const onlyStops = queue.every((q) => q.kind === 'stop')
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[430px] flex-col">
+    <div className="mx-auto flex min-h-dvh max-w-page flex-col">
       <header className="flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <BackLink label="La balade" onClick={back} />
         <span className="text-[0.8235rem] font-semibold whitespace-nowrap text-muted tabular-nums" aria-live="polite">

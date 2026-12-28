@@ -28,44 +28,49 @@ export default function HealthWeight() {
   const lastWeight = weights[0]
   const year = parseISO(today).y
   return (
-    <SubScreen title="Poids" titleInContent>
-      <section className="card flex flex-col gap-3 p-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex flex-col gap-0.5">
-            <h2 className="title-section">Poids</h2>
-            <div className="text-[0.7647rem] text-muted">{lastWeight ? `Pesé le ${formatShort(lastWeight.date, year)}` : 'Aucune pesée pour l’instant'}</div>
-          </div>
+    <SubScreen
+      title="Poids"
+      info={
+        <div className="flex flex-1 flex-wrap items-end justify-between gap-x-4">
+          <p className="text-[0.9412rem] text-body">{lastWeight ? `Pesé le ${formatShort(lastWeight.date, year)}` : 'Aucune pesée pour l’instant'}</p>
           {lastWeight && (
-            <div className="font-display text-[1.7647rem] font-bold whitespace-nowrap tabular-nums">
-              {formatKg(lastWeight.kg)} <span className="font-sans text-base font-semibold text-muted">kg</span>
-            </div>
+            <p className="font-display text-[1.7647rem] leading-tight font-bold whitespace-nowrap tabular-nums">
+              {formatKg(lastWeight.kg)} <span className="font-sans text-base font-semibold text-body">kg</span>
+            </p>
           )}
         </div>
-        {lastWeight && <Pending show={lastWeight.pending} />}
-        <WeightChart weights={weights} />
-        {weights.length > 0 && (
-          <div className="flex flex-col">
-            {weights.slice(0, 5).map((weight) => (
-              <button
-                key={weight.id}
-                type="button"
-                aria-label={`Modifier la pesée du ${formatLong(weight.date)}`}
-                disabled={readOnly}
-                onClick={() => setWeightSheet({ editing: weight })}
-                className="flex min-h-12 items-center gap-3 border-0 border-t border-solid border-divider bg-transparent px-0 text-left text-[1rem] text-text"
-              >
-                <span className="flex-1">{formatShort(weight.date, year)}</span>
-                <span className="font-semibold">{formatKg(weight.kg)} kg</span>
-                <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
-              </button>
-            ))}
-          </div>
-        )}
-        {!readOnly && (
-          <button type="button" onClick={() => setWeightSheet({})} className="btn btn-tertiary w-full">
-            Ajouter une pesée
-          </button>
-        )}
+      }
+    >
+      <section className="card flex flex-col gap-3 p-4 md:grid md:grid-cols-2 md:items-start md:gap-x-10 md:p-6">
+        <div className="flex flex-col gap-3">
+          {lastWeight && <Pending show={lastWeight.pending} />}
+          <WeightChart weights={weights} />
+        </div>
+        <div className="flex flex-col gap-3">
+          {weights.length > 0 && (
+            <div className="flex flex-col">
+              {weights.slice(0, 5).map((weight) => (
+                <button
+                  key={weight.id}
+                  type="button"
+                  aria-label={`Modifier la pesée du ${formatLong(weight.date)}`}
+                  disabled={readOnly}
+                  onClick={() => setWeightSheet({ editing: weight })}
+                  className="flex min-h-12 items-center gap-3 border-0 border-t border-solid border-divider bg-transparent px-0 text-left text-[1rem] text-text"
+                >
+                  <span className="flex-1">{formatShort(weight.date, year)}</span>
+                  <span className="font-semibold">{formatKg(weight.kg)} kg</span>
+                  <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
+                </button>
+              ))}
+            </div>
+          )}
+          {!readOnly && (
+            <button type="button" onClick={() => setWeightSheet({})} className="btn btn-tertiary w-full">
+              Ajouter une pesée
+            </button>
+          )}
+        </div>
       </section>
 
       {weightSheet && <WeightSheet today={today} weights={weights} editing={weightSheet.editing} onClose={() => setWeightSheet(null)} />}

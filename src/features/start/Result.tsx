@@ -134,7 +134,7 @@ export function Result() {
         </div>
       ) : (
         <button type="button" onClick={noteSouvenir} className="btn btn-tertiary mt-1.5">
-          Noter un souvenir de vos premières semaines
+          Noter un souvenir d’avant
         </button>
       )}
     </>

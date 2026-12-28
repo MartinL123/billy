@@ -41,12 +41,12 @@ export function MomentChips({ entry, activeTag }: { entry: Moment; activeTag?: s
   return (
     <div className="flex flex-wrap gap-1.5">
       {feeling && entry.feeling && (
-        <span className={`${chip} bg-gold-soft text-[#5C4508]`}>
+        <span className={`${chip} bg-gold-soft text-gold-ink`}>
           <Face feeling={entry.feeling} size={20} />
           {feeling}
         </span>
       )}
-      {entry.fear && entry.movedAway && <span className={`${chip} bg-info-soft text-[#1D3F73]`}>On s’est éloignés</span>}
+      {entry.fear && entry.movedAway && <span className={`${chip} bg-info-soft text-info-ink`}>On s’est éloignés</span>}
       {entry.skills?.map((id) => {
         const territory = territoryOf(id)
         return (
@@ -56,7 +56,7 @@ export function MomentChips({ entry, activeTag }: { entry: Moment; activeTag?: s
         )
       })}
       {entry.tags.map((tag) => (
-        <span key={tag} className={`${chip} ${activeTag === tag ? 'bg-primary text-white' : 'bg-[#EEF0EE] text-[#3F4946]'}`}>
+        <span key={tag} className={`${chip} ${activeTag === tag ? 'bg-primary text-white' : 'bg-[#EEF0EE] text-body'}`}>
           {tag}
         </span>
       ))}

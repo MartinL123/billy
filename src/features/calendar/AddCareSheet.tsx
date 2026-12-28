@@ -79,7 +79,7 @@ export function AddCareSheet({ onClose, onSaved }: { onClose: () => void; onSave
             </button>
           </div>
           {when === 'other' && <NativePickerInput type="date" aria-label="Le jour" value={other} onChange={(e) => setOther(e.target.value)} className="field min-h-12 px-3.5 text-[1rem]" />}
-          <button type="button" onClick={save} disabled={!isValidISO(date)} className="btn btn-main min-h-14">
+          <button type="button" onClick={save} disabled={!isValidISO(date)} className="btn btn-main">
             Enregistrer
           </button>
           <button type="button" onClick={() => setType(undefined)} className="btn-text self-center px-4">

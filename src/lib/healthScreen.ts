@@ -1,4 +1,4 @@
-import { addDays, dayNumber, diffDays, formatLong, type ISODate } from './dates'
+import { addDays, dayNumber, diffDays, formatLong, parseISO, type ISODate } from './dates'
 import { isOverdue } from './events'
 
 // L’écran Santé V5 (T-053, maquettes V5-Sante et V5-Etat-SoinEnRetard) : phrase d’état, semaine repliée, « C’est fait »
@@ -56,4 +56,10 @@ export function healthStatus(events: Dated[], today: ISODate): string {
   if (!next || !next.date) return 'Tout est à jour. Rien de prévu pour l’instant.'
   if (next.date === today) return 'Tout est à jour. Une chose prévue aujourd’hui.'
   return `Tout est à jour. Rien à prévoir avant le ${formatLong(next.date)}.`
+}
+
+/** Le jour et le mois court d’une date : « 3 », « janv. ». */
+export function dateTile(date: ISODate): [day: string, month: string] {
+  const { y, m, d } = parseISO(date)
+  return [String(d), new Date(y, m - 1, d).toLocaleDateString('fr-FR', { month: 'short' })]
 }

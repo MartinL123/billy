@@ -37,6 +37,8 @@ export interface QuestContext {
   avoidExerciseId?: string
   /** Premier jour d’utilisation du compte : les 3 premiers jours, jamais de repos imposé (audit R-011). */
   firstDay?: ISODate
+  /** T-136 : aucune mission faite encore : la première porte sur ce que le maître a choisi au départ, au plus simple. */
+  first?: boolean
 }
 
 const pick = <T>(items: T[], n: number): T => items[((n % items.length) + items.length) % items.length]!
@@ -46,7 +48,7 @@ const pick = <T>(items: T[], n: number): T => items[((n % items.length) + items.
  * Le lendemain d’un moment « Difficile », c’est toujours une journée de repos.
  * Une compétence de peur se travaille à son étape en cours, au réglage du catalogue : au calme et à distance.
  */
-export function dailyQuest({ today, active, progress, moments, rests, avoidExerciseId, firstDay }: QuestContext, skips = 0): Quest {
+export function dailyQuest({ today, active, progress, moments, rests, avoidExerciseId, firstDay, first }: QuestContext, skips = 0): Quest {
   const n = dayNumber(today)
   const rest = (afterHardDay: boolean): Quest => ({ kind: 'repos', idea: pick(REST_IDEAS, n + skips), afterHardDay })
 
@@ -55,7 +57,7 @@ export function dailyQuest({ today, active, progress, moments, rests, avoidExerc
 
   // Un jour de repos par semaine : le dimanche, s’il n’y en a pas déjà eu un.
   const week = weekOf(today)
-  const newAccount = Boolean(firstDay) && diffDays(firstDay!, today) < 3
+  const newAccount = first || Boolean(firstDay) && diffDays(firstDay!, today) < 3
   if (skips === 0 && !newAccount && week[6] === today && !rests.some((d) => week.includes(d))) return rest(false)
 
   const level = (id: string) => progress[id]?.level ?? 0
@@ -67,6 +69,11 @@ export function dailyQuest({ today, active, progress, moments, rests, avoidExerc
     const bossId = pick(mastered, n + skips)
     const planned = exercisesForStep(bossId, MAX_LEVEL)
     return planned.length ? { kind: 'revision', bossId, planned: pick(planned, n + skips) } : undefined
+  }
+
+  if (first && skips === 0 && pool[0]) {
+    const planned = exercisesForStep(pool[0], level(pool[0]))[0]
+    if (planned) return { kind: 'exercice', bossId: pool[0], planned }
   }
 
   if ((n + skips) % REVISION_EVERY === 0 || pool.length === 0) {

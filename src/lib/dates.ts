@@ -86,6 +86,11 @@ export function weekdayAbbr(iso: ISODate): string {
   return format(toLocalDate(iso), 'EEE', { locale: fr }).toUpperCase()
 }
 
+/** « samedi » */
+export function weekdayName(iso: ISODate): string {
+  return format(toLocalDate(iso), 'EEEE', { locale: fr })
+}
+
 /** « oct. » */
 export function monthAbbr(iso: ISODate): string {
   return format(toLocalDate(iso), 'MMM', { locale: fr })

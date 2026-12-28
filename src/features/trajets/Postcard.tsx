@@ -84,11 +84,11 @@ export function Postcard({ input, date, onClose }: { input: PostcardInput; date:
       </div>
       <div className="flex flex-col gap-2 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+16px)]">
         {image && (canShare ? (
-          <button type="button" onClick={() => void share()} className="btn btn-main min-h-[56px] w-full">
+          <button type="button" onClick={() => void share()} className="btn btn-main w-full">
             Partager
           </button>
         ) : (
-          <a href={image.url} download={fileName} className="btn btn-main min-h-[56px] w-full no-underline">
+          <a href={image.url} download={fileName} className="btn btn-main w-full no-underline">
             Enregistrer l’image
           </a>
         ))}

@@ -58,7 +58,7 @@ export default function Mesure() {
 
   return (
     <SubScreen title="Mesure">
-      <p className="text-[0.8824rem] text-[#3F4946]">Journal privé, sous votre compte. Rien n’est envoyé ailleurs.</p>
+      <p className="text-[0.8824rem] text-body">Journal privé, sous votre compte. Rien n’est envoyé ailleurs.</p>
       {!journal ? (
         <p className="text-[0.9412rem]">Lecture…</p>
       ) : (
@@ -67,7 +67,7 @@ export default function Mesure() {
             {rows.map(([label, value], k) => (
               <li key={label} className={`flex flex-col gap-1 px-4 py-2.5 ${k ? 'border-0 border-t border-solid border-divider' : ''}`}>
                 <span className="text-[0.8824rem] font-semibold">{label}</span>
-                <span className="flex flex-wrap gap-x-4 gap-y-0.5 text-[0.8824rem] text-[#3F4946]">
+                <span className="flex flex-wrap gap-x-4 gap-y-0.5 text-[0.8824rem] text-body">
                   {windows.map((w) => (
                     <span key={w.days}>
                       {w.days} j : <strong className="text-text">{value(w)}</strong>

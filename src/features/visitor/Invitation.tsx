@@ -31,7 +31,7 @@ export default function Invitation() {
       <div className="flex flex-col gap-4">
         <p>{state === 'error' ? error : 'On vous invite à suivre un chien : ses balades, ses souvenirs, sa santé et ses progrès. Vous regardez, sans rien modifier.'}</p>
         {state !== 'error' && (
-          <button type="button" onClick={accept} disabled={state === 'busy'} className="btn btn-main min-h-[54px]">
+          <button type="button" onClick={accept} disabled={state === 'busy'} className="btn btn-main">
             {state === 'busy' ? 'Un instant…' : 'Accepter'}
           </button>
         )}

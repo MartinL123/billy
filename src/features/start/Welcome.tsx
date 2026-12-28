@@ -1,24 +1,24 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { BoneIcon } from '../../components/BoneIcon'
+import { Link } from 'react-router-dom'
+import { goalPurpose, missionTitle } from '../../content/phrases'
+import { BigTitle, Terrain } from '../../components/Terrain'
 import { useData } from '../../firebase/store'
 import { awardBone } from '../../firebase/training'
-import { SHOW_BONES, welcomeBone } from '../../lib/bones'
+import { welcomeBone } from '../../lib/bones'
+import { startReason } from '../../lib/depart'
+import { dogName } from '../../lib/dogName'
 import { useToday } from '../../lib/useToday'
-import { isNative } from '../../native'
+import { DogPhoto } from '../shop/DogPhoto'
+import { useQuest } from '../today/useQuest'
+import { Illustration } from '../training/Illustration'
 
-const points = () => [
-  { icon: '🎯', title: 'Sa mission du jour', text: 'Sur l’accueil : une chose à faire, quelques minutes, pas à pas.' },
-  { icon: '🗺️', title: 'Ses balades', text: isNative() ? 'Vos balades de l’iPhone et de l’Apple Watch s’affichent sur sa carte.' : 'Notez ses sorties et gardez vos souvenirs, avec vos photos.' },
-  { icon: '💉', title: 'Sa santé', text: isNative() ? 'Vaccins, vermifuge, pesées : l’app vous rappelle quand c’est le moment.' : 'Vaccins, vermifuge, pesées : tout est noté, avec la prochaine date.' },
-]
-
-/** Écran de bienvenue, après les questions du départ (T-011) : l’app en 3 points, puis l’accueil. */
+/** La fin du départ (T-136, maquette E-Bienvenue) : tout est prêt, et la première mission à un toucher. */
 export default function Welcome() {
   const { dog, bones } = useData()
-  const navigate = useNavigate()
   const today = useToday()
-  // +10 os pour bien commencer (R-035), une seule fois : l’identifiant est fixe.
+  const { quest, minutes } = useQuest()
+  const exercise = quest.planned?.exercise
+  // +10 os pour bien commencer (R-035), une seule fois : l’identifiant est fixe. Rien ne s’affiche (os cachés).
   const gift = welcomeBone(today)
   const given = bones.some((b) => b.id === gift.id)
   useEffect(() => {
@@ -27,31 +27,40 @@ export default function Welcome() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-6 pt-[calc(env(safe-area-inset-top)+40px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
-      <h1 className="title-screen">{dog.unnamed ? 'Bienvenue !' : `Bienvenue, ${dog.name} !`}</h1>
-      <p className="mt-2 text-[1rem] leading-snug text-[#3F4946]">Voici ce que vous allez faire ensemble.</p>
-      {SHOW_BONES && (
-      <span className="whitespace-nowrap mt-4 inline-flex items-center gap-2 self-start rounded-full bg-gold-soft px-3.5 py-2 text-[0.9412rem] font-bold text-gold-dark">
-        <BoneIcon size={20} />+{gift.amount} os pour bien commencer
-      </span>
-      )}
-      <ul className="m-0 mt-7 flex list-none flex-col gap-4 p-0">
-        {points().map((p) => (
-          <li key={p.title} className="card flex items-start gap-3.5 p-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[1.4118rem]" aria-hidden="true">
-              {p.icon}
-            </span>
-            <span className="flex flex-col gap-0.5">
-              <span className="title-card">{p.title}</span>
-              <span className="text-[0.8824rem] leading-snug text-muted">{p.text}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 text-[0.8824rem] leading-snug text-muted">Le reste de son profil se complète plus tard, depuis l’accueil.</p>
-      <button type="button" onClick={() => navigate('/', { replace: true })} className="btn btn-main mt-auto min-h-[56px]">
-        C’est parti
-      </button>
+    <div className="md:bg-terrain">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+32px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
+      <div className="cols md:items-center">
+        <div className="col">
+          <Terrain className="terrain-tel">
+            <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-left">
+              <span className="flex rounded-full border-4 border-solid border-surface">
+                <DogPhoto size={112} />
+              </span>
+              <BigTitle mot={dogName(dog)}>{`Tout est prêt pour ${dogName(dog)}`}</BigTitle>
+              <p className="text-[1rem] leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
+            </div>
+          </Terrain>
+          <div className="order-2 mt-auto flex md:order-none md:mt-0 flex-col gap-2 pt-2">
+            <Link to={exercise ? '/mission' : '/'} replace className="btn btn-main">
+              Commencer
+            </Link>
+            <Link to="/" replace className="btn-text min-h-11 self-center px-4">
+              Voir sa journée
+            </Link>
+          </div>
+        </div>
+        <div className="col">
+          {exercise && (
+            <section aria-label="Sa première mission" className="card order-1 flex md:order-none flex-col gap-3 p-[18px]">
+              <p className="eyebrow">Sa première mission</p>
+              <h2 className="title-mission">{missionTitle(exercise)}</h2>
+              {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg md:h-[240px] [@media(max-height:40em)]:hidden [.texte-grand_&]:hidden" />}
+              <p className="text-[1rem] leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart) ?? goalPurpose(quest.bossId)}</p>
+            </section>
+          )}
+        </div>
+      </div>
     </main>
+    </div>
   )
 }

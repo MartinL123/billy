@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { NativePickerInput, Segmented } from '../../components/Form'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FileImage } from '../../components/FileImage'
@@ -21,8 +22,6 @@ import { compressImage, PHOTO } from '../../lib/image'
 import {
   allPartsDone,
   deriveTraits,
-  essentialIndexes,
-  essentialsDone,
   fearSkills,
   FOLLOW_UPS,
   normalizeAnswers,
@@ -64,7 +63,7 @@ function Tick({ on }: { on: boolean }) {
 }
 
 /**
- * Questionnaire de départ, en 5 parties. Une question par écran, pré-remplie avec ce que l’app sait déjà :
+ * Le questionnaire complet, en 5 parties, après les trois questions du départ (Depart.tsx). Une question par écran, pré-remplie avec ce que l’app sait déjà :
  * on confirme au lieu de retaper. Une réponse ne compte qu’après « Suivant ».
  */
 export default function Questionnaire() {
@@ -74,9 +73,8 @@ export default function Questionnaire() {
   const later = useBack('/')
   const answers = normalizeAnswers(dog.questionnaire?.answers ?? {})
   const [params] = useSearchParams()
-  // Le parcours (T-012) : au départ, les 9 questions essentielles ; « Compléter son profil » (?partie=N), une partie ;
-  // sinon tout le questionnaire, où l’on reprend là où on s’était arrêté (ou sur l’écran demandé).
-  const [route] = useState<{ kind: 'depart' | 'partie' | 'tout'; flow: number[]; start: number }>(() => {
+  // Le parcours (T-012) : « Compléter son profil » (?partie=N), une partie ; sinon tout le questionnaire, où l’on reprend là où on s’était arrêté (ou sur l’écran demandé).
+  const [route] = useState<{ kind: 'partie' | 'tout'; flow: number[]; start: number }>(() => {
     const all = STEPS.map((_, i) => i)
     const part = Number(params.get('partie'))
     const asked = STEPS.findIndex((s) => s.id === params.get('etape'))
@@ -84,11 +82,6 @@ export default function Questionnaire() {
       // Seulement les questions encore sans réponse : le compte annoncé sur l’accueil est le bon.
       const open = partIndexes(part).filter((i) => answers[STEPS[i]!.id] === undefined)
       return { kind: 'partie', flow: open.length ? open : partIndexes(part), start: 0 }
-    }
-    if (asked < 0 && !essentialsDone(dog.questionnaire)) {
-      const flow = essentialIndexes()
-      const first = flow.findIndex((i) => answers[STEPS[i]!.id] === undefined)
-      return { kind: 'depart', flow, start: Math.max(0, first) }
     }
     return { kind: 'tout', flow: all, start: asked >= 0 ? asked : questionnaireStatus(dog.questionnaire).resumeAt }
   })
@@ -148,13 +141,8 @@ export default function Questionnaire() {
 
   const go = (next: number) => {
     setError('')
-    // Fin d’un parcours court : les essentiels mènent à l’écran de bienvenue (T-011), une partie revient à l’accueil.
+    // Fin d’un parcours court : une partie revient à l’accueil.
     if (next >= flow.length && route.kind !== 'tout') {
-      if (route.kind === 'depart') {
-        // Champ par champ : la dernière réponse, encore en route, n’est pas écrasée.
-        updateDog({ 'questionnaire.essentialsAt': new Date().toISOString() } as Partial<Dog>)
-        return navigate('/bienvenue', { replace: true })
-      }
       // La dernière partie remplie : le questionnaire est terminé (ses +50 os arrivent comme pour un questionnaire fait d’un bloc).
       if (allPartsDone(dog.questionnaire, flow.map((i) => STEPS[i]!.id))) answerQuestion('fin', 'ok', { 'questionnaire.completedAt': new Date().toISOString() })
       return navigate('/', { replace: true })
@@ -307,29 +295,31 @@ export default function Questionnaire() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
-      <header className="flex flex-col gap-3 pb-5">
-        {/* « Retour » toujours en haut à gauche, sur toutes les questions (audit R-019). */}
-        <div className="flex items-center justify-between gap-3">
-          {pos > 0 ? (
-            <BackLink label="Retour" onClick={() => go(pos - 1)} className="whitespace-nowrap" />
-          ) : (
-            <span />
-          )}
-          <button type="button" onClick={later} className="btn-text -mr-1 whitespace-nowrap">
-            Continuer plus tard
-          </button>
-        </div>
-        <div role="progressbar" aria-label="Avancement du questionnaire" aria-valuemin={1} aria-valuemax={flow.length} aria-valuenow={pos + 1} className="h-2.5 overflow-hidden rounded-full bg-placeholder">
-          {/* La barre glisse (transform seulement, fluide sur iPhone ; T-033). */}
-          <div className="h-full origin-left rounded-full bg-primary transition-transform duration-[250ms] ease-[cubic-bezier(.2,.8,.3,1)]" style={{ transform: `scaleX(${(pos + 1) / flow.length})` }} />
-        </div>
-        {/* La partie est rappelée ici, sous la barre : la ligne du haut garde ses boutons sur une seule ligne. */}
-        <p className="flex flex-wrap justify-between gap-x-3 surtitre" aria-live="polite">
-          <span className="text-primary">{route.kind === 'depart' ? 'Pour commencer' : PARTS[step.part - 1]}</span>
-          <span className="text-muted">{route.kind === 'tout' ? `Partie ${step.part} sur ${PARTS.length}` : `Question ${pos + 1} sur ${flow.length}`}</span>
-        </p>
-      </header>
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-4 px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[680px] md:pt-10 md:pb-16">
+      <Terrain>
+        <header className="flex flex-col gap-3">
+          {/* « Retour » toujours en haut à gauche, sur toutes les questions (audit R-019). */}
+          <div className="flex items-center justify-between gap-3">
+            {pos > 0 ? (
+              <BackLink label="Retour" onClick={() => go(pos - 1)} className="whitespace-nowrap" />
+            ) : (
+              <span />
+            )}
+            <button type="button" onClick={later} className="btn-text -mr-1 whitespace-nowrap">
+              Continuer plus tard
+            </button>
+          </div>
+          <div role="progressbar" aria-label="Avancement du questionnaire" aria-valuemin={1} aria-valuemax={flow.length} aria-valuenow={pos + 1} className="h-2.5 overflow-hidden rounded-full bg-white/70">
+            {/* La barre glisse (transform seulement, fluide sur iPhone ; T-033). */}
+            <div className="h-full origin-left rounded-full bg-primary transition-transform duration-[250ms] ease-[cubic-bezier(.2,.8,.3,1)]" style={{ transform: `scaleX(${(pos + 1) / flow.length})` }} />
+          </div>
+          {/* La partie est rappelée ici, sous la barre : la ligne du haut garde ses boutons sur une seule ligne. */}
+          <p className="flex flex-wrap justify-between gap-x-3 surtitre" aria-live="polite">
+            <span className="text-primary">{PARTS[step.part - 1]}</span>
+            <span className="text-muted">{route.kind === 'tout' ? `Partie ${step.part} sur ${PARTS.length}` : `Question ${pos + 1} sur ${flow.length}`}</span>
+          </p>
+        </header>
+      </Terrain>
 
       {/* La question suivante arrive de la droite, la précédente de la gauche (T-033). */}
       <div key={pos} className={`flex flex-1 flex-col gap-5 ${direction > 0 ? 'q-next' : direction < 0 ? 'q-prev' : ''}`}>

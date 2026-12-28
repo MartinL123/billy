@@ -1,4 +1,11 @@
-# Tests de bout en bout : la balade (T-063)
+# Tests de bout en bout
+
+Deux projets, chacun sur son propre build (T-136) :
+
+- **`v1`** (port 4179) : l'app telle qu'elle est livrée, quatre onglets, sans carte ni GPS. `compte`, `depart`, `journal`.
+- **`carte`** (port 4180, `VITE_CARTE=1`) : la carte, le GPS et le suivi en direct, cachés mais gardés. `balade`, `panneau`, `situer`.
+
+`npx playwright test --project v1` n'en lance qu'un. La suite décrit surtout le projet `carte` (T-063).
 
 Playwright, navigateur WebKit, écran d'iPhone 390 × 844, fuseau Europe/Paris. La page croit tourner dans l'app iOS :
 un **faux pont iOS** (`fakeIphone.ts`) remplace le plugin `FlairNative` (et `LocalNotifications`). L'état de la balade
@@ -13,11 +20,11 @@ réseau comprise, est le test T-074.
 
 ```bash
 npm run emulators       # dans un autre terminal (Java 21+), à laisser tourner
-npm run test:e2e        # construit le site pour les émulateurs (.e2e-dist/), le sert sur le port 4179, lance les tests
+npm run test:e2e        # construit le site pour les émulateurs (.e2e-dist/), les sert sur les ports 4179 et 4180, lance les tests
 npx playwright show-report   # le détail, avec la trace des tests en échec
 ```
 
-Première fois : `npx playwright install webkit`. Un serveur déjà ouvert sur le port 4179 est réutilisé tel quel :
+Première fois : `npx playwright install webkit`. Un serveur déjà ouvert sur le port 4179 ou 4180 est réutilisé tel quel :
 l'arrêter après un changement du code de l'app pour que les tests voient la nouvelle version.
 
 ## Ce qui est couvert (protocole de casse, `docs/profondeur/03-protocole-casse.md`)

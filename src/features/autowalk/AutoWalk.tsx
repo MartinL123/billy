@@ -159,14 +159,14 @@ function AutoWalkSheet({ track, onDone, onLater }: { track: AutoTrack; onDone: (
   return (
     <Sheet label="Balade enregistrée" onClose={onLater}>
       <h2 className="title-section mt-1">Balade enregistrée</h2>
-      <p className="text-[0.9412rem] leading-snug text-[#3F4946]">
+      <p className="text-[0.9412rem] leading-snug text-body">
         {APP_NAME} vous a suivi en sortant de chez vous. Avec {name}&nbsp;?
       </p>
       <div className="overflow-hidden rounded-card border border-solid border-[#E6EAE7]">
         <RouteMap route={route} height={150} />
         <p className="flex flex-col px-4 py-3">
           <b className="text-[1rem] leading-snug">{lines.when}</b>
-          <span className="text-[0.8824rem] leading-snug text-[#3F4946]">{lines.what}</span>
+          <span className="text-[0.8824rem] leading-snug text-body">{lines.what}</span>
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

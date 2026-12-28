@@ -5,7 +5,7 @@ import { FileImage } from '../../components/FileImage'
 import { ChevronRightIcon, NoteIcon, PawIcon } from '../../components/Icons'
 import { updateDog } from '../../firebase/db'
 import { useData } from '../../firebase/store'
-import { ESSENTIALS, essentialsDone } from '../../lib/questionnaire'
+import { essentialsDone } from '../../lib/questionnaire'
 
 /** Les empreintes qui flottent en transparence (position, taille, rotation, décalage dans la boucle de 6 s). */
 const PAWS = [
@@ -36,7 +36,7 @@ export default function Opening() {
   const starting = !essentialsDone(dog.questionnaire)
 
   const go = () => {
-    // Tant que les questions du départ ne sont pas faites, elles s’ouvrent toutes seules. « Continuer plus tard » reste possible.
+    // Tant que les questions du départ ne sont pas faites, elles s’ouvrent toutes seules. « Retour » mène à l’accueil.
     if (starting) {
       if (!dog.questionnaire?.startedAt) updateDog({ questionnaire: { answers: {}, ...dog.questionnaire, startedAt: new Date().toISOString() } })
       navigate('/questionnaire', { replace: true })
@@ -62,7 +62,7 @@ export default function Opening() {
   }, [])
 
   return (
-    <main className={`relative mx-auto flex min-h-dvh max-w-[430px] flex-col items-center overflow-hidden bg-primary px-6 pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+32px)] text-white ${entering ? 'op-leave' : ''}`}>
+    <main className={`relative mx-auto flex min-h-dvh max-w-page md:max-w-none flex-col items-center overflow-hidden bg-primary px-6 pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+32px)] text-white ${entering ? 'op-leave' : ''}`}>
       {PAWS.map((paw, i) => (
         <span key={i} aria-hidden="true" className="op-paw pointer-events-none absolute" style={{ ...paw.style, ['--r' as string]: paw.r, animationDelay: paw.delay }}>
           <PawIcon size={paw.size} color="#FFFFFF" />
@@ -93,8 +93,8 @@ export default function Opening() {
         >
           <NoteIcon size={26} className="shrink-0" />
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="title-card">Questionnaire de départ</span>
-            <span className="text-sm text-white/85">{ESSENTIALS.length} questions pour commencer</span>
+            <span className="title-card">Faisons connaissance</span>
+            <span className="text-sm text-white/85">Trois questions pour commencer</span>
           </span>
           <ChevronRightIcon size={22} className="shrink-0" />
         </button>

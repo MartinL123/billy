@@ -23,6 +23,8 @@ export interface WalkDay {
   done: Partial<Record<WalkSlot, string>>
   /** Sorties notées à la main, sans tracé (R-044) : leur durée en minutes. Une balade du même créneau la remplace. */
   noted?: Partial<Record<WalkSlot, number>>
+  /** T-136 : « Comment c’était ? » d’une sortie notée sans tracé (difficile, bien, super). */
+  feelings?: Partial<Record<WalkSlot, string>>
   /** T-121 : les sorties repérées par la distance à pied (app iOS), à confirmer ou déjà répondues. */
   detected?: DetectedOuting[]
 }

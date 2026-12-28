@@ -1,0 +1,43 @@
+name: iPhone simulé
+
+# T-142 : Flair dans le Safari d'un iPhone simulé, avec le compte de démonstration. À la demande, ou en poussant une
+# branche « iphone-… ». Les captures sont dans l'archive de l'exécution.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['iphone-*']
+
+permissions:
+  contents: read
+
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: VITE_USE_EMULATORS=true VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/v1 --emptyOutDir
+      - name: Démarrer l'iPhone
+        run: |
+          sudo safaridriver --enable
+          id=$(xcrun simctl list devices available | grep -E "^ +iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl bootstatus "$id" -b
+      - name: Parcourir Flair
+        run: |
+          npx vite preview --outDir .e2e-dist/v1 --host 127.0.0.1 --port 4179 --strictPort &
+          safaridriver -p 4444 &
+          npx --yes firebase-tools@14 emulators:exec --project demo-billy "node scripts/demo.mjs && node scripts/iphone-simulateur.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-captures
+          path: iphone-captures

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { DangerButton } from '../../components/Buttons'
 import { FeelingPicker } from '../../components/FeelingPicker'
 import { PhotoIcon } from '../../components/Icons'
@@ -49,10 +50,10 @@ export default function Outing() {
         )}
       </header>
       <main className="flex flex-1 flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+24px)] md:gap-(--gap) md:px-page">
-        <div>
-          <p className="text-[0.8824rem] text-muted">{formatDayHeading(outing.date)}</p>
+        <Terrain>
+          <p className="text-[0.9412rem] text-body">{formatDayHeading(outing.date)}</p>
           <h1 className="title-screen">{outing.name}</h1>
-        </div>
+        </Terrain>
         <div className="cols">
           <div className="col">
             <section aria-label="En chiffres" className="card p-[18px]">

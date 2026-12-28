@@ -27,7 +27,7 @@ export function LastCareSheet({ type, onClose, onSaved }: { type: LastCareType; 
           onSaved()
           onClose()
         }}
-        className="btn btn-main min-h-14"
+        className="btn btn-main"
       >
         Enregistrer
       </button>

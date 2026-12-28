@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Stats } from '../../components/Stats'
 import { WALK_MAP } from '../../features'
@@ -55,14 +56,10 @@ export default function EntryView() {
         <BackLink label={backLabel} onClick={back} />
       </header>
       <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
-        {route ? (
-          <div>
-            <p className="text-[0.8824rem] text-muted">{formatDayHeading(entry.date)}</p>
-            <h1 className="title-screen [overflow-wrap:anywhere]">{title || 'Balade'}</h1>
-          </div>
-        ) : (
-          <h1 className="title-screen">Le {formatLong(entry.date)}</h1>
-        )}
+        <Terrain>
+          {route && <p className="text-[0.9412rem] text-body">{formatDayHeading(entry.date)}</p>}
+          <h1 className="title-screen [overflow-wrap:anywhere]">{route ? title || 'Balade' : `Le ${formatLong(entry.date)}`}</h1>
+        </Terrain>
         <div className="cols">
           {entry.photos.length > 0 && <div className="col">
             {entry.photos.length > 0 && (

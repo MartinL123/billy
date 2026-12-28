@@ -60,7 +60,15 @@ export function comingLine(event: { date: ISODate; time?: string }, today: ISODa
   return days <= 31 ? `${day}, dans ${days}\u00a0jours` : day
 }
 
-/** À droite de « Ses sorties » : la durée conseillée pour la prochaine, ou « Toutes notées ». */
+/** À côté de la date d’un soin à venir : « À 11 h », « Dans 6 jours ». */
+export function comingShort(event: { date: ISODate; time?: string }, today: ISODate): string {
+  const days = diffDays(today, event.date)
+  const day = days === 0 ? 'Aujourd’hui' : days === 1 ? 'Demain' : ''
+  if (event.time) return day ? `${day} à ${formatHour(event.time)}` : `À ${formatHour(event.time)}`
+  return day || (days <= 31 ? `Dans ${days}\u00a0jours` : dayText(event.date, today))
+}
+
+/** Sous la prochaine sortie : la durée conseillée pour la prochaine, ou « Toutes notées ». */
 export function outingsNote(allDone: boolean, advised: number | undefined): string {
   if (allDone) return 'Toutes notées'
   if (advised === undefined) return ''

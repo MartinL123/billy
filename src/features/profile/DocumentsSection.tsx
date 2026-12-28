@@ -11,15 +11,7 @@ export function DocumentsSection() {
   const { documents, events } = useData()
   const year = parseISO(useToday()).y
   return (
-    <section className="flex flex-col gap-2.5 md:gap-5">
-      <div className="flex items-baseline justify-between">
-        <h2 className="title-section">Documents</h2>
-        {documents.length > 0 && (
-          <span className="text-sm text-muted">
-            {documents.length} document{documents.length > 1 ? 's' : ''}
-          </span>
-        )}
-      </div>
+    <section aria-label="Documents" className="flex flex-col gap-4">
       <div className="cols">
       {documents.length > 0 ? (
         <div className="card px-4 py-1">

@@ -62,6 +62,9 @@
   /* T-118 : une idée de balade (pas encore faite), sur la carte : indigo, bien distinct du vert des balades faites. */
   --color-route-idea: #4f46e5;
 
+  /* T-136 : le texte discret (14 et 15 px), lisible sur les quatre terrains. */
+  --color-discret: #4a5551;
+
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
 
@@ -110,6 +113,51 @@
     from {
       opacity: 0;
     }
+  }
+}
+
+/*
+ * « La piste » (T-131, T-136) : chaque onglet a son terrain, avec son encre et son fond clair. Shell pose `data-terrain`
+ * sur l’écran ; un écran ou une carte peut le changer. `--terrain-avant` : le terrain quitté, pour passer de l’un à l’autre.
+ */
+@theme inline {
+  --color-terrain: var(--terrain);
+  --color-encre: var(--encre);
+  --color-clair: var(--clair);
+}
+:root {
+  --terrain-menthe: #a9dcc6;
+  --terrain-miel: #ffd569;
+  --terrain-ciel: #aed4f4;
+  --terrain-peche: #ffc2a3;
+}
+:root,
+[data-terrain='menthe'] {
+  --terrain: var(--terrain-menthe);
+  --encre: #143f38;
+  --clair: #dcebe6;
+}
+[data-terrain='miel'] {
+  --terrain: var(--terrain-miel);
+  --encre: #5c3d00;
+  --clair: #fcefd3;
+}
+[data-terrain='ciel'] {
+  --terrain: var(--terrain-ciel);
+  --encre: #1b4585;
+  --clair: #e0edf9;
+}
+[data-terrain='peche'] {
+  --terrain: var(--terrain-peche);
+  --encre: #7a3408;
+  --clair: #fdeee3;
+}
+:root {
+  --crete: 40px;
+}
+@media (min-width: 768px) {
+  :root {
+    --crete: 48px;
   }
 }
 
@@ -197,11 +245,17 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-bg);
+  /* La couleur du terrain va d’un bord à l’autre, même quand la page est plus étroite que l’écran. */
+  background: var(--terrain);
+  box-shadow: 0 0 0 100vmax var(--terrain);
+  clip-path: inset(0 -100vmax);
   padding-top: calc(env(safe-area-inset-top) + 4px);
   padding-bottom: 4px;
   @media (min-width: 768px) {
     position: static;
+    background: transparent;
+    box-shadow: none;
+    clip-path: none;
     padding-inline: var(--gutter);
     padding-top: calc(env(safe-area-inset-top) + 24px);
   }
@@ -241,30 +295,30 @@
 }
 
 /*
- * Titres façon Komoot (V6 § 1, T-077) : graisse moyenne, jamais de 800.
- * Écran : Bricolage 600, 28 px · section : 600, 22 px · carte : Bricolage 500, 17 px.
+ * Titres (« La piste ») : Bricolage 700. Écran de détail : 38 px, 46 px ensuite · section : 22 px · chose à faire et carte
+ * colorée : 26 px · carte : 17 px. Le grand titre des onglets est `.titre-hero`, plus bas.
  */
 @utility title-screen {
   font-family: var(--font-display);
-  font-size: 1.6471rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.2px;
-  /* iPad et ordinateur : 34 px. */
+  font-size: min(2.2353rem, 10.4vw);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   @media (min-width: 768px) {
-    font-size: 2rem;
+    font-size: 2.7059rem;
   }
 }
 @utility title-section {
   font-family: var(--font-display);
   font-size: 1.2941rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
 }
 @utility title-card {
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.25;
 }
 /* Surtitre : Figtree 700, 12 px, majuscules, +0,6 px. La couleur vient du contexte. */
@@ -276,18 +330,19 @@
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
-/* T-136 : le titre de la chose à faire (mission, soin), 26 px, et la petite ligne orange au-dessus, 14 px. */
+/* T-136 : le titre de la chose à faire (mission, soin), 26 px, et la petite ligne au-dessus, 14 px, à l’encre du terrain. */
 @utility title-mission {
   font-family: var(--font-display);
   font-size: 1.5294rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 @utility eyebrow {
   font-size: 0.8235rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--color-milestone-dark);
+  color: var(--encre);
 }
 /* Source d’une donnée (« Enregistré par l’Apple Watch », « Lieux © OpenStreetMap ») : 12 px, gris. */
 @utility source-note {
@@ -315,6 +370,7 @@
  *   btn-primary            vert plein ;
  *   btn-secondary          fond vert clair ;
  *   btn-tertiary           contour vert de 2 px ;
+ *   btn-blanc              blanc, sur un terrain de couleur ;
  *   btn-danger             contour rouge (Supprimer…, Annuler la balade), toujours avec son icône (DangerButton).
  * Un libellé de bouton tient sur une ligne ; avec un texte agrandi (réglage d’iOS), il peut passer à la ligne.
  */
@@ -340,14 +396,21 @@
   /* Retour au toucher (T-033) : le bouton s'enfonce légèrement puis revient. */
   transition: transform var(--dur-tap) var(--ease-out);
   &:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
 }
 /* L'action principale : plein orange. */
 @utility btn-main {
+  min-height: 60px;
   background: var(--color-action);
   border-color: var(--color-action);
   color: #ffffff;
+}
+/* Sur un terrain : blanc, texte vert. */
+@utility btn-blanc {
+  background: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-primary-dark);
 }
 /* Primary : vert plein. */
 @utility btn-primary {
@@ -479,6 +542,10 @@ body,
 #root {
   min-height: 100%;
 }
+/* Les terrains et les pistes débordent de la page : rien ne doit défiler de côté. */
+#root {
+  overflow-x: clip;
+}
 
 /*
  * R-056 : la taille du texte suit le réglage d'iOS (Réglages › Accessibilité › Affichage et taille du texte).
@@ -497,7 +564,7 @@ html {
 }
 
 /* Tailles d'accessibilité : comme dans iOS, les titres grandissent moins que le texte (sinon trois mots par écran). */
-.texte-tres-grand :is(h1, h2):is(.font-display, .title-screen, .title-section) {
+.texte-tres-grand :is(h1, h2):is(.font-display, .title-screen, .title-section, .titre-hero, .title-mission) {
   font-size: 1.15rem;
 }
 
@@ -587,25 +654,28 @@ input::-webkit-date-and-time-value {
 }
 
 /* ——— Mouvement (T-031 à T-033, style guide § Mouvement) ———
-   Durées : 150 ms toucher, 250 ms transition, 400 ms apparition, 600 ms arrivée ; jamais plus d'1 s avant d'agir.
-   On n'anime que transform et opacity. Rien ne bloque un toucher. « Réduire les animations » : tout est coupé
+   Durées : 150 ms toucher, 250 ms transition, 400 ms apparition, 600 ms arrivée ; 900 ms la piste ; jamais plus d'1 s avant
+   d'agir. On n'anime que transform et opacity, sauf la couleur du terrain et le tracé de la piste. Rien ne bloque un toucher. « Réduire les animations » : tout est coupé
    (règle ci-dessus), l'état final s'affiche directement : un élément n'est jamais caché autrement que par son animation. */
 :root {
   /* R-065 : une seule apparence, claire (contrôles natifs, barres de défilement, champs). */
   color-scheme: light;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-trajet: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-panneau: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-spring: cubic-bezier(0.3, 1.3, 0.5, 1);
   --dur-tap: 150ms;
   --dur-move: 250ms;
   --dur-in: 400ms;
   --dur-arrive: 600ms;
+  --dur-piste: 900ms;
 }
 /* Au toucher : l'élément s'enfonce légèrement puis revient. */
 .tap {
   transition: transform var(--dur-tap) var(--ease-out);
 }
 .tap:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 /* Apparition : fondu et montée de 18 px. */
 .anim-in {
@@ -637,6 +707,341 @@ input::-webkit-date-and-time-value {
   from {
     transform: scale(0);
   }
+}
+
+/* ——— « La piste » : terrain, grand titre, arrêts (T-136, src/components/Terrain.tsx) ——— */
+
+/* L’en-tête coloré : le fond déborde de la page, jusqu’aux bords et sous la barre d’état, et finit en colline. */
+.terrain {
+  position: relative;
+  padding-bottom: calc(var(--crete) + 14px);
+}
+.terrain-fond,
+.terrain-bord {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  width: calc(100vw - var(--rail));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.terrain-fond {
+  top: -600px;
+  bottom: calc(var(--crete) - 1px);
+  background: currentcolor;
+  color: var(--terrain);
+}
+.terrain-bord {
+  bottom: 0;
+  height: var(--crete);
+}
+.terrain-crete {
+  color: var(--terrain);
+}
+.terrain-piste {
+  color: var(--encre);
+  overflow: visible;
+}
+.piste-fil {
+  animation: piste-trace var(--dur-piste) var(--ease-out) both;
+}
+@keyframes piste-trace {
+  from {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+  to {
+    clip-path: inset(-10px 0 -10px 0);
+  }
+}
+/* Texte, dessin, action : à la suite sur téléphone ; l’action avant le dessin sur iPad debout ; le dessin à droite ensuite. */
+.terrain-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.terrain-texte,
+.terrain-action {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.terrain-dessin {
+  margin-inline: -20px;
+}
+/* Le dessin ou l’action n’apparaît qu’à partir de l’iPad (debout ou couché) : l’écran les place ailleurs avant. */
+@media (max-width: 767px) {
+  .terrain-scene > .des-ipad {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .terrain-scene > .des-land {
+    display: none;
+  }
+}
+/* Terrain sur téléphone seulement (connexion, départ) : ensuite, la couleur est à côté ou derrière la page. */
+@media (min-width: 768px) {
+  .terrain.terrain-tel {
+    padding-bottom: 0;
+  }
+  .terrain-tel > :is(.terrain-fond, .terrain-bord) {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .terrain:not(.terrain-tel) {
+    padding-bottom: calc(var(--crete) + 20px);
+  }
+  .terrain-action {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .terrain-dessin {
+    order: 1;
+    margin-inline: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .terrain-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: var(--gap);
+  }
+  .terrain-texte {
+    grid-row: 2;
+  }
+  .terrain-action {
+    grid-row: 3;
+  }
+  .terrain-dessin {
+    grid-area: 1 / 2 / -1;
+    align-self: end;
+    /* La ligne du sol part du dessin et file vers la droite. */
+    clip-path: inset(-20px -100vw -20px -16px);
+  }
+  .texte-tres-grand .terrain-scene {
+    display: flex;
+  }
+}
+@media (min-width: 1280px) {
+  .terrain:not(.terrain-tel) {
+    padding-bottom: calc(var(--crete) + 24px);
+  }
+}
+
+/* Le grand titre d’un onglet : 46 px, 64 px sur iPad debout, 60 à 72 px ensuite ; il rétrécit sur un petit téléphone. */
+.titre-hero {
+  font-family: var(--font-display);
+  font-size: min(2.7059rem, 11.8vw);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  /* La place du trait sous le mot souligné. */
+  padding-bottom: 0.18em;
+}
+@media (min-width: 768px) {
+  .titre-hero {
+    font-size: 3.7647rem;
+  }
+}
+@media (min-width: 1100px) {
+  .titre-hero {
+    font-size: 3.5294rem;
+  }
+}
+@media (min-width: 1440px) {
+  .titre-hero {
+    font-size: 4.2353rem;
+  }
+}
+.mot-souligne {
+  padding-bottom: 0.14em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7C14 1 22 1 32 6S50 11 60 6S78 1 88 6S106 11 118 5' fill='none' stroke='%23bf5519' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 0.2em;
+}
+
+/* Les arrêts de la journée : une piste debout sur téléphone, couchée à partir de l’iPad. */
+.arrets {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arret {
+  position: relative;
+  display: flex;
+  min-height: 72px;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 14px;
+}
+.arret:last-child {
+  min-height: 0;
+  padding-bottom: 0;
+}
+.arret > :not(.arret-rond) {
+  min-height: 44px;
+  margin-top: -3px;
+}
+.arret:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 2px;
+  left: 13px;
+  border-left: 4px dotted var(--encre);
+}
+.arret-rond {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--encre);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: #ffffff;
+}
+.arret-fait {
+  background: var(--encre);
+}
+@media (min-width: 768px) {
+  .arrets {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    max-width: 1000px;
+  }
+  .texte-grand .arrets {
+    grid-auto-flow: row;
+    gap: 20px;
+  }
+  .arret,
+  .arret:last-child {
+    min-height: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 16px 0 0;
+  }
+  .arret > :not(.arret-rond) {
+    max-width: 100%;
+    margin-top: 0;
+  }
+  .arret:not(:last-child)::before {
+    top: 13px;
+    right: 6px;
+    bottom: auto;
+    left: 38px;
+    border-top: 4px dotted var(--encre);
+    border-left: 0;
+  }
+  .texte-grand .arret:not(:last-child)::before {
+    display: none;
+  }
+}
+/* Les blocs montent l’un après l’autre : 300 ms, 60 ms d’écart (`--n` : leur rang). */
+.bloc-entre {
+  animation: bloc-monte 300ms var(--ease-out) backwards;
+  animation-delay: calc(var(--n, 0) * 60ms);
+}
+@keyframes bloc-monte {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Les gestes d’un exercice : numérotés, reliés par la piste. */
+.pas > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: 2px;
+  left: 15px;
+  border-left: 4px dotted var(--encre);
+}
+/* Les cartes d’Apprendre : sur téléphone, chacune se pose sur la précédente quand on fait défiler ; côte à côte ensuite. */
+.pile {
+  display: flex;
+  flex-direction: column;
+}
+.carte-pile + .carte-pile {
+  margin-top: -26px;
+}
+.carte-pile:not(:last-child) {
+  padding-bottom: 46px;
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .carte-pile {
+    position: sticky;
+    top: calc(env(safe-area-inset-top) + 12px + var(--n) * 14px);
+  }
+}
+@media (min-width: 768px) {
+  .pile {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--gap);
+  }
+  .carte-pile + .carte-pile {
+    margin-top: 0;
+  }
+  .carte-pile:not(:last-child) {
+    padding-bottom: 20px;
+  }
+  .texte-grand .pile {
+    grid-auto-flow: row;
+  }
+}
+/* Fin de mission : les empreintes se posent l’une après l’autre. */
+.patte-pose {
+  animation: patte-pose 300ms var(--ease-out) backwards;
+}
+@keyframes patte-pose {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+/* La pastille d’un onglet : elle prend la couleur de son terrain. */
+.pastille {
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 1280px) {
+  /* Menu avec les noms : toute la ligne se colore. */
+  .pastille-ligne {
+    position: relative;
+    isolation: isolate;
+  }
+  .pastille-ligne > .pastille {
+    position: static;
+    isolation: auto;
+  }
+}
+.pastille::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--terrain);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    transform var(--dur-move) var(--ease-trajet),
+    opacity var(--dur-move) var(--ease-trajet);
+}
+[aria-current='page'] > .pastille::before,
+.pastille[aria-current='page']::before {
+  opacity: 1;
+  transform: none;
 }
 
 /* Badge qui rebondit et texte qui apparaît (gelé avec la meute, T-072 : seule la carte « Marquer » s'en sert).
@@ -673,6 +1078,31 @@ input::-webkit-date-and-time-value {
   }
 }
 
+/* Le fil du Journal : les jours reliés par une piste en pointillés. */
+.fil {
+  position: relative;
+  padding-left: 34px;
+}
+.fil::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 4px solid var(--encre);
+  border-radius: 9999px;
+  background: var(--color-surface);
+}
+.fil::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: -14px;
+  left: 7px;
+  border-left: 4px dotted var(--encre);
+}
 /* Rangée qui défile à l'horizontale : jusqu'aux bords de l'écran, sans barre de défilement (iPhone et ordinateur). */
 @utility scroll-row {
   overflow-x: auto;
@@ -856,8 +1286,17 @@ input::-webkit-date-and-time-value {
 .screen-back {
   animation: screen-back var(--dur-move) var(--ease-out) backwards;
 }
-.screen-fade {
+/* D’un onglet à l’autre, le terrain change de couleur sans s’effacer : seul ce qui est posé dessus passe en fondu. */
+.screen-fade :is(.terrain-fond, .terrain-crete) {
+  animation: terrain-change var(--dur-move) var(--ease-trajet);
+}
+.screen-fade :is(.terrain > :not(.terrain-fond, .terrain-bord), .terrain ~ *) {
   animation: fade-in var(--dur-move) ease-out backwards;
+}
+@keyframes terrain-change {
+  from {
+    color: var(--terrain-avant, var(--terrain));
+  }
 }
 @keyframes screen-in {
   from {
@@ -868,6 +1307,16 @@ input::-webkit-date-and-time-value {
   from {
     transform: translateX(-30%);
     opacity: 0.6;
+  }
+}
+/* La mission et un souvenir s’ouvrent en grandissant, comme un panneau. */
+.screen-open {
+  animation: screen-open var(--dur-in) var(--ease-panneau) backwards;
+}
+@keyframes screen-open {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
   }
 }
 /* Squelettes de chargement : des blocs gris qui scintillent doucement. */

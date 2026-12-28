@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FileImage } from '../../components/FileImage'
 import { HeartIcon, NoteIcon, PawIcon, PlusIcon, StarIcon, TargetIcon } from '../../components/Icons'
-import { Row, RowCard } from '../../components/Rows'
+import { RoundIcon, Row, RowCard } from '../../components/Rows'
 import { TabHead } from '../../components/TabBar'
+import { BigTitle, Terrain } from '../../components/Terrain'
 import { useToast } from '../../components/Toast'
 import { useData } from '../../firebase/store'
 import { useReadOnly } from '../../firebase/viewer'
@@ -18,7 +19,7 @@ import { walkItems } from '../../lib/walkList'
 import { sortieName, walkTimes } from '../../lib/walks'
 import { LAND, useMedia } from '../../lib/useMedia'
 import { NoteSheet } from '../today/NoteSheet'
-import { Illustration } from '../training/Illustration'
+import { TerrainScene } from '../training/Illustration'
 import { Opened } from './Opened'
 
 /** Les lignes montrées d’abord ; les suivantes arrivent quand on approche du bas. */
@@ -31,6 +32,13 @@ const ICONS: Record<JournalRow['icon'], { icon: React.ReactNode; tone: 'vert' | 
   etape: { icon: <StarIcon />, tone: 'or' },
   sante: { icon: <HeartIcon />, tone: 'soin' },
 }
+
+/** Journal vide, à partir de l’iPad : ce qui s’y rangera. */
+const PROMISES: { icon: React.ReactNode; tone: 'vert' | 'or'; title: string; text: string }[] = [
+  { icon: <NoteIcon />, tone: 'vert', title: 'Vos souvenirs', text: 'Une photo, un mot, et c’est gardé.' },
+  { icon: <PawIcon size={22} color="currentColor" />, tone: 'vert', title: 'Ses sorties', text: 'Le matin, le midi, le soir.' },
+  { icon: <StarIcon />, tone: 'or', title: 'Ses progrès', text: 'Chaque étape acquise se range ici.' },
+]
 
 /** Grand écran : le moment ouvert à droite, et l’adresse qui en ouvre un autre. */
 interface Beside {
@@ -50,7 +58,7 @@ function PhotoCard({ row, beside }: { row: JournalRow; beside?: Beside }) {
       <span className="flex items-center gap-3 px-[18px] py-3.5">
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="line-clamp-2 text-[1rem] leading-[1.35] font-bold">{row.title}</span>
-          {row.line && row.icon === 'sortie' && <span className="text-[0.8824rem] text-muted">{row.line}</span>}
+          {row.line && row.icon === 'sortie' && <span className="text-[0.9412rem] text-discret">{row.line}</span>}
         </span>
         {feeling && <span className="shrink-0 rounded-full bg-gold-soft px-3 py-1 text-[0.8235rem] font-bold text-gold-ink">{feeling}</span>}
       </span>
@@ -139,61 +147,61 @@ export default function Journal() {
 
   if (rows.length === 0)
     return (
-      <div className="flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page">
-        <TabHead title={`Le journal ${ofDog(dog)}`}>Tout ce que vous vivez ensemble se range ici.</TabHead>
-        <section className="card flex flex-col gap-3.5 p-[18px] text-center md:grid md:grid-cols-2 md:content-center md:gap-x-7 md:p-7 md:text-left md:[&>*]:col-start-2">
-          <Illustration scene="flair" className="h-[190px] bg-bg md:col-start-1! md:row-span-4 md:h-[300px] [.texte-grand_&]:hidden" />
-          <h2 className="title-mission">Son histoire commence ici</h2>
-          <p className="text-[1rem] leading-[1.4] text-balance text-body">{readOnly ? 'Rien n’est encore noté.' : 'Une photo ou quelques mots suffisent. Vous les retrouverez toujours ici.'}</p>
-          {!readOnly && (
-            <>
-              <Link to="/noter" className="btn btn-main min-h-14">
-                Noter un souvenir
-              </Link>
-              <button type="button" onClick={addOuting} className="btn-text min-h-12 self-center px-4 md:justify-self-center">
-                Noter une sortie
-              </button>
-            </>
-          )}
-        </section>
+      <div className="flex flex-col gap-5 px-5 md:gap-(--gap) md:px-page">
+        <Terrain
+          scene={<TerrainScene scene="flair" className="h-[min(200px,24dvh)] md:h-[280px] land:h-[300px] [@media(max-height:640px)]:hidden [.texte-grand_&]:hidden" />}
+          action={
+            !readOnly && (
+              <>
+                <Link to="/noter" className="btn btn-main md:px-8">
+                  Noter un souvenir
+                </Link>
+                <button type="button" onClick={addOuting} className="btn btn-blanc min-h-14 md:px-8">
+                  Noter une sortie
+                </button>
+              </>
+            )
+          }
+        >
+          <p className="eyebrow">Le journal {ofDog(dog)}</p>
+          <BigTitle mot="commence ici">Son histoire commence ici</BigTitle>
+          <p className="text-[1rem] leading-[1.4] text-body">{readOnly ? 'Rien n’est encore noté.' : 'Une photo ou quelques mots suffisent. Vous les retrouverez toujours ici.'}</p>
+        </Terrain>
+        <ul className="m-0 hidden list-none grid-cols-3 gap-(--gap) p-0 md:grid">
+          {PROMISES.map(({ icon, tone, title, text }) => (
+            <li key={title} className="card flex flex-col gap-2 p-5">
+              <RoundIcon tone={tone}>{icon}</RoundIcon>
+              <h2 className="title-section">{title}</h2>
+              <p className="text-[1rem] leading-[1.4] text-body">{text}</p>
+            </li>
+          ))}
+        </ul>
         {sheet}
       </div>
     )
 
   return (
-    <div className="flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page">
+    <div className="flex flex-col gap-5 px-5 md:gap-(--gap) md:px-page">
       <TabHead
         title={`Le journal ${ofDog(dog)}`}
+        mot={dog.name}
         actions={
           !readOnly && (
             <>
-              <button type="button" onClick={addOuting} className="btn btn-secondary px-6 text-primary-dark">
-                <PlusIcon size={20} />
-                Une sortie
-              </button>
-              <Link to="/noter" className="btn btn-main px-6">
+              <Link to="/noter" className="btn btn-main px-3 md:order-1 md:px-6">
                 <PlusIcon size={20} />
                 Un souvenir
               </Link>
+              <button type="button" onClick={addOuting} className="btn btn-blanc px-3 md:px-6">
+                <PlusIcon size={20} />
+                Une sortie
+              </button>
             </>
           )
         }
       >
         Ses sorties, ses souvenirs et ses progrès, jour après jour.
       </TabHead>
-
-      {!readOnly && (
-        <div className="grid grid-cols-2 gap-2.5 md:hidden">
-          <Link to="/noter" className="btn btn-main px-2.5">
-            <PlusIcon size={20} />
-            Un souvenir
-          </Link>
-          <button type="button" onClick={addOuting} className="btn btn-secondary px-2.5 text-primary-dark">
-            <PlusIcon size={20} />
-            Une sortie
-          </button>
-        </div>
-      )}
 
       <div role="group" aria-label="Filtrer le journal" className="scroll-row -mx-5 flex gap-2 px-5 md:mx-0 md:px-0">
         {JOURNAL_FILTERS.map((f) => (
@@ -208,7 +216,7 @@ export default function Journal() {
       <div className={opened ? 'grid grid-cols-[5fr_6fr] items-start gap-(--gap)' : 'contents'}>
         <div className="contents md:block md:columns-2 md:gap-(--gap) land:columns-1">
           {days.map((day) => (
-            <section key={day.date} aria-label={day.label} className="flex flex-col gap-2.5 md:mb-(--gap) md:break-inside-avoid">
+            <section key={day.date} aria-label={day.label} className="fil bloc-entre flex flex-col gap-2.5 md:mb-(--gap) md:break-inside-avoid">
               <h2 className="text-[1rem] font-bold text-body">{day.label}</h2>
               <DayRows rows={day.rows} beside={beside} />
             </section>

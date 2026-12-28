@@ -94,7 +94,7 @@ export function Sheet({ label, onClose, children }: SheetProps) {
         aria-label={label}
         tabIndex={-1}
         style={{ bottom: keyboard, transform: drag ? `translateY(${drag}px)` : undefined, transition: drag || start.current ? 'none' : undefined }}
-        className="absolute inset-x-0 flex max-h-[92dvh] animate-sheet flex-col gap-3 overflow-y-auto rounded-t-panel bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+24px)] outline-none transition-transform duration-200 md:relative md:inset-x-auto md:max-h-full md:w-[480px] md:animate-fade md:rounded-panel md:p-7 md:shadow-panel md:[&_h2]:pr-12"
+        className="absolute inset-x-0 flex max-h-[92dvh] animate-sheet flex-col gap-3 overflow-y-auto rounded-t-panel bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+24px)] outline-none transition-transform duration-200 md:relative md:inset-x-auto md:max-h-full md:w-[480px] md:animate-fade md:rounded-panel md:p-7 md:shadow-panel [&_h2]:text-[1.5294rem] md:[&_h2]:pr-12"
       >
         {/* La poignée : on la tire vers le bas pour fermer, ou on la touche (VoiceOver : « Fermer »). */}
         <button

@@ -78,7 +78,7 @@ export default function TrimWalk() {
       </div>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
         <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
-          <button type="button" onClick={save} disabled={!changed} className="btn btn-main min-h-[56px] w-full">
+          <button type="button" onClick={save} disabled={!changed} className="btn btn-main w-full">
             Enregistrer
           </button>
         </div>

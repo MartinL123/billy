@@ -29,6 +29,8 @@ export function RowCard({ children, label }: { children: ReactNode; label?: stri
 
 interface RowProps {
   icon?: ReactNode
+  /** À la place de la pastille (une date, par exemple). */
+  lead?: ReactNode
   tone?: Tone
   title: string
   detail?: ReactNode
@@ -47,13 +49,14 @@ interface RowProps {
  * Une ligne (T-136) : pastille, titre, précision, puis un chevron si elle s’ouvre, ou son action. Une seule façon de
  * montrer une liste dans les quatre onglets et le profil.
  */
-export function Row({ icon, tone, title, detail, to, back, onClick, action, current }: RowProps) {
+export function Row({ icon, lead, tone, title, detail, to, back, onClick, action, current }: RowProps) {
   const body = (
     <>
+      {lead}
       {icon && <RoundIcon tone={tone}>{icon}</RoundIcon>}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-[1rem] leading-[1.3] font-bold [overflow-wrap:anywhere]">{title}</span>
-        {detail && <span className="text-[0.8824rem] leading-[1.35] text-muted">{detail}</span>}
+        {detail && <span className="text-[0.9412rem] leading-[1.35] text-discret">{detail}</span>}
       </span>
       {action ?? ((to || onClick) && <ChevronRightIcon size={20} className="shrink-0 text-muted" />)}
     </>

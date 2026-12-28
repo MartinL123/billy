@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { careOfDay, comingLine, isFresh, likelySlot, openSlots, outingsNote, plannedLong, plannedShort } from './home'
+import { careOfDay, comingLine, comingShort, isFresh, likelySlot, openSlots, outingsNote, plannedLong, plannedShort } from './home'
 
 const TODAY = '2026-12-28' // un lundi
 const care = (date: string, more: object = {}) => ({ date, done: false, type: 'vermifuge', ...more })
@@ -22,6 +22,8 @@ describe('Aujourd’hui (T-136)', () => {
     expect(plannedShort('2027-10-20', TODAY)).toBe('Prévu le 20 octobre 2027')
     expect(plannedLong('2026-12-26', TODAY)).toBe('Prévu samedi 26 décembre')
     expect(comingLine({ date: '2027-01-03' }, TODAY)).toBe('3 janvier, dans 6\u00a0jours')
+    expect(comingShort({ date: '2027-01-03' }, TODAY)).toBe('Dans 6\u00a0jours')
+    expect(comingShort({ date: '2026-12-29', time: '10:30' }, TODAY)).toMatch(/^Demain à 10.h.30$/)
     expect(comingLine({ date: '2026-12-30', time: '10:30' }, TODAY)).toMatch(/^30 décembre à 10.h.30$/)
   })
 

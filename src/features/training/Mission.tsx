@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { CloseIcon } from '../../components/Icons'
 import { Sheet } from '../../components/Sheet'
+import { Dots } from '../../components/Terrain'
 import { useData } from '../../firebase/store'
 import { bravoLine } from '../../lib/bravo'
 import { EMPTY_PROGRESS, remaining } from '../../lib/bossProgress'
@@ -9,11 +10,12 @@ import { FeelingPicker } from '../../components/FeelingPicker'
 import type { Feeling } from '../../lib/moment'
 import { dogName } from '../../lib/dogName'
 import { missionSteps } from '../../lib/missionSteps'
-import { formatCountdown } from '../../lib/timer'
 import { neededTreats } from '../../lib/training-plan'
 import { useQuest } from '../today/useQuest'
 import { missionTitle } from '../../content/phrases'
-import { Illustration } from './Illustration'
+import { Bravo } from './Bravo'
+import { TerrainScene } from './Illustration'
+import { TimerRing } from './TimerRing'
 import { place } from '../../lib/garden'
 import { sessionStart } from '../../firebase/journal'
 
@@ -46,7 +48,7 @@ function useCountdown(seconds: number | undefined, onEnd: () => void) {
   return left
 }
 
-/** La mission du jour, pas à pas (maquettes V4-Mission, V4-MissionFin). Plein écran, à une main. */
+/** La mission du jour, pas à pas (maquettes E-Mission, E-MissionFin et E-MissionBravo). Plein écran, sur le terrain ciel, à une main. */
 export default function Mission() {
   const { dog, bossProgress } = useData()
   const navigate = useNavigate()
@@ -79,84 +81,72 @@ export default function Mission() {
   const [params] = useSearchParams()
   const close = () => navigate(params.get('balade') ? '/balade-en-cours' : '/', { replace: true })
 
-  return (
-    <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+10px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page md:pb-[10vh]">
-      <header className="flex items-center gap-3">
-        <button type="button" onClick={close} aria-label="Fermer la mission" className="flex size-11 shrink-0 items-center justify-center rounded-full border-0 bg-surface shadow-[0_1px_4px_rgba(24,32,30,0.15)]">
-          <CloseIcon size={22} />
-        </button>
-        <div className="flex flex-1 gap-1.5" aria-hidden="true">
-          {steps.map((s, i) => (
-            <span key={s.title} className={`h-2 flex-1 rounded-full ${i < index || finished ? 'bg-primary' : i === index ? 'bg-milestone' : 'bg-placeholder'}`} />
-          ))}
-        </div>
-        <span className="shrink-0 text-[0.8824rem] font-bold text-muted">{finished ? 'Fini' : `${index + 1} sur ${steps.length}`}</span>
-      </header>
-      <p aria-live="polite" className="sr-only">
-        {announce}
-      </p>
+  const said = (
+    <p aria-live="polite" className="sr-only">
+      {announce}
+    </p>
+  )
 
-      {finished ? (
-        <main className="flex flex-1 flex-col gap-4 pt-4 md:flex-none md:pt-8">
-          <div className="cols md:items-center">
-            <div className="col">
-              <Illustration scene="flair" className="h-[190px] bg-surface md:h-[260px] [.texte-grand_&]:hidden" />
-              <div className="flex flex-col gap-2 text-center md:text-left">
-                <h1 className="title-screen">Bravo à tous les deux</h1>
-                <p className="text-[1rem] leading-[1.4] text-balance text-body">{bravoLine(goal, feeling, dogName(dog))}</p>
-              </div>
-            </div>
-            <div className="col">
-              <section className="card flex flex-col gap-3 p-[18px]">
-                <h2 className="title-section">Comment c’était{'\u00a0'}?</h2>
-                <FeelingPicker value={feeling} onChange={setFeeling} />
-                <p className="text-[0.8824rem] leading-snug text-muted">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
-              </section>
-              <div className="mt-auto flex flex-col gap-2 pt-4 md:mt-0 md:pt-0">
-                <button type="button" disabled={!feeling} onClick={finish} className="btn btn-main min-h-14">
-                  Terminer
-                </button>
-                <Link to={`/noter?depuis=quete${feeling ? `&ressenti=${feeling}` : ''}`} replace className="btn-text min-h-11 self-center px-4">
-                  Ajouter une photo ou un mot
-                </Link>
-              </div>
-            </div>
-          </div>
-        </main>
-      ) : (
-        <main className="flex flex-1 flex-col gap-3 pt-6 md:flex-none md:pt-8">
-          {/* Le texte d’abord pour la lecture ; à partir de l’iPad, l’image passe à sa gauche. */}
-          <div className="cols md:items-center">
-            <div className="col md:order-1">
+  if (finished)
+    return (
+      <Bravo line={bravoLine(goal, feeling, dogName(dog))} onClose={close}>
+        {said}
+        <h2 className="title-section">Comment c’était{'\u00a0'}?</h2>
+        <FeelingPicker value={feeling} onChange={setFeeling} />
+        <p className="text-[0.9412rem] leading-[1.4] text-discret">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
+        <button type="button" disabled={!feeling} onClick={finish} className="btn btn-main">
+          Terminer
+        </button>
+        <Link to={`/noter?depuis=quete${feeling ? `&ressenti=${feeling}` : ''}`} replace className="btn-text min-h-11 self-center px-4">
+          Ajouter une photo ou un mot
+        </Link>
+      </Bravo>
+    )
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-terrain">
+      <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+10px)] pb-[calc(env(safe-area-inset-bottom)+16px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:px-page md:pt-[calc(env(safe-area-inset-top)+24px)] md:pb-10">
+        <header className="flex items-center gap-3">
+          <button type="button" onClick={close} aria-label="Fermer la mission" className="flex size-12 shrink-0 items-center justify-center rounded-full border-0 bg-surface text-text">
+            <CloseIcon size={22} />
+          </button>
+          <span className="max-w-[420px] flex-1">
+            <Dots total={steps.length} filled={index + 1} />
+          </span>
+          <span className="shrink-0 text-[0.9412rem] font-bold">{`${index + 1} sur ${steps.length}`}</span>
+        </header>
+        {said}
+
+        <main className="flex flex-1 flex-col pt-6 md:justify-center">
+          <div key={index} className="terrain-scene flex-1 animate-fade md:flex-none">
+            <div className="terrain-texte">
               <p className="eyebrow">{reminder}</p>
               <h1 className="title-screen">{step.title}</h1>
-              {step.help && <p className="text-[1rem] leading-snug text-body">{step.help}</p>}
+              {step.help && <p className="text-[1rem] leading-[1.4] text-body">{step.help}</p>}
+            </div>
+            <div className="terrain-dessin">
+              {step.seconds ? (
+                <TimerRing left={left} total={step.seconds} />
+              ) : (
+                exercise?.scene && <TerrainScene scene={exercise.scene} className="h-[min(210px,26dvh)] md:h-[min(330px,36dvh)] [@media(max-height:34em)]:hidden" />
+              )}
+            </div>
+            <div className="terrain-action flex-1 md:flex-none">
+              {!step.seconds && needs && <p className="w-full rounded-card bg-surface px-[18px] py-3.5 text-[1rem] leading-[1.4]">Il vous faut : {needs}.</p>}
+              {/* R-088 : la même mention que l’écran de l’exercice (le choix des exercices ne change pas). */}
+              {exercise && !exercise.verified && <p className="w-full text-[0.9412rem]">Exercice à vérifier avec votre éducateur.</p>}
+              <button type="button" onClick={() => setIndex(index + 1)} className="btn btn-main mt-auto md:mt-0 md:min-w-44">
+                {step.seconds ? 'C’est fini' : 'Suivant'}
+              </button>
               {index === steps.length - 1 && exercise && (
-                <button type="button" onClick={() => setMore(true)} className="btn-text order-1 -ml-1 self-start md:order-none">
+                <button type="button" onClick={() => setMore(true)} className="btn-text self-center px-4">
                   En savoir plus
                 </button>
               )}
-              <div className="order-1 mt-auto pt-4 md:order-none md:mt-0">
-                <button type="button" onClick={() => setIndex(index + 1)} className="btn btn-main min-h-[58px] w-full text-[1.0588rem]">
-                  {step.seconds ? 'C’est fini' : 'Suivant'}
-                </button>
-              </div>
-            </div>
-            <div className="col">
-              {step.seconds ? (
-                <p role="timer" aria-live="off" className="font-display text-[3.2941rem] leading-none font-bold text-primary tabular-nums">
-                  {formatCountdown(left)}
-                </p>
-              ) : (
-                exercise?.scene && <Illustration scene={exercise.scene} className="h-[150px] bg-surface md:h-[280px]" />
-              )}
-              {needs && <span className="self-start rounded-full bg-primary-soft px-3 py-1.5 text-[0.8824rem] font-semibold text-primary-dark">Il vous faut : {needs}</span>}
-              {/* R-088 : la même mention que l’écran de l’exercice (le choix des exercices ne change pas). */}
-              {exercise && !exercise.verified && <p className="text-[0.8824rem] text-gold-dark">Exercice à vérifier avec votre éducateur.</p>}
             </div>
           </div>
         </main>
-      )}
+      </div>
 
       {more && exercise && (
         <Sheet label="En savoir plus" onClose={() => setMore(false)}>

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { BackLink } from '../../components/BackLink'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { CheckIcon, ChevronRightIcon, TargetIcon } from '../../components/Icons'
+import { CheckIcon, ChevronRightIcon } from '../../components/Icons'
 import { Sheet } from '../../components/Sheet'
+import { Terrain } from '../../components/Terrain'
 import { useToast } from '../../components/Toast'
-import { inkOn, stepPhrase, territoryOf } from '../../content/phrases'
+import { stepPhrase } from '../../content/phrases'
 import { bossById, EXERCISES, exerciseById, MAX_LEVEL, type Exercise as ExerciseInfo } from '../../content/training'
 import { useData } from '../../firebase/store'
 import { completeQuest } from '../../firebase/training'
@@ -19,7 +20,7 @@ import { BonesGained } from '../../components/BoneIcon'
 import { BONES } from '../../lib/bones'
 import { SkillPill } from '../billy/SkillPill'
 import { useQuest } from '../today/useQuest'
-import { Illustration } from './Illustration'
+import { TerrainScene } from './Illustration'
 import { place } from '../../lib/garden'
 import { sessionStart } from '../../firebase/journal'
 import { dogName } from '../../lib/dogName'
@@ -103,8 +104,6 @@ function useTimer(minutes: number) {
   return { running: endsAt !== null, left, finished, start, stop, dismiss: () => setFinished(false) }
 }
 
-const sectionTitle = 'surtitre text-muted'
-
 /** Journée de repos : une page simple, sans minuteur. Elle compte comme une vraie action. */
 function RestDay() {
   const { quest, skips, done } = useQuest()
@@ -118,38 +117,42 @@ function RestDay() {
     back()
   }
   return (
-    <div className="mx-auto min-h-dvh max-w-page md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:items-start md:gap-x-(--gap) md:gap-y-4 md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
-      <header className="flex flex-col gap-3 rounded-b-panel bg-primary px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white md:rounded-panel md:px-5 md:pt-3.5">
-        <BackLink label="Aujourd’hui" onClick={back} onDark />
-        <p className="surtitre">Mission du jour</p>
-        <h1 className="title-screen">Aujourd’hui, repos</h1>
-        <p className="text-[0.8824rem] leading-snug text-white/90">{quest.afterHardDay ? 'Hier était difficile : aujourd’hui, on souffle.' : 'Un jour sans exercice l’aide à retenir ce qu’il apprend.'}</p>
+    <div className="mx-auto min-h-dvh max-w-page">
+      <header className="screen-bar flex items-center px-5 md:px-page">
+        <BackLink label="Aujourd’hui" onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+120px)] md:col-start-2 md:row-span-4 md:row-start-1 md:p-0">
-        <h2 className={sectionTitle}>Des idées pour {dogName(dog)}</h2>
-        <ul className="card m-0 flex list-none flex-col p-0">
-          {REST_IDEAS.map((idea, i) => (
-            <li key={idea} className={`px-4 py-3.5 text-[1rem] leading-snug ${i ? 'border-t border-divider' : ''}`}>
-              {idea}
-            </li>
-          ))}
-        </ul>
-        <p className="text-[0.8824rem] leading-snug text-muted">Aucun exercice aujourd’hui. Le repos compte comme une vraie action.</p>
-      </main>
-      <div className="dock md:row-start-2">
-        <div className="dock-in">
-          {done ? (
-            <p className="flex min-h-[58px] items-center justify-center gap-2 rounded-full bg-gold-soft text-[1rem] font-bold text-gold-ink">
-              <CheckIcon size={22} strokeWidth={3} />
-              Journée de repos notée
-            </p>
-          ) : (
-            <button type="button" onClick={finish} className="btn btn-main min-h-[58px] w-full text-[1.0588rem]">
-              C’est fait !
-            </button>
-          )}
+      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pb-10">
+        <Terrain scene={<TerrainScene scene="nuit" className="h-[170px] md:h-[270px] [.texte-grand_&]:hidden" />}>
+          <p className="eyebrow">Mission du jour</p>
+          <h1 className="title-screen">Aujourd’hui, repos</h1>
+          <p className="text-[1rem] leading-[1.4] text-body">{quest.afterHardDay ? 'Hier était difficile : aujourd’hui, on souffle.' : 'Un jour sans exercice l’aide à retenir ce qu’il apprend.'}</p>
+        </Terrain>
+        <div className="flex flex-col gap-4 md:max-w-[620px]">
+          <h2 className="title-section">Des idées pour {dogName(dog)}</h2>
+          <ul className="card m-0 flex list-none flex-col p-0">
+            {REST_IDEAS.map((idea, i) => (
+              <li key={idea} className={`px-4 py-3.5 text-[1rem] leading-snug ${i ? 'border-t border-divider' : ''}`}>
+                {idea}
+              </li>
+            ))}
+          </ul>
+          <p className="text-[0.9412rem] leading-[1.4] text-discret">Aucun exercice aujourd’hui. Le repos compte comme une vraie action.</p>
+          <div className="dock">
+            <div className="dock-in">
+              {done ? (
+                <p className="flex min-h-[60px] items-center justify-center gap-2 rounded-full bg-gold-soft text-[1rem] font-bold text-gold-ink">
+                  <CheckIcon size={22} strokeWidth={3} />
+                  Journée de repos notée
+                </p>
+              ) : (
+                <button type="button" onClick={finish} className="btn btn-main w-full">
+                  C’est fait !
+                </button>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
@@ -191,135 +194,118 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const setting = place(exercise.levels[level - 1] ?? '')
   const easier = level > 1 ? place(exercise.levels[level - 2] ?? '') : undefined
   const skill = exercise.bossIds.includes(skillId) ? skillId : exercise.bossIds[0]!
-  const territory = territoryOf(skill)
   const step = Math.min(MAX_LEVEL, (bossProgress[skill]?.level ?? 0) + 1)
-  const pill = 'flex min-h-9 items-center rounded-full bg-white/16 px-3 text-[0.8824rem] font-bold'
+  const pill = 'flex min-h-9 items-center rounded-full bg-surface px-3.5 py-1 text-[0.9412rem] font-bold'
+  const note = () => navigate(fromQuest ? '/noter?depuis=quete' : `/noter?depuis=exercice&competences=${skill}`)
 
-  return (
-    <div className="mx-auto min-h-dvh max-w-page md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:items-start md:gap-x-(--gap) md:gap-y-4 md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
-      <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white md:rounded-panel md:px-5 md:pt-3.5" style={{ background: inkOn(territory) }}>
-        <BackLink label={fromQuest ? 'Aujourd’hui' : 'Retour'} onClick={back} onDark />
-        {fromQuest && <p className="surtitre">Mission du jour</p>}
-        <h1 className="title-screen">{exercise.name}</h1>
-        <SkillPill bossId={skill} onDark see />
-        <p className="text-[0.8824rem] leading-snug text-white/90">Étape « {stepPhrase(skill, step)} »</p>
-        <div className="flex flex-wrap gap-2">
-          <span className={pill} style={{ background: 'rgba(255,255,255,0.16)' }}>
-            {minutes}{'\u00a0'}min
-          </span>
-          <span className={pill} style={{ background: 'rgba(255,255,255,0.16)' }}>
-            {setting}
-          </span>
-        </div>
-      </header>
-
-      <main className="flex flex-col gap-5 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+170px)] md:col-start-2 md:row-span-4 md:row-start-1 md:p-0">
-        {exercise.scene && (
-          <div className="md:hidden">
-            <Illustration scene={exercise.scene} className="h-[150px] bg-surface" />
-          </div>
-        )}
-
-        <section className="card flex flex-col gap-2 p-4">
-          <h2 className={sectionTitle}>Ce qu’il faut</h2>
-          <p className="text-[1rem] leading-snug">
-            {neededTreats(dog.treats)}
-            {exercise.needs ? `. ${exercise.needs}` : ''}.
-          </p>
-        </section>
-
-        {/* Gelé (T-072) : « Un spot calme pour ça » lisait les spots de la meute et menait à la meute. */}
-
-        <section className="card flex flex-col gap-3 p-4">
-          <h2 className={sectionTitle}>Comment faire</h2>
-          <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
-            {exercise.steps.map((text, i) => (
-              <li key={text} className="flex items-start gap-3">
-                {/* Rond de 28 px, centré sur la première ligne : le texte a un interligne de 28 px. */}
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[0.8824rem] leading-none font-bold text-white" style={{ background: inkOn(territory) }}>
-                  {i + 1}
-                </span>
-                <span className="text-[1rem] leading-7">{place(text)}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="flex flex-col gap-2 rounded-field bg-[#FFF8E6] p-4">
-          <h2 className="text-gold-dark surtitre">Bon à savoir</h2>
-          {exercise.caution && <p className="text-[1rem] leading-snug font-semibold text-gold-dark">{exercise.caution}</p>}
-          <p className="text-[1rem] leading-snug text-gold-dark">{place(GENERIC_TIP)}</p>
-          {!exercise.verified && <p className="text-[0.8824rem] text-gold-dark">Exercice à vérifier avec votre éducateur.</p>}
-        </section>
-
-        {easier && (
-          <section className="flex flex-col gap-1.5">
-            <h2 className={sectionTitle}>Trop difficile aujourd’hui ?</h2>
-            <p className="text-[1rem] leading-snug">Revenez au réglage d’avant : « {easier} ». L’étape, elle, ne recule pas.</p>
-          </section>
-        )}
-
-        <p className="flex min-h-11 flex-wrap items-center gap-x-1 px-1 text-[0.7647rem] text-muted">
-          Source :{' '}
-          {exercise.source.url ? (
-            <a href={exercise.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold underline" style={{ color: inkOn(territory) }}>
-              {exercise.source.name}
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-              </svg>
-              <span className="sr-only">(nouvel onglet)</span>
-            </a>
-          ) : (
-            exercise.source.name
-          )}
-        </p>
-
-        {!fromQuest && (
-          <>
-            <button type="button" onClick={() => setPicking(true)} className="card-link w-full">
-              <span className="flex-1 text-[1rem] font-semibold">Choisir un autre exercice</span>
-              <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
-            </button>
-          </>
-        )}
-      </main>
-
-      {exercise.scene && (
-        <div className="hidden md:row-start-2 md:block">
-          <Illustration scene={exercise.scene} className="h-[240px] bg-surface" />
-        </div>
-      )}
-      <div className="dock md:row-start-3">
-        <div className="dock-in">
-          {timer.running ? (
-            <div role="timer" aria-live="off" className="flex min-h-[58px] items-center justify-between gap-3 rounded-full bg-primary pr-1.5 pl-6 text-white">
-              <span className="font-display text-[1.7647rem] leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>
-              <button type="button" onClick={timer.stop} className="whitespace-nowrap min-h-12 rounded-full border-2 border-solid border-white/70 bg-transparent px-5 text-[1rem] font-bold text-white">
-                Arrêter
-              </button>
-            </div>
-          ) : (
-            <button type="button" onClick={timer.start} className="btn btn-main min-h-[58px] text-[1.0588rem]">
-              <TargetIcon size={22} />
-              Lancer le minuteur · {minutes}{'\u00a0'}min
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => navigate(fromQuest ? '/noter?depuis=quete' : `/noter?depuis=exercice&competences=${skill}`)}
-            className="min-h-12 rounded-full border-2 border-solid bg-transparent text-[1rem] font-bold"
-            style={{ borderColor: territory.color, color: inkOn(territory) }}
-          >
-            C’est fait !
+  const actions = (
+    <>
+      {timer.running ? (
+        <div role="timer" aria-live="off" className="flex min-h-[60px] items-center justify-between gap-6 rounded-full bg-primary pr-1.5 pl-6 text-white">
+          <span className="font-display text-[1.7647rem] leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>
+          <button type="button" onClick={timer.stop} className="min-h-12 rounded-full border-2 border-solid border-white/70 bg-transparent px-5 text-[1rem] font-bold whitespace-nowrap text-white">
+            Arrêter
           </button>
         </div>
+      ) : (
+        <button type="button" onClick={timer.start} className="btn btn-main md:px-8">
+          Lancer le minuteur · {minutes}{'\u00a0'}min
+        </button>
+      )}
+      <button type="button" onClick={note} className="btn-text self-center px-4">
+        C’est déjà fait
+      </button>
+    </>
+  )
+
+  return (
+    <div className="mx-auto min-h-dvh max-w-page">
+      <header className="screen-bar flex items-center px-5 md:px-page">
+        <BackLink label={fromQuest ? 'Aujourd’hui' : 'Retour'} onClick={back} />
+      </header>
+
+      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+170px)] md:gap-(--gap) md:px-page md:pb-10">
+        <Terrain scene={exercise.scene && <TerrainScene scene={exercise.scene} className="h-[180px] md:h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />} action={actions} actionDes="ipad">
+          {fromQuest && <p className="eyebrow">Mission du jour</p>}
+          <h1 className="title-screen">{exercise.name}</h1>
+          <p className="text-[1rem] leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
+          <div className="flex flex-wrap gap-2">
+            <span className={pill}>
+              {minutes}{'\u00a0'}min
+            </span>
+            <span className={pill}>{setting}</span>
+          </div>
+          <SkillPill bossId={skill} see />
+        </Terrain>
+
+        <div className="cols">
+          <div className="col">
+            <section className="order-1 flex flex-col gap-4 md:order-none">
+              <h2 className="title-section">Comment faire</h2>
+              <ol className="pas m-0 list-none p-0">
+                {exercise.steps.map((text, i) => (
+                  <li key={text} className="bloc-entre relative flex min-h-16 items-start gap-3.5 pb-4 last:min-h-0 last:pb-0" style={{ '--n': Math.min(i, 8) } as CSSProperties}>
+                    {/* Rond de 34 px, centré sur la première ligne : le texte a un interligne de 28 px. */}
+                    <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-terrain text-[1rem] leading-none font-bold text-encre">{i + 1}</span>
+                    <span className="pt-[3px] text-[1rem] leading-7">{place(text)}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
+          <div className="col">
+            <section className="card flex flex-col gap-1.5 p-[18px]">
+              <h2 className="title-card">Ce qu’il faut</h2>
+              <p className="text-[1rem] leading-[1.4] text-body">
+                {neededTreats(dog.treats)}
+                {exercise.needs ? `. ${exercise.needs}` : ''}.
+              </p>
+            </section>
+
+            {/* Gelé (T-072) : « Un spot calme pour ça » lisait les spots de la meute et menait à la meute. */}
+
+            <section className="order-2 flex flex-col gap-2 rounded-card bg-gold-soft p-[18px] md:order-none">
+              <h2 className="title-card">Bon à savoir</h2>
+              {exercise.caution && <p className="text-[1rem] leading-[1.4] font-semibold">{exercise.caution}</p>}
+              <p className="text-[1rem] leading-[1.4]">{place(GENERIC_TIP)}</p>
+              {easier && <p className="text-[1rem] leading-[1.4]">Trop difficile aujourd’hui{'\u00a0'}? Revenez à « {easier} ». L’étape, elle, ne recule pas.</p>}
+              {!exercise.verified && <p className="text-[0.9412rem]">Exercice à vérifier avec votre éducateur.</p>}
+            </section>
+
+            {!fromQuest && (
+              <button type="button" onClick={() => setPicking(true)} className="card-link order-2 w-full md:order-none">
+                <span className="flex-1 text-[1rem] font-bold">Choisir un autre exercice</span>
+                <ChevronRightIcon size={20} className="shrink-0 text-muted" />
+              </button>
+            )}
+
+            <p className="order-2 flex min-h-11 flex-wrap items-center gap-x-1 text-[0.9412rem] text-discret md:order-none">
+              Source :{' '}
+              {exercise.source.url ? (
+                <a href={exercise.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline">
+                  {exercise.source.name}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                  </svg>
+                  <span className="sr-only">(nouvel onglet)</span>
+                </a>
+              ) : (
+                exercise.source.name
+              )}
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <div className="dock md:hidden">
+        <div className="dock-in">{actions}</div>
       </div>
 
       {timer.finished && (
         <Sheet label="Temps écoulé" onClose={timer.dismiss}>
           <h2 className="title-section mt-1">C’est fini, bravo !</h2>
           <p className="text-[1rem] leading-snug">Les {minutes} minutes sont passées. On s’arrête sur une réussite.</p>
-          <button type="button" onClick={() => navigate(fromQuest ? '/noter?depuis=quete' : `/noter?depuis=exercice&competences=${skill}`)} className="btn btn-main min-h-[58px] text-[1.0588rem]">
+          <button type="button" onClick={note} className="btn btn-main">
             C’est fait, je le note
           </button>
           <button type="button" onClick={timer.dismiss} className="btn btn-tertiary">

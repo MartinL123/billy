@@ -73,7 +73,7 @@ export function SpotDetails({ spot, votes, dogs, meters, children }: Props) {
           ))}
         </ul>
       )}
-      <a href={directionsUrl(spot.lat, spot.lng)} target="_blank" rel="noopener noreferrer" className="tap btn btn-main min-h-[56px]">
+      <a href={directionsUrl(spot.lat, spot.lng)} target="_blank" rel="noopener noreferrer" className="tap btn btn-main">
         {goLabel(meters)}
       </a>
       {children}

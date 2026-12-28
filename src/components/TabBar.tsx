@@ -1,23 +1,24 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { APP_NAME } from '../appName'
 import { useData } from '../firebase/store'
 import { lateCare } from '../lib/healthScreen'
-import { hasRail, sectionOf, type Section } from '../lib/shell'
+import { hasRail, mondeOfPath, mondeOfSection, sectionOf, type Monde, type Section } from '../lib/shell'
 import { useToday } from '../lib/useToday'
 import { DogPhoto } from '../features/shop/DogPhoto'
 import { LiveShareBanner } from '../features/live/LiveShare'
 import { VisitorBanner } from '../features/visitor/VisitorBanner'
 import { HeartIcon, HomeIcon, NoteIcon, PlusIcon, TargetIcon } from './Icons'
 import { OfflineBanner } from './OfflineBanner'
+import { BigTitle, Terrain } from './Terrain'
 
 /** `dot` : ce que dit VoiceOver quand le point orange est là (« Un soin à faire »). */
-function Tab({ to, label, icon, dot }: { to: string; label: string; icon: ReactNode; dot?: string }) {
+function Tab({ to, label, icon, monde, dot }: { to: string; label: string; icon: ReactNode; monde: Monde; dot?: string }) {
   return (
-    <NavLink to={to} end={to === '/'} aria-label={dot ? `${label}. ${dot}` : undefined} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[0.8235rem] leading-tight no-underline ${isActive ? 'font-bold text-primary' : 'font-semibold text-body'}`}>
-      {({ isActive }) => (
+    <NavLink to={to} end={to === '/'} aria-label={dot ? `${label}. ${dot}` : undefined} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[min(0.8235rem,4.3vw)] leading-tight no-underline ${isActive ? 'font-bold text-primary-dark' : 'font-semibold text-body'}`}>
+      {() => (
         <>
-          <span className={`relative flex h-[34px] w-[60px] items-center justify-center rounded-full ${isActive ? 'bg-primary-soft' : ''}`}>
+          <span data-terrain={monde} className="pastille flex h-[34px] w-[60px] items-center justify-center rounded-full">
             {icon}
             {dot && <span aria-hidden="true" className="absolute top-0.5 right-[13px] size-3 rounded-full border-2 border-solid border-surface bg-milestone" />}
           </span>
@@ -41,10 +42,10 @@ function TabBar() {
   return (
     <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-20 md:hidden border-t border-solid border-divider bg-surface px-2 pt-2 pb-[max(8px,calc(env(safe-area-inset-bottom)-8px))]">
       <div className="mx-auto grid max-w-page grid-cols-4">
-        <Tab to="/" label="Aujourd’hui" icon={<HomeIcon size={24} />} />
-        <Tab to="/apprendre" label="Apprendre" icon={<TargetIcon size={24} />} />
-        <Tab to="/journal" label="Journal" icon={<NoteIcon size={24} />} />
-        <Tab to="/sante" label="Santé" icon={<HeartIcon size={24} />} dot={due} />
+        <Tab to="/" monde="menthe" label="Aujourd’hui" icon={<HomeIcon size={24} />} />
+        <Tab to="/apprendre" monde="miel" label="Apprendre" icon={<TargetIcon size={24} />} />
+        <Tab to="/journal" monde="ciel" label="Journal" icon={<NoteIcon size={24} />} />
+        <Tab to="/sante" monde="peche" label="Santé" icon={<HeartIcon size={24} />} dot={due} />
       </div>
     </nav>
   )
@@ -73,8 +74,8 @@ function Rail() {
         const on = section === here
         const dot = section === 'sante' ? due : undefined
         return (
-          <Link key={section} to={to} aria-label={dot ? `${label}. ${dot}` : undefined} aria-current={on ? 'page' : undefined} className={`tap flex min-h-[66px] shrink-0 flex-col items-center justify-center gap-1 text-[0.8235rem] leading-tight no-underline xl:min-h-[52px] xl:flex-row xl:justify-start xl:gap-3.5 xl:rounded-field xl:px-4 xl:text-[1rem] ${on ? 'font-bold text-primary xl:bg-primary-soft' : 'font-semibold text-body'}`}>
-            <span className={`relative flex h-9 w-[60px] shrink-0 items-center justify-center rounded-full xl:size-6 xl:rounded-none xl:bg-transparent ${on ? 'bg-primary-soft' : ''}`}>
+          <Link key={section} to={to} data-terrain={mondeOfSection(section)} aria-label={dot ? `${label}. ${dot}` : undefined} aria-current={on ? 'page' : undefined} className={`pastille-ligne tap flex min-h-[66px] shrink-0 flex-col items-center justify-center gap-1 text-[0.8235rem] leading-tight no-underline xl:min-h-[52px] xl:flex-row xl:justify-start xl:gap-3.5 xl:rounded-field xl:px-4 xl:text-[1rem] ${on ? 'font-bold text-primary-dark' : 'font-semibold text-body'}`}>
+            <span className="pastille flex h-9 w-[60px] shrink-0 items-center justify-center rounded-full xl:size-6 xl:rounded-field">
               {icon}
               {dot && <span aria-hidden="true" className="absolute top-0.5 right-3 size-3 rounded-full border-2 border-solid border-surface bg-milestone xl:hidden" />}
             </span>
@@ -96,9 +97,20 @@ function Rail() {
 
 /** À partir de l’iPad, le menu de gauche reste à côté de l’écran, sauf pendant la mission et le départ. */
 export function Shell({ children }: { children: ReactNode }) {
-  const rail = hasRail(useLocation().pathname)
+  const { pathname } = useLocation()
+  const rail = hasRail(pathname)
+  const monde = mondeOfPath(pathname)
+  // Le terrain qu’on quitte : au changement d’onglet, la couleur passe de l’un à l’autre.
+  const shown = useRef<[now: Monde, before: Monde]>([monde, monde])
+  if (shown.current[0] !== monde) shown.current = [monde, shown.current[0]]
+  const box = useRef<HTMLDivElement>(null)
+  // La barre d’état du téléphone prend la couleur du terrain.
+  useEffect(() => {
+    const color = box.current && getComputedStyle(box.current).getPropertyValue('--terrain').trim()
+    if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
+  }, [monde])
   return (
-    <div className={rail ? 'shell' : undefined}>
+    <div ref={box} data-terrain={monde} className={rail ? 'shell' : undefined} style={{ '--terrain-avant': `var(--terrain-${shown.current[1]})` } as CSSProperties}>
       {rail && <Rail />}
       {children}
     </div>
@@ -121,16 +133,18 @@ export function TabLayout() {
   )
 }
 
-/** Le titre d’un onglet et sa phrase. `actions` : à droite du titre à partir de l’iPad ; sur téléphone, l’écran les place lui-même. */
-export function TabHead({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
+/** Le haut d’un onglet, sur son terrain : le grand titre, sa phrase, et ses actions, à droite à partir de l’iPad. */
+export function TabHead({ title, mot, children, actions }: { title: string; /** Le mot souligné, sinon le dernier. */ mot?: string; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="flex items-center gap-6">
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <h1 className="title-screen">{title}</h1>
-        {children && <p className="text-[1rem] leading-[1.4] text-body">{children}</p>}
-      </div>
-      {actions && <div className="hidden shrink-0 gap-3 md:flex">{actions}</div>}
-    </header>
+    <Terrain>
+      <header className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6 [.texte-tres-grand_&]:flex-col">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <BigTitle mot={mot}>{title}</BigTitle>
+          {children && <p className="text-[1rem] leading-[1.4] text-body">{children}</p>}
+        </div>
+        {actions && <div className="flex shrink-0 gap-2.5 max-md:[&>*]:flex-1 max-[359px]:[&_svg]:hidden">{actions}</div>}
+      </header>
+    </Terrain>
   )
 }
 

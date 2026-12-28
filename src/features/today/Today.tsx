@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { CheckIcon, DocumentIcon, HeartIcon, NoteIcon, PawIcon, PlusIcon, ShareIcon, TargetIcon } from '../../components/Icons'
+import { PlusIcon, TargetIcon } from '../../components/Icons'
 import { Row, RowCard } from '../../components/Rows'
+import { BigTitle, Stops, Terrain, type Stop } from '../../components/Terrain'
 import { APP_NAME } from '../../appName'
 import { goalPurpose, missionTitle } from '../../content/phrases'
 import { WALK_MAP } from '../../features'
@@ -25,70 +26,101 @@ import { useCurrentWalk } from '../balades/useCurrentWalk'
 import { useToggleDone } from '../calendar/EventRows'
 import { DetectedBanner } from '../detected/DetectedOutings'
 import { DogPhoto } from '../shop/DogPhoto'
-import { Illustration } from '../training/Illustration'
+import { TerrainScene } from '../training/Illustration'
 import { NoteSheet, type ToNote } from './NoteSheet'
-import { Outings } from './Outings'
+import { useOutingStops } from './Outings'
 import { useQuest } from './useQuest'
 
-/** Le grand rond vert d’une chose faite. */
-function DoneMark() {
+const sceneClass = 'h-[min(210px,25dvh)] md:h-[300px] land:h-[330px] [@media(max-height:640px)]:hidden [.texte-grand_&]:hidden'
+
+/** L’en-tête de la journée : de qui, quel jour, et sa photo (iPhone) ou « Noter un souvenir » (ensuite). */
+function DayHead({ note }: { note: boolean }) {
+  const { dog } = useData()
   return (
-    <span aria-hidden="true" className="mx-auto flex size-[72px] items-center justify-center rounded-full bg-primary text-white">
-      <CheckIcon size={36} strokeWidth={3} />
-    </span>
+    <header className="mb-5 flex items-center gap-3">
+      <div className="min-w-0 flex-1 leading-[1.35]">
+        <h1 className="text-[1rem] font-bold [overflow-wrap:anywhere]">La journée {ofDog(dog)}</h1>
+        <p className="text-[0.9412rem] text-body">{formatDayHeading(useToday())}</p>
+      </div>
+      <Link to="/profil" aria-label={`Le profil ${ofDog(dog)}`} className="tap flex rounded-full border-3 border-solid border-surface no-underline md:hidden">
+        <DogPhoto size={50} />
+      </Link>
+      {note && (
+        <Link to="/noter" className="btn btn-blanc absolute top-0 right-0 hidden px-6 md:flex">
+          <PlusIcon size={20} />
+          Noter un souvenir
+        </Link>
+      )}
+    </header>
   )
 }
 
-/** La carte du haut, toujours la mission : à faire, faite, ou un jour de repos. Jamais remplacée par autre chose. */
-function MissionCard({ allDone }: { allDone: boolean }) {
+/** Le haut de l’écran, toujours la mission : à faire, faite, ou un jour de repos. Jamais remplacée par autre chose. */
+function MissionTop({ allDone, note }: { allDone: boolean; note: boolean }) {
   const { dog } = useData()
   const today = useToday()
   const { quest, mission, minutes, done, skips, canSkip, first } = useQuest()
   const name = dogName(dog, 'debut')
+  const head = <DayHead note={note} />
 
   if (done)
     return (
-      <section aria-label="Sa mission" className="card flex flex-col gap-3.5 p-[18px] text-center">
-        <DoneMark />
-        <h2 className="title-mission">{allDone ? 'C’est tout pour aujourd’hui' : 'Sa mission est faite'}</h2>
-        <p className="text-[1rem] leading-[1.4] text-body">{allDone ? `${name} a eu sa mission et ses trois sorties. Belle soirée à tous les deux.` : 'Bravo à tous les deux. Il reste ses sorties, à votre rythme.'}</p>
-        {allDone && <Illustration scene="flair" className="h-[140px] bg-bg [.texte-grand_&]:hidden" />}
+      <section aria-label="Sa mission">
+        <Terrain scene={<TerrainScene scene="flair" className={sceneClass} />}>
+          {head}
+          <BigTitle as="h2" mot={allDone ? undefined : 'faite'}>{allDone ? 'C’est tout pour aujourd’hui' : 'Sa mission est faite'}</BigTitle>
+          <p className="text-[1rem] leading-[1.4] text-body">{allDone ? `${name} a eu sa mission et ses trois sorties. Belle soirée à tous les deux.` : 'Bravo à tous les deux. Il reste ses sorties, à votre rythme.'}</p>
+        </Terrain>
       </section>
     )
 
   if (quest.kind === 'repos' || !quest.planned) {
     const rest = () => completeQuest(today, { kind: 'repos' }, skips, QUEST_XP)
     return (
-      <section aria-label="Sa mission" className="card flex flex-col gap-3.5 p-[18px]">
-        <p className="eyebrow">Sa mission</p>
-        <h2 className="title-mission">{mission.title}</h2>
-        <Illustration scene="nuit" className="h-[140px] bg-bg [.texte-grand_&]:hidden" />
-        <p className="text-[1rem] leading-[1.4] text-body">{mission.detail}</p>
-        <button type="button" onClick={rest} className="btn btn-main min-h-14">
-          C’est noté, on se repose
-        </button>
-        {canSkip && !quest.afterHardDay && (
-          <button type="button" onClick={() => skipQuest(today, skips + 1)} className="btn-text self-center px-4">
-            Faire une mission quand même
-          </button>
-        )}
+      <section aria-label="Sa mission">
+        <Terrain
+          scene={<TerrainScene scene="nuit" className={sceneClass} />}
+          action={
+            <>
+              <button type="button" onClick={rest} className="btn btn-main md:px-8">
+                C’est noté, on se repose
+              </button>
+              {canSkip && !quest.afterHardDay && (
+                <button type="button" onClick={() => skipQuest(today, skips + 1)} className="btn-text self-center px-4">
+                  Faire une mission quand même
+                </button>
+              )}
+            </>
+          }
+        >
+          {head}
+          <p className="eyebrow">Sa mission</p>
+          <BigTitle as="h2">{mission.title}</BigTitle>
+          <p className="text-[1rem] leading-[1.4] text-body">{mission.detail}</p>
+        </Terrain>
       </section>
     )
   }
 
   const { exercise } = quest.planned
   return (
-    <section aria-label="Sa mission" className="card flex flex-col gap-3.5 p-[18px]">
-      <p className="eyebrow">
-        {first ? 'Sa première mission' : 'Sa mission'} · {minutes}{' '}min
-      </p>
-      <h2 className="title-mission">{missionTitle(exercise)}</h2>
-      {/* Texte agrandi ou écran bas : l’illustration disparaît d’abord, « Commencer » reste visible. */}
-      {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg md:h-[200px] xl:h-[270px] [@media(max-height:34em)]:hidden [.texte-grand_&]:hidden" />}
-      <p className="text-[1rem] leading-[1.4] text-body">{goalPurpose(quest.bossId)}</p>
-      <Link to="/mission" className="btn btn-main min-h-14">
-        Commencer
-      </Link>
+    <section aria-label="Sa mission">
+      <Terrain
+        /* Texte agrandi ou écran bas : l’illustration disparaît d’abord, « Commencer » reste visible. */
+        scene={exercise.scene && <TerrainScene scene={exercise.scene} className={sceneClass} />}
+        action={
+          <Link to="/mission" className="btn btn-main md:min-w-44">
+            Commencer
+          </Link>
+        }
+      >
+        {head}
+        <p className="eyebrow">
+          {first ? 'Sa première mission' : 'Sa mission'} · {minutes}{' '}min
+        </p>
+        <BigTitle as="h2">{missionTitle(exercise)}</BigTitle>
+        <p className="text-[1rem] leading-[1.4] text-body">{goalPurpose(quest.bossId)}</p>
+      </Terrain>
     </section>
   )
 }
@@ -97,49 +129,61 @@ function MissionCard({ allDone }: { allDone: boolean }) {
 function NextSteps({ onNote }: { onNote: () => void }) {
   const { dog, documents } = useData()
   const install = !isNative() && !isStandalone()
+  const items: Stop[] = [
+    ...(essentialsDone(dog.questionnaire) ? [] : [{ key: 'chien', title: 'Présenter votre chien', detail: 'Trois questions', to: '/questionnaire' }]),
+    { key: 'sortie', title: 'Noter sa première sortie', detail: 'En deux touchers', onClick: onNote },
+    ...(documents.length === 0 ? [{ key: 'carnet', title: 'Ajouter son carnet de santé', detail: 'Une photo suffit', to: '/document/nouveau' }] : []),
+    ...(install ? [{ key: 'installer', title: `Mettre ${APP_NAME} sur votre téléphone`, detail: 'Trois étapes', to: '/installer' }] : []),
+  ]
   return (
     <>
-      <h2 className="title-section -mb-1">Ensuite, à votre rythme</h2>
-      <RowCard label="Ensuite, à votre rythme">
-        {!essentialsDone(dog.questionnaire) && <Row icon={<NoteIcon />} title="Présenter votre chien" detail="Trois questions" to="/questionnaire" />}
-        <Row icon={<PawIcon size={22} color="currentColor" />} title="Noter sa première sortie" detail="En deux touchers" onClick={onNote} />
-        {documents.length === 0 && <Row icon={<DocumentIcon />} title="Ajouter son carnet de santé" detail="Une photo suffit" to="/document/nouveau" />}
-        {install && <Row icon={<ShareIcon />} title={`Mettre ${APP_NAME} sur votre téléphone`} detail="Trois étapes" to="/installer" />}
-      </RowCard>
+      <h2 className="title-section">Ensuite, à votre rythme</h2>
+      <Stops label="Ensuite, à votre rythme" items={items} />
     </>
   )
 }
 
 /** Le prochain soin : « Prévu samedi », et « C’est fait » le jour venu. Jamais de rouge ni de retard compté. */
-function CareRow() {
+function useCareStop(): Stop | undefined {
   const { events } = useData()
   const today = useToday()
   const readOnly = useReadOnly()
   const toggle = useToggleDone()
-  const care = careOfDay(events, today)
-  if (!care?.date) return null
-  const done = !readOnly && canCheck(care, today)
+  // Coché ici : l’arrêt reste, avec sa coche, le temps de la visite.
+  const [checked, setChecked] = useState<string>()
+  const care = events.find((e) => e.id === checked && e.done) ?? careOfDay(events, today)
+  if (!care?.date) return undefined
+  const base = { key: 'soin', title: care.title, detail: care.done ? 'C’est fait' : plannedShort(care.date, today), done: care.done }
+  if (care.done || readOnly || !canCheck(care, today)) return { ...base, to: '/sante' }
+  const check = () => {
+    setChecked(care.id)
+    toggle(care)
+  }
+  return {
+    ...base,
+    action: (
+      <button type="button" onClick={check} aria-label={`C’est fait : ${care.title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
+        C’est fait
+      </button>
+    ),
+  }
+}
+
+/** « La suite de sa journée » : ses sorties et le prochain soin, dans l’ordre ; une fois tout fait, sa journée entière. */
+function DayStops({ outings, allDone }: { outings: Stop[]; allDone: boolean }) {
+  const { quest } = useQuest()
+  const care = useCareStop()
+  const firstTodo = outings.findIndex((s) => !s.done)
+  const at = firstTodo < 0 ? outings.length : firstTodo
+  const items = [...outings.slice(0, at), ...(care ? [care] : []), ...outings.slice(at)]
+  if (allDone) items.unshift({ key: 'mission', title: quest.planned ? missionTitle(quest.planned.exercise) : 'Journée de repos', detail: 'C’est fait', done: true })
   return (
-    <>
-      <h2 className="title-section hidden md:block">À ne pas oublier</h2>
-      <RowCard label="Son prochain soin">
-      <Row
-        icon={<HeartIcon />}
-        tone="soin"
-        title={care.title}
-        detail={plannedShort(care.date, today)}
-        {...(done
-          ? {
-              action: (
-                <button type="button" onClick={() => toggle(care)} aria-label={`C’est fait\u00a0: ${care.title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
-                  C’est fait
-                </button>
-              ),
-            }
-          : { to: '/sante' })}
-      />
-      </RowCard>
-    </>
+    <section aria-labelledby="sa-journee" className="flex flex-col gap-4">
+      <h2 id="sa-journee" className="title-section">
+        {allDone ? 'Sa journée' : 'La suite de sa journée'}
+      </h2>
+      <Stops label="Sa journée" items={items} />
+    </section>
   )
 }
 
@@ -168,7 +212,7 @@ function UnfinishedWalk() {
 
 /**
  * Aujourd’hui (T-136, maquettes E-Accueil, E-AccueilFait et E-AccueilVide) : la mission du jour toujours en haut, seule
- * action orange ; puis le prochain soin, ses trois sorties et « Noter un souvenir ».
+ * action orange, sur le terrain menthe ; puis les arrêts de sa journée (sorties, prochain soin) et « Noter un souvenir ».
  */
 export default function Today() {
   const { dog, walks, entries, dailyQuests } = useData()
@@ -195,64 +239,40 @@ export default function Today() {
   // La première sortie à noter : la dernière dont l’heure est passée, sinon celle du matin.
   const firstOuting = [...plan.slots].reverse().find((s) => timeToMinutes(times[s.slot]) <= now)?.slot ?? 'matin'
 
+  const outings = useOutingStops({ plan, times, ...(budget ? { advised: budget.next } : {}), onNote: note })
+
   return (
-    <div className={`flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page ${(state as { fromOpening?: boolean } | null)?.fromOpening ? 'op-arrive' : ''}`}>
-      <header className="flex items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-[0.9412rem] leading-[1.4] text-muted">{formatDayHeading(today)}</p>
-          <h1 className="title-screen [overflow-wrap:anywhere]">La journée {ofDog(dog)}</h1>
-        </div>
-        <Link to="/profil" aria-label={`Le profil ${ofDog(dog)}`} className="tap flex rounded-full no-underline md:hidden">
-          <DogPhoto size={52} />
+    <div className={`flex flex-col gap-5 px-5 md:gap-(--gap) md:px-page ${(state as { fromOpening?: boolean } | null)?.fromOpening ? 'op-arrive' : ''}`}>
+      {readOnly ? (
+        <Terrain scene={<TerrainScene scene="flair" className={sceneClass} />}>
+          <DayHead note={false} />
+        </Terrain>
+      ) : (
+        <MissionTop allDone={allDone} note={!fresh} />
+      )}
+      {!readOnly && <UnfinishedWalk />}
+      {fresh ? <NextSteps onNote={() => note(firstOuting)} /> : <DayStops outings={outings} allDone={allDone} />}
+      {!fresh && !readOnly && allDone && (
+        <RowCard label="Demain">
+          <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes} min` : 'Journée de repos'} to="/apprendre" />
+        </RowCard>
+      )}
+      {!fresh && !readOnly && (
+        <Link to="/noter" className="btn btn-tertiary min-h-14 md:hidden">
+          <PlusIcon size={20} />
+          Noter un souvenir
         </Link>
-        {/* iPad et ordinateur : la photo est dans le menu, « Noter un souvenir » prend sa place. */}
-        {!readOnly && !fresh && (
-          <Link to="/noter" className="btn btn-tertiary hidden px-6 md:flex">
-            <PlusIcon size={20} />
-            Noter un souvenir
-          </Link>
-        )}
-      </header>
+      )}
 
-      <div className="cols xl:grid-cols-[5fr_4fr]">
-        <div className="col">
-          {!readOnly && <MissionCard allDone={allDone} />}
-          {!readOnly && <UnfinishedWalk />}
-        </div>
-        <div className="col">
-          {fresh ? (
-            <NextSteps onNote={() => note(firstOuting)} />
-          ) : (
-            <>
-              <div className="flex flex-col gap-3 empty:hidden md:order-1">
-                <CareRow />
-              </div>
-              <Outings plan={plan} times={times} advised={budget?.next} onNote={note} />
-              {!readOnly && allDone && (
-                <RowCard label="Demain">
-                  <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes}\u00a0min` : 'Journée de repos'} to="/apprendre" />
-                </RowCard>
-              )}
-              {!readOnly && (
-                <Link to="/noter" className="btn btn-tertiary min-h-14 md:hidden">
-                  <PlusIcon size={20} />
-                  Noter un souvenir
-                </Link>
-              )}
-            </>
-          )}
-
-          {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}
-          {WALK_MAP && !readOnly && (
-            <>
-              <DetectedBanner />
-              <AutoWalkCard />
-            </>
-          )}
-          {/* Une balade déjà enregistrée par l’iPhone et pas encore confirmée reste proposée : rien n’est perdu. */}
-          {!readOnly && <AutoWalkPrompt />}
-        </div>
-      </div>
+      {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}
+      {WALK_MAP && !readOnly && (
+        <>
+          <DetectedBanner />
+          <AutoWalkCard />
+        </>
+      )}
+      {/* Une balade déjà enregistrée par l’iPhone et pas encore confirmée reste proposée : rien n’est perdu. */}
+      {!readOnly && <AutoWalkPrompt />}
 
       {noting && <NoteSheet walk={noting} onClose={() => setNoting(undefined)} />}
     </div>

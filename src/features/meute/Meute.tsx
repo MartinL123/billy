@@ -195,7 +195,7 @@ export default function Meute() {
         <Link to="/territoire?meute=1" className="btn btn-tertiary min-h-14 flex-1">
           Voir sur la carte
         </Link>
-        <button type="button" onClick={() => setMarking(true)} className="btn btn-main min-h-14 flex-1 gap-2">
+        <button type="button" onClick={() => setMarking(true)} className="btn btn-main flex-1 gap-2">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" />
           </svg>

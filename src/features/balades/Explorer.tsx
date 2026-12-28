@@ -557,11 +557,11 @@ export default function Explorer() {
         >
           {idea && <IdeaLine idea={idea} title={loopTitles[loops.findIndex((l) => l.item.id === idea.item.id)] ?? ideaTitle(idea.item)} onClose={() => setIdea(undefined)} />}
           {isNative() ? (
-            <Link to={`/balade-en-cours?depart=1${idea ? `&boucle=${encodeURIComponent(idea.item.id)}` : ''}`} className="tap btn btn-main min-h-[56px]">
+            <Link to={`/balade-en-cours?depart=1${idea ? `&boucle=${encodeURIComponent(idea.item.id)}` : ''}`} className="tap btn btn-main">
               {idea ? 'Partir sur cette boucle' : 'Partir en balade'}
             </Link>
           ) : (
-            <Link to="/noter" className="tap btn btn-main min-h-[56px]">
+            <Link to="/noter" className="tap btn btn-main">
               Noter un souvenir
             </Link>
           )}

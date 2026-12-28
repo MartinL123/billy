@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { NativePickerInput, Segmented } from '../../components/Form'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FileImage } from '../../components/FileImage'
@@ -294,29 +295,31 @@ export default function Questionnaire() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[680px] md:pt-10 md:pb-16">
-      <header className="flex flex-col gap-3 pb-5">
-        {/* « Retour » toujours en haut à gauche, sur toutes les questions (audit R-019). */}
-        <div className="flex items-center justify-between gap-3">
-          {pos > 0 ? (
-            <BackLink label="Retour" onClick={() => go(pos - 1)} className="whitespace-nowrap" />
-          ) : (
-            <span />
-          )}
-          <button type="button" onClick={later} className="btn-text -mr-1 whitespace-nowrap">
-            Continuer plus tard
-          </button>
-        </div>
-        <div role="progressbar" aria-label="Avancement du questionnaire" aria-valuemin={1} aria-valuemax={flow.length} aria-valuenow={pos + 1} className="h-2.5 overflow-hidden rounded-full bg-placeholder">
-          {/* La barre glisse (transform seulement, fluide sur iPhone ; T-033). */}
-          <div className="h-full origin-left rounded-full bg-primary transition-transform duration-[250ms] ease-[cubic-bezier(.2,.8,.3,1)]" style={{ transform: `scaleX(${(pos + 1) / flow.length})` }} />
-        </div>
-        {/* La partie est rappelée ici, sous la barre : la ligne du haut garde ses boutons sur une seule ligne. */}
-        <p className="flex flex-wrap justify-between gap-x-3 surtitre" aria-live="polite">
-          <span className="text-primary">{PARTS[step.part - 1]}</span>
-          <span className="text-muted">{route.kind === 'tout' ? `Partie ${step.part} sur ${PARTS.length}` : `Question ${pos + 1} sur ${flow.length}`}</span>
-        </p>
-      </header>
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-4 px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[680px] md:pt-10 md:pb-16">
+      <Terrain>
+        <header className="flex flex-col gap-3">
+          {/* « Retour » toujours en haut à gauche, sur toutes les questions (audit R-019). */}
+          <div className="flex items-center justify-between gap-3">
+            {pos > 0 ? (
+              <BackLink label="Retour" onClick={() => go(pos - 1)} className="whitespace-nowrap" />
+            ) : (
+              <span />
+            )}
+            <button type="button" onClick={later} className="btn-text -mr-1 whitespace-nowrap">
+              Continuer plus tard
+            </button>
+          </div>
+          <div role="progressbar" aria-label="Avancement du questionnaire" aria-valuemin={1} aria-valuemax={flow.length} aria-valuenow={pos + 1} className="h-2.5 overflow-hidden rounded-full bg-white/70">
+            {/* La barre glisse (transform seulement, fluide sur iPhone ; T-033). */}
+            <div className="h-full origin-left rounded-full bg-primary transition-transform duration-[250ms] ease-[cubic-bezier(.2,.8,.3,1)]" style={{ transform: `scaleX(${(pos + 1) / flow.length})` }} />
+          </div>
+          {/* La partie est rappelée ici, sous la barre : la ligne du haut garde ses boutons sur une seule ligne. */}
+          <p className="flex flex-wrap justify-between gap-x-3 surtitre" aria-live="polite">
+            <span className="text-primary">{PARTS[step.part - 1]}</span>
+            <span className="text-muted">{route.kind === 'tout' ? `Partie ${step.part} sur ${PARTS.length}` : `Question ${pos + 1} sur ${flow.length}`}</span>
+          </p>
+        </header>
+      </Terrain>
 
       {/* La question suivante arrive de la droite, la précédente de la gauche (T-033). */}
       <div key={pos} className={`flex flex-1 flex-col gap-5 ${direction > 0 ? 'q-next' : direction < 0 ? 'q-prev' : ''}`}>

@@ -1,4 +1,5 @@
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { useData } from '../../firebase/store'
 import { progressFeed } from '../../lib/billyPage'
 import { useMedia } from '../../lib/useMedia'
@@ -21,8 +22,10 @@ export default function AllProgress() {
       <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="Apprendre" onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
-        <h1 className="title-screen">Ses progrès</h1>
+      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+        <Terrain>
+          <h1 className="title-screen">Ses progrès</h1>
+        </Terrain>
         {items.length ? (
           <div className={two ? 'cols' : undefined}>
             {parts.map((part, i) => (

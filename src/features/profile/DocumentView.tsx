@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DangerButton } from '../../components/Buttons'
+import { Terrain } from '../../components/Terrain'
 import { BackLink } from '../../components/BackLink'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ImportIcon } from '../../components/Icons'
@@ -131,11 +132,13 @@ export default function DocumentView() {
       </header>
 
       <main className="flex flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pb-10">
-        <div className="flex flex-col gap-1">
-          <h1 className="title-screen">{document_.title}</h1>
-          <p className="text-[0.8824rem] text-muted">
+        <Terrain>
+          <h1 className="title-screen [overflow-wrap:anywhere]">{document_.title}</h1>
+          <p className="mt-1 text-[0.9412rem] text-body">
             {categoryLabel(document_.category)} · {formatLong(document_.date)}
           </p>
+        </Terrain>
+        <div className="flex flex-col gap-1 empty:hidden">
           <Pending show={document_.pending} />
           {linkedEvent && (
             <button

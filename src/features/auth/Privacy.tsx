@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { APP_NAME } from '../../appName'
 import { WALK_MAP } from '../../features'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { contactEmail } from '../../lib/signup'
 
 const POSITION = WALK_MAP
@@ -43,7 +44,9 @@ export function Privacy({ onBack, backLabel = 'Retour', children }: { onBack: ()
         <BackLink label={backLabel} onClick={onBack} />
       </header>
       <main className="flex flex-col gap-6 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
-        <h1 className="title-screen">Vos données et vous</h1>
+        <Terrain>
+          <h1 className="title-screen">Vos données et vous</h1>
+        </Terrain>
         <div className="contents md:block md:columns-2 md:gap-10">
           {SECTIONS.map((s) => (
             <section key={s.title} className="flex flex-col gap-2 md:mb-7 md:break-inside-avoid">

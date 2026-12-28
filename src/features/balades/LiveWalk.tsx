@@ -371,7 +371,7 @@ export default function LiveWalk() {
       <main className="flex min-h-dvh flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
         <h1 className="title-screen">La position n’est pas autorisée</h1>
         <p className="text-[1rem] leading-snug text-body">Pour enregistrer la balade : Réglages › Flair › Position › « Pendant l’utilisation de l’app ».</p>
-        <button type="button" onClick={() => navigate('/', { replace: true })} className="btn btn-main min-h-[56px]">
+        <button type="button" onClick={() => navigate('/', { replace: true })} className="btn btn-main">
           Retour à l’accueil
         </button>
       </main>
@@ -455,7 +455,7 @@ export default function LiveWalk() {
               <p role="alert" className="text-[0.8824rem] leading-snug font-semibold text-danger">
                 {startFailed ? `La balade n’a pas pu démarrer (${failure?.step}).` : 'La balade n’a pas pu être enregistrée. Elle est gardée sur l’iPhone\u00a0: rien n’est perdu.'}
               </p>
-              <button type="button" onClick={() => (startFailed ? window.location.reload() : void finish())} className="btn btn-main min-h-[58px] text-[1.1176rem]">
+              <button type="button" onClick={() => (startFailed ? window.location.reload() : void finish())} className="btn btn-main">
                 Réessayer
               </button>
               <button type="button" onClick={copyDetail} className="btn-text self-center px-4">
@@ -465,7 +465,7 @@ export default function LiveWalk() {
           ) : (
             <>
               <p className="text-[0.8824rem] text-body">{stoppedAt ? 'L’enregistrement s’est arrêté tout seul au bout de 3 h.' : 'Vous pouvez verrouiller l’iPhone : le GPS continue.'}</p>
-              <button type="button" onClick={() => void finish()} disabled={phase !== 'walking'} className="btn btn-main min-h-[58px] text-[1.1176rem]">
+              <button type="button" onClick={() => void finish()} disabled={phase !== 'walking'} className="btn btn-main">
                 {phase === 'saving' ? 'Enregistrement…' : 'Terminer'}
               </button>
               {/* T-109 (maquette BaladeEnCours) : « Annuler la balade », tertiary rouge à croix, après confirmation. */}
@@ -496,7 +496,7 @@ export default function LiveWalk() {
               toast('Sortie notée')
               navigate('/', { replace: true })
             }}
-            className="btn btn-main min-h-14"
+            className="btn btn-main"
           >
             Noter la sortie ({fewPoints.minutes} min)
           </button>
@@ -520,7 +520,7 @@ export default function LiveWalk() {
         <Sheet label="Annuler la balade ?" onClose={() => setConfirmCancel(false)}>
           <h2 className="title-section mt-1">Annuler la balade ?</h2>
           <p className="text-[0.9412rem] leading-snug text-body">Rien ne sera enregistré : le tracé sera effacé, sans os.</p>
-          <button type="button" onClick={() => setConfirmCancel(false)} className="btn btn-main min-h-14">
+          <button type="button" onClick={() => setConfirmCancel(false)} className="btn btn-main">
             Continuer la balade
           </button>
           <DangerButton

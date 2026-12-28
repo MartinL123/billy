@@ -54,3 +54,9 @@ export function mealPortion(gramsPerDay: number, count: number): number | undefi
   if (!(gramsPerDay > 0) || !(count > 0)) return undefined
   return Math.round(gramsPerDay / count)
 }
+
+/** « 280 g par jour · 140 g par repas ». */
+export function mealsNote(feeding: Feeding): string {
+  const grams = portion(feeding)
+  return `${feeding.gramsPerDay}\u00a0g par jour${grams ? ` · ${grams}\u00a0g par repas` : ''}`
+}

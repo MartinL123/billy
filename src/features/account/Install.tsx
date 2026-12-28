@@ -1,4 +1,5 @@
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { APP_NAME } from '../../appName'
 import { isNative } from '../../native'
 
@@ -32,8 +33,10 @@ export function InstallGuide({ onBack, backLabel = 'Retour' }: { onBack: () => v
         <BackLink label={backLabel} onClick={onBack} />
       </header>
       <main className="flex flex-col gap-4 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
-        <h1 className="title-screen">Mettre {APP_NAME} sur votre téléphone</h1>
-        <p className="text-[1rem] leading-snug text-body">Pas besoin de magasin d’applications : on l’ajoute à l’écran d’accueil, comme une app.</p>
+        <Terrain>
+          <h1 className="title-screen">Mettre {APP_NAME} sur votre téléphone</h1>
+          <p className="mt-1.5 text-[1rem] leading-[1.4] text-body">Pas besoin de magasin d’applications : on l’ajoute à l’écran d’accueil, comme une app.</p>
+        </Terrain>
         <div className="cols">
           <Steps
             title="Sur iPhone (Safari)"

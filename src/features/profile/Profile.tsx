@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { APP_NAME } from '../../appName'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { DangerButton } from '../../components/Buttons'
 import { CalendarIcon, HeartIcon, InfoIcon, LockIcon, NoteIcon, PawIcon, PhoneIcon, ShareIcon } from '../../components/Icons'
 import { Pending } from '../../components/Pending'
@@ -155,18 +156,22 @@ export default function Profile() {
         <BackLink label="Aujourd’hui" onClick={back} />
       </header>
 
-      <div className="flex items-center gap-4">
-        <DogPhoto size={84} alt={`Photo ${ofName(dog.name)}`} />
-        <div className="min-w-0 flex-1">
-          <h1 className="title-screen [overflow-wrap:anywhere]">{dog.name}</h1>
-          <p className="text-[1rem] leading-[1.4] text-body">{[isValidISO(dog.birthDate) ? formatAgeShort(dog.birthDate, today) : '', breed].filter(Boolean).join(', ')}</p>
+      <Terrain>
+        <div className="flex items-center gap-4">
+          <span className="flex shrink-0 rounded-full border-4 border-solid border-surface">
+            <DogPhoto size={88} alt={`Photo ${ofName(dog.name)}`} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h1 className="title-screen [overflow-wrap:anywhere]">{dog.name}</h1>
+            <p className="text-[1rem] leading-[1.4] text-body">{[isValidISO(dog.birthDate) ? formatAgeShort(dog.birthDate, today) : '', breed].filter(Boolean).join(', ')}</p>
+          </div>
+          {!readOnly && (
+            <Link to="/profil/modifier" className="btn btn-blanc hidden px-6 md:flex">
+              Modifier
+            </Link>
+          )}
         </div>
-        {!readOnly && (
-          <Link to="/profil/modifier" className="btn btn-tertiary hidden px-6 md:flex">
-            Modifier
-          </Link>
-        )}
-      </div>
+      </Terrain>
       <Pending show={dog.pending} />
 
       <div className="cols">

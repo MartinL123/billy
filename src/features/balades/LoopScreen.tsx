@@ -47,7 +47,7 @@ export default function LoopScreen() {
         </div>
         <Stats items={[{ value: formatRouteDistance(item.route.distanceM), label: 'Distance' }, { value: formatDuration(minutes), label: 'Durée' }]} />
         <p className="text-[0.8824rem] leading-snug text-body">Le chemin reste affiché en pointillés pendant la balade.</p>
-        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main min-h-[56px]">
+        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main">
           Partir en balade
         </Link>
       </section>

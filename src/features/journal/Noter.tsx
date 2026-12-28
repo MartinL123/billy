@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FeelingPicker } from '../../components/FeelingPicker'
+import { Terrain } from '../../components/Terrain'
 import { FilePicker } from '../../components/FilePicker'
 import { PhotoIcon } from '../../components/Icons'
 import { useToast } from '../../components/Toast'
@@ -187,9 +188,10 @@ export default function Noter() {
         <button type="button" onClick={leave} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
         </button>
-        <h1 className="text-lg font-bold md:title-screen md:font-semibold">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
+        <h1 className="text-lg font-bold md:title-screen">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
         <div className="w-[76px] md:hidden" />
       </header>
+      <Terrain />
 
       <div className="flex flex-col gap-6 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
         {fromQuest && (
@@ -320,7 +322,7 @@ export default function Noter() {
             )}
             <div className="dock">
               <div className="dock-in">
-                <button type="submit" disabled={saving || Boolean(progress)} aria-busy={saving || Boolean(progress) || undefined} className="btn btn-main min-h-[60px] w-full px-6 text-[1.1176rem]">
+                <button type="submit" disabled={saving || Boolean(progress)} aria-busy={saving || Boolean(progress) || undefined} className="btn btn-main w-full px-6">
                   <span>{saving ? 'Enregistrement…' : 'Enregistrer'}</span>
                 </button>
               </div>

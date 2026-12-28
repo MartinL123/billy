@@ -5,6 +5,7 @@ import { FileImage } from '../../components/FileImage'
 import { FilePicker } from '../../components/FilePicker'
 import { NativePickerInput, TextField } from '../../components/Form'
 import { CheckIcon, PhotoIcon } from '../../components/Icons'
+import { Terrain } from '../../components/Terrain'
 import { APP_NAME } from '../../appName'
 import { answerQuestion, ensureMilestones, recordCare, updateDog } from '../../firebase/db'
 import { errorText } from '../../firebase/errors'
@@ -32,34 +33,40 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
         e.preventDefault()
         if (!disabled) onSubmit()
       }}
-      className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[760px] md:justify-center"
+      className="md:bg-terrain"
     >
+      <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[760px] md:justify-center">
       <header className="flex items-center gap-3">
         <BackLink label="Retour" onClick={onBack} className="self-center" />
         <div role="progressbar" aria-label="Avancement" aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={step} aria-valuetext={`Question ${step} sur ${STEPS}`} className="flex flex-1 gap-1.5">
           {Array.from({ length: STEPS }, (_, i) => (
-            <span key={i} className={`h-2 flex-1 rounded-full ${i < step ? 'bg-primary' : 'bg-placeholder'}`} />
+            <span key={i} className={`h-2 flex-1 rounded-full ${i < step ? 'bg-primary' : 'bg-white/70'}`} />
           ))}
         </div>
-        <span aria-hidden="true" className="shrink-0 text-[0.8824rem] font-bold text-muted">
+        <span aria-hidden="true" className="shrink-0 text-[0.9412rem] font-bold">
           {step} sur {STEPS}
         </span>
       </header>
-      <main key={step} className="q-next flex flex-1 flex-col gap-5 pt-5 md:flex-none md:gap-6">
-        <div className="contents md:card md:flex md:flex-col md:gap-5 md:p-8">
-        <div className="flex flex-col gap-2">
-          <h1 className="title-screen">{title}</h1>
-          {text && <p className="text-[1rem] leading-[1.4] text-body">{text}</p>}
-        </div>
-        {children}
+      <main className="flex flex-1 flex-col gap-4 pt-5 md:flex-none md:gap-6">
+        <div className="contents md:card md:flex md:flex-col md:gap-5 md:rounded-[28px] md:p-8">
+          <Terrain className="terrain-tel">
+            <div key={step} className="q-next flex flex-col gap-2">
+              <h1 className="title-screen">{title}</h1>
+              {text && <p className="text-[1rem] leading-[1.4] text-body">{text}</p>}
+            </div>
+          </Terrain>
+          <div key={step} className="q-next flex flex-col gap-5">
+            {children}
+          </div>
         </div>
         <div className="mt-auto flex flex-col gap-2 pt-4 md:mt-0 md:flex-row-reverse md:items-center md:gap-4 md:pt-0 md:[&>.btn]:px-9">
-          <button type="submit" disabled={disabled} className="btn btn-main min-h-14">
+          <button type="submit" disabled={disabled} className="btn btn-main">
             {submitLabel}
           </button>
           {extra}
         </div>
       </main>
+      </div>
     </form>
   )
 }

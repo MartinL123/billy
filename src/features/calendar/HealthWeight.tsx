@@ -28,20 +28,21 @@ export default function HealthWeight() {
   const lastWeight = weights[0]
   const year = parseISO(today).y
   return (
-    <SubScreen title="Poids" titleInContent>
+    <SubScreen
+      title="Poids"
+      info={
+        <div className="flex flex-1 flex-wrap items-end justify-between gap-x-4">
+          <p className="text-[0.9412rem] text-body">{lastWeight ? `Pesé le ${formatShort(lastWeight.date, year)}` : 'Aucune pesée pour l’instant'}</p>
+          {lastWeight && (
+            <p className="font-display text-[1.7647rem] leading-tight font-bold whitespace-nowrap tabular-nums">
+              {formatKg(lastWeight.kg)} <span className="font-sans text-base font-semibold text-body">kg</span>
+            </p>
+          )}
+        </div>
+      }
+    >
       <section className="card flex flex-col gap-3 p-4 md:grid md:grid-cols-2 md:items-start md:gap-x-10 md:p-6">
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex flex-col gap-0.5">
-              <h2 className="title-section">Poids</h2>
-              <div className="text-[0.7647rem] text-muted">{lastWeight ? `Pesé le ${formatShort(lastWeight.date, year)}` : 'Aucune pesée pour l’instant'}</div>
-            </div>
-            {lastWeight && (
-              <div className="font-display text-[1.7647rem] font-bold whitespace-nowrap tabular-nums">
-                {formatKg(lastWeight.kg)} <span className="font-sans text-base font-semibold text-muted">kg</span>
-              </div>
-            )}
-          </div>
           {lastWeight && <Pending show={lastWeight.pending} />}
           <WeightChart weights={weights} />
         </div>

@@ -79,7 +79,7 @@ export function NoteSheet({ walk, onClose, children }: { walk: ToNote; onClose: 
         </p>
       )}
       {WALK_MAP && isNative() && <p className="text-[0.8235rem] leading-snug text-body">Sans tracé, cette sortie n’est pas sur la carte. Pour l’y voir, lancez la marche sur la Watch ou « Partir en balade » sur l’iPhone.</p>}
-      <button type="button" onClick={save} className="btn btn-main min-h-[56px]">
+      <button type="button" onClick={save} className="btn btn-main">
         C’est noté
       </button>
     </Sheet>

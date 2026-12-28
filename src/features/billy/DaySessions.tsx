@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { ChevronRightIcon } from '../../components/Icons'
 import { useData } from '../../firebase/store'
 import { isTrainingEntry, notedMinutes, sessionTitle } from '../../lib/billyPage'
@@ -18,8 +19,10 @@ export default function DaySessions() {
       <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="Apprendre" onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
-        <h1 className="title-screen">{/^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDayHeading(date) : 'Ses séances'}</h1>
+      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+        <Terrain>
+          <h1 className="title-screen">{/^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDayHeading(date) : 'Ses séances'}</h1>
+        </Terrain>
         {sessions.length === 0 && <p className="text-muted">Aucune séance notée ce jour-là.</p>}
         <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
           {sessions.map((s) => {

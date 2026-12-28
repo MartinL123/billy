@@ -111,9 +111,12 @@ function VisitorGuard() {
 /** Les onglets : passer de l’un à l’autre se fait en fondu, pas en glissé. */
 const TABS = ['/', '/apprendre', '/journal', '/sante']
 
+/** Les écrans qui s’ouvrent en grandissant (« La piste »). */
+const OPENS = /^\/(mission|souvenir\/[^/]+|sortie\/[^/]+)$/
+
 /**
  * Transitions d’écran (T-033) : un écran ouvert glisse depuis la droite (250 ms), au retour l’écran d’avant revient
- * de la gauche, les onglets passent en fondu. Pas de transition sur l’écran d’ouverture ni au premier affichage.
+ * de la gauche, les onglets passent en fondu ; la mission et un souvenir s’ouvrent en grandissant. Pas de transition sur l’écran d’ouverture ni au premier affichage.
  */
 function Screen({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -126,6 +129,7 @@ function Screen({ children }: { children: React.ReactNode }) {
   let effect = ''
   if (from !== null && from !== pathname && pathname !== '/ouverture' && from !== '/ouverture') {
     if (TABS.includes(from) && TABS.includes(pathname)) effect = 'screen-fade'
+    else if (type !== 'POP' && OPENS.test(pathname)) effect = 'screen-open'
     else effect = type === 'POP' ? 'screen-back' : 'screen-in'
   }
   return (

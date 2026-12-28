@@ -199,7 +199,7 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
         <p className="card px-4 py-3 text-[0.8824rem] break-all select-all" data-testid="lien-suivre">
           {link}
         </p>
-        <button type="button" onClick={onClose} className="btn btn-main min-h-14">
+        <button type="button" onClick={onClose} className="btn btn-main">
           C’est envoyé
         </button>
       </Sheet>
@@ -239,7 +239,7 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
           Ajouter un proche
         </button>
       )}
-      <button type="button" onClick={share} disabled={chosen.length === 0} className="btn btn-main min-h-14">
+      <button type="button" onClick={share} disabled={chosen.length === 0} className="btn btn-main">
         Partager
       </button>
     </Sheet>

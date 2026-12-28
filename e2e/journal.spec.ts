@@ -41,9 +41,9 @@ test('T-136 · quatre onglets, la mission en haut d’Aujourd’hui, ni carte ni
   await expect(page.getByRole('heading', { name: 'La journée de Rex' })).toBeVisible()
   const mission = page.getByRole('region', { name: 'Sa mission' })
   await expect(mission).toBeInViewport()
-  const [top, outings] = [await mission.boundingBox(), await page.getByRole('region', { name: 'Ses sorties' }).boundingBox()]
+  const [top, outings] = [await mission.boundingBox(), await page.getByRole('region', { name: 'La suite de sa journée' }).boundingBox()]
   expect(top!.y).toBeLessThan(outings!.y)
-  for (const [tab, title] of [['Apprendre', 'Apprendre'], ['Journal', 'Le journal de Rex'], ['Santé', 'Santé']] as const) {
+  for (const [tab, title] of [['Apprendre', 'Il apprend, pas à pas'], ['Journal', 'Le journal de Rex'], ['Santé', 'Santé']] as const) {
     await tabBar(page).getByRole('link', { name: tab }).click()
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
     await expect(page.getByText(/la carte|boutique|en direct/i)).toHaveCount(0)
@@ -87,12 +87,12 @@ test('T-136 · les anciennes adresses de la carte mènent au Journal', async ({ 
 
 test('T-136 · noter une sortie, dire comment c’était, la supprimer', async ({ context }) => {
   const { page, user } = await open(context)
-  const outings = page.getByRole('region', { name: 'Ses sorties' })
+  const outings = page.getByRole('region', { name: 'La suite de sa journée' })
   await outings.getByRole('button', { name: 'Noter la sortie du matin' }).click()
   const sheet = page.getByRole('dialog')
   await sheet.getByRole('radio', { name: /^25/ }).click()
   await sheet.getByRole('button', { name: 'C’est noté' }).click()
-  await outings.getByRole('link', { name: /Matin, sortie faite, 25/ }).click()
+  await outings.getByRole('link', { name: /Sortie du matin, faite, 25/ }).click()
   await page.getByRole('button', { name: 'Super' }).click()
   await expect(page.getByRole('button', { name: 'Super', pressed: true })).toBeVisible()
   await expect.poll(async () => JSON.stringify((await serverDoc(user.uid, `walks/${day()}`))?.feelings)).toContain('super')

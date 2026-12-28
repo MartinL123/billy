@@ -45,7 +45,7 @@ export function WatchOptIn({ compact = false }: { compact?: boolean }) {
               setOpted(true)
               setAsking(false)
             }}
-            className="btn btn-main min-h-14"
+            className="btn btn-main"
           >
             Continuer
           </button>

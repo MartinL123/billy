@@ -45,7 +45,7 @@ export function IdeaSheet({ item, title, backLabel, onBack, weatherAt, halfRef }
         </dl>
       )}
       {isNative() && (
-        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main min-h-[56px]">
+        <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main">
           Partir en balade
         </Link>
       )}

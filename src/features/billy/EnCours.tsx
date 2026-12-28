@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { CheckIcon } from '../../components/Icons'
 import { useToast } from '../../components/Toast'
 import { inkOn, SKILLS, stepShort, TERRITORIES } from '../../content/phrases'
@@ -45,8 +46,10 @@ export default function EnCours() {
       </header>
 
       <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
-        <h1 className="title-screen md:pr-72">Sur quoi travailler en ce moment ?</h1>
-        <p className="text-[0.8824rem] leading-snug text-body md:max-w-[560px] md:text-[0.9412rem]">
+        <Terrain>
+          <h1 className="title-screen md:pr-72">Sur quoi travailler en ce moment ?</h1>
+        </Terrain>
+        <p className="text-[1rem] leading-[1.4] text-body md:max-w-[640px]">
           Choisissez jusqu’à <strong>{MAX_ACTIVE} compétences</strong>. La mission du jour vous proposera leurs exercices, à tour de rôle. Les autres ne sont pas oubliées : elles reviennent de temps en temps en révision.
         </p>
         <p aria-live="polite" className="self-start rounded-full bg-primary-soft px-3.5 py-1.5 text-[0.8824rem] font-bold text-primary-dark">
@@ -113,7 +116,7 @@ export default function EnCours() {
               Pour en choisir une autre, décochez-en d’abord une. {place('Ce qu’il a déjà appris reste acquis.')}
             </p>
           )}
-          <button type="button" onClick={save} className="btn btn-main min-h-[60px] w-full text-[1.1176rem]">
+          <button type="button" onClick={save} className="btn btn-main w-full">
             Enregistrer
           </button>
         </div>

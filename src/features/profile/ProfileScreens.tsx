@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BackLink } from '../../components/BackLink'
+import { Terrain } from '../../components/Terrain'
 import { CloudCheckIcon, CloudPendingIcon } from '../../components/Icons'
 import { accountQuota, setUsage, storageUsed } from '../../firebase/files'
 import { useData } from '../../firebase/store'
@@ -21,7 +22,9 @@ function ProfileScreen({ title, children }: { title: string; children: ReactNode
         <BackLink label="Profil" onClick={back} />
       </header>
       <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
-        <h1 className="title-screen">{title}</h1>
+        <Terrain>
+          <h1 className="title-screen">{title}</h1>
+        </Terrain>
         {children}
       </main>
     </div>

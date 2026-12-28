@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { goalPurpose, missionTitle } from '../../content/phrases'
+import { BigTitle, Terrain } from '../../components/Terrain'
 import { useData } from '../../firebase/store'
 import { awardBone } from '../../firebase/training'
 import { welcomeBone } from '../../lib/bones'
@@ -26,16 +27,21 @@ export default function Welcome() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
+    <div className="md:bg-terrain">
     <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+32px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
       <div className="cols md:items-center">
         <div className="col">
-          <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-left">
-            <DogPhoto size={112} />
-            <h1 className="title-screen">Tout est prêt pour {dogName(dog)}</h1>
-            <p className="text-[1rem] leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
-          </div>
+          <Terrain className="terrain-tel">
+            <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-left">
+              <span className="flex rounded-full border-4 border-solid border-surface">
+                <DogPhoto size={112} />
+              </span>
+              <BigTitle mot={dogName(dog)}>{`Tout est prêt pour ${dogName(dog)}`}</BigTitle>
+              <p className="text-[1rem] leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
+            </div>
+          </Terrain>
           <div className="order-2 mt-auto flex md:order-none md:mt-0 flex-col gap-2 pt-2">
-            <Link to={exercise ? '/mission' : '/'} replace className="btn btn-main min-h-14">
+            <Link to={exercise ? '/mission' : '/'} replace className="btn btn-main">
               Commencer
             </Link>
             <Link to="/" replace className="btn-text min-h-11 self-center px-4">
@@ -55,5 +61,6 @@ export default function Welcome() {
         </div>
       </div>
     </main>
+    </div>
   )
 }

@@ -70,7 +70,7 @@ export function FamilySection() {
           <span className="text-[0.8824rem] break-all text-text">{link}</span>
         </button>
       )}
-      <button type="button" onClick={invite} disabled={busy} className="btn btn-main min-h-14">
+      <button type="button" onClick={invite} disabled={busy} className="btn btn-main">
         {busy ? 'Un instant…' : 'Inviter un proche'}
       </button>
       {removing && (

@@ -35,7 +35,7 @@ export function ImportFooter({ label, multiple = true }: { label: string; multip
             </span>
           </div>
         ) : (
-          <FilePicker accept={ACCEPT} multiple={multiple} onFiles={(files) => void start(files)} className="btn btn-main min-h-[56px] w-full">
+          <FilePicker accept={ACCEPT} multiple={multiple} onFiles={(files) => void start(files)} className="btn btn-main w-full">
             {label}
           </FilePicker>
         )}

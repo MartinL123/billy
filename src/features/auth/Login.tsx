@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { PawIcon } from '../../components/Icons'
 import { PasswordField } from '../../components/PasswordField'
+import { Terrain } from '../../components/Terrain'
 import { InstallGuide } from '../account/Install'
 import { authErrorMessage, resetPassword, signIn, type AuthMessage } from '../../firebase/auth'
 import { BackLink } from '../../components/BackLink'
@@ -57,18 +58,18 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
   const fieldClass = (field: AuthMessage['field']) => `field ${error?.field === field ? 'border-danger' : ''}`
 
   return (
-    <main className={`mx-auto flex min-h-dvh max-w-page flex-col px-6 ${onBack ? 'pt-[calc(env(safe-area-inset-top)+4px)]' : 'pt-[calc(env(safe-area-inset-top)+72px)]'} pb-[calc(env(safe-area-inset-bottom)+32px)]`}>
+    <main className={`mx-auto flex min-h-dvh max-w-page flex-col px-5 ${onBack ? 'pt-[calc(env(safe-area-inset-top)+4px)]' : 'pt-[calc(env(safe-area-inset-top)+72px)]'} pb-[calc(env(safe-area-inset-bottom)+32px)]`}>
       {onBack && (
         <div className="-ml-2 mb-3 flex">
           <BackLink label="Retour" onClick={onBack} />
         </div>
       )}
-      <div className="flex flex-col gap-2">
+      <Terrain className="terrain-tel">
         <h1 className="title-screen">Bon retour</h1>
-        <p className="text-[1rem] leading-[1.4] text-body">Votre chien vous attend.</p>
-      </div>
+        <p className="mt-2 text-[1rem] leading-[1.4] text-body">Votre chien vous attend.</p>
+      </Terrain>
 
-      <form onSubmit={submit} noValidate className="mt-7 flex flex-1 flex-col gap-4">
+      <form onSubmit={submit} noValidate className="mt-5 flex flex-1 flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="email" className="text-[0.8824rem] font-semibold">
             E-mail
@@ -102,7 +103,7 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
           </p>
         )}
         <div className="mt-auto flex flex-col gap-2 pt-4">
-          <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main min-h-14">
+          <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main">
             {busy ? 'Connexion…' : 'Se connecter'}
           </button>
           {onCreate && (

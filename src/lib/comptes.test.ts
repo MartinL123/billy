@@ -2,14 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { formatAgeShort, milestoneMessage, nextLifeStep } from './age'
 import { birthdayFix, lifeMilestones } from './milestones'
 import { deriveTraits, isPuppy } from './questionnaire'
-import { sessionMinutes } from './training-plan'
 
 describe('nouveau compte : un espace vide', () => {
   it('sans date de naissance, rien ne casse et on ne suppose pas un chiot', () => {
     expect(formatAgeShort('', '2026-10-13')).toBe('')
     expect(nextLifeStep('', '2026-10-13')).toBeUndefined()
     expect(milestoneMessage('Rex', '', '', '2026-10-13')).toBeUndefined()
-    expect(sessionMinutes('', '2026-10-13')).toBe(5)
     expect(isPuppy('', '2026-10-13')).toBe(false)
     expect(deriveTraits([], [], undefined, '', '2026-10-13')).toEqual([])
   })

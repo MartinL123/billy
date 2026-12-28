@@ -13,9 +13,8 @@ import { useData } from '../../firebase/store'
 import { setStepChecked } from '../../firebase/training'
 import { EMPTY_PROGRESS, remaining } from '../../lib/bossProgress'
 import { formatLong } from '../../lib/dates'
-import { currentExercise, sessionMinutes } from '../../lib/training-plan'
+import { currentExercise, SESSION_MINUTES } from '../../lib/training-plan'
 import { useBack } from '../../lib/useBack'
-import { useToday } from '../../lib/useToday'
 import { DogPhoto } from '../shop/DogPhoto'
 import { TerrainScene } from '../training/Illustration'
 import { place } from '../../lib/garden'
@@ -88,7 +87,6 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   // Visiteur (T-048) : il suit le chemin, sans lancer de séance.
   const readOnly = useReadOnly()
   const { dog, bossProgress, xpLog } = useData()
-  const today = useToday()
   const toast = useToast()
   const back = onBack
   const [opened, setOpened] = useState<number | null>(null)
@@ -118,7 +116,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   const mastered = progress.level >= MAX_LEVEL
   const current = progress.level + 1
   const left = remaining(progress)
-  const minutes = sessionMinutes(dog.birthDate, today)
+  const minutes = SESSION_MINUTES
   // Une étape cochée au questionnaire ou avec « sait déjà faire ça » n’a pas de date.
   const whenOf = (step: number) => {
     const date = progress.preApp?.includes(step) ? undefined : xpLog.find((e) => e.id === `palier-${skill.id}-${step}`)?.date

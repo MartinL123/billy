@@ -65,13 +65,17 @@
   /* T-136 : le texte discret (14 et 15 px), lisible sur les quatre terrains. */
   --color-discret: #4a5551;
 
+  /* Les empreintes de « Bravo », sur le vert foncé. */
+  --color-paw: #2f6d61;
+
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
 
-  /* T-106 : les arrondis du design system. Champs et tuiles 14 px, cartes 20 px, panneaux (feuilles, panneau de carte) 26 px. */
+  /* T-106 : les arrondis du design system. Champs et tuiles 14 px, cartes 20 px, panneaux (feuilles, panneau de carte) 24 px. Boutons : 14 px (plus de pastille depuis le 28 décembre 2026). */
+  --radius-button: 14px;
   --radius-field: 14px;
   --radius-card: 20px;
-  --radius-panel: 26px;
+  --radius-panel: 24px;
 
   /* T-136 : la largeur d’une page, à un seul endroit (`max-w-page`) ; avec le menu de gauche, `.shell` l’élargit. */
   --container-page: 430px;
@@ -126,10 +130,10 @@
   --color-clair: var(--clair);
 }
 :root {
-  --terrain-menthe: #a9dcc6;
-  --terrain-miel: #ffd569;
-  --terrain-ciel: #aed4f4;
-  --terrain-peche: #ffc2a3;
+  --terrain-menthe: #b2d8c9;
+  --terrain-miel: #f2cd78;
+  --terrain-ciel: #b7d2e8;
+  --terrain-peche: #f1c4ab;
 }
 :root,
 [data-terrain='menthe'] {
@@ -153,11 +157,11 @@
   --clair: #fdeee3;
 }
 :root {
-  --crete: 40px;
+  --crete: 28px;
 }
 @media (min-width: 768px) {
   :root {
-    --crete: 48px;
+    --crete: 34px;
   }
 }
 
@@ -381,7 +385,7 @@
   gap: 8px;
   min-height: 52px;
   padding: 6px 20px;
-  border-radius: 9999px;
+  border-radius: var(--radius-button);
   border: 2px solid transparent;
   font-size: 1rem;
   font-weight: 700;
@@ -511,7 +515,7 @@
   pointer-events: auto;
   cursor: pointer;
 }
-/* Un panneau qui monte du bas (feuille, panneau de la carte, balade en cours) : haut arrondi 26 px, ombre vers le haut. */
+/* Un panneau qui monte du bas (feuille, panneau de la carte, balade en cours) : haut arrondi 24 px, ombre vers le haut. */
 @utility panel {
   background: var(--color-surface);
   border-radius: var(--radius-panel) var(--radius-panel) 0 0;
@@ -753,6 +757,23 @@ input::-webkit-date-and-time-value {
     clip-path: inset(-10px 0 -10px 0);
   }
 }
+/* Derrière le titre et le haut de la carte (Apprendre) : le terrain ne porte rien, il suit la hauteur du titre. */
+.terrain.terrain-derriere {
+  position: absolute;
+  inset: 0 0 -124px;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .terrain.terrain-derriere {
+    bottom: -170px;
+  }
+}
+@media (min-width: 1100px) {
+  :root:not(.texte-tres-grand) .terrain.terrain-derriere {
+    bottom: auto;
+    height: 400px;
+  }
+}
 /* Texte, dessin, action : à la suite sur téléphone ; l’action avant le dessin sur iPad debout ; le dessin à droite ensuite. */
 .terrain-scene {
   display: flex;
@@ -832,10 +853,10 @@ input::-webkit-date-and-time-value {
   }
 }
 
-/* Le grand titre d’un onglet : 46 px, 64 px sur iPad debout, 60 à 72 px ensuite ; il rétrécit sur un petit téléphone. */
+/* Le grand titre d’un onglet : 42 px, 58 px sur iPad debout, 54 puis 64 px ensuite ; il rétrécit sur un petit téléphone. */
 .titre-hero {
   font-family: var(--font-display);
-  font-size: min(2.7059rem, 11.8vw);
+  font-size: min(2.4706rem, 10.8vw);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.022em;
@@ -846,22 +867,22 @@ input::-webkit-date-and-time-value {
 }
 @media (min-width: 768px) {
   .titre-hero {
-    font-size: 3.7647rem;
+    font-size: 3.4118rem;
   }
 }
 @media (min-width: 1100px) {
   .titre-hero {
-    font-size: 3.5294rem;
+    font-size: 3.1765rem;
   }
 }
 @media (min-width: 1440px) {
   .titre-hero {
-    font-size: 4.2353rem;
+    font-size: 3.7647rem;
   }
 }
 .mot-souligne {
   padding-bottom: 0.14em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7C14 1 22 1 32 6S50 11 60 6S78 1 88 6S106 11 118 5' fill='none' stroke='%23bf5519' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 0.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C38 4 82 3 118 5' fill='none' stroke='%23bf5519' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 0.16em;
 }
 
 /* Les arrêts de la journée : une piste debout sur téléphone, couchée à partir de l’iPad. */
@@ -969,19 +990,16 @@ input::-webkit-date-and-time-value {
   left: 15px;
   border-left: 4px dotted var(--encre);
 }
-/* Les cartes d’Apprendre : l’une sous l’autre sur téléphone, sans se toucher ; côte à côte ensuite. */
-.cartes {
-  display: grid;
-  gap: 14px;
+/* Le chemin d’Apprendre : chaque piste se dessine de bas en haut, une fois. */
+.chemin-trace {
+  animation: chemin-trace var(--dur-piste) var(--ease-out) both;
 }
-@media (min-width: 768px) {
-  .cartes {
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    gap: var(--gap);
+@keyframes chemin-trace {
+  from {
+    clip-path: inset(100% -20px -10px);
   }
-  .texte-grand .cartes {
-    grid-auto-flow: row;
+  to {
+    clip-path: inset(-10px -20px);
   }
 }
 /* Fin de mission : les empreintes se posent l’une après l’autre. */

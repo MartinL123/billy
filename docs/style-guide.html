@@ -86,7 +86,7 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <p class="note">Les règles non négociables, valables sur tous les écrans.</p>
 <div class="grid g3">
 <div class="card"><h3 style="margin-top:0">Une action principale</h3>Un seul bouton plein orange par écran, visible sans faire défiler, dans la moitié basse (zone du pouce).</div>
-<div class="card"><h3 style="margin-top:0">Tout ce qui se touche est un bouton</h3>Pilule, carte avec chevron ou pastille. Jamais de lien texte souligné pour une action. Zone tactile de 44 px minimum.</div>
+<div class="card"><h3 style="margin-top:0">Tout ce qui se touche est un bouton</h3>Bouton, carte avec chevron ou pastille de filtre. Jamais de lien texte souligné pour une action. Zone tactile de 44 px minimum.</div>
 <div class="card"><h3 style="margin-top:0">Un jeu, pas un tableau</h3>La progression se voit (anneaux, chemin, trophées), elle ne se compte pas : pas d'XP, pas d'étoiles, pas de « 3/5 ».</div>
 <div class="card"><h3 style="margin-top:0">Rien ne baisse à cause d'un mauvais jour</h3>Seule une correction volontaire change ce qui est acquis. Jamais de rouge pour un jour sans entraînement.</div>
 <div class="card"><h3 style="margin-top:0">Jamais d'écran vide</h3>Un état vide explique et propose le bouton pour le remplir.</div>
@@ -98,8 +98,10 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <h2>La piste</h2>
 <p class="note">Le style des écrans depuis le 28 décembre 2026 (T-131, T-136). En cas de divergence avec une section plus bas, celle-ci fait foi.</p>
 <div class="grid g3">
-<div class="card"><h3 style="margin-top:0">Un terrain par onglet</h3>Menthe <code>#A9DCC6</code> pour Aujourd'hui, le départ et le profil. Miel <code>#FFD569</code> pour Apprendre. Ciel <code>#AED4F4</code> pour le Journal, la mission et une compétence. Pêche <code>#FFC2A3</code> pour la Santé. Vert foncé <code>#1E5A50</code> pour « Bravo ».</div>
-<div class="card"><h3 style="margin-top:0">Un grand titre, un mot souligné</h3>46 px sur iPhone, 64 px sur iPad, 72 px dès 1440 px. Un seul mot souligné à la main par écran, jamais dans un formulaire.</div>
+<div class="card"><h3 style="margin-top:0">Un terrain par onglet</h3>Menthe <code>#B2D8C9</code> pour Aujourd'hui, le départ et le profil. Miel <code>#F2CD78</code> pour Apprendre. Ciel <code>#B7D2E8</code> pour le Journal, la mission et une compétence. Pêche <code>#F1C4AB</code> pour la Santé. Vert foncé <code>#1E5A50</code> pour « Bravo ».</div>
+<div class="card"><h3 style="margin-top:0">Un grand titre, un mot souligné</h3>42 px sur iPhone, 58 px sur iPad debout, 54 px dès 1100 px, 64 px dès 1440 px. Un seul mot souligné par écran, d’un trait simple, jamais dans un formulaire.</div>
+<div class="card"><h3 style="margin-top:0">Aujourd'hui et Apprendre ne se ressemblent pas</h3>Aujourd'hui dit quoi faire : la mission en grand, seule page avec « Commencer », puis « Ensuite, aujourd'hui » (trois cases Matin, Midi, Soir, le soin, un souvenir). Apprendre montre où il en est : « Le chemin de Billy », une piste par compétence en cours, sa photo sur l'étape du moment, puis la liste « En ce moment ». Pas de mission ni d'étape verrouillée.</div>
+<div class="card"><h3 style="margin-top:0">Billy et son maître</h3>Dessinés dans <code>src/features/training/dessin.tsx</code> : sept poses pour le chien, debout ou un genou à terre pour le maître. Une scène (<code>Illustration.tsx</code>) les place et montre le geste. Ne pas redessiner un chien ailleurs.</div>
 <div class="card"><h3 style="margin-top:0">La piste en pointillés</h3>Elle ferme le terrain et relie les étapes de la journée. Elle se trace une fois, à la première ouverture de l'écran.</div>
 <div class="card"><h3 style="margin-top:0">Une seule action orange</h3><code>btn-main</code> <code>#BF5519</code>, 60 px de haut, une fois par écran. Sur un terrain, les autres boutons sont blancs (<code>btn-blanc</code>).</div>
 <div class="card"><h3 style="margin-top:0">Deux actions côte à côte</h3>Deux boutons du même gabarit, sans icône : <code>btn-primary</code> pour celui qui agit, <code>btn-secondary</code> pour l'autre. Dès l'iPad, le principal est à droite ; sur iPhone, en haut. Jamais une ligne de liste à côté d'un bouton.</div>
@@ -188,7 +190,8 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <tr><th>Élément</th><th>Valeur</th><th>Remarque</th></tr>
 <tr><td>Rayon de carte</td><td><code>20 px</code> (grandes cartes d'étage 26 px)</td><td><code>--radius-card</code></td></tr>
 <tr><td>Rayon de champ</td><td><code>14 px</code></td><td><code>--radius-field</code></td></tr>
-<tr><td>Boutons, pastilles</td><td>pilule (<code>999px</code>)</td><td>Jamais de bouton carré</td></tr>
+<tr><td>Boutons</td><td><code>14 px</code>, comme les champs</td><td><code>--radius-button</code>. Plus de bouton en pilule (28 décembre 2026)</td></tr>
+<tr><td>Pastilles de filtre et de tag</td><td>pilule (<code>999px</code>)</td><td>Seules les pastilles sont en pilule</td></tr>
 <tr><td>Marge de page</td><td><code>16 px</code> à gauche et à droite</td><td>Largeur cible 360–430 px</td></tr>
 <tr><td>Espace entre blocs</td><td><code>12–22 px</code></td><td>Plus grand entre sections qu'entre cartes</td></tr>
 <tr><td>Hauteurs</td><td>bouton principal 54–58 px · bouton secondaire 48 px · champ 52 px · pastille 44 px</td><td>Zone tactile ≥ 44 px</td></tr>

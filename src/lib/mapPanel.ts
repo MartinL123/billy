@@ -79,3 +79,12 @@ export function tellHref(id: string, route: Pick<Route, 'stops' | 'moments' | 't
   if (route.stops?.length) return `/souvenir/${id}/raconter?arret=1`
   return `/souvenir/${id}/modifier`
 }
+
+/** T-136 : sans la carte, où mène une adresse `/territoire?…` : la balade, la sortie, ou le Journal et son filtre. */
+export function withoutMap(params: URLSearchParams): string {
+  const mode = panelMode(params)
+  if (mode.kind === 'outing') return `/sortie/${encodeURIComponent(mode.id)}`
+  if (mode.kind !== 'journal') return `/souvenir/${encodeURIComponent(mode.id)}`
+  const pill = params.get('voir')
+  return pill ? `/journal?voir=${encodeURIComponent(pill)}` : '/journal'
+}

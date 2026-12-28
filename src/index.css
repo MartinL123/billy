@@ -27,6 +27,8 @@
   /* R-057 : contours de contrôles (champs, pointillés, cases vides) : 3,7:1 sur blanc, au-dessus du minimum de 3:1. */
   --color-line-strong: #7d8783;
   --color-text: #18201e;
+  /* Texte secondaire d’une phrase (plus foncé que `muted`, réservé aux précisions). */
+  --color-body: #3f4946;
   --color-muted: #5a6662;
   --color-divider: #e6eae7;
   --color-placeholder: #e4e8e4;
@@ -36,13 +38,19 @@
   --color-gold: #f2b544;
   --color-gold-soft: #fcefd3;
   --color-gold-dark: #3d2a00;
+  --color-gold-ink: #5c3d00;
+  --color-gold-icon: #7a5600;
   --color-milestone: #d9661f;
   --color-milestone-soft: #fbe6d4;
   --color-milestone-dark: #8a3e0c;
+  /* T-136 : la pastille d’un soin (cœur). */
+  --color-care-soft: #fdeee3;
+  --color-care-ink: #a8480f;
   --color-danger: #b3261e;
   --color-danger-soft: #fdf1f0;
   --color-info: #2559a8;
   --color-info-soft: #e3eaf8;
+  --color-info-ink: #1d3f73;
   --color-care: #7b4fc9;
   --color-vaccine: #2f6fd0;
   --color-vet: #c4423a;
@@ -61,6 +69,9 @@
   --radius-field: 14px;
   --radius-card: 20px;
   --radius-panel: 26px;
+
+  /* T-136 : la largeur d’une page, à un seul endroit (`max-w-page`). L’iPad et l’ordinateur (T-131) l’élargiront ici. */
+  --container-page: 430px;
 
   --shadow-card: 0 1px 2px rgba(24, 32, 30, 0.06);
   /* Ce qui flotte sur la carte (boutons « Affichage », « Me situer », bandeaux) et le haut d’un panneau. */
@@ -134,6 +145,19 @@
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
+/* T-136 : le titre de la chose à faire (mission, soin), 26 px, et la petite ligne orange au-dessus, 14 px. */
+@utility title-mission {
+  font-family: var(--font-display);
+  font-size: 1.5294rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+@utility eyebrow {
+  font-size: 0.8235rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-milestone-dark);
+}
 /* Source d’une donnée (« Enregistré par l’Apple Watch », « Lieux © OpenStreetMap ») : 12 px, gris. */
 @utility source-note {
   font-size: 0.7059rem;
@@ -178,6 +202,9 @@
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  & > svg {
+    flex-shrink: 0;
+  }
   cursor: pointer;
   /* Retour au toucher (T-033) : le bouton s'enfonce légèrement puis revient. */
   transition: transform var(--dur-tap) var(--ease-out);

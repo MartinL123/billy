@@ -2,7 +2,19 @@ import { defineConfig, devices } from '@playwright/test'
 
 // T-063 : tests de bout en bout de la balade (protocole de casse, docs/profondeur/03-protocole-casse.md).
 // WebKit, iPhone 390 × 844, faux pont iOS (e2e/fakeIphone.ts), émulateurs Firebase. Voir e2e/README.md.
-const PORT = 4179
+// Deux builds du même code (T-136) : la première version, telle qu’en ligne, et celle avec la carte (VITE_CARTE=1) pour
+// que les parcours de balade, gelés, restent vérifiés.
+const PORTS = { v1: 4179, carte: 4180 }
+const url = (port: number) => `http://127.0.0.1:${port}/billy/`
+const MAP_SPECS = /(balade|panneau|situer)\.spec\.ts/
+
+const server = (name: keyof typeof PORTS, env = '') => ({
+  // Un build branché sur les émulateurs, dans son propre dossier (dist reste celui de la production).
+  command: `${env} VITE_USE_EMULATORS=true VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/${name} --emptyOutDir --bypass-lock && npx vite preview --outDir .e2e-dist/${name} --host 127.0.0.1 --port ${PORTS[name]} --strictPort --bypass-lock`,
+  url: url(PORTS[name]),
+  reuseExistingServer: !process.env.CI,
+  timeout: 240_000,
+})
 
 export default defineConfig({
   testDir: 'e2e',
@@ -18,19 +30,15 @@ export default defineConfig({
     ...devices['iPhone 13'],
     browserName: 'webkit',
     viewport: { width: 390, height: 844 },
-    baseURL: `http://127.0.0.1:${PORT}/billy/`,
     locale: 'fr-FR',
     timezoneId: 'Europe/Paris',
     // Le service worker (mise à jour automatique) rechargerait la page au milieu d'un test.
     serviceWorkers: 'block',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'webkit-iphone' }],
-  webServer: {
-    // Un build branché sur les émulateurs, dans son propre dossier (dist reste celui de la production).
-    command: `VITE_USE_EMULATORS=true VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist --emptyOutDir && npx vite preview --outDir .e2e-dist --host 127.0.0.1 --port ${PORT} --strictPort`,
-    url: `http://127.0.0.1:${PORT}/billy/`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 240_000,
-  },
+  projects: [
+    { name: 'v1', testIgnore: MAP_SPECS, use: { baseURL: url(PORTS.v1) } },
+    { name: 'carte', testMatch: MAP_SPECS, use: { baseURL: url(PORTS.carte) } },
+  ],
+  webServer: [server('v1'), server('carte', 'VITE_CARTE=1')],
 })

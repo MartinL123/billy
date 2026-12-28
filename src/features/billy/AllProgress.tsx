@@ -7,14 +7,14 @@ import { ProgressList } from './ProgressList'
 
 /** « Voir tous ses progrès » (T-104) : le fil complet, du plus récent au plus ancien. */
 export default function AllProgress() {
-  const { dog, entries, xpLog, bossProgress } = useData()
+  const { entries, xpLog, bossProgress } = useData()
   const today = useToday()
-  const back = useBack('/billy')
+  const back = useBack('/apprendre')
   const items = progressFeed(entries, xpLog, bossProgress)
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
-        <BackLink label={dog.unnamed ? 'Votre chien' : dog.name} onClick={back} />
+        <BackLink label="Apprendre" onClick={back} />
       </header>
       <main className="flex flex-col gap-4 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)]">
         <h1 className="title-screen">Ses progrès</h1>

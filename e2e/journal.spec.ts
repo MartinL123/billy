@@ -1,42 +1,103 @@
-import { test, expect } from '@playwright/test'
-import { goHash, login, skipOpening } from './app'
-import { FIRESTORE_URL, newUser, seedProfile } from './emulator'
+import { expect, test, type BrowserContext } from '@playwright/test'
+import { goHash, login, skipOpening, tabBar } from './app'
+import { newUser, seedDoc, seedProfile, serverDoc, type TestUser } from './emulator'
 
-// R-110 : un seul journal, celui de la carte. La tuile « Ses souvenirs » l'ouvre filtré sur « Souvenirs » ; l'ancienne
-// adresse `/balades` ouvre la carte, pastille « Balades ».
+// T-136 : les quatre onglets, et rien de perdu sans la carte. Un compte qui a déjà un souvenir et une balade avec son
+// tracé les retrouve dans le Journal, et toutes les anciennes adresses de la carte y mènent.
 
-async function seedSouvenir(uid: string, text: string) {
-  const today = new Date().toISOString().slice(0, 10)
-  const response = await fetch(`${FIRESTORE_URL}/v1/projects/demo-billy/databases/(default)/documents/users/${uid}/entries?documentId=souvenir-e2e`, {
-    method: 'POST',
-    headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fields: { date: { stringValue: today }, text: { stringValue: text }, tags: { arrayValue: {} }, photos: { arrayValue: {} } } }),
+const day = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })
+const text = (stringValue: string) => ({ stringValue })
+const empty = { arrayValue: {} }
+const point = (lat: number) => ({ mapValue: { fields: { lat: { doubleValue: lat }, lng: { doubleValue: 2.33 } } } })
+
+async function seedLife(user: TestUser) {
+  await seedProfile(user.uid)
+  // Un compte d'avant : le départ est déjà fait.
+  const dog = (await serverDoc(user.uid, 'dog/billy'))!
+  await seedDoc(user.uid, 'dog/billy', { ...dog, name: text('Rex'), questionnaire: { mapValue: { fields: { answers: { mapValue: {} }, essentialsAt: text('2026-10-20T10:00:00Z') } } } })
+  await seedDoc(user.uid, 'entries/souvenir-e2e', { date: text(day()), text: text('Premier bain dans la Seine'), tags: empty, photos: empty })
+  await seedDoc(user.uid, 'entries/balade-e2e', {
+    date: text(day()),
+    text: text('Bords de Seine'),
+    tags: empty,
+    photos: empty,
+    route: { mapValue: { fields: { points: { arrayValue: { values: [point(48.9), point(48.905), point(48.91)] } }, distanceM: { integerValue: '1110' }, durationMin: { integerValue: '27' }, moments: empty } } },
   })
-  if (!response.ok) throw new Error(`Souvenir de test impossible : ${response.status}`)
 }
 
-test('R-110 · la tuile « Ses souvenirs » ouvre le journal filtré', async ({ context }) => {
+async function open(context: BrowserContext) {
   await skipOpening(context)
   const user = await newUser()
-  await seedProfile(user.uid)
-  await seedSouvenir(user.uid, 'Premier bain dans la Seine')
+  await seedLife(user)
   const page = await context.newPage()
   await login(page, user)
+  return { page, user }
+}
 
-  await page.getByRole('link', { name: /Ses souvenirs/ }).click()
-  await expect(page).toHaveURL(/#\/territoire\?voir=souvenirs/)
-  const journal = page.locator('section[aria-label="Son journal"]')
-  await expect(journal.getByRole('button', { name: 'Souvenirs', pressed: true })).toBeVisible()
-  await expect(journal.getByText('Premier bain dans la Seine')).toBeVisible()
+test('T-136 · quatre onglets, la mission en haut d’Aujourd’hui, ni carte ni boutique', async ({ context }) => {
+  const { page } = await open(context)
+  await expect(tabBar(page).getByRole('link')).toHaveText(['Aujourd’hui', 'Apprendre', 'Journal', 'Santé'])
+  // Un compte d'avant n'est pas réinterrogé.
+  await expect(page.getByRole('heading', { name: 'La journée de Rex' })).toBeVisible()
+  const mission = page.getByRole('region', { name: 'Sa mission' })
+  await expect(mission).toBeInViewport()
+  const [top, outings] = [await mission.boundingBox(), await page.getByRole('region', { name: 'Ses sorties' }).boundingBox()]
+  expect(top!.y).toBeLessThan(outings!.y)
+  for (const [tab, title] of [['Apprendre', 'Apprendre'], ['Journal', 'Le journal de Rex'], ['Santé', 'Santé']] as const) {
+    await tabBar(page).getByRole('link', { name: tab }).click()
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+    await expect(page.getByText(/la carte|boutique|en direct/i)).toHaveCount(0)
+  }
 })
 
-test('R-110 · `/balades` ouvre la carte, pastille « Balades »', async ({ context }) => {
-  await skipOpening(context)
-  const user = await newUser()
-  await seedProfile(user.uid)
-  const page = await context.newPage()
-  await login(page, user)
-  await goHash(page, '#/balades')
-  await expect(page).toHaveURL(/#\/territoire\?voir=balades/)
-  await expect(page.locator('section[aria-label="Son journal"]').getByRole('button', { name: 'Balades', pressed: true })).toBeVisible()
+test('T-136 · une balade déjà enregistrée reste dans le Journal, avec son tracé au serveur', async ({ context }) => {
+  const { page, user } = await open(context)
+  const before = await serverDoc(user.uid, 'entries/balade-e2e')
+  await tabBar(page).getByRole('link', { name: 'Journal' }).click()
+  await expect(page.getByText('Premier bain dans la Seine')).toBeVisible()
+  await page.getByRole('button', { name: 'Sorties' }).click()
+  await expect(page.getByText('Premier bain dans la Seine')).toHaveCount(0)
+  await page.getByRole('link', { name: /Bords de Seine/ }).click()
+  await expect(page.getByRole('heading', { name: 'Bords de Seine' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'En chiffres' })).toContainText('27')
+  await expect(page.locator('.maplibregl-map')).toHaveCount(0)
+
+  // La modifier garde son tracé.
+  await page.getByRole('link', { name: 'Modifier' }).click()
+  await page.getByRole('textbox').first().fill('Bords de Seine\nIl a nagé')
+  await page.getByRole('button', { name: 'Enregistrer' }).click()
+  await expect(page.getByText('Il a nagé')).toBeVisible()
+  await expect.poll(async () => JSON.stringify((await serverDoc(user.uid, 'entries/balade-e2e'))?.text)).toContain('Il a nagé')
+  expect((await serverDoc(user.uid, 'entries/balade-e2e'))?.route).toEqual(before!.route)
+})
+
+test('T-136 · les anciennes adresses de la carte mènent au Journal', async ({ context }) => {
+  const { page } = await open(context)
+  for (const [from, to] of [
+    ['#/territoire?voir=souvenirs', /#\/journal\?voir=souvenirs$/],
+    ['#/balades', /#\/journal\?voir=sorties$/],
+    ['#/territoire?balade=balade-e2e', /#\/souvenir\/balade-e2e$/],
+    ['#/souvenir/balade-e2e/revoir', /#\/souvenir\/balade-e2e$/],
+    ['#/billy', /#\/apprendre$/],
+  ] as const) {
+    await goHash(page, from)
+    await expect(page).toHaveURL(to)
+  }
+})
+
+test('T-136 · noter une sortie, dire comment c’était, la supprimer', async ({ context }) => {
+  const { page, user } = await open(context)
+  const outings = page.getByRole('region', { name: 'Ses sorties' })
+  await outings.getByRole('button', { name: 'Noter la sortie du matin' }).click()
+  const sheet = page.getByRole('dialog')
+  await sheet.getByRole('radio', { name: /^25/ }).click()
+  await sheet.getByRole('button', { name: 'C’est noté' }).click()
+  await outings.getByRole('link', { name: /Matin, sortie faite, 25/ }).click()
+  await page.getByRole('button', { name: 'Super' }).click()
+  await expect(page.getByRole('button', { name: 'Super', pressed: true })).toBeVisible()
+  await expect.poll(async () => JSON.stringify((await serverDoc(user.uid, `walks/${day()}`))?.feelings)).toContain('super')
+  await page.getByRole('button', { name: 'Supprimer cette sortie' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Supprimer' }).click()
+  await expect(outings.getByRole('button', { name: 'Noter la sortie du matin' })).toBeVisible()
+  await expect.poll(async () => JSON.stringify(await serverDoc(user.uid, `walks/${day()}`))).not.toContain('super')
 })

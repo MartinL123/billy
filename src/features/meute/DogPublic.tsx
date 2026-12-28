@@ -25,7 +25,7 @@ export default function DogPublic() {
 
   if (!member) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col items-center justify-center gap-4 px-6 text-center">
+      <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="text-[1rem] text-muted">Ce chien n’est pas (ou plus) dans la meute.</p>
         <button type="button" onClick={back} className="btn btn-main">
           Retour à la meute
@@ -36,7 +36,7 @@ export default function DogPublic() {
   const territory = [...new Set(marks.filter((m) => m.uid === id).map((m) => m.spotId))].map((sid) => spots.find((s) => s.id === sid)?.name).filter(Boolean)
   const shared = feed.filter((f) => f.uid === id).sort((a, b) => b.date.localeCompare(a.date))
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <BackLink label="La meute" onClick={back} />
       </header>

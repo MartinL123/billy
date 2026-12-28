@@ -120,6 +120,58 @@ export const stepShort = (bossId: string, step: number): string => place(TEXTS[b
 /** Le nom de l’étape en 1 ou 2 mots, sous un point du chemin (T-104) : « Au parc ». */
 export const stepName = (bossId: string, step: number): string => TEXTS[bossId]?.short[step - 1] ?? `Étape ${step}`
 
+/** T-136 : ce qu’on lit dans les onglets Aujourd’hui et Apprendre, sans vocabulaire de jeu. */
+interface SkillGoal {
+  /** « Il revient quand on l’appelle » : le titre de sa carte dans Apprendre. */
+  title: string
+  /** Pourquoi faire la mission. */
+  purpose: string
+  /** Après « Prochaine étape : », une par étape. */
+  next: [string, string, string, string, string]
+}
+
+const GOALS: Record<string, SkillGoal> = {
+  lien: { title: 'Il regarde quand on l’appelle', purpose: 'Il apprend à vous regarder quand il entend son nom.', next: ['à la maison, au calme', 'même quand il est occupé', 'dans une rue calme', 'malgré des passants', 'partout'] },
+  calme: { title: 'Il se pose sur son tapis', purpose: 'Pour qu’il sache se poser tranquillement.', next: ['une demi-minute', 'quand la maison s’active', 'dehors, au calme', 'sur un banc, malgré le passage', 'partout où l’on s’arrête'] },
+  soins: { title: 'Il se laisse soigner', purpose: 'Pour qu’il se laisse soigner sans crainte.', next: ['toucher ses pattes et ses oreilles', 'le brosser et essuyer ses pattes', 'par une autre personne', 'pendant l’examen chez le véto', 'partout, par tout le monde'] },
+  laisse: { title: 'Il marche sans tirer', purpose: 'Pour qu’il marche sans tirer sur la laisse.', next: ['quelques pas dans le salon', 'en changeant de direction, au jardin', 'dans une rue calme', 'malgré les passants et les odeurs', 'partout'] },
+  rappel: { title: 'Il revient quand on l’appelle', purpose: 'Pour qu’il revienne quand on l’appelle.', next: ['depuis une autre pièce', 'même en laissant un jouet', 'dans un parc calme', 'malgré un autre chien au loin', 'partout'] },
+  manieres: { title: 'Il a de bonnes manières', purpose: 'Pour qu’il se tienne bien partout.', next: ['s’asseoir et se coucher à la demande', 'rester en place et attendre à la porte', 'dehors, au calme', 'ne pas sauter sur les gens qui arrivent', 'partout'] },
+  nouveaute: { title: 'Il est à l’aise avec la nouveauté', purpose: 'Pour qu’il découvre la nouveauté sans crainte.', next: ['explorer un objet à la maison', 'devant un son ou un reflet nouveau', 'dehors, au calme', 'dans un lieu animé', 'partout'] },
+  ville: { title: 'Il est à l’aise en ville', purpose: 'Pour qu’il soit à l’aise en ville.', next: ['écouter les bruits en mangeant', 'regarder la rue par la fenêtre', 'dix minutes dans une rue calme', 'dans une rue animée ou étroite', 'dans tous les quartiers'] },
+  rencontres: { title: 'Il est à l’aise avec les inconnus', purpose: 'Pour qu’il soit à l’aise avec les inconnus.', next: ['quand un proche entre', 'regarder les passants par la fenêtre', 'croiser des passants à distance', 'quand un inconnu vous parle', 'partout'] },
+  congeneres: { title: 'Il croise les autres chiens calmement', purpose: 'Pour qu’il croise les autres chiens calmement.', next: ['entendre un chien sans s’inquiéter', 'regarder un chien par la fenêtre', 'croiser un chien de loin', 'croiser un chien dans la rue', 'partout'] },
+}
+
+/** « Il revient quand on l’appelle ». */
+export const goalTitle = (bossId: string): string => place(GOALS[bossId]?.title ?? bossById(bossId)?.name ?? '')
+/** « Pour qu’il revienne quand on l’appelle. » */
+export const goalPurpose = (bossId: string | undefined): string => place(GOALS[bossId ?? '']?.purpose ?? '')
+/** « Prochaine étape : dans un parc calme. », ou ce qu’on dit d’une compétence dont tout est acquis. */
+export const goalNext = (bossId: string, acquired: number): string => {
+  const next = GOALS[bossId]?.next[acquired]
+  return next ? `Prochaine étape\u00a0: ${place(next)}.` : 'Tout est acquis.'
+}
+
+/** Le nom d’un exercice dans une phrase d’accueil : « Le rappel ping-pong ». Les autres noms se lisent déjà bien. */
+const MISSION_TITLES: Record<string, string> = {
+  prenom: 'Le jeu du prénom',
+  touche: 'Le touche-main',
+  tapis: 'Se poser sur son tapis',
+  relaxation: 'Apprendre à se relaxer',
+  bol: 'Le jeu du bol',
+  '123': 'Le jeu 1-2-3',
+  'demi-tour': 'Le demi-tour d’urgence',
+  sons: 'Les sons progressifs',
+  'treat-retreat': 'La friandise au loin',
+  'rappel-ping-pong': 'Le rappel ping-pong',
+  'laisse-arbre': 'La laisse détendue',
+  absences: 'Les petites absences',
+  'visite-veto': 'La visite de courtoisie',
+  'parcours-objets': 'Le parcours d’objets',
+}
+export const missionTitle = (exercise: { id: string; name: string }): string => MISSION_TITLES[exercise.id] ?? exercise.name
+
 /** Les trois groupes affichés, dans l’ordre : Les bases, Le quotidien, Le monde. */
 export const SKILL_GROUPS: { tier: Tier; label: string }[] = [
   { tier: 'fondations', label: 'La Maison' },

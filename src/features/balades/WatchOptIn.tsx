@@ -17,11 +17,11 @@ export function WatchOptIn({ compact = false }: { compact?: boolean }) {
   if (!isNative()) return null
   if (opted) {
     return watchLooksBlocked() ? (
-      <p className="text-[0.8824rem] leading-snug text-[#3F4946]">
+      <p className="text-[0.8824rem] leading-snug text-body">
         Aucune marche de la montre n’arrive : autorisez {APP_NAME} dans Réglages › Santé › Accès aux données et appareils.
       </p>
     ) : compact ? null : (
-      <p className="text-[0.8824rem] leading-snug text-[#3F4946]">Les marches de votre Apple Watch arrivent seules dans {APP_NAME}.</p>
+      <p className="text-[0.8824rem] leading-snug text-body">Les marches de votre Apple Watch arrivent seules dans {APP_NAME}.</p>
     )
   }
   return (
@@ -32,10 +32,10 @@ export function WatchOptIn({ compact = false }: { compact?: boolean }) {
       {asking && (
         <Sheet label="Les balades de votre montre" onClose={() => setAsking(false)}>
           <h2 className="title-section mt-1">Les balades de votre montre</h2>
-          <p className="text-[0.9412rem] leading-snug text-[#3F4946]">
+          <p className="text-[0.9412rem] leading-snug text-body">
             Quand vous lancez une séance « Marche » sur votre Apple Watch, la balade arrive seule dans {APP_NAME}, avec son tracé. Sans séance, {APP_NAME} repère aussi vos sorties à pied (iPhone en poche) et vous propose de les noter.
           </p>
-          <p className="text-[0.9412rem] leading-snug text-[#3F4946]">
+          <p className="text-[0.9412rem] leading-snug text-body">
             iOS va vous demander l’accès à Santé. {APP_NAME} lit seulement vos séances de marche, leur parcours et la distance parcourue à pied, rien d’autre, et n’écrit rien.
           </p>
           <button
@@ -68,5 +68,5 @@ export function WatchStale() {
   const today = useToday()
   const days = watchStaleDays(watchSyncedAt, new Date(`${today}T12:00:00`))
   if (days === undefined) return null
-  return <p className="text-[0.8235rem] leading-snug text-[#3F4946]">{watchStaleLine(days)}</p>
+  return <p className="text-[0.8235rem] leading-snug text-body">{watchStaleLine(days)}</p>
 }

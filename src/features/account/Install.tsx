@@ -27,13 +27,13 @@ function Steps({ title, steps }: { title: string; steps: string[] }) {
 /** « Mettre Billy sur votre téléphone » (docs/specs/communaute.md § 2.1) : depuis la connexion et Profil › Compte. */
 export function InstallGuide({ onBack, backLabel = 'Retour' }: { onBack: () => void; backLabel?: string }) {
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <BackLink label={backLabel} onClick={onBack} />
       </header>
       <main className="flex flex-col gap-4 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)]">
         <h1 className="title-screen">Mettre {APP_NAME} sur votre téléphone</h1>
-        <p className="text-[1rem] leading-snug text-[#3F4946]">Pas besoin de magasin d’applications : on l’ajoute à l’écran d’accueil, comme une app.</p>
+        <p className="text-[1rem] leading-snug text-body">Pas besoin de magasin d’applications : on l’ajoute à l’écran d’accueil, comme une app.</p>
         <Steps
           title="Sur iPhone (Safari)"
           steps={[`Ouvrez ${APP_URL} dans Safari.`, 'Touchez Partager (le carré avec une flèche vers le haut).', 'Choisissez « Sur l’écran d’accueil ».', 'Touchez « Ajouter ».']}

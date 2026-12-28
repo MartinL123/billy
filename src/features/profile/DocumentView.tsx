@@ -100,7 +100,7 @@ export default function DocumentView() {
 
   if (!document_) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col items-center justify-center gap-4 px-6 text-center">
+      <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="text-muted">Ce document n’existe plus.</p>
         <button type="button" onClick={back} className="btn btn-main">
           Retour
@@ -125,7 +125,7 @@ export default function DocumentView() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pb-1 pt-[calc(env(safe-area-inset-top)+4px)]">
         <BackLink label="Retour" onClick={back} />
       </header>
@@ -164,7 +164,7 @@ export default function DocumentView() {
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-[430px] px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           <button
             type="button"
             disabled={!blobs}

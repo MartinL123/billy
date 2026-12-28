@@ -10,13 +10,13 @@ import { useBack } from '../../lib/useBack'
 /** Les séances d’un jour de « Sa semaine » (T-104), quand il y en a eu plusieurs : un toucher ouvre chacune. */
 export default function DaySessions() {
   const { date = '' } = useParams()
-  const { dog, entries } = useData()
-  const back = useBack('/billy')
+  const { entries } = useData()
+  const back = useBack('/apprendre')
   const sessions = entries.filter((e) => e.date === date && isTrainingEntry(e)).sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? ''))
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
-        <BackLink label={dog.unnamed ? 'Votre chien' : dog.name} onClick={back} />
+        <BackLink label="Apprendre" onClick={back} />
       </header>
       <main className="flex flex-col gap-4 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)]">
         <h1 className="title-screen">{/^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDayHeading(date) : 'Ses séances'}</h1>
@@ -31,7 +31,7 @@ export default function DaySessions() {
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="title-card">{sessionTitle(s)}</span>
                     <span className="text-[0.8235rem] text-muted">{[feelingLabel(s.feeling), minutes ? `${minutes} min` : ''].filter(Boolean).join(' · ')}</span>
-                    {note && <span className="line-clamp-2 text-[0.8824rem] text-[#3F4946]">{note}</span>}
+                    {note && <span className="line-clamp-2 text-[0.8824rem] text-body">{note}</span>}
                   </span>
                   <ChevronRightIcon size={18} className="shrink-0 text-muted" />
                 </Link>

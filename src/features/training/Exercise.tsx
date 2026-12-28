@@ -118,9 +118,9 @@ function RestDay() {
     back()
   }
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="flex flex-col gap-3 rounded-b-panel bg-primary px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white">
-        <BackLink label="Accueil" onClick={back} onDark />
+        <BackLink label="Aujourd’hui" onClick={back} onDark />
         <p className="surtitre">Mission du jour</p>
         <h1 className="title-screen">Aujourd’hui, repos</h1>
         <p className="text-[0.8824rem] leading-snug text-white/90">{quest.afterHardDay ? 'Hier était difficile : aujourd’hui, on souffle.' : 'Un jour sans exercice l’aide à retenir ce qu’il apprend.'}</p>
@@ -137,9 +137,9 @@ function RestDay() {
         <p className="text-[0.8824rem] leading-snug text-muted">Aucun exercice aujourd’hui. Le repos compte comme une vraie action.</p>
       </main>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-[430px] px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto max-w-page px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           {done ? (
-            <p className="flex min-h-[58px] items-center justify-center gap-2 rounded-full bg-gold-soft text-[1rem] font-bold text-[#5C4410]">
+            <p className="flex min-h-[58px] items-center justify-center gap-2 rounded-full bg-gold-soft text-[1rem] font-bold text-gold-ink">
               <CheckIcon size={22} strokeWidth={3} />
               Journée de repos notée
             </p>
@@ -196,9 +196,9 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const pill = 'flex min-h-9 items-center rounded-full bg-white/16 px-3 text-[0.8824rem] font-bold'
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white" style={{ background: inkOn(territory) }}>
-        <BackLink label={fromQuest ? 'Accueil' : 'Retour'} onClick={back} onDark />
+        <BackLink label={fromQuest ? 'Aujourd’hui' : 'Retour'} onClick={back} onDark />
         {fromQuest && <p className="surtitre">Mission du jour</p>}
         <h1 className="title-screen">{exercise.name}</h1>
         <SkillPill bossId={skill} onDark see />
@@ -281,7 +281,7 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto flex max-w-[430px] flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto flex max-w-page flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           {timer.running ? (
             <div role="timer" aria-live="off" className="flex min-h-[58px] items-center justify-between gap-3 rounded-full bg-primary pr-1.5 pl-6 text-white">
               <span className="font-display text-[1.7647rem] leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>

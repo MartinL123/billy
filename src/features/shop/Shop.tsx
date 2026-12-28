@@ -48,7 +48,7 @@ export default function Shop() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <BackLink label="L’arbre" onClick={back} />
         <span className="flex items-center gap-1.5 rounded-full bg-[#FFF8E6] px-3.5 py-2 text-[1rem] font-bold text-gold-dark" aria-label={`${solde} os`}>
@@ -64,7 +64,7 @@ export default function Shop() {
           <DogPhoto size={96} tryOn={tryOn} />
           <span className="flex min-w-0 flex-col gap-1">
             <span className="title-section">{dog.name}</span>
-            <span className="text-[0.8824rem] font-semibold text-[#3F4946]">{trying ? `Essaie : ${trying.name.toLocaleLowerCase('fr')}` : wearing ? `Porte : ${wearing.name.toLocaleLowerCase('fr')}` : 'Ne porte rien pour l’instant'}</span>
+            <span className="text-[0.8824rem] font-semibold text-body">{trying ? `Essaie : ${trying.name.toLocaleLowerCase('fr')}` : wearing ? `Porte : ${wearing.name.toLocaleLowerCase('fr')}` : 'Ne porte rien pour l’instant'}</span>
             <span className="text-[0.7647rem] leading-snug text-muted">Touchez un objet pour l’essayer avant de l’acheter.</span>
           </span>
         </section>

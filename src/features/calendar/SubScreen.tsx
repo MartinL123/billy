@@ -6,7 +6,7 @@ import { useBack } from '../../lib/useBack'
 export function SubScreen({ title, children, titleInContent = false }: { title: string; children: ReactNode; /** Le contenu a déjà son titre visible : celui de l’écran reste pour les lecteurs d’écran. */ titleInContent?: boolean }) {
   const back = useBack('/sante')
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <BackLink label="Santé" onClick={back} />
       </header>

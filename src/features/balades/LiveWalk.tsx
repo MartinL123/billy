@@ -370,7 +370,7 @@ export default function LiveWalk() {
     return (
       <main className="flex min-h-dvh flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
         <h1 className="title-screen">La position n’est pas autorisée</h1>
-        <p className="text-[1rem] leading-snug text-[#3F4946]">Pour enregistrer la balade : Réglages › Flair › Position › « Pendant l’utilisation de l’app ».</p>
+        <p className="text-[1rem] leading-snug text-body">Pour enregistrer la balade : Réglages › Flair › Position › « Pendant l’utilisation de l’app ».</p>
         <button type="button" onClick={() => navigate('/', { replace: true })} className="btn btn-main min-h-[56px]">
           Retour à l’accueil
         </button>
@@ -464,7 +464,7 @@ export default function LiveWalk() {
             </>
           ) : (
             <>
-              <p className="text-[0.8824rem] text-[#3F4946]">{stoppedAt ? 'L’enregistrement s’est arrêté tout seul au bout de 3 h.' : 'Vous pouvez verrouiller l’iPhone : le GPS continue.'}</p>
+              <p className="text-[0.8824rem] text-body">{stoppedAt ? 'L’enregistrement s’est arrêté tout seul au bout de 3 h.' : 'Vous pouvez verrouiller l’iPhone : le GPS continue.'}</p>
               <button type="button" onClick={() => void finish()} disabled={phase !== 'walking'} className="btn btn-main min-h-[58px] text-[1.1176rem]">
                 {phase === 'saving' ? 'Enregistrement…' : 'Terminer'}
               </button>
@@ -483,7 +483,7 @@ export default function LiveWalk() {
         // T-060 : le GPS n’a presque rien donné. On ne perd pas la sortie : on la note, ou on choisit de ne pas la garder.
         <Sheet label="Le GPS n’a presque rien enregistré" onClose={() => setFewPoints(undefined)}>
           <h2 className="title-section mt-1">Le GPS n’a presque rien enregistré</h2>
-          <p className="text-[0.9412rem] leading-snug text-[#3F4946]">
+          <p className="text-[0.9412rem] leading-snug text-body">
             {fewPoints.minutes} min de sortie, mais trop peu de positions pour un tracé. Vous pouvez noter la sortie : elle compte dans sa journée.
           </p>
           <button
@@ -519,7 +519,7 @@ export default function LiveWalk() {
         // retour à l’onglet Balades (T-099).
         <Sheet label="Annuler la balade ?" onClose={() => setConfirmCancel(false)}>
           <h2 className="title-section mt-1">Annuler la balade ?</h2>
-          <p className="text-[0.9412rem] leading-snug text-[#3F4946]">Rien ne sera enregistré : le tracé sera effacé, sans os.</p>
+          <p className="text-[0.9412rem] leading-snug text-body">Rien ne sera enregistré : le tracé sera effacé, sans os.</p>
           <button type="button" onClick={() => setConfirmCancel(false)} className="btn btn-main min-h-14">
             Continuer la balade
           </button>

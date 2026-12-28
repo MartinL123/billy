@@ -116,7 +116,7 @@ function DetectedSheet({ outings, onClose }: { outings: PendingOuting[]; onClose
   return (
     <Sheet label="Sorties repérées" onClose={onClose}>
       <h2 className="title-section mt-1">Sorties repérées</h2>
-      <p className="text-[0.9412rem] leading-snug text-[#3F4946]">Votre iPhone vous a vu marcher. Avec {name}&nbsp;?</p>
+      <p className="text-[0.9412rem] leading-snug text-body">Votre iPhone vous a vu marcher. Avec {name}&nbsp;?</p>
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {outings.map((o) => {
           const done = answers[o.start]
@@ -124,7 +124,7 @@ function DetectedSheet({ outings, onClose }: { outings: PendingOuting[]; onClose
             <li key={o.start} className="flex flex-col gap-2.5 rounded-card border border-solid border-[#E6EAE7] px-4 py-3.5">
               <span className="flex flex-col">
                 <b className="text-[1rem] leading-snug">{outingCardLine(o)}</b>
-                <span className="text-[0.8824rem] leading-snug text-[#3F4946]">{sortieName(o.time)}</span>
+                <span className="text-[0.8824rem] leading-snug text-body">{sortieName(o.time)}</span>
               </span>
               {done ? (
                 <p role="status" className="flex min-h-11 items-center gap-2 text-[0.8824rem] font-bold text-primary">

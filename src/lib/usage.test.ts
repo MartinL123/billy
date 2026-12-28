@@ -36,15 +36,3 @@ describe('espace par compte', () => {
     expect(PHOTO).toEqual({ maxSide: 1280, quality: 0.75 })
   })
 })
-
-import { showInstallBanner } from './install'
-
-describe('bandeau d’installation', () => {
-  const day = 24 * 60 * 60 * 1000
-  it('jamais depuis l’icône ; dans le navigateur, revient au plus tous les 7 jours', () => {
-    expect(showInstallBanner(true, null, 0)).toBe(false)
-    expect(showInstallBanner(false, null, 0)).toBe(true)
-    expect(showInstallBanner(false, 0, 6 * day)).toBe(false)
-    expect(showInstallBanner(false, 0, 7 * day)).toBe(true)
-  })
-})

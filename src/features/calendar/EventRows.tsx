@@ -66,11 +66,11 @@ export function CalendarEventRow({ event, today, first }: { event: Event; today:
   // Un rendez-vous avec une heure l’affiche en premier, sous son titre : « 10 h 30 · … ».
   const details = [
     event.time ? formatTime(event.time) : '',
-    overdue ? 'En retard' : '',
+    overdue ? 'À faire' : '',
     RECURRENCE_LABEL[event.recurrence],
     !event.time && event.recurrence === 'none' && !overdue ? info.label : '',
   ].filter(Boolean)
-  const dateTone = overdue ? 'text-danger' : event.done ? 'text-muted' : ''
+  const dateTone = overdue ? 'text-care-ink' : event.done ? 'text-muted' : ''
   // Un soin fait s’affiche au jour où il a vraiment été fait (audit R-001).
   const shown = event.done ? doneDate(event) : event.date
   const otherMonth = shown && shown.slice(0, 7) !== today.slice(0, 7)
@@ -79,11 +79,11 @@ export function CalendarEventRow({ event, today, first }: { event: Event; today:
   const markable = !readOnly && Boolean(event.date) && (event.done || canCheck(event, today))
 
   return (
-    <div className={`flex flex-col gap-2.5 px-4 py-3.5 ${overdue ? 'bg-danger-soft' : ''} ${first ? '' : 'border-t border-divider'}`}>
+    <div className={`flex flex-col gap-2.5 px-4 py-3.5 ${first ? '' : 'border-t border-divider'}`}>
       <Link to={`/evenement/${event.id}`} className="flex min-h-12 min-w-0 items-center gap-3.5 text-text no-underline">
         {shown ? (
           <span className="flex w-[52px] shrink-0 flex-col items-center text-center leading-[1.15] whitespace-nowrap">
-            <span className={`text-xs font-semibold ${overdue ? 'text-danger' : 'text-muted'}`}>{weekdayAbbr(shown)}</span>
+            <span className={`text-xs font-semibold ${overdue ? 'text-care-ink' : 'text-muted'}`}>{weekdayAbbr(shown)}</span>
             <span className={`text-xl font-bold ${dateTone}`}>{parseISO(shown).d}</span>
             {otherMonth && (
               <span className="text-xs text-muted">
@@ -98,7 +98,7 @@ export function CalendarEventRow({ event, today, first }: { event: Event; today:
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className={`truncate text-base font-semibold ${event.done ? 'text-muted line-through' : ''}`}>{event.title}</span>
-          <span className={`flex items-center gap-1.5 text-[0.7647rem] ${overdue ? 'font-semibold text-danger' : 'text-muted'}`}>
+          <span className={`flex items-center gap-1.5 text-[0.7647rem] ${overdue ? 'font-semibold text-care-ink' : 'text-muted'}`}>
             <span className="size-2 shrink-0 rounded-full" style={{ background: info.color }} />
             <span className="truncate">{event.date ? details.join(' · ') : event.done ? 'Date inconnue' : 'Date à compléter'}</span>
           </span>

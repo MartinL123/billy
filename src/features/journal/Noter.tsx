@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { FeelingPicker } from '../../components/FeelingPicker'
 import { FilePicker } from '../../components/FilePicker'
 import { PhotoIcon } from '../../components/Icons'
 import { useToast } from '../../components/Toast'
@@ -21,7 +22,6 @@ import { SkillPill } from '../billy/SkillPill'
 import { useQuest } from '../today/useQuest'
 import { StepSuccess } from '../training/Celebration'
 import { takeDraftPhotos } from './draft'
-import { Face } from './Face'
 import { errorText } from '../../firebase/errors'
 import { place } from '../../lib/garden'
 import { ofName } from '../../lib/gender'
@@ -103,7 +103,9 @@ export default function Noter() {
   const stepSkills = skills.filter((id) => hasNextStep(bossProgress, id))
   // Depuis la mission pas à pas, « Bien » ou « Super » compte comme une réussite de l’étape en cours.
   const auto = params.get('auto') === '1' && fromQuest
-  const yesIds = askable ? stepSkills.filter((id) => (auto ? feeling !== 'difficile' : yes[id])) : []
+  // Le ressenti vient de la fin de mission (T-136) : on ne redemande pas si l’étape est réussie.
+  const [answered] = useState(() => fromQuest && params.has('ressenti'))
+  const yesIds = askable ? stepSkills.filter((id) => (answered ? feeling !== 'difficile' : yes[id])) : []
   const leave = () => navigate(params.get('retour') === 'questionnaire' ? '/questionnaire?etape=fin' : '/', { replace: true })
 
   const save = async () => {
@@ -165,7 +167,7 @@ export default function Noter() {
   // Mission pas à pas : rien à remplir, l’enregistrement est en cours.
   if (auto && !error)
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[430px] items-center justify-center px-5">
+      <main className="mx-auto flex min-h-dvh max-w-page items-center justify-center px-5">
         <p role="status" className="text-[1rem] font-semibold text-muted">
           Enregistrement…
         </p>
@@ -179,13 +181,13 @@ export default function Noter() {
         e.preventDefault()
         void save()
       }}
-      className="mx-auto max-w-[430px]"
+      className="mx-auto max-w-page"
     >
       <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <button type="button" onClick={leave} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
         </button>
-        <h1 className="text-lg font-bold">{fromQuest ? 'Mission réussie ?' : 'Un souvenir'}</h1>
+        <h1 className="text-lg font-bold">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
         <div className="w-[76px]" />
       </header>
 
@@ -249,23 +251,7 @@ export default function Noter() {
 
         <fieldset className="m-0 border-0 p-0">
           <legend className={legend}>Comment c’était ?</legend>
-          <div className="grid grid-cols-3 gap-2.5">
-            {FEELINGS.map(({ value, label }) => {
-              const on = feeling === value
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setFeeling(on ? undefined : value)}
-                  className={`flex h-[104px] flex-col items-center justify-center gap-1.5 rounded-field border-solid text-[1rem] font-bold ${on ? 'border-[3px] border-primary bg-primary text-white' : 'border-2 border-border bg-surface text-text'}`}
-                >
-                  <Face feeling={value} />
-                  {label}
-                </button>
-              )
-            })}
-          </div>
+          <FeelingPicker value={feeling} onChange={setFeeling} />
         </fieldset>
 
         {fear && (
@@ -282,6 +268,7 @@ export default function Noter() {
         )}
 
         {askable &&
+          !answered &&
           stepSkills.map((id) => {
             const skill = SKILLS.find((s) => s.id === id)!
             const state = bossProgress[id] ?? EMPTY_PROGRESS
@@ -320,7 +307,7 @@ export default function Noter() {
             )
           })}
         {!askable && stepSkills.length > 0 && (
-          <p className="rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-[#1D3F73]">Les jours difficiles comptent aussi. La prochaine étape attendra un meilleur jour.</p>
+          <p className="rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Les jours difficiles comptent aussi. La prochaine étape attendra un meilleur jour.</p>
         )}
 
         {error && (
@@ -331,7 +318,7 @@ export default function Noter() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-[430px] px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           <button type="submit" disabled={saving || Boolean(progress)} aria-busy={saving || Boolean(progress) || undefined} className="btn btn-main min-h-[60px] w-full px-6 text-[1.1176rem]">
             <span>{saving ? 'Enregistrement…' : 'Enregistrer'}</span>
           </button>

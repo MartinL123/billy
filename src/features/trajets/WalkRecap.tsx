@@ -35,7 +35,7 @@ export function WalkRecap({ entryId, overline, subtitle, fallback }: { entryId: 
       <div className="flex flex-col items-center gap-1 text-center">
         {overline && <span className="surtitre text-milestone-dark">{overline}</span>}
         <h1 className="title-screen">Belle balade !</h1>
-        <p className="text-[0.9412rem] text-[#3F4946]">{sniff ? place(sniff.charAt(0).toLocaleUpperCase('fr') + sniff.slice(1)) : `Avec ${dogName(dog)}${subtitle ? ` · ${subtitle}` : ''}`}</p>
+        <p className="text-[0.9412rem] text-body">{sniff ? place(sniff.charAt(0).toLocaleUpperCase('fr') + sniff.slice(1)) : `Avec ${dogName(dog)}${subtitle ? ` · ${subtitle}` : ''}`}</p>
       </div>
       <Stats items={recapStats({ distanceM: route?.distanceM ?? fallback.distanceM, ...(route?.durationMin ? { durationMin: route.durationMin } : {}), ...(newStreets !== undefined ? { newStreets } : {}) })} className="rounded-field bg-bg px-4 py-3" />
       {/* T-103 : les photos prises pendant la balade (app iOS, avec l’accord de la personne). */}

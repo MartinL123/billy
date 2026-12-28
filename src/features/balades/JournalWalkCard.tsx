@@ -36,7 +36,7 @@ export function JournalWalkCard({ walk, photos, to, replace = false }: { walk: W
       <RouteMap route={route} photos={photos} untold={untold} />
       <span className="flex min-w-0 flex-col gap-1.5 px-3.5 pt-2.5 pb-3">
         <span className="title-card">{walk.name}</span>
-        <span className="flex gap-3 text-[0.8235rem] text-[#3F4946]">
+        <span className="flex gap-3 text-[0.8235rem] text-body">
           {route.durationMin ? <b className="text-text">{formatDuration(route.durationMin)}</b> : null}
           <b className="text-text">{formatRouteDistance(route.distanceM)}</b>
           {stops > 0 && (
@@ -45,7 +45,7 @@ export function JournalWalkCard({ walk, photos, to, replace = false }: { walk: W
             </span>
           )}
         </span>
-        {route.auto && <span className="text-[0.8235rem] text-[#3F4946]">Enregistrée seule</span>}
+        {route.auto && <span className="text-[0.8235rem] text-body">Enregistrée seule</span>}
         {pills.length > 0 && (
           <span className="-mr-3.5 flex gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,#000_85%,transparent)]">
             {pills.map((p) => (

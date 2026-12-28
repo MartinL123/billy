@@ -18,7 +18,7 @@ export default function WalkArrival() {
   const route = useMemo(() => readRoute(entry?.route), [entry?.route])
   if (!entry || !route || !id) return <Navigate to="/territoire" replace />
   return (
-    <main className="fixed inset-0 mx-auto flex max-w-[430px] flex-col bg-bg">
+    <main className="fixed inset-0 mx-auto flex max-w-page flex-col bg-bg">
       <div className="relative min-h-0 flex-1">
         <div className="absolute inset-0">
           <WalkMap route={route} className="size-full" />

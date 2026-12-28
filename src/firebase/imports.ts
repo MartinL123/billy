@@ -3,6 +3,7 @@ import { answerDetected, type DetectedOuting, type PendingOuting } from '../lib/
 import type { ImportedActivity } from '../lib/activity'
 import { momentBones, noteBone, walkBone, type Bone, type BoneWithId } from '../lib/bones'
 import type { ISODate } from '../lib/dates'
+import type { Feeling } from '../lib/moment'
 import { earnsBones } from '../lib/importPlan'
 import { storeRoute } from '../lib/route'
 import { trackForEntry } from '../lib/track'
@@ -122,7 +123,12 @@ export function answerOuting(o: PendingOuting, status: 'yes' | 'no', dayDetected
  * (comme le brouillard d’une balade supprimée).
  */
 export function removeNotedWalk(date: ISODate, slot: WalkSlot): void {
-  send(updateDoc(userDoc('walks', date), { [`done.${slot}`]: deleteField(), [`noted.${slot}`]: deleteField() }))
+  send(updateDoc(userDoc('walks', date), { [`done.${slot}`]: deleteField(), [`noted.${slot}`]: deleteField(), [`feelings.${slot}`]: deleteField() }))
+}
+
+/** T-136 : « Comment c’était ? » d’une sortie notée ; un second toucher l’enlève. */
+export function setOutingFeeling(date: ISODate, slot: WalkSlot, feeling: Feeling | undefined): void {
+  send(updateDoc(userDoc('walks', date), { [`feelings.${slot}`]: feeling ?? deleteField() }))
 }
 
 /**

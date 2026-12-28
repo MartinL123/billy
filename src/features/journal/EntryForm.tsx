@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DangerButton } from '../../components/Buttons'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { WALK_MAP } from '../../features'
 import { FileImage } from '../../components/FileImage'
 import { FilePicker } from '../../components/FilePicker'
 import { FormScreen, NativePickerInput } from '../../components/Form'
@@ -35,7 +36,7 @@ export default function EntryForm() {
   const [params] = useSearchParams()
   const { entries } = useData()
   const today = useToday()
-  const back = useBack('/territoire')
+  const back = useBack('/journal')
   const navigate = useNavigate()
   const existing = id ? entries.find((e) => e.id === id) : undefined
   const route = readRoute(existing?.route)
@@ -265,7 +266,7 @@ export default function EntryForm() {
         </div>
 
         {/* T-107 (maquette ModifierSouvenir) : un seul « Modifier » ; l’écran Ajuster s’ouvre d’ici (trajet daté seulement). */}
-        {existing && route?.track && (
+        {WALK_MAP && existing && route?.track && (
           <Link to={`/souvenir/${existing.id}/recadrer`} state={{ retour: 'modifier' }} className="card tap flex min-h-[64px] items-center gap-3 rounded-field px-4 py-3 text-text no-underline">
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="text-[1rem] font-bold">Début et fin du trajet</span>
@@ -295,8 +296,8 @@ export default function EntryForm() {
           onConfirm={() => {
             setSaving(true)
             deleteEntry(existing)
-            // Le détail n’existe plus : on revient à ses balades.
-            navigate('/territoire', { replace: true })
+            // Le détail n’existe plus : on revient au Journal.
+            navigate('/journal', { replace: true })
           }}
         />
       )}

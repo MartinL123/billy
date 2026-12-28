@@ -16,7 +16,7 @@ import { place } from '../../lib/garden'
 export default function EnCours() {
   const { dog, events, bossProgress } = useData()
   const today = useToday()
-  const back = useBack('/billy')
+  const back = useBack('/apprendre')
   const toast = useToast()
   const [chosen, setChosen] = useState(() => activeSkills(dog.activeSkills, dog.traits ?? [], bossProgress))
   const [refused, setRefused] = useState(false)
@@ -37,16 +37,16 @@ export default function EnCours() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px]">
+    <div className="mx-auto min-h-dvh max-w-page">
       <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
-        <BackLink label={dog.unnamed ? 'Votre chien' : dog.name} onClick={back} className="min-w-[92px]" />
+        <BackLink label="Apprendre" onClick={back} className="min-w-[92px]" />
         <span className="text-lg font-bold">En cours</span>
         <div className="w-[92px]" />
       </header>
 
       <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)]">
         <h1 className="title-screen">Sur quoi travailler en ce moment ?</h1>
-        <p className="text-[0.8824rem] leading-snug text-[#3F4946]">
+        <p className="text-[0.8824rem] leading-snug text-body">
           Choisissez jusqu’à <strong>{MAX_ACTIVE} compétences</strong>. La mission du jour vous proposera leurs exercices, à tour de rôle. Les autres ne sont pas oubliées : elles reviennent de temps en temps en révision.
         </p>
         <p aria-live="polite" className="self-start rounded-full bg-primary-soft px-3.5 py-1.5 text-[0.8824rem] font-bold text-primary-dark">
@@ -70,7 +70,7 @@ export default function EnCours() {
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-[1rem] leading-tight font-bold">{skill.name}</span>
-                    <span className="text-sm leading-snug text-[#3F4946]">{mastered ? 'Maîtrisé · revu de temps en temps' : stepShort(skill.id, acquired + 1)}</span>
+                    <span className="text-sm leading-snug text-body">{mastered ? 'Maîtrisé · revu de temps en temps' : stepShort(skill.id, acquired + 1)}</span>
                     {hint && !mastered && <span className={`text-[0.7647rem] leading-snug font-semibold ${hint.kind === 'doux' ? 'text-milestone-dark' : 'text-primary'}`}>{hint.text}</span>}
                   </span>
                 </>
@@ -79,7 +79,7 @@ export default function EnCours() {
                 return (
                   <div key={skill.id} className="flex min-h-16 items-center gap-3 rounded-field border-2 border-solid border-border bg-surface px-3.5 py-2.5">
                     {body}
-                    <span className="shrink-0 rounded-lg bg-gold-soft px-2 py-1 text-[0.7647rem] font-bold text-[#5C4410]">Maîtrisé</span>
+                    <span className="shrink-0 rounded-lg bg-gold-soft px-2 py-1 text-[0.7647rem] font-bold text-gold-ink">Maîtrisé</span>
                   </div>
                 )
               }
@@ -105,9 +105,9 @@ export default function EnCours() {
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto flex max-w-[430px] flex-col gap-2 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto flex max-w-page flex-col gap-2 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           {refused && (
-            <p role="alert" className="rounded-field bg-info-soft px-3.5 py-2.5 text-[0.8824rem] leading-snug text-[#1D3F73]">
+            <p role="alert" className="rounded-field bg-info-soft px-3.5 py-2.5 text-[0.8824rem] leading-snug text-info-ink">
               Pour en choisir une autre, décochez-en d’abord une. {place('Ce qu’il a déjà appris reste acquis.')}
             </p>
           )}

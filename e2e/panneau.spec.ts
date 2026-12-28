@@ -141,7 +141,7 @@ test('R-099 · le panneau et sa liste se partagent le geste du doigt (cran du mi
 })
 
 test('R-099 · à la souris (site sur ordinateur), glisser le panneau et sa poignée ne la « touche » pas', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false, isMobile: false, baseURL: 'http://127.0.0.1:4179/billy/', locale: 'fr-FR', serviceWorkers: 'block' })
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: false, isMobile: false, baseURL: 'http://127.0.0.1:4180/billy/', locale: 'fr-FR', serviceWorkers: 'block' })
   await skipOpening(context)
   const user = await newUser()
   await seedProfile(user.uid)

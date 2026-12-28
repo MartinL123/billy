@@ -195,7 +195,7 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
     return (
       <Sheet label="Lien à envoyer" onClose={onClose}>
         <h2 className="title-section mt-1">Lien à envoyer</h2>
-        <p className="text-[0.9412rem] leading-snug text-[#3F4946]">Envoyez-le par Messages ou WhatsApp. Il s’arrête à la fin de la balade.</p>
+        <p className="text-[0.9412rem] leading-snug text-body">Envoyez-le par Messages ou WhatsApp. Il s’arrête à la fin de la balade.</p>
         <p className="card px-4 py-3 text-[0.8824rem] break-all select-all" data-testid="lien-suivre">
           {link}
         </p>
@@ -208,7 +208,7 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
   return (
     <Sheet label="Partager en direct" onClose={onClose}>
       <h2 className="title-section mt-1">Partager en direct</h2>
-      <p className="text-[0.9412rem] leading-snug text-[#3F4946]">Vos proches voient où vous êtes et depuis quand, sans compte. Rien d’autre. Le lien s’arrête à la fin de la balade.</p>
+      <p className="text-[0.9412rem] leading-snug text-body">Vos proches voient où vous êtes et depuis quand, sans compte. Rien d’autre. Le lien s’arrête à la fin de la balade.</p>
       {proches.length > 0 && (
         <fieldset className="m-0 flex flex-col border-0 p-0">
           <legend className="mb-1 text-[0.8824rem] font-semibold">Une ou deux personnes</legend>

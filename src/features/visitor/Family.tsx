@@ -48,8 +48,7 @@ export function FamilySection() {
 
   return (
     <section className="flex flex-col gap-2.5">
-      <h2 className="title-section">Famille</h2>
-      <p className="text-[0.8824rem] leading-snug text-[#3F4946]">Un proche suit {dogName(dog)} depuis son compte : balades, souvenirs, santé et progrès, sans rien pouvoir modifier. Les documents restent privés.</p>
+      <p className="text-[0.8824rem] leading-snug text-body">Un proche suit {dogName(dog)} depuis son compte : balades, souvenirs, santé et progrès, sans rien pouvoir modifier. Les documents restent privés.</p>
       {viewers.length > 0 && (
         <ul className="card m-0 flex list-none flex-col px-4 py-1">
           {viewers.map((viewer, i) => (
@@ -71,7 +70,7 @@ export function FamilySection() {
           <span className="text-[0.8824rem] break-all text-text">{link}</span>
         </button>
       )}
-      <button type="button" onClick={invite} disabled={busy} className="btn btn-secondary min-h-12">
+      <button type="button" onClick={invite} disabled={busy} className="btn btn-main min-h-14">
         {busy ? 'Un instant…' : 'Inviter un proche'}
       </button>
       {removing && (
@@ -98,7 +97,7 @@ export function VisitorAccount() {
   return (
     <section className="flex flex-col gap-2.5">
       <h2 className="title-section">Vous regardez {dog.name}</h2>
-      <p className="text-[0.8824rem] leading-snug text-[#3F4946]">En lecture seule : vous voyez ses balades, ses souvenirs, sa santé et ses progrès, sans rien modifier.</p>
+      <p className="text-[0.8824rem] leading-snug text-body">En lecture seule : vous voyez ses sorties, ses souvenirs, sa santé et ses progrès, sans rien modifier.</p>
       <div className="card px-4 py-3.5">
         <span className="text-[0.7647rem] text-muted">Connecté avec</span>
         <p className="truncate text-base font-semibold">{email}</p>

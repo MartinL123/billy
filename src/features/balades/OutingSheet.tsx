@@ -11,7 +11,7 @@ import { formatDayHeading } from '../../lib/dates'
 import { dogName } from '../../lib/dogName'
 import { outingAbout, type NotedOuting } from '../../lib/notedOutings'
 import { walkTimes } from '../../lib/walks'
-import { NoteSheet } from '../today/WalkDayCard'
+import { NoteSheet } from '../today/NoteSheet'
 
 /**
  * R-095 : la petite fiche d’une sortie notée sans trajet (« Combien de temps ? »), dans le panneau de la carte :
@@ -40,7 +40,7 @@ export function OutingSheet({ outing, backLabel, onBack, onDeleted }: { outing: 
       </div>
 
       <div className="flex flex-col gap-4 pt-1">
-        <p className="m-0 rounded-card border-[1.5px] border-dashed border-line-strong px-3.5 py-3 text-[0.8824rem] leading-snug text-[#3F4946]">
+        <p className="m-0 rounded-card border-[1.5px] border-dashed border-line-strong px-3.5 py-3 text-[0.8824rem] leading-snug text-body">
           {outing.iphoneMeters ? (
             `Repérée par l’iPhone (${distanceLabel(outing.iphoneMeters)} à pied), sans GPS\u00a0: pas de trajet. La carte reste sur toutes les balades.`
           ) : (

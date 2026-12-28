@@ -17,7 +17,7 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
     if (!busy) onSubmit()
   }
   return (
-    <form onSubmit={submit} noValidate className="mx-auto max-w-[430px]">
+    <form onSubmit={submit} noValidate className="mx-auto max-w-page">
       <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
         <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
@@ -27,7 +27,7 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
       </header>
       <div className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+120px)]">{children}</div>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-[430px] px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main w-full">
             {submitLabel}
           </button>
@@ -95,7 +95,7 @@ export function Segmented<T extends string>({ legend, options, value, onChange, 
               type="button"
               aria-pressed={active}
               onClick={() => onChange(option.value)}
-              className={`min-h-12 rounded-[10px] border-0 px-1 text-[1rem] ${active ? 'bg-primary font-bold text-white' : 'bg-transparent font-semibold text-[#3F4946]'}`}
+              className={`min-h-12 rounded-[10px] border-0 px-1 text-[1rem] ${active ? 'bg-primary font-bold text-white' : 'bg-transparent font-semibold text-body'}`}
             >
               {option.label}
             </button>

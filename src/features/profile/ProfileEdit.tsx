@@ -3,11 +3,10 @@ import { FileImage } from '../../components/FileImage'
 import { FilePicker } from '../../components/FilePicker'
 import { FormScreen, Optional, TextField } from '../../components/Form'
 import { TrashIcon } from '../../components/Icons'
-import { saveDog } from '../../firebase/db'
+import { saveProfile } from '../../firebase/db'
 import { deleteFile, saveImage } from '../../firebase/files'
 import type { Contact, Dog, WithId } from '../../firebase/types'
 import { isValidISO } from '../../lib/dates'
-import { TRAITS, type Trait } from '../../content/training'
 import { sortMeals, type Meal } from '../../lib/feeding'
 import { compressImage, PHOTO, type CompressedImage } from '../../lib/image'
 import { useToday } from '../../lib/useToday'
@@ -29,8 +28,6 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
   const [trainerPhone, setTrainerPhone] = useState(dog.trainer?.phone ?? '')
   const [grams, setGrams] = useState(dog.feeding ? String(dog.feeding.gramsPerDay) : '')
   const [meals, setMeals] = useState<Meal[]>(() => sortMeals(dog.feeding?.meals ?? []))
-  // Les traits ne se cochent plus : ils sont déduits du questionnaire, et conservés tels quels ici.
-  const traits: Trait[] = dog.traits ?? []
   const [photo, setPhoto] = useState<(CompressedImage & { previewUrl: string }) | null>(null)
   const [errors, setErrors] = useState<{ name?: string; birthDate?: string; adoptionDate?: string; photo?: string }>({})
   const [saving, setSaving] = useState(false)
@@ -52,8 +49,9 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
   const save = async () => {
     const found: typeof errors = {}
     if (!name.trim()) found.name = 'Le nom ne peut pas être vide.'
-    if (!isValidISO(birthDate)) found.birthDate = 'Choisissez une date.'
-    if (!isValidISO(adoptionDate)) found.adoptionDate = 'Choisissez une date.'
+    // Les dates sont facultatives (T-136) : le départ ne demande plus celle de l’adoption.
+    if (birthDate && !isValidISO(birthDate)) found.birthDate = 'Choisissez une date.'
+    if (adoptionDate && !isValidISO(adoptionDate)) found.adoptionDate = 'Choisissez une date.'
     setErrors(found)
     if (Object.keys(found).length) return
     const gramsPerDay = Math.max(0, Math.round(Number(grams.replace(',', '.')) || 0))
@@ -65,7 +63,7 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
       deleteFile(dog.photoFileId)
       deleteFile(dog.photoThumbFileId)
     }
-    saveDog({
+    saveProfile({
       name: name.trim(),
       breed: breed.trim(),
       birthDate,
@@ -76,11 +74,6 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
       photoFileId,
       photoThumbFileId,
       feeding: gramsPerDay || meals.length ? { gramsPerDay, meals: sortMeals(meals.filter((m) => m.time)) } : undefined,
-      traits: TRAITS.map((t) => t.id).filter((id) => traits.includes(id)),
-      questionnaire: dog.questionnaire,
-      fears: dog.fears,
-      fearsOther: dog.fearsOther,
-      seedVersion: dog.seedVersion,
     })
     onClose()
   }
@@ -165,7 +158,7 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
             Ajouter un repas
           </button>
         )}
-        <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, retouche « Recevoir les rappels sur l’iPhone » sur l’accueil pour mettre les rappels à jour.</p>
+        <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, touchez à nouveau « Recevoir les rappels sur l’iPhone » dans Santé, Repas.</p>
       </fieldset>
 
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">

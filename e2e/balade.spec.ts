@@ -220,7 +220,7 @@ base('T-074 · compte neuf hors ligne avant l’envoi du profil : l’app reste 
   await page.waitForTimeout(5000)
   // Un montage de l'app = un appel ou deux ; une boucle en fait des centaines.
   expect(fake.count('FlairNative.currentWalk') - before).toBeLessThan(5)
-  await expect(page.getByText('Ses sorties du jour')).toBeVisible()
+  await expect(page.getByText('Ensuite, à votre rythme')).toBeVisible()
 })
 
 // T-087 : partage en direct. Le lien s'ouvre sans compte, dans un autre navigateur ; la fin efface la position.

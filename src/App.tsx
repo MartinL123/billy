@@ -1,19 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom'
 import { TabLayout } from './components/TabBar'
 import { ToastProvider } from './components/Toast'
 import Door from './features/auth/Door'
 import { Privacy } from './features/auth/Privacy'
 import { Splash } from './features/auth/Splash'
-import Calendar from './features/calendar/Calendar'
+import Health from './features/calendar/Health'
 import EventForm from './features/calendar/EventForm'
 import EntryForm from './features/journal/EntryForm'
 import EntryView, { ReplayRedirect } from './features/journal/EntryView'
+import Journal from './features/journal/Journal'
+import Outing from './features/journal/Outing'
 import TellWalk from './features/trajets/TellWalk'
 import TrimWalk from './features/trajets/TrimWalk'
 import WalkArrival from './features/trajets/WalkArrival'
 import WatchArrivalScreen from './features/trajets/WatchArrivalScreen'
-import Billy from './features/billy/Billy'
+import Learn from './features/billy/Learn'
+import { WALK_MAP } from './features'
+import { AutoWalkOff } from './features/autowalk/AutoWalkOff'
 import Explorer from './features/balades/Explorer'
 import LoopScreen from './features/balades/LoopScreen'
 import Mission from './features/training/Mission'
@@ -43,8 +47,9 @@ import Noter from './features/journal/Noter'
 import DocumentForm from './features/profile/DocumentForm'
 import DocumentView from './features/profile/DocumentView'
 import Profile, { ProfileEditScreen } from './features/profile/Profile'
+import { DailyLife, DataAccount, ShareWith } from './features/profile/ProfileScreens'
 import Opening from './features/start/Opening'
-import Questionnaire from './features/start/Questionnaire'
+import Start from './features/start/Start'
 import Welcome from './features/start/Welcome'
 import Today from './features/today/Today'
 import Exercise from './features/training/Exercise'
@@ -54,7 +59,7 @@ import { DataProvider } from './firebase/store'
 import { setViewedOwner } from './firebase/paths'
 import { ReadOnlyContext, useReadOnly, viewedOwnerOf } from './firebase/viewer'
 import { isWriteRoute } from './lib/visitor'
-import { journalPath } from './lib/mapPanel'
+import { withoutMap } from './lib/mapPanel'
 import Invitation from './features/visitor/Invitation'
 import Mesure, { JournalOpen } from './features/mesure/Mesure'
 import { SkeletonScreen } from './components/Skeleton'
@@ -104,7 +109,7 @@ function VisitorGuard() {
 }
 
 /** Les onglets : passer de l’un à l’autre se fait en fondu, pas en glissé. */
-const TABS = ['/', '/territoire', '/sante']
+const TABS = ['/', '/apprendre', '/journal', '/sante']
 
 /**
  * Transitions d’écran (T-033) : un écran ouvert glisse depuis la droite (250 ms), au retour l’écran d’avant revient
@@ -130,10 +135,20 @@ function Screen({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** R-110 : `/balades` (et ses anciennes adresses) : le journal de la carte, pastille « Balades », filtre gardé. */
-function WalksRedirect() {
-  const { search } = useLocation()
-  return <Navigate to={journalPath('balades', new URLSearchParams(search).get('filtre'))} replace />
+/**
+ * T-136 : sans la carte, ses anciennes adresses (liens de l’app, notifications, favoris) mènent au Journal, à la balade
+ * ou à la sortie demandée. Le code de la carte reste, voir `WALK_MAP`.
+ */
+function MapRoute() {
+  const { search, state } = useLocation()
+  if (WALK_MAP) return <Explorer />
+  return <Navigate to={withoutMap(new URLSearchParams(search))} replace state={state} />
+}
+
+/** Les écrans d’une balade qui montrent la carte mènent à son détail sans carte (T-136). */
+function ToWalk() {
+  const { id } = useParams()
+  return <Navigate to={`/souvenir/${id}`} replace />
 }
 
 function InstallRoute() {
@@ -143,7 +158,11 @@ function InstallRoute() {
 
 function PrivacyRoute() {
   const back = useBack('/profil')
-  return <Privacy onBack={back} />
+  return (
+    <Privacy onBack={back} backLabel="Profil">
+      <DataAccount />
+    </Privacy>
+  )
 }
 
 export default function App() {
@@ -210,8 +229,12 @@ export default function App() {
           <>
             {/* Gelé (T-072) : CommunitySync (publication du profil dans la meute à chaque ouverture) n’est plus monté. */}
             <BonesBackfill />
-            <FogBackfill />
-            <StoryBackfill />
+            {WALK_MAP && (
+              <>
+                <FogBackfill />
+                <StoryBackfill />
+              </>
+            )}
             <FilesKindBackfill />
             <JournalOpen />
             <MilestonesFix />
@@ -223,12 +246,19 @@ export default function App() {
           {!visitor && (
             <>
               <WatchSync />
-              <DetectedSync />
-              <WatchArrivalBridge />
               <PendingWalksSync />
               <NotificationScheduler />
-              <LiveShareSync />
-              <ProcheNearBridge />
+              {/* T-136 : hors de la première version ; le code reste (voir `WALK_MAP`). */}
+              {WALK_MAP ? (
+                <>
+                  <DetectedSync />
+                  <WatchArrivalBridge />
+                  <LiveShareSync />
+                  <ProcheNearBridge />
+                </>
+              ) : (
+                <AutoWalkOff />
+              )}
             </>
           )}
           <ScrollToTop />
@@ -236,18 +266,17 @@ export default function App() {
           <Routes>
             <Route element={<TabLayout />}>
               <Route index element={<Today />} />
-              <Route path="sante" element={<Calendar />} />
-              <Route path="billy" element={<Billy />} />
-              {/* Gelé (T-072) : routes de la meute et de la boutique retirées ; les écrans restent dans features/meute et features/shop. */}
-              <Route path="territoire" element={<Explorer />} />
-              <Route path="journal" element={<WalksRedirect />} />
-              <Route path="carnet" element={<WalksRedirect />} />
+              <Route path="apprendre" element={<Learn />} />
+              <Route path="journal" element={<Journal />} />
+              <Route path="sante" element={<Health />} />
+              {/* Hors de la première version (T-136), avec la meute et la boutique (T-072) : les écrans restent dans features/. */}
+              <Route path="territoire" element={<MapRoute />} />
             </Route>
             <Route path="ouverture" element={<Opening />} />
             <Route path="invitation/:code" element={<Invitation />} />
             {/* T-066 : la mesure, sans lien dans l’app (journal privé ; « journal » est une ancienne adresse). */}
             <Route path="mesure" element={<Mesure />} />
-            <Route path="questionnaire" element={<Questionnaire />} />
+            <Route path="questionnaire" element={<Start />} />
             <Route path="bienvenue" element={<Welcome />} />
             <Route path="noter" element={<Noter />} />
             <Route path="raconter" element={<Navigate to="/noter" replace />} />
@@ -256,33 +285,38 @@ export default function App() {
             {/* T-104 : le fil complet de ses progrès, et les séances d’un jour de « Sa semaine ». */}
             <Route path="billy/progres" element={<AllProgress />} />
             <Route path="billy/jour/:date" element={<DaySessions />} />
-            {/* R-110 : un seul journal, celui de la carte ; « Ses balades » n’existe plus, l’adresse reste. */}
-            <Route path="balades" element={<WalksRedirect />} />
-            <Route path="exploration" element={<Navigate to="/territoire" replace />} />
-            <Route path="ajouter-balade" element={<Navigate to="/territoire" replace />} />
+            {/* R-110 : un seul journal ; « Ses balades » n’existe plus, l’adresse reste. */}
+            <Route path="balades" element={<Navigate to="/journal?voir=sorties" replace />} />
+            <Route path="carnet" element={<Navigate to="/journal" replace />} />
+            <Route path="billy" element={<Navigate to="/apprendre" replace />} />
+            <Route path="exploration" element={<Navigate to="/journal" replace />} />
+            <Route path="ajouter-balade" element={<Navigate to="/journal" replace />} />
             {/* R-115 : plus d’import Strava / GPX ; ImportStrava et ImportResult restent gelés (non branchés). */}
-            <Route path="importer" element={<Navigate to="/territoire" replace />} />
-            <Route path="importer/resultat" element={<Navigate to="/territoire" replace />} />
+            <Route path="importer" element={<Navigate to="/journal" replace />} />
+            <Route path="importer/resultat" element={<Navigate to="/journal" replace />} />
             <Route path="balade-en-cours" element={<LiveWalk />} />
-            <Route path="boucle/:id" element={<LoopScreen />} />
+            <Route path="boucle/:id" element={WALK_MAP ? <LoopScreen /> : <Navigate to="/journal" replace />} />
             <Route path="installer" element={<InstallRoute />} />
             <Route path="confidentialite" element={<PrivacyRoute />} />
             <Route path="profil" element={<Profile />} />
             <Route path="profil/modifier" element={<ProfileEditScreen />} />
+            <Route path="profil/quotidien" element={<DailyLife />} />
+            <Route path="profil/proches" element={<ShareWith />} />
             {/* Anciennes adresses : rien n’est perdu, tout a une nouvelle place. */}
             <Route path="calendrier" element={<Navigate to="/sante" replace />} />
-            <Route path="dressage" element={<Navigate to="/billy" replace />} />
-            <Route path="boss/:id" element={<Navigate to="/billy" replace />} />
+            <Route path="dressage" element={<Navigate to="/apprendre" replace />} />
+            <Route path="boss/:id" element={<Navigate to="/apprendre" replace />} />
             <Route path="exposition" element={<Navigate to="/noter" replace />} />
             <Route path="evenement/nouveau" element={<EventForm />} />
             <Route path="evenement/:id" element={<EventForm />} />
             <Route path="souvenir/nouveau" element={<Navigate to="/noter" replace />} />
+            <Route path="sortie/:id" element={<Outing />} />
             <Route path="souvenir/:id" element={<EntryView />} />
             <Route path="souvenir/:id/modifier" element={<EntryForm />} />
-            <Route path="souvenir/:id/raconter" element={<TellWalk />} />
-            <Route path="souvenir/:id/recadrer" element={<TrimWalk />} />
-            <Route path="souvenir/:id/revoir" element={<ReplayRedirect />} />
-            <Route path="balade/recap/:id" element={<WalkArrival />} />
+            <Route path="souvenir/:id/raconter" element={WALK_MAP ? <TellWalk /> : <ToWalk />} />
+            <Route path="souvenir/:id/recadrer" element={WALK_MAP ? <TrimWalk /> : <ToWalk />} />
+            <Route path="souvenir/:id/revoir" element={WALK_MAP ? <ReplayRedirect /> : <ToWalk />} />
+            <Route path="balade/recap/:id" element={WALK_MAP ? <WalkArrival /> : <ToWalk />} />
             <Route path="balade/arrivee" element={<WatchArrivalScreen />} />
             <Route path="exercice" element={<Exercise />} />
             <Route path="mission" element={<Mission />} />

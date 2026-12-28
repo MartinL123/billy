@@ -96,8 +96,9 @@ export function ensureMilestones(events: WithId<BillyEvent>[], name: string, dat
 
 // ——— Profil ———
 
-export function saveDog(dog: Dog): void {
-  send(setDoc(userDoc('dog', 'billy'), dog as DocumentData))
+/** « Modifier le profil » : seulement les champs du formulaire (vidé : effacé) ; tout le reste du profil est gardé. */
+export function saveProfile(fields: Partial<Record<keyof Dog, unknown>>): void {
+  send(updateDoc(userDoc('dog', 'billy'), Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value ?? deleteField()]))))
 }
 
 /** Modifie quelques champs du profil sans toucher au reste. */

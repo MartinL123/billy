@@ -90,3 +90,19 @@ export async function serverLive(token: string): Promise<Record<string, unknown>
   if (!response.ok) return undefined
   return ((await response.json()) as FirestoreDoc).fields
 }
+
+/** Un document du compte, posé au serveur avant la connexion (valeurs au format de l'API Firestore). */
+export async function seedDoc(uid: string, path: string, fields: Record<string, unknown>): Promise<void> {
+  const response = await fetch(`${FIRESTORE_URL}/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}/${path}`, {
+    method: 'PATCH',
+    headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields }),
+  })
+  if (!response.ok) throw new Error(`Donnée de test impossible (${path}) : ${response.status}`)
+}
+
+/** Un document du compte tel que le serveur l'a reçu. */
+export async function serverDoc(uid: string, path: string): Promise<Record<string, unknown> | undefined> {
+  const response = await fetch(`${FIRESTORE_URL}/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}/${path}`, { headers: { Authorization: 'Bearer owner' } })
+  return response.ok ? ((await response.json()) as FirestoreDoc).fields : undefined
+}

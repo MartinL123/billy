@@ -71,7 +71,7 @@ function Stop({ index, circle, radius, label: name, onOpen, children }: { index:
 
 export default function Skill() {
   const { id } = useParams()
-  const back = useBack('/billy')
+  const back = useBack('/apprendre')
   return <SkillPath id={id ?? ''} onBack={back} />
 }
 
@@ -96,7 +96,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   const skill = SKILLS.find((s) => s.id === id)
   if (!skill) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col items-center justify-center gap-4 px-6 text-center">
+      <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="text-[1rem] text-muted">Cette compétence n’existe pas.</p>
         <button type="button" onClick={back} className="btn btn-main">
           Retour
@@ -130,9 +130,9 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   const photo = (size: number) => <DogPhoto size={size} />
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[430px] bg-bg">
+    <div className="mx-auto min-h-dvh max-w-page bg-bg">
       <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white" style={{ background: inkOn(territory) }}>
-        <BackLink label={overlay ? 'Retour' : territory.name} onClick={back} onDark />
+        <BackLink label={overlay ? 'Retour' : 'Apprendre'} onClick={back} onDark />
         <div className="flex items-center gap-3.5">
           <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white" style={{ color: territory.color }}>
             <BossIcon bossId={skill.id} size={32} />
@@ -215,18 +215,18 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
             }
             return (
               <Stop key={step} index={step - 1} radius={40} label={`${stepPhrase(skill.id, step)}. Pas encore cochée`} onOpen={() => setOpened(step)} circle={<span className="size-20 rounded-full border-4 border-dashed bg-surface" style={{ borderColor: territory.soft === '#DCEBE6' ? '#5B9384' : territory.soft === '#E3EAF8' ? '#6A8CC8' : '#C27F4F' }} />}>
-                <span className="text-[0.8824rem] leading-snug font-semibold text-[#3F4946]">{stepPhrase(skill.id, step)}</span>
+                <span className="text-[0.8824rem] leading-snug font-semibold text-body">{stepPhrase(skill.id, step)}</span>
               </Stop>
             )
           })}
         </ol>
 
-        {mastered && <p className="mx-5 rounded-field bg-gold-soft px-4 py-3 text-[1rem] leading-snug font-semibold text-[#5C4410]">À entretenir : elle revient de temps en temps dans la mission du jour.</p>}
+        {mastered && <p className="mx-5 rounded-field bg-gold-soft px-4 py-3 text-[1rem] leading-snug font-semibold text-gold-ink">À entretenir : elle revient de temps en temps dans la mission du jour.</p>}
       </main>
 
       {!overlay && !readOnly && (
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto flex max-w-[430px] flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto flex max-w-page flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
           <Link to={`/exercice?competence=${skill.id}`} className="btn btn-main min-h-[58px] text-[1.0588rem]">
             <TargetIcon size={22} />
             S’entraîner · {minutes}{'\u00a0'}min

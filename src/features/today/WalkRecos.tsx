@@ -30,10 +30,10 @@ export function WalkRecos({ recos }: { recos: WalkReco[] }) {
               <RouteThumb points={reco.item.route.points} size={56} />
               <span className="flex min-w-0 flex-col">
                 <b className="truncate text-[0.9412rem] leading-snug">{titles[i]}</b>
-                <span className="text-[0.8235rem] leading-snug text-[#3F4946] tabular-nums">
+                <span className="text-[0.8235rem] leading-snug text-body tabular-nums">
                   ≈{' '}{reco.minutes}{' '}min · {formatRouteDistance(reco.item.route.distanceM)}
                 </span>
-                {reco.hint && <span className="text-[0.8235rem] leading-snug text-[#3F4946]">{reco.hint}</span>}
+                {reco.hint && <span className="text-[0.8235rem] leading-snug text-body">{reco.hint}</span>}
               </span>
             </Link>
           </li>

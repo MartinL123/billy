@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { CloseIcon } from '../../components/Icons'
 import { Sheet } from '../../components/Sheet'
 import { useData } from '../../firebase/store'
-import { FEELINGS } from '../../lib/moment'
+import { bravoLine } from '../../lib/bravo'
+import { EMPTY_PROGRESS, remaining } from '../../lib/bossProgress'
+import { FeelingPicker } from '../../components/FeelingPicker'
+import type { Feeling } from '../../lib/moment'
+import { dogName } from '../../lib/dogName'
 import { missionSteps } from '../../lib/missionSteps'
 import { formatCountdown } from '../../lib/timer'
 import { neededTreats } from '../../lib/training-plan'
-import { Face } from '../journal/Face'
 import { useQuest } from '../today/useQuest'
+import { missionTitle } from '../../content/phrases'
 import { Illustration } from './Illustration'
 import { place } from '../../lib/garden'
 import { sessionStart } from '../../firebase/journal'
@@ -44,7 +48,7 @@ function useCountdown(seconds: number | undefined, onEnd: () => void) {
 
 /** La mission du jour, pas à pas (maquettes V4-Mission, V4-MissionFin). Plein écran, à une main. */
 export default function Mission() {
-  const { dog } = useData()
+  const { dog, bossProgress } = useData()
   const navigate = useNavigate()
   const { quest, mission, minutes } = useQuest()
   // T-066 : début de séance (sa durée est notée quand le moment est enregistré).
@@ -62,19 +66,21 @@ export default function Mission() {
   useEffect(() => {
     if (announced.current === index) return
     announced.current = index
-    setAnnounce(finished ? 'Mission finie. Ça s’est bien passé\u00a0?' : `Étape ${index + 1} sur ${steps.length}\u00a0: ${step.title}`)
+    setAnnounce(finished ? 'Mission finie. Comment c’était\u00a0?' : `Étape ${index + 1} sur ${steps.length}\u00a0: ${step.title}`)
   }, [index]) // eslint-disable-line react-hooks/exhaustive-deps
-  const reminder = mission.title
+  const reminder = exercise ? missionTitle(exercise) : mission.title
   const needs = [neededTreats(dog.treats).replace(/^Ses friandises préférées/, 'friandises'), exercise?.needs].filter(Boolean).join(', ').toLocaleLowerCase('fr')
 
-  // « Ça s’est bien passé ? » : le ressenti part avec la mission notée, puis « C’est réussi ! » et les os.
-  const finish = (feeling: string) => navigate(`/noter?depuis=quete&ressenti=${feeling}&auto=1`, { replace: true })
+  // « Comment c’était ? » : le ressenti part avec la mission notée.
+  const [feeling, setFeeling] = useState<Feeling>()
+  const finish = () => navigate(`/noter?depuis=quete&ressenti=${feeling}&auto=1`, { replace: true })
+  const goal = quest.bossId ? remaining(bossProgress[quest.bossId] ?? EMPTY_PROGRESS) : undefined
   // T-101 : ouverte pendant une balade (« Vous êtes au square… ») : fermer ramène à « Balade en cours », qui continue.
   const [params] = useSearchParams()
   const close = () => navigate(params.get('balade') ? '/balade-en-cours' : '/', { replace: true })
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-5 pt-[calc(env(safe-area-inset-top)+10px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
+    <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+10px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
       <header className="flex items-center gap-3">
         <button type="button" onClick={close} aria-label="Fermer la mission" className="flex size-11 shrink-0 items-center justify-center rounded-full border-0 bg-surface shadow-[0_1px_4px_rgba(24,32,30,0.15)]">
           <CloseIcon size={22} />
@@ -91,24 +97,31 @@ export default function Mission() {
       </p>
 
       {finished ? (
-        <main className="flex flex-1 flex-col gap-4 pt-10">
-          <h1 className="title-screen">Ça s’est bien passé ?</h1>
-          <p className="text-[1rem] text-muted">Une seule réponse, la prochaine mission s’adapte.</p>
-          <div className="grid grid-cols-3 gap-2.5">
-            {FEELINGS.map(({ value, label }) => (
-              <button key={value} type="button" onClick={() => finish(value)} className="flex h-[120px] flex-col items-center justify-center gap-2 rounded-field border-2 border-solid border-border bg-surface text-[1rem] font-bold text-text">
-                <Face feeling={value} />
-                {label}
-              </button>
-            ))}
+        <main className="flex flex-1 flex-col gap-4 pt-4">
+          <Illustration scene="flair" className="h-[190px] bg-surface [.texte-grand_&]:hidden" />
+          <div className="flex flex-col gap-2 text-center">
+            <h1 className="title-screen">Bravo à tous les deux</h1>
+            <p className="text-[1rem] leading-[1.4] text-balance text-body">{bravoLine(goal, feeling, dogName(dog))}</p>
           </div>
-          <p className="text-[0.8824rem] leading-snug text-muted">« Difficile » ? La prochaine fois, la mission sera un cran plus facile. Rien n’est perdu.</p>
+          <section className="card flex flex-col gap-3 p-[18px]">
+            <h2 className="title-section">Comment c’était{'\u00a0'}?</h2>
+            <FeelingPicker value={feeling} onChange={setFeeling} />
+            <p className="text-[0.8824rem] leading-snug text-muted">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
+          </section>
+          <div className="mt-auto flex flex-col gap-2 pt-4">
+            <button type="button" disabled={!feeling} onClick={finish} className="btn btn-main min-h-14">
+              Terminer
+            </button>
+            <Link to={`/noter?depuis=quete${feeling ? `&ressenti=${feeling}` : ''}`} replace className="btn-text min-h-11 self-center px-4">
+              Ajouter une photo ou un mot
+            </Link>
+          </div>
         </main>
       ) : (
         <main className="flex flex-1 flex-col gap-3 pt-6">
-          <p className="text-[0.8824rem] font-bold text-milestone-dark">{reminder}</p>
+          <p className="eyebrow">{reminder}</p>
           <h1 className="title-screen">{step.title}</h1>
-          {step.help && <p className="text-[1rem] leading-snug text-[#3F4946]">{step.help}</p>}
+          {step.help && <p className="text-[1rem] leading-snug text-body">{step.help}</p>}
           {step.seconds ? (
             <p role="timer" aria-live="off" className="font-display text-[3.2941rem] leading-none font-bold text-primary tabular-nums">
               {formatCountdown(left)}

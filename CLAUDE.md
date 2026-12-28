@@ -22,6 +22,14 @@ Ne jamais passer en Done ce qui doit être vérifié sur l'iPhone de Martin. Les
   En natif : pas de push web, Firebase Auth en `initializeAuth` + IndexedDB, pas d'invitation à installer l'app.
   Le service worker reste actif (hors ligne), sauf pour le paquet de secours embarqué (`capacitor://`).
 
+## Version 1 (T-136)
+
+Quatre onglets : **Aujourd'hui, Apprendre, Journal, Santé** ; le profil s'ouvre par la photo du chien.
+La mission du jour reste toujours en haut d'Aujourd'hui. Les maquettes validées (« Flair — toutes les maquettes ») font foi.
+Carte, GPS, suivi en direct et boutique sont **cachés, pas supprimés** : `WALK_MAP` dans `src/features.ts`
+(`VITE_CARTE=1` au build les remontre). Ne jamais effacer les balades ni leurs tracés déjà enregistrés.
+Couleurs, tailles et largeurs passent par les tokens de `src/index.css`, jamais en dur dans un écran.
+
 Lire avant toute nouvelle fonctionnalité (l'index complet est dans `docs/README.md`) :
 - **`docs/specs/spec-v6-balades-komoot.md` : la spec en cours pour les balades et le style des écrans (rendu façon Komoot, fiche de balade, arrêts, données Watch, partage en direct). Elle fait foi sur la V5, la V4 et la V3 pour ces sujets.**
 - **`docs/design/contexte-flair.md` : le contexte du produit (personas, règles, décisions, où vivent les choses). À lire en premier.**
@@ -100,6 +108,7 @@ npm run build              # build de production
 npm run preview            # tester le build (et la PWA)
 npm test                   # tests unitaires
 npm run emulators          # Auth + Firestore en local (demande Java 21+)
+npm run test:e2e           # parcours Playwright (deux builds : v1 et carte, voir e2e/README.md)
 npm run emulators:user     # crée le compte de test de l'émulateur
 npm run dev:emu            # serveur local branché sur les émulateurs
 npm run build:ios          # build iOS (chemins relatifs) + copie dans ios/ ; puis npx cap open ios
@@ -113,7 +122,10 @@ Un `.env.example` liste les variables attendues.
 ```
 src/
   firebase/     # init, auth, accès Firestore, stockage des fichiers en Bytes, types, seed
+  features.ts   # ce qui est montré ou caché dans cette version (WALK_MAP)
   features/
+    start/      # les trois questions du départ, la bienvenue, le questionnaire complet
+    billy/      # onglet Apprendre
     auth/       # écran de connexion
     today/      # écran Aujourd'hui
     calendar/   # événements, rappels, poids

@@ -1,5 +1,7 @@
 # L'app iOS (Capacitor)
 
+> **Abandonnée le 28 décembre 2026 (T-128)** : Flair est un site web. Ce guide est gardé pour mémoire.
+
 L'app (provisoirement « Flair », voir `src/appName.ts`) existe en deux versions qui partagent le même code, le même compte et la même base Firebase :
 
 - **le site web** (PWA, GitHub Pages) : https://martinl123.github.io/billy/ ; il reste en ligne et sert de secours ;

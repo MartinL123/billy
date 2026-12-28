@@ -1,6 +1,6 @@
 # Test avec 5 personnes : script et grille
 
-**Objectif** : prouver, hors de Martin, que les trois métiers marchent sans aide. Ce test ne peut être fait que par
+**Objectif** : prouver, hors de Martin, que la version 1 se comprend sans aide (mis à jour le 28 décembre 2026, T-138). Ce test ne peut être fait que par
 Martin avec de vrais participants : Claude ne coche rien ici.
 
 ## Participants (5)
@@ -21,8 +21,8 @@ mesurer un taux précis : les chiffres servent à comparer d'une version à l'au
 ## Préparation (Martin)
 
 - Un compte de test par participant (créés par Martin, comme pour la meute), chien « Oslo », 5 mois.
-- Données de départ identiques : un **vermifuge dû aujourd'hui**, un vaccin dans 20 jours, deux balades passées, le
-  questionnaire fait (pour que la mission du jour existe).
+- Données de départ identiques : un **vermifuge dû aujourd'hui**, un vaccin dans 20 jours, deux sorties notées, les trois
+  questions du départ faites, une photo de chien dans la photothèque du téléphone.
 - iPhone du participant (de préférence) avec l'app installée depuis l'écran d'accueil, ou l'iPhone de test.
 - Enregistrement de l'écran (Centre de contrôle) et de la voix, avec accord écrit (ci-dessous).
 - Chronomètre ; la grille imprimée.
@@ -38,12 +38,11 @@ mesurer un taux précis : les chiffres servent à comparer d'une version à l'au
 Accord : « J'accepte que l'écran et ma voix soient enregistrés pour améliorer l'app ; l'enregistrement est supprimé
 après analyse et n'est montré à personne d'autre. » Signature, date.
 
-**Tâche 1 — Balade (6 min max)** :
+**Tâche 1 — Sortie (4 min max)** :
 
-> « Vous partez promener Oslo maintenant. Utilisez l'app pour enregistrer la balade. Marchez une minute dans la pièce
-> ou le couloir, puis rentrez et terminez la balade. Ensuite, montrez-moi où la retrouver. »
+> « Vous rentrez de 20 minutes dehors avec Oslo. Notez-le dans l'app. Ensuite, montrez-moi où le retrouver. »
 
-Réussite : la balade est arrêtée et gardée, et le participant la retrouve dans la liste ou sur la carte.
+Réussite : la sortie est notée, et le participant la retrouve dans Journal.
 
 **Tâche 2 — Santé (4 min max)** :
 
@@ -57,32 +56,33 @@ Réussite : il nomme le vermifuge (et éventuellement le vaccin), puis le vermif
 > « Vous avez trois minutes avant de partir travailler. Faites l'entraînement du jour avec Oslo (faites semblant
 > avec moi). »
 
-Réussite : la séance est lancée et terminée (« C'est fait » ou équivalent), en 3 min 30 s au plus.
+Réussite : la mission est lancée et terminée, en 3 min 30 s au plus.
 
-**Questionnaire UMUX-Lite (1 min)** — 7 cases, de « Pas du tout d'accord » (1) à « Tout à fait d'accord » (7) :
+**Tâche 4 — Souvenir (4 min max)** :
 
-1. « Les fonctions de cette app répondent à mes besoins. »
-2. « Cette app est facile à utiliser. »
+> « Gardez une photo d'Oslo avec un mot. »
 
-Score = ((Q1 − 1) + (Q2 − 1)) ÷ 12 × 100 (Lewis, Utesch et Maher, 2013). Repère : 68 ≈ moyenne.
+Réussite : le souvenir est dans Journal.
 
 **Débrief (2 min)** : « Qu'est-ce qui vous a surpris ? Qu'est-ce que vous enlèveriez ? »
+
+Pas de questionnaire noté pendant cette séance. La facilité se mesure une seule fois, après 30 jours d'usage, avec le SUS
+(objectif : 75 sur 100), comme dans le plan marketing.
 
 ## Grille de résultats
 
 Réussite : 2 = sans aide, 1 = avec hésitation ou une erreur rattrapée seul, 0 = échec ou aide nécessaire.
 
-| Participant | T1 réussite | T1 temps | T2 réussite | T2 temps | T3 réussite | T3 temps | UMUX Q1 | UMUX Q2 | UMUX /100 | Erreurs, citations |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | | | | | | | | | | |
-| P2 | | | | | | | | | | |
-| P3 | | | | | | | | | | |
-| P4 | | | | | | | | | | |
-| P5 | | | | | | | | | | |
-| **Total** | /10 | médiane | /10 | médiane | /10 | médiane | | | moyenne | |
+| Participant | T1 réussite | T1 temps | T2 réussite | T2 temps | T3 réussite | T3 temps | T4 réussite | T4 temps | Erreurs, citations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | | | | | | | | | |
+| P2 | | | | | | | | | |
+| P3 | | | | | | | | | |
+| P4 | | | | | | | | | |
+| P5 | | | | | | | | | |
+| **Total** | /10 | médiane | /10 | médiane | /10 | médiane | /10 | médiane | |
 
-Critère de passage proposé : chaque tâche réussie sans aide par au moins 4 personnes sur 5, T3 en 3 min 30 s au plus
-(médiane), UMUX-Lite ≥ 68.
+Critère de passage proposé : chaque tâche réussie sans aide par au moins 4 personnes sur 5.
 
 ## Passages d'accessibilité (Martin, ou un participant concerné)
 
@@ -91,21 +91,20 @@ Critère de passage proposé : chaque tâche réussie sans aide par au moins 4 p
 | Étape | Attendu | OK / KO | Note |
 | --- | --- | --- | --- |
 | Se connecter | champs annoncés « E-mail », « Mot de passe », erreur lue | | |
-| Accueil | « Bonjour, Oslo », carte du moment, sorties lues avec leur état | | |
-| Démarrer puis arrêter une balade | boutons nommés, durée lisible, fin « Belle balade ! » annoncée | | |
+| Aujourd'hui | le nom du chien, la mission et la journée sont lus dans l'ordre | | |
+| Noter une sortie | boutons nommés, durée lisible, confirmation annoncée | | |
 | Santé : trouver le vermifuge, le marquer fait | type lu en mots (pas seulement une couleur) | | |
 | Ajouter un soin (feuille) | le focus entre dans la feuille, « Fermer » disponible | | |
 | Mission du jour jusqu'au bout | chaque étape annoncée, rien ne passe seul sans prévenir | | |
-| Billy : progrès d'une compétence | pattes lues en phrase, « Voir tout son chemin » | | |
+| Apprendre : progrès d'une compétence | les images de progrès sont lues en phrase | | |
 
 **Plus grande taille de texte** (Réglages › Accessibilité › Affichage et taille du texte › Texte plus grand, curseur
 au maximum), sur un iPhone de 320 ou 375 px de large si possible :
 
-| Écran | Bouton principal visible sans défiler | Aucun texte coupé | Rien sous le rond Accueil | Note |
+| Écran | Bouton principal visible sans défiler | Aucun texte coupé | Rien sous la barre d'onglets | Note |
 | --- | --- | --- | --- | --- |
-| Accueil | | | | |
-| Balade en cours | | | | |
+| Aujourd'hui | | | | |
+| Apprendre | | | | |
+| Journal | | | | |
 | Santé | | | | |
-| Balades (carte) | | | | |
-| Billy | | | | |
 | Mission | | | | |

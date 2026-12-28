@@ -1,9 +1,9 @@
-# Billy — app de suivi pour mon chien
+# Flair — l'app de suivi de mon chien
 
-PWA mobile-first pour suivre Billy, croisé épagneul-labrador né le 13/05/2026 :
-calendrier santé, journal photos, documents, puis programme d'entraînement.
+Site web responsive (PWA) pour suivre la vie d'un chien : mission du jour, journal, santé, documents.
+Billy, croisé épagneul-labrador né le 13/05/2026, est le premier chien suivi ; « Billy » reste le nom du dépôt et du projet Notion.
 Produit conçu pour des inconnus (personas Martin, Josiane, Léo, les Moreau ; voir `docs/design/contexte-flair.md`),
-sur **iPhone**, app installée sur l'écran d'accueil ; les comptes restent pour l'instant limités et créés par moi.
+l'**iPhone** d'abord, puis l'iPad et l'ordinateur ; les inscriptions sont fermées, je crée chaque compte.
 
 **Suivi des tickets : le kanban Notion « My professional life », filtre Projet = Billy** (https://app.notion.com/p/Kanban-3a5fb2fe22de80148c4fc02c248000af). À lire en premier, à tenir à jour.
 Titre d'un ticket : `R-xxx · …` (remarque d'audit, garde son numéro) ou `T-xxx · …` (autre tâche). Propriétés : Status, Responsable (Martin / Claude), Priorité, Projet = Billy. Chaque ticket a une icône emoji liée à son sujet (🌫️ brouillard, 💉 vaccin, 📱 iOS…).
@@ -11,16 +11,11 @@ Colonnes : Backlog = idée · Conception = décision de Martin · À faire · En
 Déplacer un ticket quand c'est évident (commit poussé → Révision du code ; recette OK → Done ; recette KO → À faire avec « KO » dans la page ; nouvelle remarque d'audit → nouveau ticket en À faire) et ajouter une ligne datée dans « Historique » (et « Recettes » pour une recette) de la page.
 Ne jamais passer en Done ce qui doit être vérifié sur l'iPhone de Martin. Les déplacements de Martin font foi.
 
-## Deux cibles : web et iOS
+## Une seule cible : le web
 
-- **Web** (PWA, GitHub Pages) : `npm run build`, base `/billy/`, service worker.
-- **iOS** (Capacitor, `ios/`) : l'app charge le site en ligne (`server.url` dans `capacitor.config.ts`) : **elle est
-  toujours exactement la même que la version navigateur**, mise à jour par le même déploiement. Xcode seulement pour la
-  relance hebdomadaire (compte Apple gratuit) ou un changement natif. Voir `docs/ios.md`.
-- Même code (une seule branche, `main`), même compte, même base Firebase.
-- **Règle : tout code natif est protégé par `isNative()` (`src/native.ts`, `Capacitor.isNativePlatform()`).**
-  En natif : pas de push web, Firebase Auth en `initializeAuth` + IndexedDB, pas d'invitation à installer l'app.
-  Le service worker reste actif (hors ligne), sauf pour le paquet de secours embarqué (`capacitor://`).
+Décision du 28 décembre 2026 (T-128) : Flair est un site web hébergé sur GitHub Pages (`npm run build`, base `/billy/`,
+service worker). **L'app iPhone est abandonnée.** Son code reste (`ios/`, `src/native.ts`, `docs/ios.md`) : ne pas l'étendre,
+et garder la protection `isNative()` autour du code natif existant.
 
 ## Version 1 (T-136)
 
@@ -37,25 +32,24 @@ menu à gauche de 92 px, fenêtres centrées. À partir de 1100 px (`land`) : le
 À partir de 1280 px (`xl`) : menu de 232 px avec les noms. Un écran met ses deux colonnes avec `cols` / `col` (sans effet sur
 téléphone), ses marges avec `px-page`, son action avec `dock` ; le menu vient de `Shell` (`src/components/TabBar.tsx`).
 
+**En cas de désaccord entre deux documents, ma décision la plus récente l'emporte**, puis les maquettes validées, puis
+`docs/design/contexte-flair.md`. Les specs V3, V4 et V6 décrivent d'anciennes versions : contexte seulement.
+
 Lire avant toute nouvelle fonctionnalité (l'index complet est dans `docs/README.md`) :
-- **`docs/specs/spec-v6-balades-komoot.md` : la spec en cours pour les balades et le style des écrans (rendu façon Komoot, fiche de balade, arrêts, données Watch, partage en direct). Elle fait foi sur la V5, la V4 et la V3 pour ces sujets.**
-- **`docs/design/contexte-flair.md` : le contexte du produit (personas, règles, décisions, où vivent les choses). À lire en premier.**
-- **`docs/specs/spec-v3-simplification.md` : la spec en cours (refonte « Billy, le jeu »). Elle fait foi sur toutes les autres en cas de divergence.**
+- **`docs/design/contexte-flair.md` : le produit, les personas, les règles, les décisions, où vivent les choses. À lire en premier.**
 - `docs/specs/version-publique.md` : la première version publique, gratuite et sur le web (T-126) : sessions, ce qui est coupé, comment l’ouvrir
 - `docs/specs/arbre-competences.md` : les 10 compétences, leurs 5 étapes, les exercices de chaque étape et le rythme des séances
 - `docs/specs/questionnaire-depart.md` : le questionnaire de départ, question par question
-- `docs/specs/communaute.md` : comptes des amis (10 max, créés par Martin), installation, la meute, carte des spots, « Marquer »
-- `docs/specs/spec-v1.md` : santé, calendrier, journal, documents, connexion — toujours valable hors des points changés par la V3
-- `docs/specs/spec-v2-dressage.md` : logique interne du dressage (catalogue, paliers, XP) réutilisée par la V3 ; son interface est remplacée
+- `docs/specs/spec-v1.md` : santé, calendrier, journal, documents, connexion — toujours valable hors des points changés depuis
+- `docs/specs/spec-v2-dressage.md` : logique interne du dressage (catalogue, paliers, XP) toujours utilisée ; son interface est remplacée
 - `docs/style-guide.html` : style guide (couleurs et contrastes, typo, boutons, composants, éléments de jeu, écriture) — à respecter pour tout nouvel écran
-- `docs/maquettes/README.md` : tokens visuels ; les maquettes `V3-*` font foi pour les écrans refondus
 - Contexte seulement : `docs/recherche/` (audit UX, recherche dressage)
 - `.claude/skills/apple-design/` : skill de revue UI fondé sur les guidelines d'Apple (HIG).
   À utiliser pour tout nouvel écran ou composant modifié : relire le code avec ce skill avant de pousser.
-  Ordre de priorité en cas de conflit : spec V3 et maquettes V3 > style guide > HIG.
+  Ordre de priorité en cas de conflit : maquettes validées > style guide > HIG.
   Billy est une app web affichée dans iOS : appliquer les principes, l'accessibilité, la typo,
   les couleurs, la mise en page et les textes ; les conventions iOS natives seulement si elles
-  ne contredisent pas la spec.
+  ne contredisent pas les maquettes.
 
 ## Principes UX (non négociables)
 
@@ -87,13 +81,13 @@ Lire avant toute nouvelle fonctionnalité (l'index complet est dans `docs/README
 | Rôle | Choix |
 | --- | --- |
 | Build | Vite + React + TypeScript (strict) |
-| Style | Tailwind CSS, tokens repris de `docs/maquettes/README.md` |
+| Style | Tailwind CSS, tokens dans `src/index.css` |
 | Routing | React Router en `HashRouter` (compatible GitHub Pages) |
-| Connexion | Firebase Authentication, **e-mail + mot de passe** (un seul compte, créé dans la console) |
+| Connexion | Firebase Authentication, **e-mail + mot de passe** (comptes créés par Martin dans la console) |
 | Données | Cloud Firestore avec `persistentLocalCache` (taille de cache illimitée) |
 | Fichiers | Dans Firestore aussi (type `Bytes`), **pas de Cloud Storage** — voir Règles techniques |
 | PWA | `vite-plugin-pwa` (`registerType: 'autoUpdate'`), web seulement |
-| App iOS | Capacitor 8 (`@capacitor/core`, `@capacitor/ios`, `@capacitor/cli`), Swift Package Manager |
+| App iOS (abandonnée) | Capacitor 8 (`@capacitor/core`, `@capacitor/ios`, `@capacitor/cli`), Swift Package Manager |
 | Dates | `date-fns` avec la locale `fr` |
 | Tests | Vitest + Testing Library, émulateurs Firebase en local |
 
@@ -118,7 +112,7 @@ npm run emulators          # Auth + Firestore en local (demande Java 21+)
 npm run test:e2e           # parcours Playwright (deux builds : v1 et carte, voir e2e/README.md)
 npm run emulators:user     # crée le compte de test de l'émulateur
 npm run dev:emu            # serveur local branché sur les émulateurs
-npm run build:ios          # build iOS (chemins relatifs) + copie dans ios/ ; puis npx cap open ios
+npm run demo               # compte de démonstration Oslo, dans les émulateurs
 ```
 
 Configuration Firebase dans `.env.local` (variables `VITE_FIREBASE_*`), jamais commitée.
@@ -171,10 +165,6 @@ docs/
 
 ## Déploiement
 
-App iOS : pas de déploiement automatique ; `npm run build:ios` puis Run dans Xcode (voir `docs/ios.md`).
-
-Web :
-
 GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) à chaque push sur `main`.
 `base` de Vite = `/<nom-du-repo>/` ; manifest et service worker doivent utiliser ce chemin.
 Les variables `VITE_FIREBASE_*` viennent des secrets du repo (ce ne sont pas des secrets au sens
@@ -182,10 +172,7 @@ sécurité : la protection vient de `firestore.rules`). Ajouter `<user>.github.i
 
 ## Rythme et limites (décision de Martin, 10 nov. 2026)
 
-- **Pause des nouveautés jusqu'au 24 novembre 2026** : on finit le lot lancé (R-110 à R-115, T-123, T-124), puis
-  seulement des corrections (R-xxx). Toute nouvelle idée va en Backlog, sans maquette ni prompt.
 - **5 tickets au plus en « À faire » + « En cours » pour Claude.** Un nouveau n'entre que quand un autre passe en Done.
-  Le lot en cours au 10 nov. est l'exception.
 - **Une seule boucle** : sortir le chien, revoir ce qu'il a vécu, lui apprendre quelque chose, garder sa santé à jour.
   Une fonction qui ne sert aucune des quatre est gelée (comme la meute), pas étendue.
 - **Rythme** : lundi = livraison du lot de la semaine ; mercredi = recette sur l'iPhone ; dimanche = tri du Backlog
@@ -193,6 +180,7 @@ sécurité : la protection vient de `firestore.rules`). Ajouter `<user>.github.i
 
 ## Façon de travailler
 
-- Suivre l'ordre de réalisation de la spec en cours (§ 11 de la V3) : une étape à la fois, s'arrêter au critère de fin et me demander de valider.
+- Avancer sur les recommandations de Claude, et ne me poser que les vraies questions. Une maquette avant tout changement de design.
+- Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Flair au public demande mon accord.
 - Une fonctionnalité = un commit clair.
-- Si une décision UX n'est pas couverte par la spec ou les maquettes, prendre l'option la plus simple et me la signaler.
+- Si une décision UX n'est pas couverte par les maquettes, prendre l'option la plus simple et me la signaler.

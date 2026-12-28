@@ -12,7 +12,7 @@ d'analyse tiers, aucun envoi ailleurs. Budget 0 €, plan Spark.
 | 2. Santé | Task success | **Soins faits à temps** | soins et RDV marqués faits au plus tard 3 jours après leur date ÷ soins arrivés à échéance sur 90 jours | ≥ 90 % ; 0 soin en retard de plus de 14 jours |
 | 3. Entraînement | Engagement | **Jours entraînés** | jours avec au moins une séance terminée ÷ 7, et durée médiane d'une séance | ≥ 5 jours sur 7 ; médiane ≤ 3 min 30 s |
 
-Pas d'indicateur « Happiness » dans l'app : il vient du test utilisateurs (UMUX-Lite, voir `06-test-utilisateurs.md`).
+Pas d'indicateur « Happiness » dans l'app : la facilité se mesure avec le SUS, après 30 jours d'usage (voir `06-test-utilisateurs.md`).
 Pas de « Retention » ni « Adoption » : un seul utilisateur réel aujourd'hui, ces chiffres ne voudraient rien dire.
 
 ## Journal d'événements privé

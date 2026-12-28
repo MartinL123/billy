@@ -1,353 +1,280 @@
 import type { ReactNode } from 'react'
 import { useData } from '../../firebase/store'
+import { Basket, Dog, Leash, Person } from './dessin'
 
-// Petites scènes dessinées à partir des mêmes pièces : un chien (debout, assis, couché), un maître, une friandise.
-// Volontairement très simples : elles montrent le geste, le texte donne le détail.
+// Les scènes : elles montrent le geste, le texte donne le détail. Billy et son maître viennent de `dessin.tsx`
+// (T-131, révision du 28 décembre 2026) ; une scène les place, avec la friandise et les flèches.
 
-const FUR = '#C98B4E'
-const FUR_DARK = '#8A5A2B'
 const INK = '#18201E'
-const PERSON = '#1E5A50'
+const GREEN = '#1E5A50'
+const BLUE = '#2559A8'
 const TREAT = '#D9661F'
 const GROUND = 96
 
-export type Pose = 'debout' | 'assis' | 'couche'
-
-function Dog({ pose, x, flip = false, fur = FUR, dark = FUR_DARK, pawUp = false }: { pose: Pose; x: number; flip?: boolean; fur?: string; dark?: string; pawUp?: boolean }) {
-  const head = (cx: number, cy: number) => (
-    <>
-      <circle cx={cx} cy={cy} r="11" fill={fur} />
-      <rect x={cx + 4} y={cy - 1} width="14" height="9" rx="4.5" fill={fur} />
-      <ellipse cx={cx - 5} cy={cy - 2} rx="5" ry="10" fill={dark} transform={`rotate(15 ${cx - 5} ${cy - 2})`} />
-      <circle cx={cx + 17} cy={cy + 2} r="2" fill={INK} />
-      <circle cx={cx + 3} cy={cy - 3} r="1.6" fill={INK} />
-    </>
-  )
-  const tail = (d: string) => <path d={d} fill="none" stroke={fur} strokeWidth="5" strokeLinecap="round" />
-  let body: ReactNode
-  if (pose === 'debout') {
-    body = (
-      <>
-        <rect x="-14" y="-22" width="6" height="22" rx="3" fill={dark} />
-        <rect x="20" y="-22" width="6" height="22" rx="3" fill={dark} />
-        {tail('M-24,-32 q-10,-6 -10,-16')}
-        <rect x="-26" y="-38" width="54" height="22" rx="11" fill={fur} />
-        <rect x="-22" y="-22" width="6" height="22" rx="3" fill={fur} />
-        <rect x="12" y="-22" width="6" height="22" rx="3" fill={fur} />
-        {head(30, -44)}
-      </>
-    )
-  } else if (pose === 'assis') {
-    body = (
-      <>
-        {tail('M-20,-6 q-10,0 -14,-7')}
-        <ellipse cx="-8" cy="-10" rx="14" ry="10" fill={fur} />
-        <ellipse cx="2" cy="-28" rx="12" ry="20" fill={fur} transform="rotate(18 2 -28)" />
-        {pawUp ? <rect x="8" y="-30" width="22" height="6" rx="3" fill={fur} transform="rotate(-12 8 -27)" /> : <rect x="8" y="-26" width="6" height="26" rx="3" fill={fur} />}
-        <rect x="1" y="-22" width="6" height="22" rx="3" fill={dark} />
-        {head(12, -52)}
-      </>
-    )
-  } else {
-    body = (
-      <>
-        {tail('M-26,-8 q-10,2 -14,-3')}
-        <rect x="-28" y="-18" width="52" height="18" rx="9" fill={fur} />
-        <rect x="14" y="-6" width="22" height="6" rx="3" fill={dark} />
-        {head(26, -24)}
-      </>
-    )
-  }
-  return <g transform={`translate(${x} ${GROUND}) ${flip ? 'scale(-1 1)' : ''}`}>{body}</g>
-}
-
-/** Maître vu de profil ; `hand` est la position de sa main dans la scène. */
-function Person({ x, hand }: { x: number; hand?: [number, number] }) {
-  return (
-    <g>
-      {hand && <line x1={x - 2} y1={GROUND - 58} x2={hand[0]} y2={hand[1]} stroke={PERSON} strokeWidth="5" strokeLinecap="round" />}
-      <rect x={x - 7} y={GROUND - 36} width="6" height="36" rx="3" fill={PERSON} />
-      <rect x={x + 1} y={GROUND - 36} width="6" height="36" rx="3" fill={PERSON} />
-      <rect x={x - 7} y={GROUND - 68} width="14" height="36" rx="7" fill={PERSON} />
-      <circle cx={x} cy={GROUND - 78} r="8" fill={PERSON} />
-      {hand && <circle cx={hand[0]} cy={hand[1]} r="4" fill={PERSON} />}
-    </g>
-  )
-}
-
-const Treat = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r="4" fill={TREAT} stroke="#FFFFFF" strokeWidth="1.5" />
+const Treat = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r="2.6" fill={TREAT} />
 
 function Arrow({ d, dashed = false, both = false }: { d: string; dashed?: boolean; both?: boolean }) {
-  return (
-    <path
-      d={d}
-      fill="none"
-      stroke={INK}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeDasharray={dashed ? '4 4' : undefined}
-      markerEnd="url(#fleche)"
-      markerStart={both ? 'url(#fleche-debut)' : undefined}
-    />
-  )
+  return <path d={d} fill="none" stroke={INK} strokeWidth="1.6" strokeLinecap="round" strokeDasharray={dashed ? '3 4' : undefined} markerEnd="url(#fleche)" markerStart={both ? 'url(#fleche-debut)' : undefined} />
 }
 
 const Gaze = ({ from, to }: { from: [number, number]; to: [number, number] }) => (
-  <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={TREAT} strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
+  <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={TREAT} strokeWidth="1.6" strokeDasharray="0.1 4" strokeLinecap="round" />
 )
 
-const Palm = ({ x, y }: { x: number; y: number }) => <rect x={x - 5} y={y - 8} width="10" height="14" rx="4" fill={PERSON} stroke="#FFFFFF" strokeWidth="1.5" />
+const Door = ({ x }: { x: number }) => (
+  <>
+    <rect x={x} y="24" width="32" height="72" rx="2" fill="#FFFFFF" stroke={GREEN} strokeWidth="1.6" />
+    <circle cx={x + 26} cy="62" r="1.8" fill={GREEN} />
+  </>
+)
 
 const Snow = ({ x, y }: { x: number; y: number }) => (
-  <g stroke="#2559A8" strokeWidth="2" strokeLinecap="round">
+  <g stroke={BLUE} strokeWidth="1.6" strokeLinecap="round">
     <line x1={x - 7} y1={y} x2={x + 7} y2={y} />
     <line x1={x - 3.5} y1={y - 6} x2={x + 3.5} y2={y + 6} />
     <line x1={x + 3.5} y1={y - 6} x2={x - 3.5} y2={y + 6} />
   </g>
 )
 
+const Carrot = () => <path d="M106 92l26 -5q7 2 0 7z" fill="#BF5519" />
+
 const SCENES: Record<string, (name: string) => ReactNode> = {
   nom: (name) => (
     <>
-      <Dog pose="debout" x={62} />
-      <Person x={152} />
-      <rect x="92" y="10" width="52" height="22" rx="11" fill="#FFFFFF" stroke={PERSON} strokeWidth="1.5" />
-      <text x="118" y="25" textAnchor="middle" fontSize="12" fontWeight="700" fill={PERSON}>
-        {name.length > 6 ? 'Viens !' : `${name} !`}
+      <Dog pose="debout" x={56} y={GROUND} />
+      <Person x={156} y={GROUND} hand={[152, 56]} />
+      <path d="M94 8H134C138 8 140 10 140 14V15L146 18L140 21V23C140 27 138 29 134 29H94C90 29 88 27 88 23V14C88 10 90 8 94 8Z" fill="#FFFFFF" />
+      <text x="114" y="22.6" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={GREEN}>
+        {name.length > 6 ? 'Viens\u00a0!' : `${name}\u00a0!`}
       </text>
-      <Gaze from={[98, 48]} to={[144, 22]} />
     </>
   ),
   regard: () => (
     <>
-      <Dog pose="assis" x={70} />
-      <Person x={140} />
-      <Gaze from={[88, 40]} to={[132, 20]} />
+      <Dog pose="assis" x={62} y={GROUND} />
+      <Person x={142} y={GROUND} hand={[137, 56]} />
+      <Gaze from={[100, 38]} to={[132, 17]} />
     </>
   ),
   assis: () => (
     <>
-      <Dog pose="assis" x={72} />
-      <Person x={148} hand={[104, 30]} />
-      <Treat x={100} y={30} />
-      <Arrow d="M94,22 q-12,-10 -24,-2" />
+      <Dog pose="assis" x={62} y={GROUND} />
+      <Person x={140} y={GROUND} hand={[112, 33]} bend={2} />
+      <Treat x={108} y={33} />
+      <Arrow d="M104 20q-14 -8 -26 -1" />
     </>
   ),
   couche: () => (
     <>
-      <Dog pose="couche" x={66} />
-      <Person x={156} hand={[122, 84]} />
-      <Treat x={118} y={88} />
-      <Arrow d="M118,46 v28" />
+      <Dog pose="couche" x={60} y={GROUND} />
+      <Person x={142} y={GROUND} hand={[112, 82]} kneeling />
+      <Treat x={108} y={84} />
+      <Arrow d="M106 40v26" />
     </>
   ),
   'pas-bouger': () => (
     <>
-      <Dog pose="assis" x={40} />
-      <Person x={166} hand={[150, 34]} />
-      <Palm x={150} y={32} />
-      <Arrow d="M72,104 h70" dashed both />
+      <Dog pose="assis" x={42} y={GROUND} />
+      <Person x={166} y={GROUND} hand={[146, 36]} bend={6} palm />
+      <Arrow d="M86 104h54" dashed both />
     </>
   ),
   stop: () => (
     <>
-      <Dog pose="debout" x={44} />
-      <Person x={170} hand={[154, 30]} />
-      <Palm x={154} y={28} />
-      <Arrow d="M96,104 h48" dashed both />
+      <Dog pose="debout" x={42} y={GROUND} />
+      <Person x={166} y={GROUND} hand={[146, 34]} bend={6} palm />
+      <Arrow d="M98 104h42" dashed both />
     </>
   ),
   rappel: () => (
     <>
-      <path d="M12,60 h14 M8,72 h16" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-      <Dog pose="debout" x={62} />
-      <Person x={168} hand={[150, 62]} />
-      <Arrow d="M112,40 h30" />
+      <Dog pose="marche" x={56} y={GROUND} />
+      <Person x={160} y={GROUND} hand={[138, 64]} bend={3} />
+      <Treat x={134} y={65} />
+      <Arrow d="M112 36h20" />
     </>
   ),
   laisse: () => (
     <>
-      <Dog pose="debout" x={70} />
-      <Person x={136} hand={[124, 52]} />
-      <path d="M124,52 Q118,84 102,60" fill="none" stroke={TREAT} strokeWidth="2.5" strokeLinecap="round" />
-      <Arrow d="M150,104 h32" />
+      <Leash from={[134, 54]} to={[98, 54]} />
+      <Dog pose="marche" x={64} y={GROUND} />
+      <Person x={148} y={GROUND} hand={[134, 54]} bend={3} flip />
+      <Arrow d="M160 104h26" />
     </>
   ),
   pied: () => (
     <>
-      <Dog pose="debout" x={86} />
-      <Person x={138} hand={[126, 58]} />
-      <Treat x={124} y={62} />
-      <Arrow d="M156,104 h30" />
+      <Person x={92} y={GROUND} hand={[102, 56]} bend={3} flip />
+      <Dog pose="marche" x={88} y={GROUND} />
+      <Arrow d="M150 104h28" />
     </>
   ),
   lache: () => (
     <>
-      <Dog pose="debout" x={58} />
-      <path d="M108,56 h18" stroke="#7B4FC9" strokeWidth="6" strokeLinecap="round" />
-      <Person x={166} hand={[146, 46]} />
-      <Treat x={142} y={46} />
-      <Arrow d="M112,28 q16,-10 30,2" both />
+      <Dog pose="debout" x={52} y={GROUND} />
+      <Person x={158} y={GROUND} hand={[136, 48]} />
+      <path d="M106 51h20" stroke="#35556F" strokeWidth="5" strokeLinecap="round" />
+      <Treat x={133} y={42} />
+      <Arrow d="M108 28q15 -9 28 1" both />
     </>
   ),
   'pas-toucher': () => (
     <>
-      <Dog pose="assis" x={48} />
-      <Treat x={118} y={90} />
-      <circle cx="118" cy="90" r="11" fill="none" stroke="#B3261E" strokeWidth="2.5" />
-      <line x1="110" y1="98" x2="126" y2="82" stroke="#B3261E" strokeWidth="2.5" strokeLinecap="round" />
-      <Person x={168} />
-      <Gaze from={[66, 40]} to={[160, 22]} />
+      <Dog pose="assis" x={44} y={GROUND} />
+      <Treat x={116} y={92} />
+      <circle cx="116" cy="91" r="10" fill="none" stroke="#B3261E" strokeWidth="2" />
+      <line x1="109" y1="98" x2="123" y2="84" stroke="#B3261E" strokeWidth="2" strokeLinecap="round" />
+      <Person x={164} y={GROUND} />
+      <Gaze from={[82, 38]} to={[152, 17]} />
     </>
   ),
   attends: () => (
     <>
-      <Dog pose="assis" x={44} />
-      <path d="M102,86 h30 l-4,10 h-22 z" fill="#2F6FD0" />
-      <Person x={168} hand={[152, 36]} />
-      <Palm x={152} y={34} />
+      <Dog pose="assis" x={40} y={GROUND} />
+      <path d="M100 87h28l-4 9h-20z" fill={BLUE} />
+      <Person x={166} y={GROUND} hand={[146, 36]} bend={6} palm />
     </>
   ),
   patte: () => (
     <>
-      <Dog pose="assis" x={72} pawUp />
-      <Person x={150} hand={[110, 66]} />
+      <Dog pose="patte" x={62} y={GROUND} />
+      <Person x={126} y={GROUND} hand={[95, 69]} kneeling />
     </>
   ),
   manipulations: () => (
     <>
-      <Dog pose="assis" x={72} />
-      <Person x={150} hand={[90, 88]} />
-      <Treat x={112} y={40} />
+      <Dog pose="assis" x={66} y={GROUND} />
+      <Person x={116} y={GROUND} hand={[86, 48]} bend={3} kneeling />
     </>
   ),
   touche: () => (
     <>
-      <Dog pose="debout" x={64} />
-      <Person x={160} hand={[122, 54]} />
-      <Palm x={120} y={54} />
+      <Dog pose="debout" x={56} y={GROUND} />
+      <Person x={142} y={GROUND} hand={[112, 49]} bend={3} palm />
     </>
   ),
   tourne: () => (
     <>
-      <Dog pose="debout" x={86} />
-      <Person x={166} hand={[138, 46]} />
-      <Treat x={134} y={46} />
-      <Arrow d="M128,30 a34,20 0 1 0 -8,34" dashed />
+      <Dog pose="debout" x={76} y={GROUND} />
+      <Person x={166} y={GROUND} hand={[140, 44]} />
+      <Treat x={136} y={43} />
+      <Arrow d="M126 26a40 16 0 1 0 -4 40" dashed />
     </>
   ),
   dehors: () => (
     <>
-      <circle cx="170" cy="24" r="12" fill="#F4C27A" />
-      <rect x="10" y="26" width="30" height="70" rx="3" fill="#FFFFFF" stroke={PERSON} strokeWidth="2" />
-      <circle cx="34" cy="62" r="2" fill={PERSON} />
-      <Dog pose="debout" x={104} />
-      <path d="M60,96 l3,-9 l3,9 M150,96 l3,-9 l3,9 M172,96 l3,-9 l3,9" fill="none" stroke={PERSON} strokeWidth="2" strokeLinecap="round" />
+      <circle cx="174" cy="24" r="10" fill="#F3CF7A" />
+      <Door x={10} />
+      <Dog pose="marche" x={98} y={GROUND} />
+      <path d="M58 96l3 -8l3 8M166 96l3 -8l3 8M184 96l3 -8l3 8" fill="none" stroke={GREEN} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
   nuit: () => (
     <>
-      <path d="M168,14 a12,12 0 1 0 10,20 a10,10 0 0 1 -10,-20" fill="#F4C27A" />
-      <path d="M52,82 q48,26 96,0 v8 q-48,16 -96,0 z" fill="#7B4FC9" />
-      <Dog pose="couche" x={98} />
+      <path d="M168 14a12 12 0 1 0 10 20a10 10 0 0 1 -10 -20" fill="#F3CF7A" />
+      <Dog pose="dort" x={92} y={GROUND - 11} />
+      <Basket x={99} />
     </>
   ),
   seul: () => (
     <>
-      <rect x="150" y="22" width="34" height="74" rx="3" fill="#FFFFFF" stroke={PERSON} strokeWidth="2" />
-      <circle cx="157" cy="60" r="2" fill={PERSON} />
-      <path d="M32,82 q44,26 88,0 v8 q-44,16 -88,0 z" fill="#7B4FC9" />
-      <Dog pose="couche" x={74} />
+      <Door x={152} />
+      <Dog pose="couche" x={66} y={GROUND - 7} />
+      <Basket x={68} />
     </>
   ),
   panier: () => (
     <>
-      <path d="M72,82 q48,26 96,0 v8 q-48,16 -96,0 z" fill="#7B4FC9" />
-      <Dog pose="couche" x={118} />
-      <Arrow d="M14,56 q24,-18 44,6" />
+      <Dog pose="couche" x={112} y={GROUND - 7} />
+      <Basket x={114} />
+      <Arrow d="M12 54q22 -16 40 6" />
     </>
   ),
   chiens: () => (
     <>
-      <Dog pose="debout" x={44} />
-      <Dog pose="debout" x={158} flip fur="#8C9692" dark="#5A6662" />
+      <Dog pose="debout" x={44} y={GROUND} />
+      <Dog pose="debout" x={158} y={GROUND} flip friend />
     </>
   ),
   bruits: () => (
     <>
-      <Dog pose="assis" x={44} />
-      <path d="M160,50 q-10,12 0,24 M170,42 q-18,20 0,40 M180,34 q-26,28 0,56" fill="none" stroke="#B3261E" strokeWidth="2.5" strokeLinecap="round" />
-      <Arrow d="M74,104 h72" dashed both />
+      <Dog pose="assis" x={48} y={GROUND} />
+      <path d="M154 50q-10 12 0 24M165 42q-18 20 0 40M176 34q-26 28 0 56" fill="none" stroke="#B3261E" strokeWidth="2" strokeLinecap="round" />
+      <Arrow d="M80 104h62" dashed both />
     </>
   ),
   voiture: () => (
     <>
-      <path d="M40,84 v-18 q0,-8 8,-8 h20 l14,-22 h50 l16,22 h14 q8,0 8,8 v18 z" fill={PERSON} />
-      <path d="M88,42 h38 l10,16 h-58 z" fill="#DCEBE6" />
-      <g transform="translate(42 0.5) scale(0.62)">
-        <Dog pose="couche" x={100} />
-      </g>
-      <circle cx="74" cy="86" r="10" fill={INK} />
-      <circle cx="146" cy="86" r="10" fill={INK} />
+      <path d="M22 86V68Q22 62 28 61L50 57L70 34Q73 31 78 31H132Q137 31 140 35L156 57L172 61Q178 63 178 69V86Z" fill={GREEN} />
+      <path d="M62 57L79 38H102V57ZM108 38H130L145 57H108Z" fill="#DCEBE6" />
+      <svg x="62" y="36" width="83" height="21" viewBox="62 36 83 21">
+        <g transform="translate(72 90) scale(.72)">
+          <Dog pose="assis" x={0} y={0} />
+        </g>
+      </svg>
+      <path d="M102 31H108V57H102Z" fill={GREEN} />
+      {[58, 144].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="86" r="10" fill={INK} />
+          <circle cx={x} cy="86" r="4" fill="#DCEBE6" />
+        </g>
+      ))}
     </>
   ),
   traverse: () => (
     <>
-      <rect x="112" y="96" width="88" height="14" fill="#8C9692" />
-      <path d="M124,103 h14 M150,103 h14 M176,103 h14" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
-      <line x1="112" y1="60" x2="112" y2="110" stroke="#B3261E" strokeWidth="3" strokeDasharray="5 5" />
-      <Dog pose="assis" x={48} />
-      <Person x={92} />
-      <Arrow d="M122,70 h60" dashed />
+      <path d="M118 96H240V108H118Z" fill="#8C9692" />
+      <path d="M126 102h12M148 102h12M170 102h12M192 102h12" stroke="#FFFFFF" strokeWidth="2.4" />
+      <Leash from={[86, 54]} to={[66, 51]} slack={8} />
+      <Person x={94} y={GROUND} hand={[86, 54]} bend={3} flip />
+      <Dog pose="assis" x={48} y={GROUND} />
+      <Arrow d="M126 74h48" dashed />
     </>
   ),
   flair: () => (
     <>
-      <Dog pose="debout" x={58} />
-      <path d="M112,90 q24,-18 48,0 q-24,10 -48,0" fill="#DCEBE6" stroke={PERSON} strokeWidth="1.5" />
-      <Treat x={126} y={88} />
-      <Treat x={146} y={90} />
-      <Treat x={178} y={92} />
+      <Dog pose="flaire" x={58} y={GROUND} />
+      <Treat x={122} y={93} />
+      <Treat x={142} y={94} />
+      <Treat x={166} y={93} />
     </>
   ),
   gobelets: () => (
     <>
-      <Dog pose="assis" x={44} />
-      {[104, 136, 168].map((x) => (
-        <path key={x} d={`M${x - 10},94 l4,-28 h12 l4,28 z`} fill="#2F6FD0" />
+      <Dog pose="assis" x={44} y={GROUND} />
+      {[94, 126, 158].map((x) => (
+        <path key={x} d={`M${x} 96l3 -26h12l3 26z`} fill={BLUE} />
       ))}
-      <Treat x={136} y={54} />
-      <Arrow d="M136,36 v10" />
+      <Treat x={135} y={56} />
+      <Arrow d="M135 34v12" />
     </>
   ),
   parcours: () => (
     <>
-      <Dog pose="debout" x={50} />
-      <rect x="104" y="86" width="26" height="10" rx="5" fill="#7B4FC9" />
-      <path d="M150,96 v-26 h30 v26" fill="none" stroke={TREAT} strokeWidth="4" strokeLinejoin="round" />
-      <Arrow d="M98,62 q20,-22 40,0" dashed />
+      <Dog pose="marche" x={46} y={GROUND} />
+      <rect x="104" y="87" width="24" height="9" rx="3" fill="#35556F" />
+      <path d="M150 96V70H180V96" fill="none" stroke="#BF5519" strokeWidth="3.4" strokeLinejoin="round" />
+      <Arrow d="M100 60q20 -20 40 -1" dashed />
     </>
   ),
   'ping-pong': () => (
     <>
-      <Person x={22} />
-      <Dog pose="debout" x={96} />
-      <Person x={178} />
-      <Arrow d="M48,24 h104" dashed both />
+      <Person x={20} y={GROUND} hand={[36, 62]} bend={3} flip />
+      <Dog pose="marche" x={94} y={GROUND} />
+      <Person x={178} y={GROUND} hand={[162, 62]} bend={3} />
+      <Arrow d="M66 24h62" dashed both />
     </>
   ),
   macher: () => (
     <>
-      <Dog pose="couche" x={78} />
-      <path d="M120,92 l30,-6 q8,2 0,8 z" fill={TREAT} />
-      <path d="M150,86 l8,-8 M152,90 l11,-3" stroke={PERSON} strokeWidth="2.5" strokeLinecap="round" />
+      <Dog pose="couche" x={66} y={GROUND} />
+      <Carrot />
     </>
   ),
   'macher-froid': () => (
     <>
-      <Dog pose="couche" x={78} />
-      <path d="M120,92 l30,-6 q8,2 0,8 z" fill={TREAT} />
-      <path d="M150,86 l8,-8 M152,90 l11,-3" stroke={PERSON} strokeWidth="2.5" strokeLinecap="round" />
+      <Dog pose="couche" x={66} y={GROUND} />
+      <Carrot />
       <Snow x={172} y={30} />
       <Snow x={150} y={48} />
     </>

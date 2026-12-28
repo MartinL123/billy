@@ -320,7 +320,7 @@ describe('anciennes cartes de réussite', () => {
 
 import { FEAR_SKILLS, stepShort, TERRITORIES } from '../content/phrases'
 import { exerciseById, STEP_EXERCISES } from '../content/training'
-import { currentExercise, exercisesForStep, longSessionsDate, sessionMinutes } from './training-plan'
+import { currentExercise, exercisesForStep, SESSION_MINUTES } from './training-plan'
 
 describe('arbre de compétences : étape → exercices', () => {
   it('chaque étape de chaque compétence a au moins un exercice du catalogue, avec un réglage de 1 à 5', () => {
@@ -371,12 +371,8 @@ describe('arbre de compétences : étape → exercices', () => {
 })
 
 describe('durée des séances', () => {
-  it('3 minutes avant 6 mois, 5 minutes ensuite, depuis la date de naissance', () => {
-    expect(sessionMinutes('2026-05-13', '2026-10-13')).toBe(3)
-    expect(sessionMinutes('2026-05-13', '2026-11-12')).toBe(3)
-    expect(sessionMinutes('2026-05-13', '2026-11-13')).toBe(5)
-    expect(sessionMinutes('2020-01-01', '2026-10-13')).toBe(5)
-    expect(longSessionsDate('2026-05-13')).toBe('2026-11-13')
+  it('3 minutes pour tous les chiens', () => {
+    expect(SESSION_MINUTES).toBe(3)
   })
 })
 

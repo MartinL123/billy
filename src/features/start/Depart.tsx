@@ -48,7 +48,7 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
         </span>
       </header>
       <main className="flex flex-1 flex-col gap-4 pt-5 md:flex-none md:gap-6">
-        <div className="contents md:card md:flex md:flex-col md:gap-5 md:rounded-[28px] md:p-8">
+        <div className="contents md:card md:flex md:flex-col md:gap-5 md:rounded-panel md:p-8">
           <Terrain className="terrain-tel">
             <div key={step} className="q-next flex flex-col gap-2">
               <h1 className="title-screen">{title}</h1>

@@ -41,9 +41,9 @@ test('T-136 · quatre onglets, la mission en haut d’Aujourd’hui, ni carte ni
   await expect(page.getByRole('heading', { name: 'La journée de Rex' })).toBeVisible()
   const mission = page.getByRole('region', { name: 'Sa mission' })
   await expect(mission).toBeInViewport()
-  const [top, outings] = [await mission.boundingBox(), await page.getByRole('region', { name: 'La suite de sa journée' }).boundingBox()]
+  const [top, outings] = [await mission.boundingBox(), await page.getByRole('region', { name: 'Ensuite, aujourd’hui' }).boundingBox()]
   expect(top!.y).toBeLessThan(outings!.y)
-  for (const [tab, title] of [['Apprendre', 'Il apprend, pas à pas'], ['Journal', 'Le journal de Rex'], ['Santé', 'Santé']] as const) {
+  for (const [tab, title] of [['Apprendre', /^Le chemin d/], ['Journal', 'Le journal de Rex'], ['Santé', 'Santé']] as const) {
     await tabBar(page).getByRole('link', { name: tab }).click()
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
     await expect(page.getByText(/la carte|boutique|en direct/i)).toHaveCount(0)
@@ -87,7 +87,7 @@ test('T-136 · les anciennes adresses de la carte mènent au Journal', async ({ 
 
 test('T-136 · noter une sortie, dire comment c’était, la supprimer', async ({ context }) => {
   const { page, user } = await open(context)
-  const outings = page.getByRole('region', { name: 'La suite de sa journée' })
+  const outings = page.getByRole('region', { name: 'Ensuite, aujourd’hui' })
   await outings.getByRole('button', { name: 'Noter la sortie du matin' }).click()
   const sheet = page.getByRole('dialog')
   await sheet.getByRole('radio', { name: /^25/ }).click()

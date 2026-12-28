@@ -111,7 +111,7 @@ export function PhotoViewer({ photos, start, onClose, captions, onShowOnMap }: P
           {caption?.when && <span className="text-[0.8824rem] text-white/75">{caption.when}</span>}
         </div>
         {caption?.onMap && onShowOnMap && (
-          <button type="button" onClick={() => onShowOnMap(index)} className="flex min-h-11 shrink-0 items-center rounded-full border-2 border-solid border-white/85 bg-transparent px-4 text-[0.8824rem] font-bold whitespace-nowrap text-white">
+          <button type="button" onClick={() => onShowOnMap(index)} className="flex min-h-11 shrink-0 items-center rounded-button border-2 border-solid border-white/85 bg-transparent px-4 text-[0.8824rem] font-bold whitespace-nowrap text-white">
             Voir sur la carte
           </button>
         )}

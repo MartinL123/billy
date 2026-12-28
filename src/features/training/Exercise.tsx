@@ -13,7 +13,7 @@ import { activeSkills } from '../../lib/active'
 import { QUEST_XP, REST_IDEAS } from '../../lib/quest'
 import { currentDifficulty } from '../../lib/session'
 import { formatCountdown, secondsLeft } from '../../lib/timer'
-import { currentExercise, exercisesForStep, neededTreats, sessionMinutes } from '../../lib/training-plan'
+import { currentExercise, exercisesForStep, neededTreats, SESSION_MINUTES } from '../../lib/training-plan'
 import { useBack } from '../../lib/useBack'
 import { useToday } from '../../lib/useToday'
 import { BonesGained } from '../../components/BoneIcon'
@@ -106,9 +106,9 @@ function useTimer(minutes: number) {
 
 /** Journée de repos : une page simple, sans minuteur. Elle compte comme une vraie action. */
 function RestDay() {
+  const today = useToday()
   const { quest, skips, done } = useQuest()
   const { dog } = useData()
-  const today = useToday()
   const back = useBack('/')
   const toast = useToast()
   const finish = () => {
@@ -140,7 +140,7 @@ function RestDay() {
           <div className="dock">
             <div className="dock-in">
               {done ? (
-                <p className="flex min-h-[60px] items-center justify-center gap-2 rounded-full bg-gold-soft text-[1rem] font-bold text-gold-ink">
+                <p className="flex min-h-[60px] items-center justify-center gap-2 rounded-button bg-gold-soft text-[1rem] font-bold text-gold-ink">
                   <CheckIcon size={22} strokeWidth={3} />
                   Journée de repos notée
                 </p>
@@ -174,7 +174,6 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const [params] = useSearchParams()
   const { dog, sessions, bossProgress } = useData()
   const { quest } = useQuest()
-  const today = useToday()
   const navigate = useNavigate()
   const back = useBack('/')
 
@@ -185,7 +184,7 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const [picking, setPicking] = useState(false)
   // T-066 : début de séance (sa durée est notée quand le moment est enregistré).
   useEffect(() => sessionStart(skillId), []) // eslint-disable-line react-hooks/exhaustive-deps
-  const minutes = sessionMinutes(dog.birthDate, today)
+  const minutes = SESSION_MINUTES
   const timer = useTimer(minutes)
 
   // Le réglage vient de l’étape en cours ; pour un autre exercice, celui de sa dernière séance.
@@ -201,9 +200,9 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const actions = (
     <>
       {timer.running ? (
-        <div role="timer" aria-live="off" className="flex min-h-[60px] items-center justify-between gap-6 rounded-full bg-primary pr-1.5 pl-6 text-white">
+        <div role="timer" aria-live="off" className="flex min-h-[60px] items-center justify-between gap-6 rounded-button bg-primary pr-1.5 pl-6 text-white">
           <span className="font-display text-[1.7647rem] leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>
-          <button type="button" onClick={timer.stop} className="min-h-12 rounded-full border-2 border-solid border-white/70 bg-transparent px-5 text-[1rem] font-bold whitespace-nowrap text-white">
+          <button type="button" onClick={timer.stop} className="min-h-12 rounded-button border-2 border-solid border-white/70 bg-transparent px-5 text-[1rem] font-bold whitespace-nowrap text-white">
             Arrêter
           </button>
         </div>

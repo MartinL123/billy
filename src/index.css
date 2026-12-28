@@ -933,6 +933,10 @@ input::-webkit-date-and-time-value {
     max-width: 100%;
     margin-top: 0;
   }
+  /* Un titre sur deux lignes : les boutons restent sur la même ligne. */
+  .arret > .arret-rond + * + * {
+    margin-top: auto;
+  }
   .arret:not(:last-child)::before {
     top: 13px;
     right: 6px;

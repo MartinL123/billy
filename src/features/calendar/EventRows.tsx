@@ -97,7 +97,7 @@ export function CalendarEventRow({ event, today, first }: { event: Event; today:
           <span className="flex w-[52px] shrink-0 justify-center text-xl font-bold text-milestone">?</span>
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={`truncate text-base font-semibold ${event.done ? 'text-muted line-through' : ''}`}>{event.title}</span>
+          <span className={`text-base leading-snug [overflow-wrap:anywhere] font-semibold ${event.done ? 'text-muted line-through' : ''}`}>{event.title}</span>
           <span className={`flex items-center gap-1.5 text-[0.7647rem] ${overdue ? 'font-semibold text-care-ink' : 'text-muted'}`}>
             <span className="size-2 shrink-0 rounded-full" style={{ background: info.color }} />
             <span className="truncate">{event.date ? details.join(' · ') : event.done ? 'Date inconnue' : 'Date à compléter'}</span>

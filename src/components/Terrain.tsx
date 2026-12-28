@@ -86,7 +86,7 @@ export function Stops({ items, label }: { items: Stop[]; label: string }) {
     <ol aria-label={label} className="arrets">
       {items.map((s, i) => {
         const text = (
-          <span className="flex min-w-0 flex-1 flex-col md:flex-none">
+          <span className="flex min-w-0 flex-1 flex-col [text-wrap:balance] md:flex-initial">
             {s.title}
             {s.done && <span className="sr-only">, fait</span>}
             {s.detail && <span className="mt-0.5 text-[0.9412rem] font-medium text-discret">{s.detail}</span>}

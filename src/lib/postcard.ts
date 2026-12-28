@@ -60,14 +60,14 @@ export function postcardLine(distanceM: number, durationMin?: number): string {
 export const postcardDateLine = (date: ISODate, commune?: string) => [formatLong(date), commune?.trim()].filter(Boolean).join(' · ')
 
 /** « balade-22-octobre-2026.jpg » : un nom de fichier sans espace ni accent. */
-export function postcardFileName(date: ISODate): string {
+export function postcardFileName(date: ISODate, prefix = 'balade'): string {
   const words = formatLong(date)
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-  return `balade-${words}.jpg`
+  return `${prefix}-${words}.jpg`
 }
 
 /**

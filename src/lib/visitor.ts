@@ -15,7 +15,7 @@ const WRITE_ROUTES = [
   /^\/en-cours$/,
   /^\/profil\/(modifier|quotidien|proches)$/,
   /^\/evenement\//,
-  /^\/souvenir\/[^/]+\/modifier$/,
+  /^\/souvenir\/[^/]+\/(modifier|partager)$/,
   /^\/souvenir\/[^/]+\/recadrer$/,
   /^\/document\//,
   /^\/sante\/documents$/,

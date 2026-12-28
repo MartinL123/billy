@@ -9,6 +9,7 @@ import Health from './features/calendar/Health'
 import EventForm from './features/calendar/EventForm'
 import EntryForm from './features/journal/EntryForm'
 import EntryView, { ReplayRedirect } from './features/journal/EntryView'
+import ShareEntry from './features/journal/ShareEntry'
 import Journal from './features/journal/Journal'
 import Outing from './features/journal/Outing'
 import TellWalk from './features/trajets/TellWalk'
@@ -315,6 +316,7 @@ export default function App() {
             <Route path="souvenir/nouveau" element={<Navigate to="/noter" replace />} />
             <Route path="sortie/:id" element={<Outing />} />
             <Route path="souvenir/:id" element={<EntryView />} />
+            <Route path="souvenir/:id/partager" element={<ShareEntry />} />
             <Route path="souvenir/:id/modifier" element={<EntryForm />} />
             <Route path="souvenir/:id/raconter" element={WALK_MAP ? <TellWalk /> : <ToWalk />} />
             <Route path="souvenir/:id/recadrer" element={WALK_MAP ? <TrimWalk /> : <ToWalk />} />

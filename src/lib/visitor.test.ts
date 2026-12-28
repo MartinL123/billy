@@ -3,7 +3,7 @@ import { inviteLink, isWriteRoute } from './visitor'
 
 describe('mode visiteur (T-048)', () => {
   it('les écrans d’ajout et de modification sont fermés au visiteur', () => {
-    for (const path of ['/noter', '/evenement/nouveau', '/evenement/abc', '/souvenir/abc/modifier', '/importer', '/balade-en-cours', '/exercice', '/mission', '/boutique', '/profil/modifier', '/document/nouveau', '/sante/documents', '/meute', '/questionnaire']) {
+    for (const path of ['/noter', '/evenement/nouveau', '/evenement/abc', '/souvenir/abc/modifier', '/souvenir/abc/partager', '/importer', '/balade-en-cours', '/exercice', '/mission', '/boutique', '/profil/modifier', '/document/nouveau', '/sante/documents', '/meute', '/questionnaire']) {
       expect(isWriteRoute(path), path).toBe(true)
     }
   })

@@ -16,7 +16,7 @@ const POSITION = WALK_MAP
     }
   : {
       title: `Ce que ${APP_NAME} ne fait pas`,
-      text: ['Pas de publicité, pas de revente, pas de position suivie.', 'Si vous aviez enregistré des balades avec leur trajet, elles restent dans votre compte, visibles par vous et vos proches invités.'],
+      text: ['Pas de revente, pas de position suivie.', 'Si vous aviez enregistré des balades avec leur trajet, elles restent dans votre compte, visibles par vous et vos proches invités.'],
     }
 
 const SECTIONS = [

@@ -45,7 +45,7 @@ export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; on
         ))}
       </ul>
       <div className="mt-auto flex flex-col gap-2 pt-5 md:pt-8">
-        <p className="mb-1 text-center text-[0.9412rem] text-balance text-discret">{onCreate ? 'Gratuit, sans publicité, et jamais de reproche.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
+        <p className="mb-1 text-center text-[0.9412rem] text-balance text-discret">{onCreate ? 'Gratuit, et jamais de reproche.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
         {onCreate && (
           <button type="button" onClick={onCreate} className="btn btn-main">
             Commencer

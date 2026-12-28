@@ -26,7 +26,7 @@ function FullScreen({ label, children }: { label: string; children: ReactNode })
   )
 }
 
-const continueButton = 'mt-auto flex min-h-[60px] w-full shrink-0 items-center justify-center rounded-full border-0 bg-gold text-[1.1176rem] font-bold text-gold-dark'
+const continueButton = 'mt-auto flex min-h-[60px] w-full shrink-0 items-center justify-center rounded-button border-0 bg-gold text-[1.1176rem] font-bold text-gold-dark'
 const pill = 'rounded-2xl bg-white/15 px-3.5 py-2 text-base font-bold'
 
 /** Nouvelle étape : « C’est réussi ! », la phrase de l’étape en grand, la suivante. Ni étoile ni compteur. */

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { PlusIcon, TargetIcon } from '../../components/Icons'
+import { CheckIcon, HeartIcon, PlusIcon, TargetIcon } from '../../components/Icons'
 import { Row, RowCard } from '../../components/Rows'
 import { BigTitle, Stops, Terrain, type Stop } from '../../components/Terrain'
 import { APP_NAME } from '../../appName'
@@ -28,13 +28,13 @@ import { DetectedBanner } from '../detected/DetectedOutings'
 import { DogPhoto } from '../shop/DogPhoto'
 import { TerrainScene } from '../training/Illustration'
 import { NoteSheet, type ToNote } from './NoteSheet'
-import { useOutingStops } from './Outings'
+import { OutingsCard } from './Outings'
 import { useQuest } from './useQuest'
 
 const sceneClass = 'h-[min(210px,25dvh)] md:h-[300px] land:h-[330px] [@media(max-height:640px)]:hidden [.texte-grand_&]:hidden'
 
-/** L’en-tête de la journée : de qui, quel jour, et sa photo (iPhone) ou « Noter un souvenir » (ensuite). */
-function DayHead({ note }: { note: boolean }) {
+/** L’en-tête de la journée : de qui, quel jour, et sa photo sur iPhone (ensuite, elle est dans le menu de gauche). */
+function DayHead() {
   const { dog } = useData()
   return (
     <header className="mb-5 flex items-center gap-3">
@@ -45,23 +45,17 @@ function DayHead({ note }: { note: boolean }) {
       <Link to="/profil" aria-label={`Le profil ${ofDog(dog)}`} className="tap flex rounded-full border-3 border-solid border-surface no-underline md:hidden">
         <DogPhoto size={50} />
       </Link>
-      {note && (
-        <Link to="/noter" className="btn btn-blanc absolute top-0 right-0 hidden px-6 md:flex">
-          <PlusIcon size={20} />
-          Noter un souvenir
-        </Link>
-      )}
     </header>
   )
 }
 
 /** Le haut de l’écran, toujours la mission : à faire, faite, ou un jour de repos. Jamais remplacée par autre chose. */
-function MissionTop({ allDone, note }: { allDone: boolean; note: boolean }) {
+function MissionTop({ allDone }: { allDone: boolean }) {
   const { dog } = useData()
   const today = useToday()
   const { quest, mission, minutes, done, skips, canSkip, first } = useQuest()
   const name = dogName(dog, 'debut')
-  const head = <DayHead note={note} />
+  const head = <DayHead />
 
   if (done)
     return (
@@ -144,45 +138,65 @@ function NextSteps({ onNote }: { onNote: () => void }) {
 }
 
 /** Le prochain soin : « Prévu samedi », et « C’est fait » le jour venu. Jamais de rouge ni de retard compté. */
-function useCareStop(): Stop | undefined {
+function useCareRow(): ReactNode {
   const { events } = useData()
   const today = useToday()
   const readOnly = useReadOnly()
   const toggle = useToggleDone()
-  // Coché ici : l’arrêt reste, avec sa coche, le temps de la visite.
+  // Coché ici : la ligne reste, avec sa coche, le temps de la visite.
   const [checked, setChecked] = useState<string>()
   const care = events.find((e) => e.id === checked && e.done) ?? careOfDay(events, today)
-  if (!care?.date) return undefined
-  const base = { key: 'soin', title: care.title, detail: care.done ? 'C’est fait' : plannedShort(care.date, today), done: care.done }
-  if (care.done || readOnly || !canCheck(care, today)) return { ...base, to: '/sante' }
+  if (!care?.date) return null
+  if (care.done || readOnly || !canCheck(care, today)) {
+    return <Row icon={care.done ? <CheckIcon strokeWidth={2.5} /> : <HeartIcon />} tone={care.done ? 'vert' : 'soin'} title={care.title} detail={care.done ? 'C’est fait' : plannedShort(care.date, today)} to="/sante" />
+  }
   const check = () => {
     setChecked(care.id)
     toggle(care)
   }
-  return {
-    ...base,
-    action: (
-      <button type="button" onClick={check} aria-label={`C’est fait : ${care.title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
-        C’est fait
-      </button>
-    ),
-  }
+  return (
+    <Row
+      icon={<HeartIcon />}
+      tone="soin"
+      title={care.title}
+      detail={plannedShort(care.date, today)}
+      action={
+        <button type="button" onClick={check} aria-label={`C’est fait\u00a0: ${care.title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
+          C’est fait
+        </button>
+      }
+    />
+  )
 }
 
-/** « La suite de sa journée » : ses sorties et le prochain soin, dans l’ordre ; une fois tout fait, sa journée entière. */
-function DayStops({ outings, allDone }: { outings: Stop[]; allDone: boolean }) {
-  const { quest } = useQuest()
-  const care = useCareStop()
-  const firstTodo = outings.findIndex((s) => !s.done)
-  const at = firstTodo < 0 ? outings.length : firstTodo
-  const items = [...outings.slice(0, at), ...(care ? [care] : []), ...outings.slice(at)]
-  if (allDone) items.unshift({ key: 'mission', title: quest.planned ? missionTitle(quest.planned.exercise) : 'Journée de repos', detail: 'C’est fait', done: true })
+/** « Ensuite, aujourd’hui » : ses sorties, le prochain soin, un souvenir. Une fois tout fait : sa journée, et demain. */
+function NextToday({ outings, allDone }: { outings: ReactNode; allDone: boolean }) {
+  const readOnly = useReadOnly()
+  const { quest, tomorrow, minutes } = useQuest()
+  const care = useCareRow()
   return (
-    <section aria-labelledby="sa-journee" className="flex flex-col gap-4">
-      <h2 id="sa-journee" className="title-section">
-        {allDone ? 'Sa journée' : 'La suite de sa journée'}
+    <section aria-labelledby="ensuite" className="flex flex-col gap-4">
+      <h2 id="ensuite" className="title-section md:text-[1.5294rem]">
+        {allDone ? 'Sa journée' : 'Ensuite, aujourd’hui'}
       </h2>
-      <Stops label="Sa journée" items={items} />
+      <div className="flex flex-col gap-4 land:grid land:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] land:items-start land:gap-(--gap) [.texte-tres-grand_&]:flex">
+        {outings}
+        <div className="flex min-w-0 flex-col gap-4">
+          {allDone && !readOnly && (
+            <RowCard label="Sa mission">
+              <Row icon={<CheckIcon strokeWidth={2.5} />} title={quest.planned ? missionTitle(quest.planned.exercise) : 'Journée de repos'} detail="C’est fait" />
+              <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes}\u00a0min` : 'Journée de repos'} to="/apprendre" />
+            </RowCard>
+          )}
+          {care && <RowCard label="Son prochain soin">{care}</RowCard>}
+          {!readOnly && (
+            <Link to="/noter" className="btn btn-tertiary min-h-14">
+              <PlusIcon size={20} />
+              Noter un souvenir
+            </Link>
+          )}
+        </div>
+      </div>
     </section>
   )
 }
@@ -212,14 +226,14 @@ function UnfinishedWalk() {
 
 /**
  * Aujourd’hui (T-136, maquettes E-Accueil, E-AccueilFait et E-AccueilVide) : la mission du jour toujours en haut, seule
- * action orange, sur le terrain menthe ; puis les arrêts de sa journée (sorties, prochain soin) et « Noter un souvenir ».
+ * action orange, sur le terrain menthe ; puis « Ensuite, aujourd’hui » : ses trois sorties, le prochain soin et « Noter un souvenir ».
  */
 export default function Today() {
   const { dog, walks, entries, dailyQuests } = useData()
   const readOnly = useReadOnly()
   const today = useToday()
   const { state } = useLocation()
-  const { done, minutes, tomorrow } = useQuest()
+  const { done } = useQuest()
   const [noting, setNoting] = useState<ToNote>()
   const [now, setNow] = useState(() => minutesOfDay(new Date()))
   useEffect(() => {
@@ -239,30 +253,17 @@ export default function Today() {
   // La première sortie à noter : la dernière dont l’heure est passée, sinon celle du matin.
   const firstOuting = [...plan.slots].reverse().find((s) => timeToMinutes(times[s.slot]) <= now)?.slot ?? 'matin'
 
-  const outings = useOutingStops({ plan, times, ...(budget ? { advised: budget.next } : {}), onNote: note })
-
   return (
     <div className={`flex flex-col gap-5 px-5 md:gap-(--gap) md:px-page ${(state as { fromOpening?: boolean } | null)?.fromOpening ? 'op-arrive' : ''}`}>
       {readOnly ? (
         <Terrain scene={<TerrainScene scene="flair" className={sceneClass} />}>
-          <DayHead note={false} />
+          <DayHead />
         </Terrain>
       ) : (
-        <MissionTop allDone={allDone} note={!fresh} />
+        <MissionTop allDone={allDone} />
       )}
       {!readOnly && <UnfinishedWalk />}
-      {fresh ? <NextSteps onNote={() => note(firstOuting)} /> : <DayStops outings={outings} allDone={allDone} />}
-      {!fresh && !readOnly && allDone && (
-        <RowCard label="Demain">
-          <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes} min` : 'Journée de repos'} to="/apprendre" />
-        </RowCard>
-      )}
-      {!fresh && !readOnly && (
-        <Link to="/noter" className="btn btn-tertiary min-h-14 md:hidden">
-          <PlusIcon size={20} />
-          Noter un souvenir
-        </Link>
-      )}
+      {fresh ? <NextSteps onNote={() => note(firstOuting)} /> : <NextToday allDone={allDone} outings={<OutingsCard plan={plan} times={times} {...(budget ? { advised: budget.next } : {})} onNote={note} />} />}
 
       {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}
       {WALK_MAP && !readOnly && (

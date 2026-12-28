@@ -25,7 +25,7 @@ function Crest() {
         <path d="M0 0H390V16C335 42 280 44 200 28C120 12 60 12 0 34Z" fill="currentColor" />
       </svg>
       <svg aria-hidden="true" viewBox="0 0 390 40" preserveAspectRatio="none" className={`terrain-bord terrain-piste ${fresh ? 'piste-fil' : ''}`}>
-        <path d="M0 22C60 0 120 0 200 16C280 32 335 30 390 4" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeDasharray="0.1 11" vectorEffect="non-scaling-stroke" />
+        <path d="M0 22C60 0 120 0 200 16C280 32 335 30 390 4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 9" vectorEffect="non-scaling-stroke" />
       </svg>
     </>
   )
@@ -96,7 +96,7 @@ export function Stops({ items, label }: { items: Stop[]; label: string }) {
           <>
             {text}
             <ChevronRightIcon size={20} className="shrink-0 text-discret md:hidden" />
-            {!s.done && <span aria-hidden="true" className="hidden min-h-11 items-center rounded-full bg-primary-soft px-4 text-[0.9412rem] text-primary-dark md:flex">Ouvrir</span>}
+            {!s.done && <span aria-hidden="true" className="hidden min-h-11 items-center rounded-button bg-primary-soft px-4 text-[0.9412rem] text-primary-dark md:flex">Ouvrir</span>}
           </>
         )
         const cls = 'flex min-w-0 flex-1 text-left text-[1.0588rem] leading-[1.25] font-bold text-text no-underline [overflow-wrap:anywhere] md:flex-none'

@@ -83,7 +83,7 @@ describe('ses sorties du jour (T-035)', () => {
     expect(yesterdayOpenSlots({}, at(12))).toEqual([])
   })
 
-  it('« Grosse balade » seulement si la prochaine sortie est vraiment raccourcie (R-049)', () => {
+  it('« Grosse balade » seulement si la prochaine sortie est vraiment raccourcie (R-049)', () => {
     const puppy = { birthDate: '2026-07-18', today: '2026-10-18' } // 3 mois : 15 min par sortie, 45 par jour
     // 30 min le matin, il reste 15 min pour la sortie du soir : la durée normale, pas de message.
     const normal = walkBudget({ ...puppy, walks: [30], walksLeft: 1 })!

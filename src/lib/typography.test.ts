@@ -53,12 +53,22 @@ describe('typographie française (R-055)', () => {
     expect(texts(source)).toEqual(['Son nom ?', 'Bravo ', ' !'])
   })
 
-  it('une espace insécable avant « ? ! : ; » dans tous les textes de l’interface', () => {
+  it('une espace insécable avant « ? ! : ; » dans tous les textes de l’interface', () => {
     const faults: string[] = []
     for (const file of files(SRC)) {
       for (const text of texts(readFileSync(file, 'utf8'))) {
         // Des phrases seulement : les classes CSS (« hover:… ») n’ont pas d’espace avant les deux-points.
-        if (LOOSE.test(text) && /[A-Za-zÀ-ÿ’]/.test(text)) faults.push(`${relative(SRC, file)} : « ${text.trim().slice(0, 60)} »`)
+        if (LOOSE.test(text) && /[A-Za-zÀ-ÿ’]/.test(text)) faults.push(`${relative(SRC, file)} : « ${text.trim().slice(0, 60)} »`)
+      }
+    }
+    expect(faults).toEqual([])
+  })
+
+  it('une espace insécable à l’intérieur des guillemets, qui ne restent jamais seuls en bout de ligne (T-142)', () => {
+    const faults: string[] = []
+    for (const file of files(SRC)) {
+      for (const text of texts(readFileSync(file, 'utf8'))) {
+        if (/\u00ab | \u00bb/.test(text)) faults.push(`${relative(SRC, file)} : ${text.trim().slice(0, 60)}`)
       }
     }
     expect(faults).toEqual([])

@@ -9,14 +9,31 @@ import { Splash } from './features/auth/Splash'
 import { isNative } from './native'
 import { watchFirestoreCrash } from './firebase/recover'
 import { textClasses, textLevel } from './lib/textSize'
+import { canReloadNow, pathOfHash } from './lib/appUpdate'
 
 // Nouvelle version : l’app se recharge seule. Sur iPhone l’app reste ouverte des jours,
 // on revérifie donc à chaque retour au premier plan.
 // Dans l’app iOS, le site en ligne est chargé tel quel (même app que le navigateur) et garde son service worker ;
 // seul le paquet de secours embarqué (adresse capacitor://) n’en a pas.
-if (!(isNative() && window.location.protocol === 'capacitor:'))
+if (!(isNative() && window.location.protocol === 'capacitor:')) {
+  let updating = false
+  const reload = () => {
+    if (updating) return
+    updating = true
+    // Une saisie en cours (écran d’ajout, feuille ouverte, champ actif) : on attend qu’elle soit finie (T-142).
+    const tryNow = () => {
+      const busy = Boolean(document.querySelector('[role="dialog"]')) || Boolean(document.activeElement?.matches('input, textarea, select'))
+      if (canReloadNow(pathOfHash(window.location.hash), busy)) window.location.reload()
+      else setTimeout(tryNow, 1000)
+    }
+    tryNow()
+  }
+  // Le navigateur peut trouver la nouvelle version avant que `registerSW` ne l’écoute : elle prenait alors la main sans
+  // recharger, et l’ancienne restait affichée. Ce signal-là ne se manque pas.
+  if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', reload)
   registerSW({
     immediate: true,
+    onNeedReload: reload,
     onRegisteredSW(_url, registration) {
       if (!registration) return
       const check = () => {
@@ -26,6 +43,7 @@ if (!(isNative() && window.location.protocol === 'capacitor:'))
       setInterval(check, 60 * 60 * 1000)
     },
   })
+}
 
 // T-061 : dans l’app iOS, la base locale ne doit pas être purgée par le système (balades en attente d’envoi).
 if (isNative()) void navigator.storage?.persist?.().catch(() => undefined)

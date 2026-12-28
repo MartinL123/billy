@@ -35,7 +35,7 @@ describe('balade enregistrée par l’iPhone (T-036)', () => {
 })
 
 describe('balade en cours, V5 (T-051)', () => {
-  it('« 15 min 17 s »', () => {
+  it('« 15 min 17 s »', () => {
     expect(durationParts(917_000)).toEqual({ min: 15, sec: 17 })
     expect(durationParts(-5)).toEqual({ min: 0, sec: 0 })
   })
@@ -55,7 +55,7 @@ describe('balade en cours, V5 (T-051)', () => {
 
 describe('arrêt à 3 h (R-043, T-062)', () => {
   const start = '2026-10-21T08:00:00.000Z'
-  it('« Terminer » touché : l’heure de l’arrêt', () => {
+  it('« Terminer » touché : l’heure de l’arrêt', () => {
     expect(stoppedAtOf({ stopped: true, stoppedAt: '2026-10-21T08:40:00.000Z', recording: false, startedAt: start }, Date.parse('2026-10-21T09:00:00Z'))).toBe('2026-10-21T08:40:00.000Z')
   })
   it('app fermée depuis plus de 3 h : arrêtée à départ + 3 h, jamais plus tard', () => {

@@ -39,7 +39,7 @@ describe('les spots façon Highlight (V6 § 8.1)', () => {
     expect(duplicateCandidates(spots, north(300))).toEqual([])
   })
 
-  it('dit le temps à pied : « Y aller · 8 min à pied »', () => {
+  it('dit le temps à pied : « Y aller · 8 min à pied »', () => {
     expect(walkingMinutes(600)).toBe(8)
     expect(walkingMinutes(10)).toBe(1)
     expect(goLabel(600)).toBe('Y aller · 8 min à pied')

@@ -6,7 +6,7 @@ import { withoutMap } from './mapPanel'
 import { dailyQuest } from './quest'
 
 describe('le départ en trois questions (T-136)', () => {
-  it('chaque choix donne trois compétences qui existent, « Je ne sais pas » laisse Flair proposer', () => {
+  it('chaque choix donne trois compétences qui existent, « Je ne sais pas » laisse Flair proposer', () => {
     for (const { value } of START_CHOICES) {
       const skills = startSkills(value)
       if (value === 'conseil') expect(skills).toBeUndefined()

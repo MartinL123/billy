@@ -55,7 +55,7 @@ export function SpotDetails({ spot, votes, dogs, meters, children }: Props) {
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {tips.map((t) => (
               <li key={`${t.by}-${t.date}`} className="flex flex-col gap-0.5">
-                <p className="m-0 text-[1rem] leading-snug">« {t.text} »</p>
+                <p className="m-0 text-[1rem] leading-snug">« {t.text} »</p>
                 <p className="m-0 text-[0.8235rem] text-muted">
                   {t.by} · {formatLong(t.date)}
                 </p>

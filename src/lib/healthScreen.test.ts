@@ -9,7 +9,7 @@ describe('écran Santé V5 (T-053)', () => {
     expect(weekOf('2026-10-25')[0]).toBe('2026-10-19')
   })
 
-  it('« C’est fait » seulement le jour J ou en retard', () => {
+  it('« C’est fait » seulement le jour J ou en retard', () => {
     expect(canMarkDone('2026-10-19', TODAY)).toBe(true)
     expect(canMarkDone('2026-10-16', TODAY)).toBe(true)
     expect(canMarkDone('2027-01-10', TODAY)).toBe(false)
@@ -35,7 +35,7 @@ describe('écran Santé V5 (T-053)', () => {
 })
 
 describe('étapes de vie (R-068)', () => {
-  it('« Oslo a 6 mois » ne se coche pas, même le jour J, et n’est jamais en retard', () => {
+  it('« Oslo a 6 mois » ne se coche pas, même le jour J, et n’est jamais en retard', () => {
     expect(canCheck({ date: '2026-10-21', type: 'etape' }, '2026-10-21')).toBe(false)
     expect(canCheck({ date: '2026-10-21', type: 'vermifuge' }, '2026-10-21')).toBe(true)
     expect(lateCare([{ date: '2026-10-01', done: false, type: 'etape' }, { date: '2026-10-02', done: false, type: 'vaccin' }], '2026-10-21')).toHaveLength(1)

@@ -8,7 +8,7 @@ const A: RoutePoint = [48.8, 2.3]
 const B: RoutePoint = [48.8, 2.3 + 1000 / (111_320 * Math.cos((48.8 * Math.PI) / 180))]
 const ll = ([lat, lng]: RoutePoint) => ({ lat, lng })
 
-describe('« Lieux les plus fréquentés » (T-109)', () => {
+describe('« Lieux les plus fréquentés » (T-109)', () => {
   it('reprend un tracé tous les 25 m, quel que soit le nombre de points du GPS', () => {
     const few = resample([A, B])
     const many = resample(Array.from({ length: 1001 }, (_, i): RoutePoint => [A[0], A[1] + ((B[1] - A[1]) * i) / 1000]))

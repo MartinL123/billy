@@ -28,8 +28,9 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     ...devices['iPhone 13'],
-    // Safari par défaut ; E2E_NAVIGATEUR=chromium là où WebKit ne s’installe pas.
+    // Safari par défaut ; E2E_NAVIGATEUR=chromium (et E2E_CHEMIN, son exécutable) là où WebKit ne s’installe pas.
     browserName: (process.env.E2E_NAVIGATEUR as 'webkit' | 'chromium' | undefined) ?? 'webkit',
+    launchOptions: process.env.E2E_CHEMIN ? { executablePath: process.env.E2E_CHEMIN } : {},
     viewport: { width: 390, height: 844 },
     locale: 'fr-FR',
     timezoneId: 'Europe/Paris',

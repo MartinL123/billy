@@ -33,7 +33,7 @@ describe('T-122 · balade enregistrée seule', () => {
     expect(isCarTrip(line(10, 17, 20, 20, 15, 10).map((p) => ({ ...p, speed: 6 })))).toBe(true)
   })
 
-  it('une séance Watch ou « Partir en balade » au même moment : effacée', () => {
+  it('une séance Watch ou « Partir en balade » au même moment : effacée', () => {
     expect(autoVerdict(walk, { walks: [{ route: { startTime: at(10, 17, 25), endTime: at(10, 17, 50) } }], now: NOW })).toBe('covered')
     expect(autoVerdict(walk, { walks: [{ route: { startTime: at(10, 16, 0), durationMin: 30 } }], now: NOW })).toBe('keep')
   })
@@ -80,7 +80,7 @@ describe('T-122 · balade enregistrée seule', () => {
   })
 })
 
-describe('R-116 · la carte « Nouveau » de l’accueil', () => {
+describe('R-116 · la carte « Nouveau » de l’accueil', () => {
   it('jamais choisi : visible', () => {
     expect(showAutoWalkCard(undefined, '2026-11-10')).toBe(true)
     expect(showAutoWalkCard({}, '2026-11-10')).toBe(true)
@@ -90,7 +90,7 @@ describe('R-116 · la carte « Nouveau » de l’accueil', () => {
     expect(showAutoWalkCard({ chosen: true }, '2026-11-10')).toBe(false)
   })
 
-  it('« Plus tard » : revient dans 7 jours', () => {
+  it('« Plus tard » : revient dans 7 jours', () => {
     const once = cardLater(undefined, '2026-11-10')
     expect(once).toEqual({ later: 1, laterOn: '2026-11-10' })
     expect(showAutoWalkCard(once, '2026-11-10')).toBe(false)
@@ -98,7 +98,7 @@ describe('R-116 · la carte « Nouveau » de l’accueil', () => {
     expect(showAutoWalkCard(once, '2026-11-17')).toBe(true)
   })
 
-  it('2 « Plus tard » : plus jamais', () => {
+  it('2 « Plus tard » : plus jamais', () => {
     const twice = cardLater(cardLater(undefined, '2026-11-10'), '2026-11-17')
     expect(twice.later).toBe(2)
     expect(showAutoWalkCard(twice, '2026-12-31')).toBe(false)

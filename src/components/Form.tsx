@@ -27,11 +27,11 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
         <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
         </button>
-        <h1 className="text-[1rem] font-bold md:title-screen">{title}</h1>
+        <h1 className="min-w-0 text-center text-[1rem] leading-tight font-bold md:text-left md:title-screen">{title}</h1>
         <div className="w-[76px] md:hidden" />
       </header>
       <Terrain />
-      <div className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pt-6 md:pb-10">
+      <main className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pt-6 md:pb-10">
         <div className="cols">
           <div className="col">{children}</div>
           <div className="col">
@@ -45,7 +45,7 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </form>
   )
 }
@@ -78,7 +78,7 @@ export function TextField({ label, error, className = '', ...input }: TextFieldP
         />
       )}
       {error && (
-        <div id={`${id}-err`} className="text-sm font-medium text-danger">
+        <div id={`${id}-err`} role="alert" className="text-sm font-medium text-danger">
           {error}
         </div>
       )}

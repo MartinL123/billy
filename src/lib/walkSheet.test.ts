@@ -136,7 +136,7 @@ describe('l’allure', () => {
   })
 })
 
-it('« Raconter la balade » : les arrêts sans repère', () => {
+it('« Raconter la balade » : les arrêts sans repère', () => {
   expect(untoldStops({ stops: [{ at: 1, durS: 40, lat: 0, lng: 0 }, { at: 100, durS: 40, lat: 0, lng: 0, momentIndex: 0 }] })).toHaveLength(1)
   expect(untoldStops({})).toEqual([])
 })

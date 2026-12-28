@@ -61,7 +61,7 @@ describe('ses progrès (T-104)', () => {
     { id: 'w2', date: '2026-10-17', text: 'Le grand tour\nNote', route: { points: [[1, 2]], moments: [{ type: 'rappel' }, { type: 'rappel' }] } },
   ]
 
-  it('mêle étapes acquises, séances « Super » et « Super rappel » en balade, du plus récent au plus ancien', () => {
+  it('mêle étapes acquises, séances « Super » et « Super rappel » en balade, du plus récent au plus ancien', () => {
     const feed = progressFeed(entries, xp, { rappel: { level: 2 }, calme: { level: 2 } })
     expect(feed.map((i) => [i.kind, i.date])).toEqual([
       ['etape', '2026-10-21'],
@@ -71,12 +71,12 @@ describe('ses progrès (T-104)', () => {
     ])
     expect(feed[0]).toMatchObject({ title: 'Revient même en laissant un jouet', detail: 'Étape acquise · Le Rappel', to: '/competence/rappel' })
     expect(feed[1]).toMatchObject({ title: 'Super rappel en balade', detail: 'Rue des Lilas', to: '/souvenir/w1' })
-    expect(feed[2]).toMatchObject({ title: 'Séance « Super »', detail: 'Jeu du prénom · 3 min', to: '/souvenir/s1' })
+    expect(feed[2]).toMatchObject({ title: 'Séance « Super »', detail: 'Jeu du prénom · 3 min', to: '/souvenir/s1' })
     // Sans rue connue : le nom de la balade. Un seul « Super rappel » par balade.
     expect(feed[3]!.detail).toBe('Le grand tour')
   })
 
-  it('écarte les étapes « avant l’app » et une étape décochée depuis', () => {
+  it('écarte les étapes « avant l’app » et une étape décochée depuis', () => {
     const feed = progressFeed([], xp, { rappel: { level: 1 }, soins: { level: 1 }, calme: { level: 3 } })
     expect(feed.map((i) => i.id)).toEqual(['palier-calme-3'])
   })

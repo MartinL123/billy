@@ -102,7 +102,7 @@ export default function DocumentView() {
   if (!document_) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-muted">Ce document n’existe plus.</p>
+        <h1 className="title-section">Ce document n’existe plus.</h1>
         <button type="button" onClick={back} className="btn btn-main">
           Retour
         </button>
@@ -146,7 +146,7 @@ export default function DocumentView() {
               onClick={() => navigate(`/evenement/${linkedEvent.id}`)}
               className="btn btn-tertiary self-start text-left"
             >
-              Lié à « {linkedEvent.title} »{linkedEvent.date ? ` du ${formatLong(linkedEvent.date)}` : ''}
+              Lié à « {linkedEvent.title} »{linkedEvent.date ? ` du ${formatLong(linkedEvent.date)}` : ''}
             </button>
           )}
         </div>
@@ -189,7 +189,7 @@ export default function DocumentView() {
       {confirmDelete && (
         <ConfirmSheet
           title="Supprimer ce document ?"
-          message={`« ${document_.title} » sera supprimé définitivement de l’app.`}
+          message={`« ${document_.title} » sera supprimé définitivement de l’app.`}
           confirmLabel="Supprimer"
           onCancel={() => setConfirmDelete(false)}
           onConfirm={() => {

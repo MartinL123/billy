@@ -14,7 +14,7 @@ describe('rappel de pesée mensuel (T-013)', () => {
 })
 
 describe('pesée : cas limites', () => {
-  it('« Plus tard » aujourd’hui : rien avant demain', () => {
+  it('« Plus tard » aujourd’hui : rien avant demain', () => {
     expect(weighingDue({ today: '2026-10-21', birthDate: '2026-05-13', lastWeighed: '2026-09-21', postponedOn: '2026-10-21' })).toBe(false)
     expect(weighingDue({ today: '2026-10-22', birthDate: '2026-05-13', lastWeighed: '2026-09-21', postponedOn: '2026-10-21' })).toBe(true)
   })

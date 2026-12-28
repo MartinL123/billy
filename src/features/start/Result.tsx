@@ -124,7 +124,7 @@ export function Result() {
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="text-[0.8824rem] font-bold text-primary-dark">Souvenir noté dans le Carnet</span>
             <span className="truncate text-[0.7647rem] text-primary">
-              {souvenir.text ? `« ${souvenir.text.split('\n')[0]!.slice(0, 40)} »` : 'Sans texte'}
+              {souvenir.text ? `« ${souvenir.text.split('\n')[0]!.slice(0, 40)} »` : 'Sans texte'}
               {souvenir.photos.length > 0 ? ` · ${souvenir.photos.length} photo${souvenir.photos.length > 1 ? 's' : ''}` : ''}
             </span>
           </span>

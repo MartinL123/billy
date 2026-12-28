@@ -133,7 +133,23 @@ export function DataProvider({ children, fallback }: { children: ReactNode; fall
   // Premier lancement : un espace vide, dès que le serveur est joignable. Le nom, les dates et la santé
   // viennent du questionnaire de départ. Aucune donnée de départ n’est plus jamais appliquée d’office.
   useEffect(() => {
-    if (dog === null && online && !isClosingAccount() && !viewedOwnerUid()) ensureProfile().catch((error) => console.error('Création du profil impossible', error))
+    if (dog !== null || !online || isClosingAccount() || viewedOwnerUid()) return
+    let alive = true
+    let timer: ReturnType<typeof setTimeout> | undefined
+    // T-142 : un échec se rattrape (3 s, 6 s, 12 s… 1 min au plus), et le profil trouvé ou créé s’affiche tout de suite :
+    // si l’écouteur ne le voyait pas, l’écran de chargement restait sans fin.
+    const prepare = (wait: number) =>
+      ensureProfile()
+        .then((profile) => alive && !isClosingAccount() && setLastDog((known) => known ?? profile))
+        .catch((error) => {
+          console.error('Création du profil impossible', error)
+          if (alive) timer = setTimeout(() => prepare(Math.min(60_000, wait * 2)), wait)
+        })
+    void prepare(3000)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+    }
   }, [dog, online])
 
   // R-086 : les « communes » trop grandes gardées avant le correctif sont retirées une fois (le cache peut être lu

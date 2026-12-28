@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, query, setDoc, Timestamp, where } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDoc, getDocFromCache, getDocs, onSnapshot, query, setDoc, Timestamp, where, type DocumentSnapshot } from 'firebase/firestore'
 import { createContext, useContext } from 'react'
 import { auth, db } from './app'
 import { selfUid } from './paths'
@@ -18,11 +18,22 @@ export interface Viewer {
 export const ReadOnlyContext = createContext(false)
 export const useReadOnly = () => useContext(ReadOnlyContext)
 
-/** Le compte que ce compte regarde, s’il est spectateur. */
-export async function viewedOwnerOf(uid: string): Promise<string | undefined> {
-  const snap = await getDoc(doc(db, 'viewers', uid))
+const ownerIn = (snap: DocumentSnapshot): string | null => {
   const owner = snap.data()?.owner
-  return typeof owner === 'string' ? owner : undefined
+  return typeof owner === 'string' ? owner : null
+}
+
+/**
+ * Le compte que ce compte regarde, s’il est spectateur (`null` : il regarde le sien).
+ * T-142 : la réponse gardée sur l’appareil d’abord, pour ne pas faire attendre l’ouverture sur un réseau lent ; puis celle
+ * du serveur, donnée à `onOwner` seulement si elle est différente. Sans réseau ni réponse gardée : son propre compte.
+ */
+export async function findViewedOwner(uid: string, onOwner: (owner: string | null) => void): Promise<void> {
+  const ref = doc(db, 'viewers', uid)
+  const known = await getDocFromCache(ref).then(ownerIn, () => undefined)
+  if (known !== undefined) onOwner(known)
+  const fresh = await getDoc(ref).then(ownerIn, () => known ?? null)
+  if (fresh !== known) onOwner(fresh)
 }
 
 /** Un code d’invitation : 12 caractères faciles à lire (pas de 0/O, 1/l). */

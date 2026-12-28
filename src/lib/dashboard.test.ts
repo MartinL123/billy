@@ -31,7 +31,7 @@ describe('accueil en tableau de bord (T-031)', () => {
   })
 })
 
-describe('« Sa vie avec vous » en 4 lignes (V5, T-050)', () => {
+describe('« Sa vie avec vous » en 4 lignes (V5, T-050)', () => {
   const nb = (t: string) => t.replace(/\u00a0/g, ' ')
   it('progrès, balades, souvenirs', () => {
     expect(progressLine(['rappel', 'calme', 'soins'])).toBe('3 compétences en route')

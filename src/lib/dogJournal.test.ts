@@ -43,8 +43,8 @@ describe('R-098 · le journal du chien', () => {
       return 'title' in item ? [item.title, item.line] : []
     }
     expect(text('2026-10-23:matin')).toEqual(['Sortie du matin · 35 min', 'Notée sans trajet, vers 8 h'])
-    expect(text('souv')).toEqual(['Premier tour au parc', '« Il a reniflé un pigeon. » · Super'])
-    expect(text('seance')).toEqual(['Séance · Le Lien', '« Au calme » · 3 min · Super'])
+    expect(text('souv')).toEqual(['Premier tour au parc', '« Il a reniflé un pigeon. » · Super'])
+    expect(text('seance')).toEqual(['Séance · Le Lien', '« Au calme » · 3 min · Super'])
     expect(text('v1')).toEqual(['Vermifuge donné', 'Prochain : 21 janvier 2027'])
     // Sans lien gardé : le même soin à venir le plus proche.
     expect(text('vac')).toEqual(['Vaccin fait', 'Prochain\u00a0: 22 octobre 2026'])
@@ -52,7 +52,7 @@ describe('R-098 · le journal du chien', () => {
     expect(text('w1')).toEqual(['Pesée · 7,8 kg', 'Première pesée'])
   })
 
-  it('R-100 : « Prochain » seulement sous le dernier soin fait de chaque sorte', () => {
+  it('R-100 : « Prochain » seulement sous le dernier soin fait de chaque sorte', () => {
     const base = input()
     const events = [
       { id: 'v0', title: 'Vermifuge', type: 'vermifuge', date: '2026-07-21', done: true, doneAt: '2026-07-21', nextId: 'v1' },

@@ -314,7 +314,7 @@ export default function Questionnaire() {
           {/* La partie est rappelée ici, sous la barre : la ligne du haut garde ses boutons sur une seule ligne. */}
           <p className="flex flex-wrap justify-between gap-x-3 surtitre" aria-live="polite">
             <span className="text-primary">{PARTS[step.part - 1]}</span>
-            <span className="text-muted">{route.kind === 'tout' ? `Partie ${step.part} sur ${PARTS.length}` : `Question ${pos + 1} sur ${flow.length}`}</span>
+            <span className="text-discret">{route.kind === 'tout' ? `Partie ${step.part} sur ${PARTS.length}` : `Question ${pos + 1} sur ${flow.length}`}</span>
           </p>
         </header>
       </Terrain>

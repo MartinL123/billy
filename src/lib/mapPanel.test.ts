@@ -24,7 +24,7 @@ describe('Une seule carte (R-094)', () => {
     expect(journalOnMap('mois')).toBe('/territoire?filtre=mois')
   })
 
-  it('« Raconter » : ce qui attend, sinon tous les arrêts, sinon la modification', () => {
+  it('« Raconter » : ce qui attend, sinon tous les arrêts, sinon la modification', () => {
     const stop = { at: 60, durS: 90, lat: 48.85, lng: 2.35 }
     expect(tellHref('x', { stops: [stop], moments: [] })).toBe('/souvenir/x/raconter')
     expect(tellHref('x', { stops: [{ ...stop, momentIndex: 0 }], moments: [{ lat: 48.85, lng: 2.35, type: 'jeu' }] })).toBe('/souvenir/x/raconter?arret=1')
@@ -43,7 +43,7 @@ describe('R-103 : le cran réduit du panneau', () => {
 })
 
 describe('T-118 : une idée de balade de l’Accueil sur la carte', () => {
-  it('« ?idee= » ouvre le panneau sur l’idée', () => {
+  it('« ?idee= » ouvre le panneau sur l’idée', () => {
     expect(ideaOnMap('abc')).toBe('/territoire?idee=abc')
     expect(panelMode(new URLSearchParams('idee=abc'))).toEqual({ kind: 'idea', id: 'abc' })
   })

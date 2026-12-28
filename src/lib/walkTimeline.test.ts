@@ -24,7 +24,7 @@ function trackOf(parts: [number, number][]): Track {
 
 const latAt = (s: number, speed = 1.3) => 48.85 + (s * speed) / M_PER_DEG
 
-describe('la frise « Ce qui s’est passé » (V6 § 6.2)', () => {
+describe('la frise « Ce qui s’est passé » (V6 § 6.2)', () => {
   it('départ, arrêts, repère hors arrêt, moment rapide, retour : dans l’ordre', () => {
     // 2 min à 1,3 m/s, arrêt 1 min, 1 min à 1,3, 3 min à 2 m/s (rapide), 1 min à 1,3.
     const track = trackOf([[120, 1.3], [60, 0], [60, 1.3], [180, 2], [60, 1.3]])

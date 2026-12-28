@@ -13,7 +13,7 @@ import { walkTimeline } from './walkTimeline'
 const M_PER_DEG = 111_195
 
 describe('repères de la Live Activity (T-086)', () => {
-  it('un repère devient un moment « À raconter », gris calme, jamais proposé dans la liste', () => {
+  it('un repère devient un moment « À raconter », gris calme, jamais proposé dans la liste', () => {
     expect(routeMomentInfo('araconter')).toMatchObject({ label: 'À raconter' })
     expect(PICKABLE_MOMENTS.some((m) => m.id === 'araconter')).toBe(false)
     expect(isGoodMoment({ lat: 0, lng: 0, type: 'araconter' })).toBe(false)
@@ -65,7 +65,7 @@ describe('raconter un repère (T-086)', () => {
     ],
   }
 
-  it('la file : les arrêts sans repère ou « À raconter », puis les repères hors arrêt, dans l’ordre de la balade', () => {
+  it('la file : les arrêts sans repère ou « À raconter », puis les repères hors arrêt, dans l’ordre de la balade', () => {
     expect(tellQueue(route)).toEqual([
       { kind: 'stop', stopIndex: 0, momentIndex: 0, atS: 100 },
       { kind: 'stop', stopIndex: 1, atS: 250 },
@@ -85,7 +85,7 @@ describe('raconter un repère (T-086)', () => {
     expect(tellMoment(told, all[0]!, 'jeu')![0]).toMatchObject({ type: 'jeu', street: 'Rue des Lilas' })
   })
 
-  it('choisir une tuile REMPLACE le repère « À raconter » (même position, rue de l’arrêt)', () => {
+  it('choisir une tuile REMPLACE le repère « À raconter » (même position, rue de l’arrêt)', () => {
     const [onStop, , loose] = tellQueue(route)
     const a = tellMoment(route, onStop!, 'reniflage')!
     expect(a).toHaveLength(3)
@@ -105,13 +105,13 @@ describe('raconter un repère (T-086)', () => {
     expect(tellQueue({ ...told, stops: stored.stops })).toHaveLength(2)
   })
 
-  it('la frise montre le repère hors arrêt à son heure, « À raconter »', () => {
+  it('la frise montre le repère hors arrêt à son heure, « À raconter »', () => {
     const events = walkTimeline(route)
     const loose = events.find((e) => e.kind === 'moment' && e.moment.type === 'araconter')
     expect(loose).toMatchObject({ atS: 400, momentIndex: 1 })
   })
 
-  it('le récap et le bilan ne comptent pas un repère « À raconter » comme raconté', () => {
+  it('le récap et le bilan ne comptent pas un repère « À raconter » comme raconté', () => {
     expect(stopChips(route)).toEqual([{ label: '3 à raconter', todo: true }])
     expect(stopsLine(0, 2)).toBe('2 repères posés. Que s’est-il passé ?')
     expect(stopsLine(4, 2)).toBe('4 arrêts. Que s’est-il passé ?')

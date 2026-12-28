@@ -57,7 +57,7 @@ import { watchUser, type User } from './firebase/auth'
 import { setClosingAccount } from './firebase/erase'
 import { DataProvider } from './firebase/store'
 import { setViewedOwner } from './firebase/paths'
-import { ReadOnlyContext, useReadOnly, viewedOwnerOf } from './firebase/viewer'
+import { ReadOnlyContext, useReadOnly, findViewedOwner } from './firebase/viewer'
 import { isWriteRoute } from './lib/visitor'
 import { withoutMap } from './lib/mapPanel'
 import Invitation from './features/visitor/Invitation'
@@ -188,13 +188,11 @@ export default function App() {
     if (!user) return
     let alive = true
     setOwner(undefined)
-    viewedOwnerOf(user.uid)
-      .catch(() => undefined)
-      .then((found) => {
-        if (!alive) return
-        setViewedOwner(found ?? null)
-        setOwner(found ?? null)
-      })
+    void findViewedOwner(user.uid, (found) => {
+      if (!alive) return
+      setViewedOwner(found)
+      setOwner(found)
+    })
     return () => {
       alive = false
     }

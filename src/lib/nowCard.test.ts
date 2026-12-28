@@ -43,14 +43,14 @@ describe('la carte du moment (V5, T-050) : la première règle qui s’applique'
     expect(nowCard({ ...base, mission: { done: true, minutes: 3 }, weighing: { due: true } }).kind).toBe('pesee')
   })
 
-  it('5. après 21 h, rien de noté aujourd’hui : « Racontez sa journée »', () => {
+  it('5. après 21 h, rien de noté aujourd’hui : « Racontez sa journée »', () => {
     const evening = { ...base, now: at(21, 30), meals: [], mission: { done: true, minutes: 3 } }
     expect(nowCard(evening).kind).toBe('soiree')
     expect(nowCard({ ...evening, notedToday: true }).kind).toBe('fini')
     expect(nowCard({ ...evening, now: at(20, 30) }).kind).toBe('fini')
   })
 
-  it('6. sinon « tout est fait »', () => {
+  it('6. sinon « tout est fait »', () => {
     expect(nowCard({ ...base, now: at(16), mission: { done: true, minutes: 3 } })).toEqual({ kind: 'fini' })
   })
 })

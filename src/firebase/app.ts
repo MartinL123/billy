@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { connectAuthEmulator, getAuth, indexedDBLocalPersistence, initializeAuth } from 'firebase/auth'
+import { connectAuthEmulator, getAuth, indexedDBLocalPersistence, initializeAuth, onAuthStateChanged } from 'firebase/auth'
 import {
   CACHE_SIZE_UNLIMITED,
   connectFirestoreEmulator,
@@ -9,12 +9,20 @@ import {
 } from 'firebase/firestore'
 import { firebaseConfig, useEmulators } from './config'
 import { isNative } from '../native'
+import { speedUpSessionCheck } from './slowNetwork'
 
 export const app = initializeApp(firebaseConfig)
+
+// Réseau qui ne répond pas : la session enregistrée ouvre l’app quand même (T-142).
+const sessionKnown = speedUpSessionCheck()
 
 // Dans l’app iOS (WebView), getAuth chargerait des outils de connexion par pop-up qui n’y marchent pas :
 // on initialise Auth avec la seule persistance IndexedDB. Le web garde getAuth.
 export const auth = isNative() ? initializeAuth(app, { persistence: indexedDBLocalPersistence }) : getAuth(app)
+const stopWaiting = onAuthStateChanged(auth, () => {
+  sessionKnown()
+  stopWaiting()
+})
 
 // Cache local persistant et illimité : tout reste consultable hors ligne.
 export const db = initializeFirestore(app, {

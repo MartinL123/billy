@@ -29,7 +29,7 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
   const [grams, setGrams] = useState(dog.feeding ? String(dog.feeding.gramsPerDay) : '')
   const [meals, setMeals] = useState<Meal[]>(() => sortMeals(dog.feeding?.meals ?? []))
   const [photo, setPhoto] = useState<(CompressedImage & { previewUrl: string }) | null>(null)
-  const [errors, setErrors] = useState<{ name?: string; birthDate?: string; adoptionDate?: string; photo?: string }>({})
+  const [errors, setErrors] = useState<{ name?: string; birthDate?: string; adoptionDate?: string; photo?: string; save?: string }>({})
   const [saving, setSaving] = useState(false)
 
   useEffect(() => () => void (photo && URL.revokeObjectURL(photo.previewUrl)), [photo])
@@ -50,16 +50,22 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
     const found: typeof errors = {}
     if (!name.trim()) found.name = 'Le nom ne peut pas être vide.'
     // Les dates sont facultatives (T-136) : le départ ne demande plus celle de l’adoption.
-    if (birthDate && !isValidISO(birthDate)) found.birthDate = 'Choisissez une date.'
-    if (adoptionDate && !isValidISO(adoptionDate)) found.adoptionDate = 'Choisissez une date.'
+    if (birthDate && (!isValidISO(birthDate) || birthDate > today)) found.birthDate = 'Aujourd’hui ou avant.'
+    if (adoptionDate && (!isValidISO(adoptionDate) || adoptionDate > today)) found.adoptionDate = 'Aujourd’hui ou avant.'
     setErrors(found)
     if (Object.keys(found).length) return
     const gramsPerDay = Math.max(0, Math.round(Number(grams.replace(',', '.')) || 0))
     setSaving(true)
     let { photoFileId, photoThumbFileId } = dog
     if (photo) {
-      photoFileId = await saveImage(photo.full)
-      photoThumbFileId = await saveImage(photo.thumb)
+      try {
+        photoFileId = await saveImage(photo.full)
+        photoThumbFileId = await saveImage(photo.thumb)
+      } catch (err) {
+        // Espace plein, par exemple : on le dit, et le bouton redevient utilisable.
+        setSaving(false)
+        return setErrors({ save: errorText(err, 'La photo n’a pas pu être enregistrée.') })
+      }
       deleteFile(dog.photoFileId)
       deleteFile(dog.photoThumbFileId)
     }
@@ -114,12 +120,12 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
               <button
                 type="button"
                 onClick={() => setMeals([...meals, { label: 'Repas', time: '12:00' }])}
-                className="h-12 rounded-full border-[1.5px] border-dashed border-line-strong bg-transparent text-[0.8824rem] font-semibold text-primary"
+                className="btn btn-tertiary"
               >
                 Ajouter un repas
               </button>
             )}
-            <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, touchez à nouveau « Recevoir les rappels » dans Santé, Repas.</p>
+            <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, touchez à nouveau « Recevoir les rappels » dans Santé, Repas.</p>
           </fieldset>
 
           <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
@@ -133,6 +139,11 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
             <TextField label="Nom" value={trainerName} onChange={(e) => setTrainerName(e.target.value)} autoComplete="off" />
             <TextField label="Téléphone" type="tel" inputMode="tel" autoComplete="off" value={trainerPhone} onChange={(e) => setTrainerPhone(e.target.value)} />
           </fieldset>
+          {errors.save && (
+            <p role="alert" className="rounded-field bg-danger-soft px-3.5 py-3 text-sm leading-snug font-medium text-danger">
+              {errors.save}
+            </p>
+          )}
         </>
       }
     >
@@ -158,7 +169,7 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
 
       <TextField label="Nom" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} autoComplete="off" />
       <TextField label="Race" value={breed} onChange={(e) => setBreed(e.target.value)} autoComplete="off" />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1">
         <TextField label="Naissance" type="date" max={today} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} error={errors.birthDate} className="px-3" />
         <TextField label="Adoption" type="date" max={today} value={adoptionDate} onChange={(e) => setAdoptionDate(e.target.value)} error={errors.adoptionDate} className="px-3" />
       </div>

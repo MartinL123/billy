@@ -105,7 +105,7 @@ describe('R-108 · des titres d’idées qui se distinguent', () => {
     expect(ideaTitle(idea('Balade du soir', '2026-10-27'))).toBe('Balade du 27 oct.')
   })
 
-  it('deux « Balade de l’après-midi » ne gardent jamais le même titre', () => {
+  it('deux « Balade de l’après-midi » ne gardent jamais le même titre', () => {
     const titles = ideaTitles([
       idea('Balade de l’après-midi', '2026-10-27', { places: [{ name: 'Square des Tilleuls', kind: 'square' }], streets: [{ name: 'Rue Haute' }] }),
       idea('Balade de l’après-midi', '2026-10-29', { places: [{ name: 'Square des Tilleuls', kind: 'square' }], streets: [{ name: 'Rue Basse' }] }),

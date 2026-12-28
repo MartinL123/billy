@@ -11,7 +11,7 @@ describe('accord au féminin (audit R-006)', () => {
     expect(feminize('Né le')).toBe('Née le')
     expect(feminize('Stérilisé')).toBe('Stérilisée')
   })
-  it('ne touche pas au « il » impersonnel ni au reste de la phrase', () => {
+  it('ne touche pas au « il » impersonnel ni au reste de la phrase', () => {
     expect(feminize('Il faut des friandises.')).toBe('Il faut des friandises.')
     expect(feminize('Il y a 2 ans')).toBe('Il y a 2 ans')
     expect(feminize('Il est 17 h 40.')).toBe('Il est 17 h 40.')

@@ -70,7 +70,7 @@ describe('exercices', () => {
     for (const boss of BOSSES) expect(EXERCISES.some((e) => e.bossIds.includes(boss.id)), boss.id).toBe(true)
   })
 
-  it('marquent « à vérifier » les fiches décrites de mémoire', () => {
+  it('marquent « à vérifier » les fiches décrites de mémoire', () => {
     expect(EXERCISES.filter((e) => !e.verified).map((e) => e.id).sort()).toEqual(['absences', 'assis-couche', 'cherche', 'parcours-objets', 'porte', 'quatre-pattes', 'treat-retreat', 'visite-veto'])
     expect(exerciseById('treat-retreat')!.caution).toContain('enfants')
   })

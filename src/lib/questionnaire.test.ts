@@ -16,7 +16,7 @@ describe('les questions du départ, puis une partie à la fois', () => {
   })
 })
 
-describe('fin de « Compléter son profil » (T-022)', () => {
+describe('fin de « Compléter son profil » (T-022)', () => {
   const essentials = Object.fromEntries(q.ESSENTIALS.map((id) => [id, 'ok']))
   it('les os de partie : après le départ, tant que le questionnaire n’est pas terminé', () => {
     expect(q.profilePartsEarnBones({ answers: {} })).toBe(false)
@@ -32,7 +32,7 @@ describe('fin de « Compléter son profil » (T-022)', () => {
   })
 })
 
-describe('« Ce qui l’inquiète » en pastilles (T-110)', () => {
+describe('« Ce qui l’inquiète » en pastilles (T-110)', () => {
   it('inquiet ou peur en orange d’abord, à l’aise en vert ensuite, sans doublon', () => {
     expect(
       q.worryPills([

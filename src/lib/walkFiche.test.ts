@@ -4,7 +4,7 @@ import { longestWalkWithoutStop, parcoursRows, photoPins, walkNumber } from './w
 
 const walk = (id: string, date: string, startTime?: string) => ({ id, date, ...(startTime ? { startTime } : {}) })
 
-describe('walkNumber : « Balade n° X avec Billy »', () => {
+describe('walkNumber : « Balade n° X avec Billy »', () => {
   const walks = [walk('a', '2026-05-01', '2026-05-01T08:00:00Z'), walk('b', '2026-06-01', '2026-06-01T08:00:00Z'), walk('c', '2026-06-01', '2026-06-01T18:00:00Z'), walk('d', '2026-07-10')]
   it('compte les balades depuis l’adoption, par heure de départ', () => {
     expect(walkNumber(walks, walks[1]!, '2026-05-20')).toBe(1)
@@ -26,7 +26,7 @@ describe('walkNumber : « Balade n° X avec Billy »', () => {
   })
 })
 
-describe('longestWalkWithoutStop : « Sans pause »', () => {
+describe('longestWalkWithoutStop : « Sans pause »', () => {
   const track: Track = { t: [0, 600, 1200, 1800], lat: [48.85, 48.851, 48.852, 48.853], lng: [2.35, 2.35, 2.35, 2.35] }
   it('la plus longue marche entre le départ, les arrêts et l’arrivée', () => {
     // 0–300 marche, 300–480 arrêt, 480–1020 marche (9 min), 1020–1080 arrêt, 1080–1800 marche (12 min)
@@ -45,7 +45,7 @@ describe('longestWalkWithoutStop : « Sans pause »', () => {
   })
 })
 
-describe('parcoursRows : « Le parcours »', () => {
+describe('parcoursRows : « Le parcours »', () => {
   it('les rues (nouvelle en vert), puis les parcs (parc en gris), sans doublon', () => {
     expect(
       parcoursRows(

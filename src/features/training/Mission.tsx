@@ -93,7 +93,7 @@ export default function Mission() {
         {said}
         <h2 className="title-section">Comment c’était{'\u00a0'}?</h2>
         <FeelingPicker value={feeling} onChange={setFeeling} />
-        <p className="text-[0.9412rem] leading-[1.4] text-discret">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
+        <p className="text-[0.9412rem] leading-[1.4] text-discret">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
         <button type="button" disabled={!feeling} onClick={finish} className="btn btn-main">
           Terminer
         </button>

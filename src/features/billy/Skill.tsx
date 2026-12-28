@@ -102,7 +102,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   if (!skill) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-[1rem] text-muted">Cette compétence n’existe pas.</p>
+        <h1 className="title-section">Cette compétence n’existe pas.</h1>
         <button type="button" onClick={back} className="btn btn-main">
           Retour
         </button>

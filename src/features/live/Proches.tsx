@@ -30,7 +30,7 @@ function Proches({ saved }: { saved: { proches?: Proche[]; ownerName?: string } 
   return (
     <section className="flex flex-col gap-2.5">
       <h2 className="title-section">Mes proches</h2>
-      <p className="text-[0.8824rem] leading-snug text-body">Pendant une balade, « Partager en direct » leur envoie un lien pour voir où vous êtes. Jamais automatique, jamais à la meute.</p>
+      <p className="text-[0.8824rem] leading-snug text-body">Pendant une balade, « Partager en direct » leur envoie un lien pour voir où vous êtes. Jamais automatique, jamais à la meute.</p>
       {proches.length > 0 && (
         <ul className="card m-0 flex list-none flex-col px-4 py-1">
           {proches.map((p, i) => (

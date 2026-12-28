@@ -58,7 +58,7 @@ describe('enregistrement d’un trajet', () => {
     expect(hasReaction([{ situation: 'il passe rue de Lobau', reaction: 'peur' }], { situation: 'il passe rue de Lobau', reaction: 'peur' })).toBe(true)
   })
 
-  it('« A marqué » ajouté pour un spot marqué près du trajet, une seule fois', () => {
+  it('« A marqué » ajouté pour un spot marqué près du trajet, une seule fois', () => {
     const route = buildRoute([A, B], [])
     const near = { lat: 48.8575, lng: 2.3524, name: 'Square du Temple' } // ~15 m de la ligne
     const far = { lat: 48.8575, lng: 2.36, name: 'Loin' }
@@ -67,7 +67,7 @@ describe('enregistrement d’un trajet', () => {
     expect(withMarkMoments(once, [near])).toBe(once)
   })
 
-  it('« Ses balades » : les trajets du mois seulement', () => {
+  it('« Ses balades » : les trajets du mois seulement', () => {
     const route = storeRoute(buildRoute([A, B], [{ lat: A[0], lng: A[1], type: 'peur' }]))
     const entries = [
       { date: '2026-10-14', route },

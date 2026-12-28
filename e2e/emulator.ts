@@ -30,7 +30,7 @@ export interface FirestoreDoc {
 }
 
 /** Une collection du compte telle que le serveur (l'émulateur) l'a reçue ; « Bearer owner » passe outre les règles. */
-export async function serverDocs(uid: string, collection: 'entries' | 'bones'): Promise<FirestoreDoc[]> {
+export async function serverDocs(uid: string, collection: 'entries' | 'bones' | 'weights' | 'events' | 'files' | 'walks' | 'dailyQuest'): Promise<FirestoreDoc[]> {
   const response = await fetch(`${FIRESTORE_URL}/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}/${collection}?pageSize=300`, {
     headers: { Authorization: 'Bearer owner' },
   })

@@ -66,16 +66,21 @@ const SEED_VERSION = 3
  * Nouveau compte : un profil vide, rien d’autre. Vérifié sur le serveur pour ne jamais écraser un profil existant.
  * `seedVersion` est déjà à jour : aucune donnée de départ ne sera ajoutée plus tard.
  */
-export async function ensureProfile(): Promise<void> {
+export async function ensureProfile(): Promise<WithId<Dog>> {
   const dogRef = userDoc('dog', 'billy')
   // R-093 : une transaction, pas getDocFromServer + setDoc. Après une coupure au premier lancement, l’écouteur (et
   // getDocFromServer, qui passe par lui) peut dire le profil absent alors qu’il existe : setDoc l’écrasait alors en
   // boucle (des milliers d’écritures, marques de rattrapage effacées). La lecture d’une transaction va au serveur, et
   // l’écriture n’a lieu que si le profil n’y est vraiment pas.
-  await runTransaction(db, async (transaction) => {
-    if ((await transaction.get(dogRef)).exists()) return
-    transaction.set(dogRef, { name: '', birthDate: '', breed: '', adoptionDate: '', seedVersion: SEED_VERSION, ...(isSelfMade() ? { passwordPromptDone: true } : {}) } satisfies Dog)
+  // T-142 : le profil est rendu à l’appelant, qui l’affiche même si l’écouteur tarde à le voir.
+  const profile = await runTransaction(db, async (transaction) => {
+    const existing = await transaction.get(dogRef)
+    if (existing.exists()) return existing.data() as Dog
+    const empty = { name: '', birthDate: '', breed: '', adoptionDate: '', seedVersion: SEED_VERSION, ...(isSelfMade() ? { passwordPromptDone: true } : {}) } satisfies Dog
+    transaction.set(dogRef, empty)
+    return empty
   })
+  return { ...profile, id: dogRef.id, pending: false }
 }
 
 /**

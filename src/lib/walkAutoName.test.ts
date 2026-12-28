@@ -14,7 +14,7 @@ describe('nom automatique (T-103)', () => {
     expect(notablePlace(undefined)).toBeUndefined()
   })
 
-  it('dit « au », « à la », « à l’ », « aux » ou « à »', () => {
+  it('dit « au », « à la », « à l’ », « aux » ou « à »', () => {
     expect(placePhrase('Square des Tilleuls')).toBe('au square des Tilleuls')
     expect(placePhrase('Promenade du Ruisseau')).toBe('à la promenade du Ruisseau')
     expect(placePhrase('Espace vert du Lavoir')).toBe('à l’espace vert du Lavoir')

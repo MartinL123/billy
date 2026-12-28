@@ -6,7 +6,7 @@ const walk = (id: string, date: string, startTime?: string) => ({ id, date, rout
 
 describe('le journal des balades, groupé par jour (T-097)', () => {
   const today = '2026-10-22'
-  it('« Aujourd’hui », « Hier », puis le jour en toutes lettres (l’année si elle change)', () => {
+  it('« Aujourd’hui », « Hier », puis le jour en toutes lettres (l’année si elle change)', () => {
     expect(dayLabel('2026-10-22', today)).toBe('Aujourd’hui')
     expect(dayLabel('2026-10-21', today)).toBe('Hier')
     expect(dayLabel('2026-10-20', today)).toBe('Mardi 20 octobre')

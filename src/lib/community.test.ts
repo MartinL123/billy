@@ -33,7 +33,7 @@ describe('la meute', () => {
     expect([7, 10, 12, 20].map(slotOf)).toEqual(['tot', 'matin', 'midi', 'soir'])
   })
 
-  it('« Plutôt calme le matin avant 9 h » quand la plupart des avis du matin sont d’avant 9 h', () => {
+  it('« Plutôt calme le matin avant 9 h » quand la plupart des avis du matin sont d’avant 9 h', () => {
     const early = calmSummary([
       { level: 'calme', slot: 'tot' },
       { level: 'calme', slot: 'tot' },
@@ -51,7 +51,7 @@ describe('la meute', () => {
     expect(dogColor('abc')).toMatch(/^#[0-9A-F]{6}$/)
   })
 
-  it('propose un spot calme pour une mission « rue calme »', () => {
+  it('propose un spot calme pour une mission « rue calme »', () => {
     expect(needsCalmPlace('Dans une rue calme')).toBe(true)
     expect(needsCalmPlace('Revient à 10 m sur une longe, parc vide')).toBe(true)
     expect(needsCalmPlace('Salon, à 1 m')).toBe(false)

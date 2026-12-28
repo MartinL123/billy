@@ -25,9 +25,9 @@ describe('questionnaire : prochaine séance avec l’éducateur', () => {
   })
 })
 
-describe('questionnaire : stérilisation « C’est prévu »', () => {
+describe('questionnaire : stérilisation « C’est prévu »', () => {
   const today = '2026-10-14'
-  it('avec une date : « Stérilisation » ce jour-là', () => {
+  it('avec une date : « Stérilisation » ce jour-là', () => {
     expect(sterilisationReminder([], '2026-11-05', '2026-05-13', today)).toEqual({ title: 'Stérilisation', type: 'veto', date: '2026-11-05', recurrence: 'none', done: false })
   })
   it('sans date : prendre rendez-vous à ses 6 mois, ou dans un mois s’il les a déjà', () => {

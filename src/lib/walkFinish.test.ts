@@ -11,7 +11,7 @@ describe('fin de balade : que vérifier avant d’effacer la copie de l’iPhone
     expect(entriesToVerify(['e1'], points, [])).toEqual(['e1'])
   })
 
-  it('« Réessayer » : l’import ne renvoie rien, on vérifie la balade déjà connue par sa clé', () => {
+  it('« Réessayer » : l’import ne renvoie rien, on vérifie la balade déjà connue par sa clé', () => {
     const entries = [
       { id: 'autre', importKey: '2026-10-18T08:00:00Z_48.0000_2.0000' },
       { id: 'e1', importKey: '2026-10-19T11:14:00.538Z_48.8566_2.3522' },

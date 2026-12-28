@@ -8,7 +8,7 @@ const base = { now, dogName: 'Oslo', events: [], times: DEFAULT_WALK_TIMES, done
 const local = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
 
 describe('notifications locales de l’app iOS (T-042)', () => {
-  it('un soin : la veille à 18 h, « Vermifuge demain »', () => {
+  it('un soin : la veille à 18 h, « Vermifuge demain »', () => {
     const events = [
       { id: 'v', title: 'Vermifuge', type: 'vermifuge', date: '2026-10-22', done: false },
       { id: 'r', title: 'RDV vétérinaire', type: 'veto', date: '2026-10-25', done: false, time: '09:30' },

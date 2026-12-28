@@ -218,7 +218,7 @@ export default function Meute() {
 
       <section aria-label="Les spots" className="flex flex-col gap-2 px-5">
         {shown.length === 0 ? (
-          <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Aucun spot ici. Touchez « Marquer » puis « Nouveau spot ici » pendant une balade.</p>
+          <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Aucun spot ici. Touchez « Marquer » puis « Nouveau spot ici » pendant une balade.</p>
         ) : (
           <ul className="card m-0 flex list-none flex-col p-0">
             {(position ? shown.map((s) => ({ ...s, meters: distanceMeters(position, s) })).sort((a, b) => a.meters - b.meters) : [...shown].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({ ...s, meters: NaN }))).map((s, i) => (
@@ -246,7 +246,7 @@ export default function Meute() {
         <h2 className="title-section">Aujourd’hui dans la meute</h2>
         <div className="card flex flex-col p-1">
           {todayMarks.length === 0 && feed.filter((f) => diffDays(f.date, today) <= 1).length === 0 ? (
-            <p className="px-3 py-3 text-[0.8824rem] text-muted">Rien encore aujourd’hui. Touchez « Marquer » pendant votre balade.</p>
+            <p className="px-3 py-3 text-[0.8824rem] text-muted">Rien encore aujourd’hui. Touchez « Marquer » pendant votre balade.</p>
           ) : (
             <>
               {todayMarks.map((m) => {

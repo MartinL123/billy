@@ -117,7 +117,7 @@ export function progressFeed(entries: EntryLike[], xpLog: XpLike[], progress: Re
   for (const entry of entries) {
     if (isTrainingEntry(entry) && entry.feeling === 'super') {
       const minutes = notedMinutes(entry.text)
-      items.push({ id: entry.id, date: entry.date, kind: 'seance', title: 'Séance « Super »', detail: [sessionTitle(entry), minutes ? `${minutes} min` : ''].filter(Boolean).join(' · '), to: `/souvenir/${entry.id}`, createdAt: entry.createdAt })
+      items.push({ id: entry.id, date: entry.date, kind: 'seance', title: 'Séance « Super »', detail: [sessionTitle(entry), minutes ? `${minutes} min` : ''].filter(Boolean).join(' · '), to: `/souvenir/${entry.id}`, createdAt: entry.createdAt })
     }
     const rappel = entry.route?.moments?.find((m) => m.type === 'rappel')
     if (entry.route?.points?.length && rappel) {

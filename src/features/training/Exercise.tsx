@@ -227,7 +227,7 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
         <Terrain scene={exercise.scene && <TerrainScene scene={exercise.scene} className="h-[180px] md:h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />} action={actions} actionDes="ipad">
           {fromQuest && <p className="eyebrow">Mission du jour</p>}
           <h1 className="title-screen">{exercise.name}</h1>
-          <p className="text-[1rem] leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
+          <p className="text-[1rem] leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
           <div className="flex flex-wrap gap-2">
             <span className={pill}>
               {minutes}{'\u00a0'}min
@@ -267,7 +267,7 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
               <h2 className="title-card">Bon à savoir</h2>
               {exercise.caution && <p className="text-[1rem] leading-[1.4] font-semibold">{exercise.caution}</p>}
               <p className="text-[1rem] leading-[1.4]">{place(GENERIC_TIP)}</p>
-              {easier && <p className="text-[1rem] leading-[1.4]">Trop difficile aujourd’hui{'\u00a0'}? Revenez à « {easier} ». L’étape, elle, ne recule pas.</p>}
+              {easier && <p className="text-[1rem] leading-[1.4]">Trop difficile aujourd’hui{'\u00a0'}? Revenez à « {easier} ». L’étape, elle, ne recule pas.</p>}
               {!exercise.verified && <p className="text-[0.9412rem]">Exercice à vérifier avec votre éducateur.</p>}
             </section>
 

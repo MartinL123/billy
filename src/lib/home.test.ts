@@ -27,7 +27,7 @@ describe('Aujourd’hui (T-136)', () => {
     expect(comingLine({ date: '2026-12-30', time: '10:30' }, TODAY)).toMatch(/^30 décembre à 10.h.30$/)
   })
 
-  it('la note à côté de « Ses sorties »', () => {
+  it('la note à côté de « Ses sorties »', () => {
     expect(outingsNote(true, 25)).toBe('Toutes notées')
     expect(outingsNote(false, 25)).toBe('25\u00a0min conseillées')
     expect(outingsNote(false, 0)).toBe('Juste ses besoins')

@@ -36,8 +36,9 @@ export function WeightSheet({ today, weights, editing, onClose }: WeightSheetPro
 
   const save = () => {
     if (kg === undefined) return setError('Entrez un poids en kilos, par exemple 11,8.')
-    if (!isValidISO(date)) return setError('Choisissez une date.')
-    saveWeight(editing?.id ?? newId('weights'), { date, kg })
+    if (!isValidISO(date) || date > today) return setError('Choisissez une date, aujourd’hui ou avant.')
+    // Le champ montre un seul chiffre après la virgule : sans changement, la pesée garde sa valeur exacte (11,85 kg).
+    saveWeight(editing?.id ?? newId('weights'), { date, kg: editing && raw === formatKg(editing.kg) ? editing.kg : kg })
     onClose()
   }
 

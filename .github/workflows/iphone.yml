@@ -33,9 +33,12 @@ jobs:
           xcrun simctl bootstatus "$id" -b
       - name: Parcourir Flair
         run: |
+          # Le Mac de GitHub occupe parfois le port 8080 de Firestore : machine jetable, on le libère.
+          sudo lsof -nP -iTCP:8080 -sTCP:LISTEN || true
+          sudo lsof -tiTCP:8080 -sTCP:LISTEN | xargs sudo kill -9 || true
           npx vite preview --outDir .e2e-dist/v1 --host 127.0.0.1 --port 4179 --strictPort &
           safaridriver -p 4444 &
-          npx --yes firebase-tools@14 emulators:exec --project demo-billy "node scripts/demo.mjs && node scripts/iphone-simulateur.mjs"
+          npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-billy "node scripts/demo.mjs && node scripts/iphone-simulateur.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

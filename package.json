@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "emulators": "firebase emulators:start --project demo-billy",
+    "demo": "node scripts/demo.mjs",
     "emulators:user": "node scripts/create-emulator-user.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-billy \"vitest run --config vitest.rules.config.ts\""
   },

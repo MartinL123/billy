@@ -1,26 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import { MAX_PDF_SIZE } from './chunks'
 import { PHOTO } from './image'
-import { fits, USER_QUOTA, usageLabel, usageLevel } from './usage'
+import { FIRST_QUOTA, fits, NEW_QUOTA, quotaFor, usageLabel, usageLevel } from './usage'
 
 const MB = 1024 * 1024
 
 describe('espace par compte', () => {
-  it('80 Mo par compte, message doux à 90 %, plein à 100 %', () => {
-    expect(USER_QUOTA).toBe(80 * MB)
-    expect(usageLevel(34 * MB)).toBe('ok')
-    expect(usageLevel(72 * MB)).toBe('presque')
-    expect(usageLevel(80 * MB)).toBe('plein')
+  it('T-130 : 80 Mo pour les premiers comptes, 20 Mo pour ceux du test privé', () => {
+    expect(quotaFor('Wed, 14 Oct 2026 08:00:00 GMT')).toBe(80 * MB)
+    expect(quotaFor('Sat, 02 Jan 2027 08:00:00 GMT')).toBe(20 * MB)
+    expect(quotaFor(undefined)).toBe(80 * MB)
+  })
+
+  it('message doux à 90 %, plein à 100 %', () => {
+    expect(usageLevel(34 * MB, FIRST_QUOTA)).toBe('ok')
+    expect(usageLevel(72 * MB, FIRST_QUOTA)).toBe('presque')
+    expect(usageLevel(80 * MB, FIRST_QUOTA)).toBe('plein')
+    expect(usageLevel(18 * MB, NEW_QUOTA)).toBe('presque')
+    expect(usageLevel(20 * MB, NEW_QUOTA)).toBe('plein')
   })
 
   it('refuse un ajout qui dépasserait l’espace', () => {
-    expect(fits(79 * MB, 500 * 1024)).toBe(true)
-    expect(fits(79.8 * MB, 500 * 1024)).toBe(false)
+    expect(fits(79 * MB, 500 * 1024, FIRST_QUOTA)).toBe(true)
+    expect(fits(79.8 * MB, 500 * 1024, FIRST_QUOTA)).toBe(false)
+    expect(fits(19.8 * MB, 500 * 1024, NEW_QUOTA)).toBe(false)
   })
 
   it('affiche l’espace en Mo', () => {
-    expect(usageLabel(34 * MB)).toBe('Espace utilisé : 34 Mo sur 80 Mo')
-    expect(usageLabel(0)).toBe('Espace utilisé : 0 Mo sur 80 Mo')
+    expect(usageLabel(34 * MB, FIRST_QUOTA)).toBe('Espace utilisé : 34 Mo sur 80 Mo')
+    expect(usageLabel(0, NEW_QUOTA)).toBe('Espace utilisé : 0 Mo sur 20 Mo')
   })
 
   it('PDF limités à 5 Mo, photos à 1280 px', () => {

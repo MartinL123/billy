@@ -10,8 +10,8 @@ import { auth } from '../../firebase/app'
 import { authErrorMessage, confirmPassword, deleteAccount, logOut } from '../../firebase/auth'
 import { leavePack } from '../../firebase/community'
 import { eraseUserData, setClosingAccount } from '../../firebase/erase'
-import { setUsage, storageUsed } from '../../firebase/files'
-import { ALMOST_FULL_MESSAGE, FULL_MESSAGE, USER_QUOTA, usageLabel, usageLevel } from '../../lib/usage'
+import { accountQuota, setUsage, storageUsed } from '../../firebase/files'
+import { ALMOST_FULL_MESSAGE, FULL_MESSAGE, usageLabel, usageLevel } from '../../lib/usage'
 import { PasswordSheet } from '../account/PasswordSheet'
 import { useData } from '../../firebase/store'
 import type { Contact } from '../../firebase/types'
@@ -173,7 +173,8 @@ export default function Profile() {
 
   const email = auth.currentUser?.email ?? ''
   const space = used ?? usage
-  const spaceLevel = usageLevel(space)
+  const quota = accountQuota()
+  const spaceLevel = usageLevel(space, quota)
   const pills = worryPills(dog.reactions ?? reactionsFromFears(dog.fears ?? []))
   const lastWeight = weights[0]
   const status = questionnaireStatus(dog.questionnaire)
@@ -297,9 +298,9 @@ export default function Profile() {
             {!online && <span className="text-[0.7647rem] text-muted">Hors ligne</span>}
           </div>
           <div className="flex flex-col gap-2 border-t border-divider py-3.5">
-            <div className={`text-[0.8824rem] font-semibold ${spaceLevel === 'ok' ? 'text-text' : 'text-milestone-dark'}`}>{usageLabel(space)}</div>
-            <div className="h-2.5 overflow-hidden rounded-full bg-placeholder" role="img" aria-label={usageLabel(space)}>
-              <div className={`h-full rounded-full ${spaceLevel === 'ok' ? 'bg-primary' : 'bg-milestone'}`} style={{ width: `${Math.min(100, Math.max(2, (space / USER_QUOTA) * 100))}%` }} />
+            <div className={`text-[0.8824rem] font-semibold ${spaceLevel === 'ok' ? 'text-text' : 'text-milestone-dark'}`}>{usageLabel(space, quota)}</div>
+            <div className="h-2.5 overflow-hidden rounded-full bg-placeholder" role="img" aria-label={usageLabel(space, quota)}>
+              <div className={`h-full rounded-full ${spaceLevel === 'ok' ? 'bg-primary' : 'bg-milestone'}`} style={{ width: `${Math.min(100, Math.max(2, (space / quota) * 100))}%` }} />
             </div>
             {spaceLevel !== 'ok' && <p role="status" className="text-[0.8824rem] leading-snug text-milestone-dark">{spaceLevel === 'plein' ? FULL_MESSAGE : ALMOST_FULL_MESSAGE}</p>}
           </div>

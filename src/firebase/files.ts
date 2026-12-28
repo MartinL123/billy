@@ -14,18 +14,22 @@ import {
   type DocumentSnapshot,
 } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
+import { auth } from './app'
 import { accountDoc, newId, send, userCol, userDoc } from './paths'
 import type { FileKind, StoredFile } from './types'
 import { joinBytes, MAX_PDF_SIZE, splitBytes } from '../lib/chunks'
 import { MAX_IMAGE_BYTES } from '../lib/image'
-import { fits, FULL_MESSAGE } from '../lib/usage'
+import { fits, FULL_MESSAGE, quotaFor } from '../lib/usage'
 
 // Espace utilisé par le compte (users/{uid}.usage.bytes), tenu à jour par le store : sert à refuser un ajout
-// quand les 80 Mo sont pleins, même hors ligne. Le texte reste toujours possible.
+// quand l’espace du compte est plein, même hors ligne. Le texte reste toujours possible.
 let knownUsage = 0
 export const setKnownUsage = (bytes: number) => {
   knownUsage = bytes
 }
+
+/** L’espace du compte connecté (T-130). */
+export const accountQuota = () => quotaFor(auth.currentUser?.metadata.creationTime)
 
 function track(delta: number): void {
   knownUsage += delta
@@ -46,7 +50,7 @@ const chunksCol = (fileId: string) => collection(userDoc('files', fileId), 'chun
 /** Enregistre une image déjà compressée (< 900 Ko) dans son propre document : une photo, ou une page de document. */
 export async function saveImage(blob: Blob, kind: FileKind = 'photo'): Promise<string> {
   if (blob.size > MAX_IMAGE_BYTES) throw new Error('Image trop lourde')
-  if (!fits(knownUsage, blob.size)) throw new Error(FULL_MESSAGE)
+  if (!fits(knownUsage, blob.size, accountQuota())) throw new Error(FULL_MESSAGE)
   const id = newId('files')
   const data = Bytes.fromUint8Array(new Uint8Array(await blob.arrayBuffer()))
   const file: StoredFile = { mimeType: blob.type || 'image/jpeg', size: blob.size, data, kind }
@@ -58,7 +62,7 @@ export async function saveImage(blob: Blob, kind: FileKind = 'photo'): Promise<s
 /** Enregistre un PDF (toujours un document) découpé en morceaux de 750 Ko. */
 export function savePdf(bytes: Uint8Array): string {
   if (bytes.length > MAX_PDF_SIZE) throw new Error('PDF trop lourd')
-  if (!fits(knownUsage, bytes.length)) throw new Error(FULL_MESSAGE)
+  if (!fits(knownUsage, bytes.length, accountQuota())) throw new Error(FULL_MESSAGE)
   const id = newId('files')
   const parts = splitBytes(bytes)
   parts.forEach((part, n) => send(setDoc(doc(chunksCol(id), String(n)), { data: Bytes.fromUint8Array(part) })))

@@ -16,6 +16,8 @@ async function dotAt(page: Page) {
 
 test('R-114 · Me situer : la carte se centre sur moi à chaque toucher, le point suit', async ({ context }) => {
   await skipOpening(context)
+  // Un fond de carte vide : le test ne dépend pas du réseau (tuiles OpenFreeMap).
+  await context.route('https://tiles.openfreemap.org/**', (route) => route.fulfill({ json: { version: 8, sources: {}, layers: [] } }))
   await context.grantPermissions(['geolocation'])
   await context.setGeolocation(NANTES)
   const user = await newUser()

@@ -433,7 +433,7 @@ export default function Explorer() {
             hors de l’écran. */}
         <div className={`flex flex-col items-end gap-2 ${display ? 'hidden' : ''}`}>
           {/* Me situer (T-020) : la carte et la commune suivent l’endroit où l’on est. */}
-          <MapButton kind="locate" onClick={locate} aria-label="Me situer : les balades du coin où je suis" active={Boolean(myPos)} busy={locating} />
+          <MapButton kind="locate" onClick={locate} aria-label="Me situer" active={Boolean(myPos)} busy={locating} />
           {/* La boussole n’apparaît que si la carte est tournée ; un toucher la remet face au nord. */}
           {turned && (
             <button type="button" onClick={() => setNorth((n) => n + 1)} aria-label={`Remettre la carte face au nord (tournée de ${Math.round(((bearing % 360) + 360) % 360)}°)`} className="anim-pop pointer-events-auto flex size-12 items-center justify-center rounded-full border-0 bg-surface shadow-float">

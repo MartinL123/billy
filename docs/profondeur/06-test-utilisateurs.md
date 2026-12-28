@@ -56,8 +56,7 @@ Réussite : il nomme le vermifuge (et éventuellement le vaccin), puis le vermif
 > « Vous avez trois minutes avant de partir travailler. Faites l'entraînement du jour avec Oslo (faites semblant
 > avec moi). »
 
-Réussite : la mission est lancée et terminée. Noter le temps : le but est 3 min 30 s, mais l'app compte 5 minutes pour un
-chien de 6 mois ou plus. Prendre Oslo à 5 mois.
+Réussite : la mission est lancée et terminée, en 3 min 30 s au plus.
 
 **Tâche 4 — Souvenir (4 min max)** :
 

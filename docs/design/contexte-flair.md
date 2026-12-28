@@ -75,5 +75,5 @@ Un seul document par sujet : ajouter une page à un document existant, ne pas en
 
 Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Flair au public demande l'accord de Martin.
 
-**Pas encore tranché** : la durée de la mission. La promesse est « Trois minutes par jour », mais `src/lib/training-plan.ts`
-passe à 5 minutes dès 6 mois.
+**Choix de Claude, à confirmer** : la mission dure 3 minutes pour tous les chiens, comme promis (« Trois minutes par
+jour »). À valider par l'éducateur ou l'éducatrice (T-069). Le code passait à 5 minutes dès 6 mois ; correction dans T-136.

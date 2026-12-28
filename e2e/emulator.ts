@@ -82,6 +82,24 @@ export async function profileOnServer(uid: string, { backfills = true } = {}): P
   return !backfills || BACKFILLS.every((key) => key in fields)
 }
 
+/** Ajoute des champs (format REST de Firestore) au profil déjà posé, sans toucher aux autres. */
+export async function patchProfile(uid: string, fields: Record<string, unknown>): Promise<void> {
+  const mask = Object.keys(fields).map((key) => `updateMask.fieldPaths=${key}`).join('&')
+  const response = await fetch(`${dogUrl(uid)}?${mask}`, {
+    method: 'PATCH',
+    headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields }),
+  })
+  if (!response.ok) throw new Error(`Profil de test impossible : ${response.status}`)
+}
+
+/** Tous les champs du profil tels que le serveur les a reçus. */
+export async function serverProfile(uid: string): Promise<Record<string, unknown>> {
+  const response = await fetch(dogUrl(uid), { headers: { Authorization: 'Bearer owner' } })
+  if (!response.ok) throw new Error(`Lecture du profil impossible : ${response.status}`)
+  return ((await response.json()) as FirestoreDoc).fields ?? {}
+}
+
 /** T-087 : le partage en direct live/{jeton} tel que le serveur l'a reçu (undefined s'il n'existe pas). */
 export async function serverLive(token: string): Promise<Record<string, unknown> | undefined> {
   const response = await fetch(`${FIRESTORE_URL}/v1/projects/${PROJECT}/databases/(default)/documents/live/${token}`, {

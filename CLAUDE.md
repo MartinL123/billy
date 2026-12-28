@@ -154,8 +154,10 @@ App iOS : pas de déploiement automatique ; `npm run build:ios` puis Run dans Xc
 
 Web :
 
-GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) à chaque push sur `main`.
-`base` de Vite = `/<nom-du-repo>/` ; manifest et service worker doivent utiliser ce chemin.
+GitHub Actions (`.github/workflows/deploy.yml`) construit le site à chaque push sur `main` et l'envoie dans le dépôt public
+`billy`, servi par GitHub Pages. Le code vit dans le dépôt privé `billy-code` : ne jamais pousser de code dans `billy` (`docs/setup/depots.md`).
+Jamais de vrai lieu, adresse ou contact dans le code, les tests, les maquettes ou les captures.
+`base` de Vite = `/billy/` ; manifest et service worker doivent utiliser ce chemin.
 Les variables `VITE_FIREBASE_*` viennent des secrets du repo (ce ne sont pas des secrets au sens
 sécurité : la protection vient de `firestore.rules`). Ajouter `<user>.github.io` aux domaines autorisés de Firebase Auth.
 

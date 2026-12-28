@@ -18,6 +18,7 @@ import { MomentChips } from './EntryCard'
 import { PhotoViewer } from './PhotoViewer'
 import { readRoute } from '../../lib/route'
 import { walkOnMap } from '../../lib/mapPanel'
+import { canShareEntry } from '../../lib/souvenirCard'
 import { useReadOnly } from '../../firebase/viewer'
 
 /** Le détail d’un souvenir (balade, photo ou note). C’est ici que se trouve « Modifier ». */
@@ -83,12 +84,17 @@ export default function EntryView() {
             <MomentChips entry={entry} />
             {/* Visiteur (T-048) : il regarde le souvenir, sans le partager ni le modifier. */}
             {!readOnly && (
-              <>
-                {/* Gelé (T-072) : « Partager avec la meute » n’est plus proposé (SharedWithPack reste plus bas). */}
-                <Link to={`/souvenir/${entry.id}/modifier`} className="btn btn-tertiary order-2 mt-2 md:order-none">
+              // Gelé (T-072) : « Partager avec la meute » n’est plus proposé (SharedWithPack reste plus bas).
+              <div className="order-2 mt-2 flex flex-col gap-3 md:order-none md:flex-row-reverse">
+                {canShareEntry(entry) && (
+                  <Link to={`/souvenir/${entry.id}/partager`} className="btn btn-primary min-h-14 md:flex-1">
+                    Partager
+                  </Link>
+                )}
+                <Link to={`/souvenir/${entry.id}/modifier`} className="btn btn-secondary min-h-14 md:flex-1">
                   Modifier
                 </Link>
-              </>
+              </div>
             )}
           </div>
         </div>

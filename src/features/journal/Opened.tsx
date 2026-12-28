@@ -12,6 +12,7 @@ import { formatDayHeading } from '../../lib/dates'
 import { minutesLabel, walkStats, type JournalRow } from '../../lib/journalTab'
 import { parseOutingId } from '../../lib/notedOutings'
 import { readRoute } from '../../lib/route'
+import { canShareEntry } from '../../lib/souvenirCard'
 import { formatHour, walkTimes } from '../../lib/walks'
 import { MomentChips } from './EntryCard'
 import { PhotoViewer } from './PhotoViewer'
@@ -72,9 +73,16 @@ export function Opened({ row }: { row: JournalRow }) {
           </section>
         )}
         {!readOnly && (
-          <Link to={noted ? row.to : `${row.to}/modifier`} state={{ retour: 'Journal' }} className="btn btn-tertiary self-start px-7">
-            Modifier
-          </Link>
+          <div className="flex flex-row-reverse justify-end gap-3">
+            {entry && canShareEntry(entry) && (
+              <Link to={`${row.to}/partager`} state={{ retour: 'Journal' }} className="btn btn-primary min-h-14 max-w-[200px] flex-1">
+                Partager
+              </Link>
+            )}
+            <Link to={noted ? row.to : `${row.to}/modifier`} state={{ retour: 'Journal' }} className="btn btn-secondary min-h-14 max-w-[200px] flex-1">
+              Modifier
+            </Link>
+          </div>
         )}
       </div>
       {viewer !== undefined && entry && <PhotoViewer photos={entry.photos} start={viewer} onClose={() => setViewer(undefined)} />}

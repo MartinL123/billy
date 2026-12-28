@@ -77,6 +77,8 @@ export default defineConfig({
   ],
   test: {
     environment: 'node',
+    // Les heures attendues par les tests sont celles de Paris, quel que soit l'ordinateur (GitHub est en UTC).
+    env: { TZ: 'Europe/Paris' },
     include: ['src/**/*.test.ts'],
   },
 })

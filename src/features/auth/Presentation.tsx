@@ -1,4 +1,4 @@
-import { APP_NAME } from '../../appName'
+import { APP_NAME, APP_PITCH } from '../../appName'
 import { Logo } from './Login'
 
 const POINTS = [
@@ -7,8 +7,11 @@ const POINTS = [
   { icon: '💉', title: 'Sa santé, sans rien oublier', text: 'Vaccins, poids, ordonnances et rappels.' },
 ]
 
-/** Le premier écran d’un inconnu (T-126) : ce que fait l’app, puis une seule action principale. */
-export function Presentation({ onCreate, onSignIn }: { onCreate: () => void; onSignIn: () => void }) {
+/**
+ * Le premier écran d’un inconnu (T-126) : ce que fait l’app, puis une seule action principale.
+ * Sans `onCreate` (création fermée, T-127) : on dit que l’app est en test privé, et l’action devient la connexion.
+ */
+export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; onSignIn: () => void }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-6 pt-[calc(env(safe-area-inset-top)+32px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
       <div className="flex flex-col items-center gap-3 text-center">
@@ -17,7 +20,7 @@ export function Presentation({ onCreate, onSignIn }: { onCreate: () => void; onS
           <Logo />
         </span>
         <h1 className="font-display text-[2rem] font-semibold tracking-[-0.5px]">{APP_NAME}</h1>
-        <p className="text-[1.0588rem] leading-snug text-balance">Toute la vie de votre chien au même endroit.</p>
+        <p className="text-[1.0588rem] leading-snug text-balance">{APP_PITCH}</p>
       </div>
       <ul className="m-0 mt-8 flex list-none flex-col gap-5 p-0">
         {POINTS.map((p) => (
@@ -33,11 +36,13 @@ export function Presentation({ onCreate, onSignIn }: { onCreate: () => void; onS
         ))}
       </ul>
       <div className="mt-auto flex flex-col gap-3 pt-8">
-        <p className="text-center text-[0.8824rem] text-muted">Gratuit, sans publicité.</p>
-        <button type="button" onClick={onCreate} className="btn btn-main">
-          Créer mon compte
-        </button>
-        <button type="button" onClick={onSignIn} className="btn btn-tertiary">
+        <p className="text-center text-[0.8824rem] text-balance text-muted">{onCreate ? 'Gratuit, sans publicité.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
+        {onCreate && (
+          <button type="button" onClick={onCreate} className="btn btn-main">
+            Créer mon compte
+          </button>
+        )}
+        <button type="button" onClick={onSignIn} className={`btn ${onCreate ? 'btn-tertiary' : 'btn-main'}`}>
           J’ai déjà un compte
         </button>
       </div>

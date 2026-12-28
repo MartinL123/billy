@@ -140,14 +140,14 @@ const STERILISATION = /st[ée]rilisation/i
 
 /**
  * « C’est prévu » → un rappel dans Santé (questionnaire-depart.md, partie 1). Avec une date : « Stérilisation » ce jour-là.
- * Sans date : « Prendre rendez-vous pour la stérilisation » à ses 6 mois, ou dans un mois s’il les a déjà.
+ * Sans date : « Parler de la stérilisation avec son vétérinaire » (l’âge conseillé dépend du chien) à ses 6 mois, ou dans un mois s’il les a déjà.
  * Rien si un rappel de stérilisation est déjà prévu.
  */
 export function sterilisationReminder(events: { title: string; done: boolean }[], date: ISODate | '', birthDate: ISODate | '' | undefined, today: ISODate) {
   if (events.some((e) => !e.done && STERILISATION.test(e.title))) return undefined
   const sixMonths = birthDate ? addMonths(birthDate, 6) : ''
   const when = date && date >= today ? date : sixMonths && sixMonths > today ? sixMonths : addDays(today, 30)
-  return { title: date && date >= today ? 'Stérilisation' : 'Prendre rendez-vous pour la stérilisation', type: 'veto' as const, date: when, recurrence: 'none' as const, done: false }
+  return { title: date && date >= today ? 'Stérilisation' : 'Parler de la stérilisation avec son vétérinaire', type: 'veto' as const, date: when, recurrence: 'none' as const, done: false }
 }
 
 /** Santé (spec V4 § 5) : « Tout est à jour. Une seule chose à prévoir. » — les 30 prochains jours. */

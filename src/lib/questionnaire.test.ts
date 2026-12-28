@@ -7,6 +7,9 @@ describe('questionnaire en deux temps (T-012)', () => {
     expect(q.essentialIndexes()).toHaveLength(9)
     const answers = Object.fromEntries(q.ESSENTIALS.map((id) => [id, 'ok']))
     expect(q.essentialsDone({ answers: {} })).toBe(false)
+    // Le nombre annoncé sur l’accueil est celui du parcours du départ.
+    expect(q.essentialsLeft(undefined)).toBe(q.essentialIndexes().length)
+    expect(q.essentialsLeft({ answers })).toBe(0)
     expect(q.essentialsDone({ answers })).toBe(true)
     // La partie 1 a encore des questions (stérilisé, race, adoption…).
     expect(q.nextPart({ answers })?.part).toBe(1)

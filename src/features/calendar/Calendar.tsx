@@ -167,6 +167,8 @@ export default function Calendar() {
         ))}
       </nav>
 
+      <p className="text-center text-[0.8824rem] leading-snug text-balance text-muted">Les dates proposées sont des repères : son vétérinaire a le dernier mot.</p>
+
       {/* L’action principale, fixée en bas au-dessus de la barre d’onglets (pas chez un visiteur). */}
       {!readOnly && (
       <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+108px)] z-10 mx-auto max-w-[430px] bg-gradient-to-b from-transparent to-bg to-40% px-4 pt-6 pb-3">

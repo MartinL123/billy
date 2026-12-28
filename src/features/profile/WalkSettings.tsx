@@ -4,6 +4,7 @@ import { updateDog } from '../../firebase/db'
 import { canPush, disablePush, enablePush, isInstalled, readPush } from '../../firebase/push'
 import { useData } from '../../firebase/store'
 import { WALK_SLOTS, walkTimes, type WalkSlot } from '../../lib/walks'
+import { isNative } from '../../native'
 
 /** Profil › Sorties : les heures des 3 sorties du jour et la notification à l’heure de chacune. */
 export function WalkSettings() {
@@ -54,7 +55,7 @@ export function WalkSettings() {
     <section className="flex flex-col gap-2.5">
       <h2 className="title-section">Sorties</h2>
       <div className="card flex flex-col gap-3 p-4">
-        <p className="text-[0.8824rem] leading-snug text-muted">3 sorties par jour. Elles se cochent toutes seules avec vos balades et les sorties repérées par l’iPhone.</p>
+        <p className="text-[0.8824rem] leading-snug text-muted">{isNative() ? '3 sorties par jour. Elles se cochent toutes seules avec vos balades et les sorties repérées par l’iPhone.' : '3 sorties par jour, à noter depuis l’accueil.'}</p>
         {WALK_SLOTS.map((slot) => (
           <label key={slot.id} className="flex items-center justify-between gap-3 border-t border-divider pt-3">
             <span className="text-[1rem] font-semibold">{slot.label}</span>

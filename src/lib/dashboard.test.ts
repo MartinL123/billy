@@ -22,7 +22,7 @@ describe('accueil en tableau de bord (T-031)', () => {
     expect(healthTile(events, TODAY)).toEqual({ text: 'Tout est à jour', detail: 'Antiparasitaire le 25 oct.', late: false })
     const late = healthTile([...events, { title: 'Vermifuge', type: 'vermifuge', date: '2026-10-10', done: false }], TODAY)
     expect(late).toEqual({ text: 'Vermifuge en retard', detail: 'Antiparasitaire le 25 oct.', late: true })
-    expect(healthTile([], TODAY).detail).toBe('Rien de prévu')
+    expect(healthTile([], TODAY)).toEqual({ text: 'Rien de noté pour l’instant', detail: 'Rien de prévu', late: false })
   })
   it('ses souvenirs : nombre et date du dernier, sans les jours de repos', () => {
     const tile = memoriesTile([{ id: 'a', date: '2026-10-14' }, { id: 'b', date: '2026-10-02' }, { id: 'repos-2026-10-17', date: '2026-10-17' }], TODAY)

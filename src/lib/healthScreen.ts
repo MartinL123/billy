@@ -49,6 +49,7 @@ export function whenLine(date: ISODate, today: ISODate): string {
 
 /** La phrase sous le titre : « Tout est à jour. Rien à prévoir avant le 10 janvier 2027. » / « Une chose à faire, le reste est à jour. » */
 export function healthStatus(events: Dated[], today: ISODate): string {
+  if (events.every(isLifeStep)) return 'Rien de noté pour l’instant. Ajoutez son dernier vaccin ou son prochain soin.'
   const late = lateCare(events, today).length
   if (late) return `${late === 1 ? 'Une chose' : `${late} choses`} à faire, le reste est à jour.`
   const next = nextThing(events, today)

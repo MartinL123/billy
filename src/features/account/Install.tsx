@@ -8,7 +8,7 @@ const APP_URL = 'martinl123.github.io/billy'
 // L’app iOS (Capacitor) est déjà « installée » : jamais de conseil d’installation.
 export const isStandalone = () => isNative() || window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
 
-function Steps({ title, steps, note }: { title: string; steps: string[]; note?: string }) {
+function Steps({ title, steps }: { title: string; steps: string[] }) {
   return (
     <section className="card flex flex-col gap-3 p-4">
       <h2 className="title-card">{title}</h2>
@@ -20,7 +20,6 @@ function Steps({ title, steps, note }: { title: string; steps: string[]; note?: 
           </li>
         ))}
       </ol>
-      {note && <p className="text-[0.8824rem] leading-snug text-muted">{note}</p>}
     </section>
   )
 }
@@ -38,7 +37,6 @@ export function InstallGuide({ onBack, backLabel = 'Retour' }: { onBack: () => v
         <Steps
           title="Sur iPhone (Safari)"
           steps={[`Ouvrez ${APP_URL} dans Safari.`, 'Touchez Partager (le carré avec une flèche vers le haut).', 'Choisissez « Sur l’écran d’accueil ».', 'Touchez « Ajouter ».']}
-          note="Le rappel du soir ne marche que depuis l’icône (iOS 16.4 ou plus récent)."
         />
         <Steps
           title="Sur Android (Chrome)"

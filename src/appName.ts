@@ -3,3 +3,5 @@
 
 export const APP_NAME = 'Flair'
 export const APP_TAGLINE = 'Ses missions, ses balades, sa santé.'
+/** Pour quelqu’un qui découvre l’app : premier écran et aperçu du lien partagé. */
+export const APP_PITCH = 'Toute la vie de votre chien au même endroit.'

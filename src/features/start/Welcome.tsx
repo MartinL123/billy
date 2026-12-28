@@ -5,11 +5,12 @@ import { useData } from '../../firebase/store'
 import { awardBone } from '../../firebase/training'
 import { SHOW_BONES, welcomeBone } from '../../lib/bones'
 import { useToday } from '../../lib/useToday'
+import { isNative } from '../../native'
 
 const points = () => [
   { icon: '🎯', title: 'Sa mission du jour', text: 'Sur l’accueil : une chose à faire, quelques minutes, pas à pas.' },
-  { icon: '🗺️', title: 'Ses balades', text: 'Vos balades de l’iPhone et de l’Apple Watch s’affichent sur sa carte.' },
-  { icon: '💉', title: 'Sa santé', text: 'Vaccins, vermifuge, pesées : l’app vous rappelle quand c’est le moment.' },
+  { icon: '🗺️', title: 'Ses balades', text: isNative() ? 'Vos balades de l’iPhone et de l’Apple Watch s’affichent sur sa carte.' : 'Notez ses sorties et gardez vos souvenirs, avec vos photos.' },
+  { icon: '💉', title: 'Sa santé', text: isNative() ? 'Vaccins, vermifuge, pesées : l’app vous rappelle quand c’est le moment.' : 'Vaccins, vermifuge, pesées : tout est noté, avec la prochaine date.' },
 ]
 
 /** Écran de bienvenue, après les questions du départ (T-011) : l’app en 3 points, puis l’accueil. */

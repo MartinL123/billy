@@ -20,7 +20,10 @@ describe('écran Santé V5 (T-053)', () => {
     const events = [{ date: '2027-01-10', done: false }, { date: '2026-10-01', done: true }]
     expect(healthStatus(events, TODAY)).toBe('Tout est à jour. Rien à prévoir avant le 10 janvier 2027.')
     expect(healthStatus([...events, { date: '2026-10-16', done: false }], TODAY)).toBe('Une chose à faire, le reste est à jour.')
-    expect(healthStatus([], TODAY)).toBe('Tout est à jour. Rien de prévu pour l’instant.')
+    expect(healthStatus([{ date: '2026-10-01', done: true }], TODAY)).toMatch(/^Tout est à jour\. Rien de prévu/)
+    // Rien de noté (ou seulement « 6 mois ») : dire « à jour » serait faux.
+    expect(healthStatus([], TODAY)).toMatch(/^Rien de noté/)
+    expect(healthStatus([{ date: '2027-01-10', done: false, type: 'etape' }], TODAY)).toMatch(/^Rien de noté/)
   })
 
   it('retards en tête, prochaine chose hors retards, date en clair', () => {

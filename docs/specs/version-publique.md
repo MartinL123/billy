@@ -13,8 +13,8 @@ elle expire au bout de 7 jours). Rien n'est ouvert, fusionné ni publié sans l'
 | # | Ce qui est fait | Ce que Martin teste |
 | --- | --- | --- |
 | 1 · codée | Un inconnu comprend l'app, crée son compte, peut tout effacer ; la meute est fermée aux nouveaux comptes | Créer un compte, répondre à deux questions, le supprimer |
-| 2 | Le parcours sans app iPhone : aucun texte ne promet la Watch ou le GPS de l'app iOS sur le web (écran « Bienvenue », balades) | Une journée d'usage dans Safari |
-| 3 | Les conseils : retirer ou adoucir les règles non sourcées (`docs/profondeur/04-fiche-contenu.md`), renvoyer au vétérinaire | Relire les textes changés |
+| 2 · codée | Le parcours sans app iPhone : l'accueil des nouveaux, l'installation et les réglages ne promettent plus la Watch, le GPS ni le rappel du soir sur le web ; premier écran « en test privé » ; aperçu du lien partagé | Une journée d'usage dans Safari |
+| 3 · en partie | Les conseils : phrases sans source retirées ou adoucies, vétérinaire cité. Restent les rythmes à faire valider (`docs/profondeur/04-fiche-contenu.md`, fiche à imprimer) | Relire les textes, montrer la fiche au vétérinaire |
 | 4 | La capacité : 80 Mo par compte, c'est une douzaine de comptes pleins dans le Gio gratuit. Baisser la limite des nouveaux comptes, compter les lectures | Voir le nombre de comptes possibles |
 | 5 | L'ouverture : réglages ci-dessous, puis la page qui fait venir les gens | Feu vert, puis les premiers inscrits |
 

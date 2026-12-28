@@ -546,7 +546,7 @@ export default function Explorer() {
         />
       )}
       {/* L’action principale, fixée en bas au-dessus des onglets (le contenu passe dessous en fondu) : « Partir en balade »
-          (iOS), « Partir sur cette boucle » pour une idée choisie ; sur le web, « Ajouter mes balades » quand il n’y en a
+          (iOS), « Partir sur cette boucle » pour une idée choisie ; sur le web, « Noter un souvenir » quand il n’y en a
           pas. Cachée tout en bas. Au-dessus du rond Accueil qui dépasse de 26 px de la barre (R-072). */}
       {!readOnly && kind === 'journal' && (isNative() || shown.length === 0) && (
         <div
@@ -560,7 +560,11 @@ export default function Explorer() {
             <Link to={`/balade-en-cours?depart=1${idea ? `&boucle=${encodeURIComponent(idea.item.id)}` : ''}`} className="tap btn btn-main min-h-[56px]">
               {idea ? 'Partir sur cette boucle' : 'Partir en balade'}
             </Link>
-          ) : null}
+          ) : (
+            <Link to="/noter" className="tap btn btn-main min-h-[56px]">
+              Noter un souvenir
+            </Link>
+          )}
         </div>
       )}
       {placing && walkRoute && (

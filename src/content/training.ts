@@ -240,7 +240,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'cherche', name: 'Cherche !', bossIds: ['calme', 'nouveaute', 'ville'], traits: ['chiot', 'craintif'], verified: false, scene: 'flair',
     needs: 'Quelques croquettes',
-    steps: ['Éparpillez quelques croquettes au sol et dites « cherche ».', 'Laissez-le renifler sans l’aider : cela fait baisser le stress.', 'En rue, c’est une sortie de secours : on s’arrête et on cherche.'],
+    steps: ['Éparpillez quelques croquettes au sol et dites « cherche ».', 'Laissez-le renifler à son rythme, sans l’aider.', 'En rue, c’est une sortie de secours : on s’arrête et on cherche.'],
     levels: ['Entre ses pattes', 'À 1 m', 'Dans l’herbe', 'En balade, lieu calme', 'En balade, ce qui lui fait peur visible très loin'],
     source: { name: 'Fiche décrite de mémoire' },
   },

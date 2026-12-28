@@ -37,7 +37,7 @@ describe('ses sorties du jour (T-035)', () => {
     const budget = walkBudget({ ...billy, walks: [], walksLeft: 3 })!
     const plan = walkDayPlan({ times, done: {}, walks: [], budget, now: at(7) })
     expect(plan.summary.replace(/\u00a0/g, ' ')).toBe('0 min sur 1 h 15 · encore 3 sorties de 25 min')
-    expect(plan.tip).toBe('25\u00a0min par sortie\u00a0: 5\u00a0min par mois d’âge, 3 fois par jour.')
+    expect(plan.tip.replace(/\u00a0/g, ' ')).toBe('25 min par sortie, 3 fois par jour : un repère pour un chiot, à voir avec son vétérinaire.')
   })
 
   it('sans règle (chien adulte) : les sorties, sans durée conseillée', () => {

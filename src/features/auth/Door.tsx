@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { signupOpen } from '../../lib/signup'
+import { isNative } from '../../native'
 import Login from './Login'
 import { Presentation } from './Presentation'
 import { Privacy } from './Privacy'
@@ -9,11 +10,13 @@ type Screen = 'presentation' | 'creation' | 'connexion'
 
 /**
  * Sans compte connecté (T-126). Création ouverte : présentation de l’app, puis créer son compte ou se connecter.
- * Création fermée (le réglage par défaut) : la connexion seule, comme avant.
+ * Création fermée (le réglage par défaut) : la même présentation, sans création de compte (T-127). Dans l’app iOS,
+ * installée par Martin, la connexion s’ouvre directement.
  */
 export default function Door() {
   const open = signupOpen(import.meta.env)
-  const [screen, setScreen] = useState<Screen>(open ? 'presentation' : 'connexion')
+  const presented = open || !isNative()
+  const [screen, setScreen] = useState<Screen>(presented ? 'presentation' : 'connexion')
   const [privacy, setPrivacy] = useState(false)
   // L’e-mail déjà tapé suit d’un écran à l’autre.
   const [email, setEmail] = useState('')
@@ -31,10 +34,10 @@ export default function Door() {
     <>
       {privacy && <Privacy onBack={() => setPrivacy(false)} />}
       <div hidden={privacy}>
-        {screen === 'presentation' && <Presentation onCreate={() => setScreen('creation')} onSignIn={() => setScreen('connexion')} />}
+        {screen === 'presentation' && <Presentation onCreate={open ? () => setScreen('creation') : undefined} onSignIn={() => setScreen('connexion')} />}
         {screen === 'creation' && <SignUp initialEmail={email} onBack={() => setScreen('presentation')} onSignIn={go('connexion')} onPrivacy={() => setPrivacy(true)} />}
         {screen === 'connexion' && (
-          <Login initialEmail={email} onBack={open ? () => setScreen('presentation') : undefined} onCreate={open ? go('creation') : undefined} onPrivacy={() => setPrivacy(true)} />
+          <Login initialEmail={email} onBack={presented ? () => setScreen('presentation') : undefined} onCreate={open ? go('creation') : undefined} onPrivacy={() => setPrivacy(true)} />
         )}
       </div>
     </>

@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { APP_NAME, APP_TAGLINE } from './src/appName'
+import { APP_NAME, APP_PITCH, APP_TAGLINE } from './src/appName'
 
 // Deux cibles : le web (GitHub Pages, https://<user>.github.io/billy/) et l'app iOS (Capacitor, VITE_TARGET=ios),
 // servie depuis le paquet de l'app : chemins relatifs, et pas de service worker.
@@ -19,7 +19,7 @@ export default defineConfig({
   optimizeDeps: { exclude: ['maplibre-gl'] },
   plugins: [
     // Le nom de l'app dans index.html (titre, nom sur l'écran d'accueil), repris de src/appName.ts.
-    { name: 'app-name', transformIndexHtml: (html: string) => html.replaceAll('%APP_NAME%', APP_NAME).replaceAll('%APP_TAGLINE%', APP_TAGLINE) },
+    { name: 'app-name', transformIndexHtml: (html: string) => html.replaceAll('%APP_NAME%', APP_NAME).replaceAll('%APP_TAGLINE%', APP_TAGLINE).replaceAll('%APP_PITCH%', APP_PITCH) },
     react(),
     tailwindcss(),
     VitePWA({
@@ -47,6 +47,8 @@ export default defineConfig({
         importScripts: ['push-sw.js'],
         // Polices et lecteur PDF inclus : tout doit s'afficher hors ligne.
         globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2}'],
+        // L’image d’aperçu du lien ne sert qu’aux messageries, jamais dans l’app.
+        globIgnores: ['partage.png'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // Les tuiles de la carte restent sur l'iPhone : la carte revient vite, et s'affiche même sans réseau (audit R-032).
         runtimeCaching: [

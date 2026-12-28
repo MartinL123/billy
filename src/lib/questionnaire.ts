@@ -55,10 +55,10 @@ const BASE: Step[] = [
   { id: 'puce', part: 1, kind: 'text', title: 'Son numéro de puce ou de tatouage ?', help: 'Facultatif.', placeholder: '15 chiffres' },
 
   { id: 'veto', part: 2, kind: 'contact', title: 'Son vétérinaire ?', help: 'Pour l’appeler en un geste.' },
-  { id: 'vaccin', part: 2, kind: 'date', title: 'Son dernier vaccin ?', help: 'Le rappel sera ajouté au calendrier.', detail: { key: 'vaccin-nom', label: 'Lequel ?', placeholder: 'CHPPiL, toux du chenil…' } },
+  { id: 'vaccin', part: 2, kind: 'date', title: 'Son dernier vaccin ?', help: 'Rappel un an plus tard. Pour un chiot, suivez les dates de son vétérinaire.', detail: { key: 'vaccin-nom', label: 'Lequel ?', placeholder: 'CHPPiL, toux du chenil…' } },
   { id: 'rage', part: 2, kind: 'choice', title: 'Est-il vacciné contre la rage ?', help: 'Obligatoire pour voyager à l’étranger.', options: opts('Oui', 'Non') },
-  { id: 'vermifuge', part: 2, kind: 'date', title: 'Son dernier vermifuge ?', help: 'Rappel tous les 3 mois.' },
-  { id: 'antiparasitaire', part: 2, kind: 'date', title: 'Son dernier traitement puces et tiques ?', help: 'Rappel tous les mois.', detail: { key: 'antiparasitaire-type', label: 'Quel type ?', placeholder: 'Pipette, comprimé, collier' } },
+  { id: 'vermifuge', part: 2, kind: 'date', title: 'Son dernier vermifuge ?', help: 'Rappel dans 3 mois. Avant 6 mois, son vétérinaire peut conseiller plus souvent.' },
+  { id: 'antiparasitaire', part: 2, kind: 'date', title: 'Son dernier traitement puces et tiques ?', help: 'Rappel dans un mois, à ajuster selon le produit.', detail: { key: 'antiparasitaire-type', label: 'Quel type ?', placeholder: 'Pipette, comprimé, collier' } },
   { id: 'sante-notes', part: 2, kind: 'longtext', title: 'Un traitement ou un souci de santé à surveiller ?', help: 'Facultatif.' },
   { id: 'allergie', part: 2, kind: 'longtext', title: 'Une allergie ?', help: 'Aliment ou médicament. Facultatif.' },
 
@@ -113,6 +113,12 @@ export function essentialsDone(questionnaire: Questionnaire | undefined): boolea
   if (questionnaire?.essentialsAt || questionnaire?.completedAt) return true
   const answers = normalizeAnswers(questionnaire?.answers ?? {})
   return ESSENTIALS.every((id) => answers[id] !== undefined)
+}
+
+/** Combien de questions du départ sont encore sans réponse. */
+export function essentialsLeft(questionnaire: Questionnaire | undefined): number {
+  const answers = normalizeAnswers(questionnaire?.answers ?? {})
+  return ESSENTIALS.filter((id) => answers[id] === undefined).length
 }
 
 /** Les écrans d’une partie (1 à 5), hors écran de fin. */

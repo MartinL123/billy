@@ -65,9 +65,9 @@ export function walkDayPlan({ times, done, walks, budget, now }: { times: WalkTi
   if (!upcoming.length) tip = doneCount === 3 ? 'Ses 3 sorties sont faites, bravo !' : 'Plus d’autre sortie prévue aujourd’hui.'
   else if (!budget) tip = 'Une vraie sortie à chaque créneau, même 15 minutes.'
   else if (budget.next === 0) tip = `Ses ${minutesLabel(budget.daily)} de marche du jour sont faites : juste ses besoins, 5 minutes, au calme.`
-  else if (budget.longWalk && budget.next < budget.perWalk) tip = 'Il a déjà beaucoup marché : sorties courtes et au calme. Laissez-le renifler, ça le fatigue autant qu’une longue marche.'
-  else if (budget.next < budget.perWalk) tip = `Raccourcies pour ne pas dépasser ${minutesLabel(budget.daily)} sur la journée : ses articulations grandissent encore.`
-  else tip = `${budget.perWalk} min par sortie : 5 min par mois d’âge, 3 fois par jour.`
+  else if (budget.longWalk && budget.next < budget.perWalk) tip = 'Il a déjà beaucoup marché : sorties courtes et au calme. Laissez-le renifler à son rythme.'
+  else if (budget.next < budget.perWalk) tip = `Raccourcies pour ne pas dépasser ${minutesLabel(budget.daily)} sur la journée.`
+  else tip = `${budget.perWalk} min par sortie, 3 fois par jour : un repère pour un chiot, à voir avec son vétérinaire.`
 
   return { slots, walked, ...(budget ? { daily: budget.daily } : {}), summary, tip }
 }

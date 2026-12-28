@@ -31,7 +31,7 @@ describe('questionnaire : stérilisation « C’est prévu »', () => {
     expect(sterilisationReminder([], '2026-11-05', '2026-05-13', today)).toEqual({ title: 'Stérilisation', type: 'veto', date: '2026-11-05', recurrence: 'none', done: false })
   })
   it('sans date : prendre rendez-vous à ses 6 mois, ou dans un mois s’il les a déjà', () => {
-    expect(sterilisationReminder([], '', '2026-05-13', today)).toMatchObject({ title: 'Prendre rendez-vous pour la stérilisation', date: '2026-11-13' })
+    expect(sterilisationReminder([], '', '2026-05-13', today)).toMatchObject({ title: 'Parler de la stérilisation avec son vétérinaire', date: '2026-11-13' })
     expect(sterilisationReminder([], '', '2025-01-01', today)?.date).toBe('2026-11-13')
     expect(sterilisationReminder([], '', undefined, today)?.date).toBe('2026-11-13')
   })

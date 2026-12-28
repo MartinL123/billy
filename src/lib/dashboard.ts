@@ -40,6 +40,8 @@ const CARE = ['vaccin', 'vermifuge', 'antiparasitaire', 'veto']
 
 /** Sa santé : « Tout est à jour » ou le soin en retard, puis le prochain soin prévu. */
 export function healthTile(events: CareLike[], today: ISODate): Tile & { late: boolean } {
+  // Rien de noté : dire « à jour » serait faux.
+  if (!events.some((e) => CARE.includes(e.type))) return { text: 'Rien de noté pour l’instant', detail: 'Rien de prévu', late: false }
   const care = events.filter((e) => CARE.includes(e.type) && !e.done && e.date)
   const late = care.filter((e) => isOverdue(e, today)).sort((a, b) => a.date.localeCompare(b.date))
   const next = care.filter((e) => !isOverdue(e, today)).sort((a, b) => a.date.localeCompare(b.date))[0]

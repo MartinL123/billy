@@ -53,7 +53,7 @@ export default function EventForm() {
 
   if (id && !existing) {
     return (
-      <FormScreen title="Événement" submitLabel="Retour au calendrier" onCancel={back} onSubmit={back}>
+      <FormScreen title="Événement" submitLabel="Retour" onCancel={back} onSubmit={back}>
         <p className="text-muted">Cet événement n’existe plus.</p>
       </FormScreen>
     )
@@ -119,7 +119,7 @@ export default function EventForm() {
       <FormScreen title={existing ? "Modifier l’événement" : 'Nouvel événement'} submitLabel="Enregistrer" onCancel={back} onSubmit={save}
         side={
           <>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1">
               <TextField label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} error={errors.date} className="px-3" />
               <TextField
                 label={
@@ -198,7 +198,11 @@ export default function EventForm() {
                   <button
                     type="button"
                     onClick={() => {
-                      setEventDone(existing, !existing.done)
+                      // Ce qui vient d’être modifié dans le formulaire est gardé (la note, l’heure…), puis l’état change.
+                      const event = build()
+                      if (!event) return
+                      saveEvent(existing.id, event)
+                      setEventDone({ ...event, id: existing.id, pending: existing.pending }, !existing.done)
                       back()
                     }}
                     className="btn btn-tertiary"
@@ -246,7 +250,7 @@ export default function EventForm() {
       {confirmDelete && existing && (
         <ConfirmSheet
           title="Supprimer cet événement ?"
-          message={`« ${existing.title} » sera retiré du calendrier. Les documents joints restent dans le profil.`}
+          message={`« ${existing.title} » sera retiré du calendrier. Les documents joints restent dans le profil.`}
           confirmLabel="Supprimer"
           onCancel={() => setConfirmDelete(false)}
           onConfirm={() => {

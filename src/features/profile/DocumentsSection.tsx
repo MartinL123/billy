@@ -19,7 +19,7 @@ export function DocumentsSection() {
             const badge = kindBadge(document.kind)
             const event = events.find((e) => e.id === document.eventId)
             const detail = event?.date
-              ? `lié à « ${event.title} » du ${formatShort(event.date, year)}`
+              ? `lié à « ${event.title} » du ${formatShort(event.date, year)}`
               : `ajouté le ${formatShort(document.date, year)}`
             return (
               <Link

@@ -81,7 +81,7 @@ const OLD_FIRSTS: [string, string][] = [
   ['Première exposition notée', 'Première situation qui lui fait peur notée'],
   ['Première retraite stratégique', 'Première fois où on s’est éloignés pour qu’il se sente mieux'],
   ['Premier palier acquis', 'Première étape acquise'],
-  ['Premier palier « Dehors au calme »', 'Première étape acquise dehors, au calme'],
+  ['Premier palier « Dehors au calme »', 'Première étape acquise dehors, au calme'],
   ['Première étoile de maîtrise', 'Première compétence réussie dans un nouveau lieu'],
   ['Un déclencheur croisé en restant détendu', 'Il a croisé ce qui lui fait peur en restant détendu'],
   ['Trois boss travaillés', 'Trois compétences travaillées'],

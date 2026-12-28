@@ -35,7 +35,7 @@ export default function AllProgress() {
             ))}
           </div>
         ) : (
-          <p className="text-muted">Ses étapes acquises et ses séances « Super » s’afficheront ici.</p>
+          <p className="text-muted">Ses étapes acquises et ses séances « Super » s’afficheront ici.</p>
         )}
       </main>
     </div>

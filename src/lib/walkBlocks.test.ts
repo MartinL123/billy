@@ -22,7 +22,7 @@ const route = (extra: Partial<Route> = {}): Route => ({ points: [[48.85, 2.35], 
 const ends = [{ kind: 'depart' as const }, { kind: 'retour' as const }]
 
 describe('R-095 · la fiche sans trous', () => {
-  it('fichier daté sans arrêt : 3 chiffres (l’allure en 3ᵉ), la courbe et « sans pause », pas de frise, pas de relief à 0', () => {
+  it('fichier daté sans arrêt : 3 chiffres (l’allure en 3ᵉ), la courbe et « sans pause », pas de frise, pas de relief à 0', () => {
     const track = trackOf(2400, 1.17)
     const b = sheetBlocks(route({ track, pace: Array(40).fill(4.2), stops: [], ascentM: 0, descentM: 0, weather: { tempC: 10.2, feelsC: 8, windKmh: 8, rainMm: 0, source: 'open-meteo' } }), { photos: 0, events: ends })
     expect(b.stats.map((s) => s.label)).toEqual(['Durée', 'Distance', 'Allure'])
@@ -51,7 +51,7 @@ describe('R-095 · la fiche sans trous', () => {
     expect(b.photos).toBe(true)
   })
 
-  it('« Ce qui s’est passé » : un arrêt, un repère, un passage rapide ou une photo ; jamais Départ → Retour seuls', () => {
+  it('« Ce qui s’est passé » : un arrêt, un repère, un passage rapide ou une photo ; jamais Départ → Retour seuls', () => {
     const base = route()
     expect(sheetBlocks(base, { photos: 0, events: [...ends, { kind: 'heart' }] }).timeline).toBe(false)
     expect(sheetBlocks(base, { photos: 0, events: [...ends, { kind: 'fast' }] }).timeline).toBe(true)

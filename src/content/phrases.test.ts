@@ -10,8 +10,8 @@ describe('nom court des étapes (T-104)', () => {
       for (const [i, name] of names.entries()) {
         count++
         expect(stepName(skill.id, i + 1)).toBe(name)
-        expect(name.length, `${skill.id} ${i + 1} : « ${name} »`).toBeLessThanOrEqual(12)
-        expect(name.trim().split(/\s+/).length, `${skill.id} ${i + 1} : « ${name} »`).toBeLessThanOrEqual(2)
+        expect(name.length, `${skill.id} ${i + 1} : « ${name} »`).toBeLessThanOrEqual(12)
+        expect(name.trim().split(/\s+/).length, `${skill.id} ${i + 1} : « ${name} »`).toBeLessThanOrEqual(2)
       }
     }
     expect(count).toBe(50)

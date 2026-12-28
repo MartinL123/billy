@@ -29,7 +29,7 @@ describe('nouveau compte : un espace vide', () => {
     expect(lifeMilestones('Rex', { birth: '', adoption: '' }, '2026-10-13')).toEqual({})
   })
 
-  it('R-074 : comptes d’avant, l’anniversaire en double avec « … a 1 an » passe à l’année suivante', () => {
+  it('R-074 : comptes d’avant, l’anniversaire en double avec « … a 1 an » passe à l’année suivante', () => {
     const before = [
       { id: 'seed-1-an', date: '2027-05-13' as const, done: false },
       { id: 'seed-anniversaire', date: '2027-05-13' as const, done: false },

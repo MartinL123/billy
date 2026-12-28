@@ -130,7 +130,7 @@ describe('rues et lieux traversés', () => {
     ])
   })
 
-  it('« nouvelle » : jamais vue dans une balade d’avant (par date de départ)', () => {
+  it('« nouvelle » : jamais vue dans une balade d’avant (par date de départ)', () => {
     const walks = [
       { id: 'a', date: '2026-10-01', startTime: '2026-10-01T07:00:00Z', streets: [{ name: 'Rue des Lilas' }] },
       { id: 'b', date: '2026-10-10', streets: [{ name: 'Allée du Moulin' }] },
@@ -201,7 +201,7 @@ describe('la carte et le relief', () => {
 })
 
 describe('le chien ce jour-là', () => {
-  it('« Billy avait 5 mois et 9 jours », « Votre chien avait… » sans nom', () => {
+  it('« Billy avait 5 mois et 9 jours », « Votre chien avait… » sans nom', () => {
     expect(dogAgeLine({ name: 'Billy', birthDate: '2026-05-13' }, '2026-10-22')).toBe('Billy avait 5 mois et 9 jours')
     expect(dogAgeLine({ name: 'Votre chien', unnamed: true, birthDate: '2026-05-13' }, '2026-10-22')).toBe('Votre chien avait 5 mois et 9 jours')
   })
@@ -219,7 +219,7 @@ describe('textes', () => {
   })
 })
 
-describe('« Nouvelles rues » des balades importées (T-109)', () => {
+describe('« Nouvelles rues » des balades importées (T-109)', () => {
   it('compte les rues nouvelles du lot sans doublon, et rien tant que les rues ne sont pas connues', () => {
     expect(importNewStreets([{}, {}])).toBeUndefined()
     expect(importNewStreets([{ streets: [{ name: 'Rue des Lilas', new: true }, { name: 'Allée Verte' }] }, {}])).toBe(1)

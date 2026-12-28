@@ -13,7 +13,7 @@ describe('santé : filtrer par catégorie', () => {
     expect(eventCategory({ type: 'sejour', title: 'Bretagne' })).toBeUndefined()
   })
 
-  it('« Tout » garde tout, une catégorie ne garde que les siens', () => {
+  it('« Tout » garde tout, une catégorie ne garde que les siens', () => {
     const stay = { type: 'sejour', title: 'Bretagne' }
     expect(matchesFilter(stay, 'tout')).toBe(true)
     expect(matchesFilter(stay, 'soins')).toBe(false)

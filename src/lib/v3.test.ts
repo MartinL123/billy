@@ -28,7 +28,7 @@ describe('phrases des étapes', () => {
     }
   })
 
-  it('se lisent après « Billy » ou « Prochaine étape : »', () => {
+  it('se lisent après « Billy » ou « Prochaine étape : »', () => {
     expect(stepPhrase('rappel', 1)).toBe('Revient quand on l’appelle d’une autre pièce')
     expect(stepPhraseLower('rappel', 3)).toBe('revient quand on l’appelle dans un parc calme')
     expect(stepPhraseLower('ville', 1)).toBe('écoute les bruits de la ville en mangeant')
@@ -119,7 +119,7 @@ describe('ce qu’il sait déjà faire', () => {
     { id: 'palier-lien-1', date: '2026-10-12', kind: 'palier' },
   ]
 
-  it('liste les étapes en phrases, la plus récente en haut, « avant l’app » à la fin', () => {
+  it('liste les étapes en phrases, la plus récente en haut, « avant l’app » à la fin', () => {
     const steps = acquiredSteps(progress, log)
     expect(steps.map((s) => [s.bossId, s.step, s.date])).toEqual([
       ['lien', 1, '2026-10-12'],
@@ -155,20 +155,20 @@ describe('XP d’un moment raconté', () => {
     expect(momentBaseXp({ feeling: 'bien', fear: false, movedAway: true })).toBe(10)
   })
 
-  it('ne demande « c’est réussi ? » que si tout s’est bien passé', () => {
+  it('ne demande « c’est réussi ? » que si tout s’est bien passé', () => {
     expect(canAskStep({ ...calm })).toBe(true)
     expect(canAskStep({ ...calm, feeling: 'super' })).toBe(true)
     expect(canAskStep({ ...calm, feeling: 'difficile' })).toBe(false)
     expect(canAskStep({ feeling: 'bien', fear: true, movedAway: true })).toBe(false)
   })
 
-  it('ajoute 10 par « oui » qui compte, et 50 quand l’étape est acquise', () => {
+  it('ajoute 10 par « oui » qui compte, et 50 quand l’étape est acquise', () => {
     const two = { ...EMPTY_PROGRESS, validations: [{ level: 1, date: '2026-10-10' }, { level: 1, date: '2026-10-11' }] }
     expect(previewMoment({ ...calm, feeling: 'bien' }, ['lien'], {}, '2026-10-13')).toEqual({ xp: 20, validated: ['lien'], steps: [] })
     expect(previewMoment({ ...calm, feeling: 'super' }, ['lien'], { lien: two }, '2026-10-13')).toEqual({ xp: 75, validated: ['lien'], steps: [{ bossId: 'lien', level: 1 }] })
   })
 
-  it('ne compte pas deux « oui » le même jour, ni un « oui » un jour difficile', () => {
+  it('ne compte pas deux « oui » le même jour, ni un « oui » un jour difficile', () => {
     const today = { ...EMPTY_PROGRESS, validations: [{ level: 1, date: '2026-10-13' }] }
     expect(previewMoment({ ...calm }, ['lien'], { lien: today }, '2026-10-13')).toEqual({ xp: 10, validated: [], steps: [] })
     expect(previewMoment({ ...calm, feeling: 'difficile' }, ['lien'], {}, '2026-10-13').xp).toBe(10)
@@ -213,7 +213,7 @@ describe('défi de la semaine', () => {
   it('est unique, toujours sûr, et change chaque semaine', () => {
     const a = weekChallenge('2026-10-12')
     expect(a.target).toBe(3)
-    expect(a.label).toMatch(/^3 fois « .+ » cette semaine$/)
+    expect(a.label).toMatch(/^3 fois «\u00a0.+\u00a0» cette semaine$/)
     expect(a.label).not.toMatch(BANNED)
     expect(weekChallenge('2026-10-12')).toEqual(a)
     expect(weekChallenge('2026-10-19').bossId).not.toBe(a.bossId)
@@ -258,7 +258,7 @@ describe('ses progrès en un mois', () => {
     expect(story).toMatchObject({ bossId: 'ville', since: 'fin septembre', before: 'souvent difficile', now: 'plutôt bien', better: true })
   })
 
-  it('ne met jamais en avant un « moins bien », et attend assez de moments', () => {
+  it('ne met jamais en avant un « moins bien », et attend assez de moments', () => {
     const worse = [felt('2026-09-25', 'super'), felt('2026-09-27', 'super'), felt('2026-10-08', 'difficile'), felt('2026-10-12', 'difficile')]
     expect(progressStory(worse, {}, [], '2026-10-13')).toEqual([])
     expect(progressStory(worse.slice(0, 3), {}, [], '2026-10-13')).toEqual([])
@@ -283,7 +283,7 @@ describe('ses progrès en un mois', () => {
     for (const s of stories) expect(`${s.name} ${s.before} ${s.now}`).not.toMatch(BANNED)
   })
 
-  it('« on travaille en ce moment » : les plus récentes, puis les conseillées, 3 au plus, jamais une compétence finie', () => {
+  it('« on travaille en ce moment » : les plus récentes, puis les conseillées, 3 au plus, jamais une compétence finie', () => {
     const moments = [{ date: '2026-10-12', skills: ['ville'] }, { date: '2026-10-13', skills: ['rappel'] }]
     expect(workingOn(moments, ['lien', 'calme', 'soins'], {}, 5)).toEqual(['rappel', 'ville', 'lien'])
     expect(workingOn(moments, ['lien', 'calme'], { rappel: { level: 5, validations: [], masteryPlaces: [] } }, 5)).toEqual(['ville', 'lien', 'calme'])
@@ -305,12 +305,12 @@ import { modernCard } from './carnet'
 describe('anciennes cartes de réussite', () => {
   it('s’affichent avec les mots d’aujourd’hui, sans toucher aux autres souvenirs', () => {
     // Une donnée déjà enregistrée (avant R-055) : espace normale avant « : ».
-    const old = { text: 'Palier acquis : Le Rappel, P2 « Mobile ».\nRevient en lâchant un jouet.', tags: ['Dressage'] }
+    const old = { text: 'Palier acquis : Le Rappel, P2 « Mobile ».\nRevient en lâchant un jouet.', tags: ['Dressage'] }
     const shown = modernCard(old)
     expect(shown.text).toBe(`C’est réussi ! ${stepPhrase('rappel', 2)}.`)
     expect(shown.tags).toEqual(['Réussite'])
     expect(`${shown.text} ${shown.tags.join(' ')}`).not.toMatch(BANNED)
-    for (const label of ['Première séance', 'Première exposition notée', 'Première retraite stratégique', 'Premier palier acquis', 'Premier palier « Dehors au calme »', 'Première étoile de maîtrise', 'Un déclencheur croisé en restant détendu', 'Trois boss travaillés', 'Cinq réussites sur cinq']) {
+    for (const label of ['Première séance', 'Première exposition notée', 'Première retraite stratégique', 'Premier palier acquis', 'Premier palier « Dehors au calme »', 'Première étoile de maîtrise', 'Un déclencheur croisé en restant détendu', 'Trois boss travaillés', 'Cinq réussites sur cinq']) {
       expect(modernCard({ text: `Première fois : ${label}.`, tags: ['Dressage'] }).text).not.toMatch(BANNED)
     }
     const plain = { text: 'Balade au parc.', tags: ['Balade'] }
@@ -352,7 +352,7 @@ describe('arbre de compétences : étape → exercices', () => {
     expect(exercisesForStep('rappel', 5)).toEqual(exercisesForStep('rappel', 4))
   })
 
-  it('ne rapproche jamais de ce qui fait peur : pas de réglage « en situation réelle » pour les compétences de peur', () => {
+  it('ne rapproche jamais de ce qui fait peur : pas de réglage « en situation réelle » pour les compétences de peur', () => {
     for (const id of FEAR_SKILLS) {
       for (const step of [0, 1, 2, 3, 4]) {
         for (const planned of exercisesForStep(id, step)) expect(planned.setting).not.toMatch(/situation réelle|En croisant un chien/)
@@ -400,7 +400,7 @@ describe('compétences en cours', () => {
     expect(toggleActive(['a'], 'b')).toEqual({ chosen: ['a', 'b'], refused: false })
   })
 
-  it('indique « Tout doux » sur une peur déclarée et « Conseillé » avant une visite véto', () => {
+  it('indique « Tout doux » sur une peur déclarée et « Conseillé » avant une visite véto', () => {
     const hints = skillHints(['Les enfants', 'Les rues étroites', 'Son reflet'], [], [{ type: 'veto', date: '2026-10-20', done: false }], '2026-10-13')
     expect(hints.rencontres).toEqual({ kind: 'doux', text: 'Tout doux : il a peur des enfants' })
     expect(hints.ville?.text).toBe('Tout doux : il se bloque dans les rues étroites')
@@ -425,7 +425,7 @@ describe('quête du jour', () => {
     expect(`${mission.title} ${mission.detail} ${questNote(quest, 3)}`).not.toMatch(BANNED)
   })
 
-  it('le lendemain d’un moment « Difficile », c’est toujours une journée de repos, même avec « Autre idée »', () => {
+  it('le lendemain d’un moment « Difficile », c’est toujours une journée de repos, même avec « Autre idée »', () => {
     const hard = { ...base, moments: [{ date: '2026-10-12', feeling: 'difficile' }] }
     for (let skips = 0; skips <= MAX_SKIPS; skips++) expect(dailyQuest(hard, skips)).toMatchObject({ kind: 'repos', afterHardDay: true })
     expect(dailyQuest({ ...base, moments: [{ date: '2026-10-11', feeling: 'difficile' }] }).kind).not.toBe('repos')
@@ -436,7 +436,7 @@ describe('quête du jour', () => {
     expect(dailyQuest({ ...base, today: '2026-10-18', rests: ['2026-10-14'] }).kind).not.toBe('repos')
   })
 
-  it('« Autre idée » change de proposition', () => {
+  it('« Autre idée » change de proposition', () => {
     expect(dailyQuest(base, 1)).not.toEqual(dailyQuest(base, 0))
   })
 
@@ -468,7 +468,7 @@ describe('quête du jour', () => {
 })
 
 describe('situation de peur', () => {
-  it('se déduit du ressenti « Difficile » et d’une compétence de peur', () => {
+  it('se déduit du ressenti « Difficile » et d’une compétence de peur', () => {
     expect(isFearMoment('difficile', ['ville'])).toBe(true)
     expect(isFearMoment('difficile', ['lien'])).toBe(false)
     expect(isFearMoment('bien', ['ville'])).toBe(false)
@@ -498,7 +498,7 @@ describe('son programme : la semaine en 7 pastilles', () => {
     expect(today).toMatchObject({ state: 'repos', today: true })
   })
 
-  it('un jour de repos déclaré garde sa lune même avec un moment noté ; un jour vide n’est jamais « raté »', () => {
+  it('un jour de repos déclaré garde sa lune même avec un moment noté ; un jour vide n’est jamais « raté »', () => {
     // Mardi 13 : premier jour de repos déclaré, et un moment noté le même jour.
     const week = programWeek('2026-10-15', notedDays([{ id: 'a', date: '2026-10-13' }, { id: 'b', date: '2026-10-12' }]), ['2026-10-13', '2026-10-14'])
     expect(week.map((d) => d.state)).toEqual(['fait', 'repos', 'repos', 'attente', 'attente', 'attente', 'attente'])
@@ -577,7 +577,7 @@ describe('cocher ou décocher une étape depuis le chemin', () => {
     expect(uncheckStep(practiced, 4)).toEqual({ progress: practiced, removed: [] })
   })
 
-  it('cocher coche aussi les plus faciles, marquées « il savait déjà le faire »', () => {
+  it('cocher coche aussi les plus faciles, marquées « il savait déjà le faire »', () => {
     const { progress, gained } = checkStep({ level: 1, validations: [], masteryPlaces: [], preApp: [1] }, 3)
     expect(gained).toEqual([2, 3])
     expect(progress).toMatchObject({ level: 3, preApp: [1, 2, 3] })
@@ -592,7 +592,7 @@ describe('cocher ou décocher une étape depuis le chemin', () => {
     expect(globalLevel(before).level).toBe(globalLevel(log.reduce((sum, e) => sum + e.xp, 0)).level)
   })
 
-  it('« Annuler » retrouve exactement l’état d’avant', () => {
+  it('« Annuler » retrouve exactement l’état d’avant', () => {
     const snapshot = JSON.parse(JSON.stringify(practiced))
     uncheckStep(practiced, 1)
     checkStep(practiced, 5)
@@ -610,7 +610,7 @@ describe('une seule formulation par étape', () => {
     for (const skill of SKILLS) {
       for (const step of [1, 2, 3, 4, 5]) {
         const full = words(stepPhrase(skill.id, step))
-        for (const word of words(stepShort(skill.id, step))) expect(full, `${skill.id} ${step} : « ${word} »`).toContain(word)
+        for (const word of words(stepShort(skill.id, step))) expect(full, `${skill.id} ${step} : « ${word} »`).toContain(word)
       }
     }
   })
@@ -630,7 +630,7 @@ describe('vouvoiement dans les exercices', () => {
   })
 })
 
-describe('« Ce qu’il faut » : les friandises', () => {
+describe('« Ce qu’il faut » : les friandises', () => {
   it('ne nomme la friandise que si elle est vraiment renseignée', () => {
     expect(neededTreats(undefined)).toBe('Ses friandises préférées')
     expect(neededTreats('')).toBe('Ses friandises préférées')
@@ -671,7 +671,7 @@ describe('sources des exercices', () => {
 import { gamesLabel, treatsLabel } from './training-plan'
 
 describe('profil : friandises et jeux en français', () => {
-  it('« Treat » et les mots génériques deviennent « Les friandises »', () => {
+  it('« Treat » et les mots génériques deviennent « Les friandises »', () => {
     expect(treatsLabel('Treat')).toBe('Les friandises')
     expect(treatsLabel('treats.')).toBe('Les friandises')
     expect(treatsLabel('cheese')).toBe('Fromage')
@@ -679,7 +679,7 @@ describe('profil : friandises et jeux en français', () => {
     expect(treatsLabel('  ')).toBeUndefined()
   })
 
-  it('« Autre » seul ne s’affiche pas', () => {
+  it('« Autre » seul ne s’affiche pas', () => {
     expect(gamesLabel(['Autre'])).toBeUndefined()
     expect(gamesLabel(['Balle', 'Autre'])).toBe('Balle et d’autres')
     expect(gamesLabel(['Balle', 'Corde'])).toBe('Balle, corde')

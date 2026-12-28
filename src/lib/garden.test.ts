@@ -4,7 +4,7 @@ import { place, setNoGarden, withoutGarden } from './garden'
 describe('sans jardin', () => {
   afterEach(() => setNoGarden(false))
 
-  it('remplace « jardin » par couloir, palier, parc vide', () => {
+  it('remplace « jardin » par couloir, palier, parc vide', () => {
     expect(withoutGarden('Au jardin ou dans la cour')).toBe('Dans le couloir ou un parc vide')
     expect(withoutGarden('Dans la cour ou au jardin')).toBe('Dans le couloir ou un parc vide')
     expect(withoutGarden('Suit les changements de direction au jardin')).toBe('Suit les changements de direction dans le couloir ou un parc vide')

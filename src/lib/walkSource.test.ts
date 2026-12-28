@@ -8,7 +8,7 @@ describe('walkSourceLabel (R-092)', () => {
     expect(walkSourceLabel('gps', 'gps')).toBe('iPhone')
     expect(walkSourceLabel(undefined, 'gps')).toBe('iPhone')
   })
-  it('un GPX importé est un « Fichier », jamais « Strava »', () => {
+  it('un GPX importé est un « Fichier », jamais « Strava »', () => {
     expect(walkSourceLabel('strava', 'gpx')).toBe('Fichier')
     expect(walkSourceLabel('strava')).toBe('Fichier')
     expect(walkSourceLabel(undefined, 'gpx')).toBe('Fichier')

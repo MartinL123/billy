@@ -17,7 +17,7 @@ describe('minuteur de l’exercice', () => {
     expect(secondsLeft(10_000, 12_000)).toBe(0)
   })
 
-  it('« Ce qu’il faut » reste court et sans mot banni', () => {
+  it('« Ce qu’il faut » reste court et sans mot banni', () => {
     for (const exercise of EXERCISES) {
       if (!exercise.needs) continue
       expect(exercise.needs.split(' ').length).toBeLessThanOrEqual(12)

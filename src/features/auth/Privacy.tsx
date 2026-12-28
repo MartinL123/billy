@@ -31,7 +31,7 @@ const SECTIONS = [
   },
   {
     title: 'Tout effacer',
-    text: ['Dans son profil, « Supprimer mon compte » efface tout ce qui est en ligne, tout de suite et pour toujours. Les copies de secours sont remplacées ensuite, ou effacées si vous le demandez. Vous pouvez aussi modifier ou supprimer chaque élément un par un.'],
+    text: ['Dans son profil, « Supprimer mon compte » efface tout ce qui est en ligne, tout de suite et pour toujours. Les copies de secours sont remplacées ensuite, ou effacées si vous le demandez. Vous pouvez aussi modifier ou supprimer chaque élément un par un.'],
   },
 ]
 

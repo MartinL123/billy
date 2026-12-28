@@ -80,16 +80,16 @@ describe('les filtres du panneau (T-096, V6.1 § 3)', () => {
   ])
   const ids = (f: Parameters<typeof filterWalks>[1]) => filterWalks(items, f, '2026-10-22', now).map((w) => w.id)
 
-  it('« 24 h » : les dernières 24 heures, à l’heure près', () => {
+  it('« 24 h » : les dernières 24 heures, à l’heure près', () => {
     expect(ids('24h')).toEqual(['ce-matin', 'hier-soir'])
   })
-  it('« Cette semaine » : depuis lundi', () => {
+  it('« Cette semaine » : depuis lundi', () => {
     expect(weekStart('2026-10-22')).toBe('2026-10-19')
     expect(weekStart('2026-10-19')).toBe('2026-10-19')
     expect(weekStart('2026-10-25')).toBe('2026-10-19')
     expect(ids('semaine')).toEqual(['ce-matin', 'hier-soir', 'hier-matin', 'lundi'])
   })
-  it('« Ce mois » : le mois du calendrier ; « Toutes » : tout', () => {
+  it('« Ce mois » : le mois du calendrier ; « Toutes » : tout', () => {
     expect(ids('mois')).toEqual(['ce-matin', 'hier-soir', 'hier-matin', 'lundi', 'dimanche', '1er'])
     expect(ids('toutes')).toHaveLength(7)
   })

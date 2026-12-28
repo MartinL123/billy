@@ -42,7 +42,7 @@ describe('raconter la balade (V6 § 6.2)', () => {
 })
 
 describe('repère proposé (T-103)', () => {
-  it('« Jeu ? » pour un arrêt de 3 min ou plus dans un parc, encore à raconter', () => {
+  it('« Jeu ? » pour un arrêt de 3 min ou plus dans un parc, encore à raconter', () => {
     expect(suggestedMoment({ durS: 200, park: 'Square des Tilleuls' }, undefined)).toBe('jeu')
     expect(suggestedMoment({ durS: 200, park: 'Square des Tilleuls' }, { type: 'araconter' })).toBe('jeu')
     expect(suggestedMoment({ durS: 120, park: 'Square des Tilleuls' }, undefined)).toBeUndefined()

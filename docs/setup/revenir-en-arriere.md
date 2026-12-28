@@ -16,3 +16,13 @@ Pour remontrer seulement la carte et les balades, sans revenir en arrière : `VI
 (étape `npm run build` de `.github/workflows/deploy.yml`).
 
 Après une mise en ligne, l’app installée se met à jour à la réouverture : la fermer complètement, puis la rouvrir.
+
+## Revenir avant l’audit « zéro défaut » (T-142)
+
+L’audit est arrivé par un commit de fusion « T-142 ». La version d’avant est `4fa433f`.
+
+```bash
+git log --merges --oneline --grep "T-142" -1
+git revert -m 1 <commit de fusion>
+git push
+```

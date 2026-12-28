@@ -33,12 +33,13 @@ export default function WatchArrivalScreen() {
     const stop = () => {
       timer = window.setTimeout(() => setGivenUp(true), GRACE_MS)
     }
-    if (!isNative()) stop()
-    else void syncWatch(() => latest.current, () => undefined, { force: true }).finally(stop)
+    if (!isNative()) return
+    void syncWatch(() => latest.current, () => undefined, { force: true }).finally(stop)
     return () => window.clearTimeout(timer)
   }, [])
 
   if (found) return <Navigate to={`/balade/recap/${found.id}`} replace />
-  if (givenUp) return <Navigate to="/territoire" replace />
+  // Sur le web, rien n’arrive de la Watch : on n’attend pas (T-142).
+  if (givenUp || !isNative()) return <Navigate to="/territoire" replace />
   return <Splash title="La balade arrive…">Flair la lit dans Santé.</Splash>
 }

@@ -36,7 +36,7 @@ export default function EntryView() {
   if (!found) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-[1rem] text-muted">Ce moment n’existe plus.</p>
+        <h1 className="title-section">Ce moment n’existe plus.</h1>
         <button type="button" onClick={back} className="btn btn-main">
           Retour au journal
         </button>

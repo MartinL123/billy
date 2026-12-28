@@ -370,7 +370,7 @@ export default function LiveWalk() {
     return (
       <main className="flex min-h-dvh flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
         <h1 className="title-screen">La position n’est pas autorisée</h1>
-        <p className="text-[1rem] leading-snug text-body">Pour enregistrer la balade : Réglages › Flair › Position › « Pendant l’utilisation de l’app ».</p>
+        <p className="text-[1rem] leading-snug text-body">Pour enregistrer la balade : Réglages › Flair › Position › « Pendant l’utilisation de l’app ».</p>
         <button type="button" onClick={() => navigate('/', { replace: true })} className="btn btn-main">
           Retour à l’accueil
         </button>
@@ -416,7 +416,7 @@ export default function LiveWalk() {
           )}
           {reduced && !ended && (
             <p role="status" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-[0.8824rem] leading-snug shadow-float">
-              <strong>Position approximative.</strong> Pour un tracé, activez « Position exacte » dans Réglages › Flair › Position.
+              <strong>Position approximative.</strong> Pour un tracé, activez « Position exacte » dans Réglages › Flair › Position.
             </p>
           )}
           {weak && !ended && (

@@ -66,7 +66,7 @@ export default function Outing() {
               />
             </section>
             {!readOnly && (
-              <Link to="/noter" className="btn btn-secondary order-1 text-primary-dark md:order-none">
+              <Link to={`/noter?quand=${outing.date}`} className="btn btn-secondary order-1 text-primary-dark md:order-none">
                 <PhotoIcon size={20} />
                 Ajouter une photo ou un mot
               </Link>

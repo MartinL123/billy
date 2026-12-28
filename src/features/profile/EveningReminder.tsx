@@ -72,7 +72,7 @@ export function EveningReminder({ dogName }: { dogName: string }) {
             <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[1rem] leading-snug">
               <li>Ouvrez cette page dans Safari.</li>
               <li>Touchez le bouton Partager.</li>
-              <li>Choisissez « Sur l’écran d’accueil ».</li>
+              <li>Choisissez « Sur l’écran d’accueil ».</li>
             </ol>
           </>
         ) : (
@@ -88,7 +88,7 @@ export function EveningReminder({ dogName }: { dogName: string }) {
               <span className="text-[1rem] font-semibold">Heure du rappel</span>
               <NativePickerInput type="time" value={time} onChange={(e) => changeTime(e.target.value)} className="field min-h-12 w-[130px] px-3 text-[1rem]" />
             </label>
-            <p className="text-[0.7647rem] leading-snug text-muted">Elle peut arriver avec quelques minutes de retard. « Comment s’est passée la journée avec {dogName} ? »</p>
+            <p className="text-[0.7647rem] leading-snug text-muted">Elle peut arriver avec quelques minutes de retard. « Comment s’est passée la journée avec {dogName} ? »</p>
           </>
         )}
         {message && (

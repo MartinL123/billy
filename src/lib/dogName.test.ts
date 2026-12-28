@@ -15,7 +15,7 @@ describe('le nom du chien dans une phrase (R-089)', () => {
     expect(`Balade avec ${dogName(sansNom)}`).toBe('Balade avec votre chien')
   })
 
-  it('« de Billy », « d’Oscar », « de votre chien »', () => {
+  it('« de Billy », « d’Oscar », « de votre chien »', () => {
     expect(ofDog(billy)).toBe('de Billy')
     expect(ofDog(oscar)).toBe('d’Oscar')
     expect(ofDog(sansNom)).toBe('de votre chien')

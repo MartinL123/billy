@@ -73,7 +73,7 @@ const instant = (iso: string | undefined, date: ISODate) => {
   return Number.isFinite(t) ? t : noon(date)
 }
 const kgText = (kg: number) => `${(Math.round(kg * 10) / 10).toFixed(1).replace('.', ',')} kg`
-const quote = (text: string) => `« ${text.length > 60 ? `${text.slice(0, 57).trimEnd()}…` : text} »`
+const quote = (text: string) => `« ${text.length > 60 ? `${text.slice(0, 57).trimEnd()}…` : text} »`
 
 /** « Vermifuge donné », « Vaccin fait », « RDV vétérinaire ». */
 function careTitle(e: Pick<EventLike, 'title' | 'type'>): string {

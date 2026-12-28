@@ -24,7 +24,7 @@ export function weekChallenge(week: ISODate, progress: ProgressMap = {}): Challe
   const n = Math.floor(dayNumber(week) / 7)
   const bossId = SAFE_CHALLENGE_SKILLS[((n % SAFE_CHALLENGE_SKILLS.length) + SAFE_CHALLENGE_SKILLS.length) % SAFE_CHALLENGE_SKILLS.length]!
   const exercise = currentExercise(bossId, progress[bossId]?.level ?? 0)?.exercise
-  const label = exercise ? `${CHALLENGE_TARGET} fois « ${exercise.name} » cette semaine` : `Noter ${CHALLENGE_TARGET} moments pour ${bossById(bossId)?.name}`
+  const label = exercise ? `${CHALLENGE_TARGET} fois « ${exercise.name} » cette semaine` : `Noter ${CHALLENGE_TARGET} moments pour ${bossById(bossId)?.name}`
   return { bossId, label, target: CHALLENGE_TARGET }
 }
 

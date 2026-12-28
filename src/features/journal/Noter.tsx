@@ -17,6 +17,7 @@ import { compressImage, PHOTO } from '../../lib/image'
 import { canAskStep, FEELINGS, hasNextStep, isFearMoment, type Feeling } from '../../lib/moment'
 import { QUEST_XP } from '../../lib/quest'
 import { useToday } from '../../lib/useToday'
+import { useBack } from '../../lib/useBack'
 import { BonesGained } from '../../components/BoneIcon'
 import { BONES } from '../../lib/bones'
 import { SkillPill } from '../billy/SkillPill'
@@ -58,8 +59,13 @@ export default function Noter() {
   const asked = fromQuest ? [today0.quest.bossId ?? ''] : (params.get('competences') ?? '').split(',')
   const [text, setText] = useState(fromQuest ? today0.note : '')
   const [photos, setPhotos] = useState<Photo[]>([])
-  // La date : aujourd’hui (ou l’adoption pour un souvenir du questionnaire). Elle se change ensuite dans le détail.
-  const [date] = useState(() => (params.get('quand') === 'autre' && isValidISO(dog.adoptionDate) ? dog.adoptionDate : today))
+  // La date : aujourd’hui, l’adoption pour un souvenir du questionnaire, ou le jour de la sortie d’où l’on vient
+  // (`quand=2026-12-27`). Elle se change ensuite dans le détail.
+  const [date] = useState(() => {
+    const when = params.get('quand') ?? ''
+    if (when === 'autre' && isValidISO(dog.adoptionDate)) return dog.adoptionDate
+    return isValidISO(when) && when <= today ? when : today
+  })
   // Depuis la mission pas à pas : le ressenti est déjà choisi (« Ça s’est bien passé ? »).
   const [feeling, setFeeling] = useState<Feeling | undefined>(() => (FEELINGS.some((f) => f.value === params.get('ressenti')) ? (params.get('ressenti') as Feeling) : undefined))
   // Plus de grille de compétences : seule une compétence demandée (fiche, exercice terminé, mission) compte.
@@ -76,8 +82,9 @@ export default function Noter() {
   photosRef.current = photos
 
   const addPhotos = async (files: File[]) => {
-    setError('')
-    const accepted = files.slice(0, Math.max(0, MAX_PHOTOS - photosRef.current.length))
+    const room = Math.max(0, MAX_PHOTOS - photosRef.current.length)
+    setError(files.length > room ? `10 photos maximum par souvenir : ${room} sur ${files.length} ajoutée${room > 1 ? 's' : ''}.` : '')
+    const accepted = files.slice(0, room)
     for (const [i, file] of accepted.entries()) {
       setProgress(`Préparation des photos… ${i + 1} sur ${accepted.length}`)
       try {
@@ -107,7 +114,13 @@ export default function Noter() {
   // Le ressenti vient de la fin de mission (T-136) : on ne redemande pas si l’étape est réussie.
   const [answered] = useState(() => fromQuest && params.has('ressenti'))
   const yesIds = askable ? stepSkills.filter((id) => (answered ? feeling !== 'difficile' : yes[id])) : []
-  const leave = () => navigate(params.get('retour') === 'questionnaire' ? '/questionnaire?etape=fin' : '/', { replace: true })
+  // Un souvenir simple : retour là d’où l’on vient (Journal, une sortie…). Une séance ou la mission : l’accueil.
+  const back = useBack('/')
+  const leave = () => {
+    if (params.get('retour') === 'questionnaire') navigate('/questionnaire?etape=fin', { replace: true })
+    else if (from) navigate('/', { replace: true })
+    else back()
+  }
 
   const save = async () => {
     if (progress || saving) return
@@ -193,7 +206,7 @@ export default function Noter() {
       </header>
       <Terrain />
 
-      <div className="flex flex-col gap-6 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-6 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
         {fromQuest && (
           <div className="flex flex-wrap items-center gap-2">
             <SkillPill bossId={skills[0] ?? ''} />
@@ -329,7 +342,7 @@ export default function Noter() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </form>
   )
 }

@@ -26,7 +26,7 @@ describe('repas', () => {
   })
 })
 
-describe('« Indiquer ses repas » : 1 à 4 repas par jour (T-111)', () => {
+describe('« Indiquer ses repas » : 1 à 4 repas par jour (T-111)', () => {
   const label = (time: string) => (time < '12:00' ? 'Matin' : 'Soir')
 
   it('un seul repas est possible ; les repas en plus prennent les heures proposées', () => {

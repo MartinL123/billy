@@ -81,7 +81,7 @@ export default function DocumentForm() {
       }
     } catch (err) {
       const fallback = pdf
-        ? "Ce PDF n’a pas pu être lu. S’il est protégé par un mot de passe, retire-le avant de l’importer."
+        ? "Ce PDF n’a pas pu être lu. S’il est protégé par un mot de passe, retirez-le avant de l’importer."
         : 'Import impossible.'
       setError(!pdf ? errorText(err, fallback) : fallback)
     } finally {
@@ -93,7 +93,7 @@ export default function DocumentForm() {
     if (progress) return
     if (!picked) return setError('Choisissez un PDF ou des photos de pages.')
     if (!title.trim()) return setError('Donnez un titre à ce document.')
-    if (!isValidISO(date)) return setError('Choisissez la date du document.')
+    if (!isValidISO(date) || date > today) return setError('Choisissez la date du document, aujourd’hui ou avant.')
     setSaving(true)
     try {
       const fileIds = picked.kind === 'pdf' ? [savePdf(picked.bytes)] : await Promise.all(picked.pages.map((page) => saveImage(page, 'document')))

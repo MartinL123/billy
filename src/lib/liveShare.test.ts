@@ -30,7 +30,7 @@ describe('jeton et lien', () => {
   })
 })
 
-describe('les phrases de la page « Suivre »', () => {
+describe('les phrases de la page « Suivre »', () => {
   const base = { dogName: 'Billy', startedAt: ago(23 * 60_000), distanceM: 1400, status: 'en cours' as const }
   it('en balade, avec ou sans prénom du maître', () => {
     expect(followSentence({ ...base, ownerName: 'Martin' }, NOW)).toBe('Billy et Martin sont en balade depuis 23 min · 1,4 km')
@@ -43,7 +43,7 @@ describe('les phrases de la page « Suivre »', () => {
     expect(followSentence({ ...base, status: 'terminée', endsAt: '2026-10-22T08:44:00+02:00' }, NOW)).toBe('Balade terminée à 8 h 44')
   })
 
-  it('« Mis à jour il y a 40 s »', () => {
+  it('« Mis à jour il y a 40 s »', () => {
     expect(updatedSentence(ago(2000), NOW)).toBe('Mis à jour à l’instant')
     expect(updatedSentence(ago(40_000), NOW)).toBe('Mis à jour il y a 40 s')
     expect(updatedSentence(ago(3 * 60_000), NOW)).toBe('Mis à jour il y a 3 min')
@@ -85,7 +85,7 @@ describe('les partages du compte', () => {
     expect(pushDue(NOW - 15_000, NOW)).toBe(true)
   })
 
-  it('« avec Coralie et Paul »', () => {
+  it('« avec Coralie et Paul »', () => {
     expect(withNames(['Coralie'])).toBe('Coralie')
     expect(withNames(['Coralie', 'Paul'])).toBe('Coralie et Paul')
   })
@@ -148,7 +148,7 @@ describe('T-123 · le tracé derrière le point', () => {
   })
 })
 
-describe('T-124 · « Vous passez près de chez… »', () => {
+describe('T-124 · « Vous passez près de chez… »', () => {
   const coralie = { id: 'c', name: 'Coralie', contact: '06 12 34 56 78', home: { lat: 47.2184, lng: -1.5536 } }
   const paul = { id: 'p', name: 'Paul', home: { lat: 47.2218, lng: -1.5536 } }
   const sansAdresse = { id: 's', name: 'Sam' }

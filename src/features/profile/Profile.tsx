@@ -151,7 +151,7 @@ export default function Profile() {
   const open = (to: string) => (readOnly ? {} : { to, back: 'Profil' })
 
   return (
-    <div className="mx-auto flex max-w-page flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+40px)] md:gap-(--gap) md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)]">
+    <main className="mx-auto flex max-w-page flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+40px)] md:gap-(--gap) md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)]">
       <header className="screen-bar -mx-5 flex items-center justify-between px-5 md:px-page md:hidden">
         <BackLink label="Aujourd’hui" onClick={back} />
       </header>
@@ -198,7 +198,7 @@ export default function Profile() {
               <h2 className="title-section mt-2 -mb-1 md:mt-0">Vous</h2>
               {(pendingCount > 0 || !online || spaceLevel !== 'ok') && (
                 <div role="status" className="flex flex-col gap-1 rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug font-semibold text-info-ink">
-                  {!online && <p>Hors ligne. Tout reste gardé sur ce téléphone.</p>}
+                  {!online && <p>Hors ligne. Tout reste gardé sur cet appareil.</p>}
                   {pendingCount > 0 && <p>{pendingCount > 1 ? `${pendingCount} éléments en attente d’envoi` : '1 élément en attente d’envoi'}</p>}
                   {spaceLevel !== 'ok' && <p>{spaceLevel === 'plein' ? FULL_MESSAGE : ALMOST_FULL_MESSAGE}</p>}
                 </div>
@@ -265,7 +265,7 @@ export default function Profile() {
           onConfirm={() => void logOut()}
         />
       )}
-    </div>
+    </main>
   )
 }
 

@@ -22,7 +22,7 @@ describe('XP', () => {
     expect(sessionXp([T, T, T, T, T, T, T], 'monter', 'monter')).toBe(15)
   })
 
-  it('récompense « Baisser » ou « Rester » accepté, pas « Monter »', () => {
+  it('récompense « Baisser » ou « Rester » accepté, pas « Monter »', () => {
     expect(sessionXp([F, F, F, F, F], 'baisser', 'baisser')).toBe(13)
     expect(sessionXp([T, T, T, F, F], 'rester', 'rester')).toBe(16)
     expect(sessionXp([T, T, T, T, T], 'monter', 'monter')).toBe(15)
@@ -147,7 +147,7 @@ describe('validation des paliers', () => {
     expect(remaining(p5)).toEqual({ done: 0, needed: 0 })
   })
 
-  it('marque des étapes acquises « avant l’app », sans jamais baisser', () => {
+  it('marque des étapes acquises « avant l’app », sans jamais baisser', () => {
     const first = markPreApp(EMPTY_PROGRESS, 2)
     expect(first.gained).toEqual([1, 2])
     expect(first.progress).toMatchObject({ level: 2, preApp: [1, 2] })

@@ -6,7 +6,7 @@ const memory = () => {
   return { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) }
 }
 
-describe('« Affichage » de la carte (T-095, V6.1 § 2)', () => {
+describe('« Affichage » de la carte (T-095, V6.1 § 2)', () => {
   it('au premier lancement : plan, 2D, brouillard éteint', () => {
     expect(readMapPrefs(memory())).toEqual({ satellite: false, three: false, fog: false, ideas: true, heat: false })
     expect(readMapPrefs(undefined).fog).toBe(false)
@@ -21,7 +21,7 @@ describe('« Affichage » de la carte (T-095, V6.1 § 2)', () => {
     expect(readMapPrefs(store).fog).toBe(false)
   })
 
-  it('« Masquer » les idées de balade dure, « Affichage » les remet (T-097)', () => {
+  it('« Masquer » les idées de balade dure, « Affichage » les remet (T-097)', () => {
     const store = memory()
     writeMapPrefs({ ...readMapPrefs(store), ideas: false }, store)
     expect(readMapPrefs(store).ideas).toBe(false)
@@ -29,7 +29,7 @@ describe('« Affichage » de la carte (T-095, V6.1 § 2)', () => {
     expect(readMapPrefs(store).ideas).toBe(true)
   })
 
-  it('« Lieux les plus fréquentés » : éteint par défaut, le choix dure (T-109)', () => {
+  it('« Lieux les plus fréquentés » : éteint par défaut, le choix dure (T-109)', () => {
     const store = memory()
     expect(readMapPrefs(store).heat).toBe(false)
     writeMapPrefs({ ...readMapPrefs(store), heat: true }, store)

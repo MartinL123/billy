@@ -5,7 +5,7 @@ import { newUser, seedProfile } from './emulator'
 // R-114 : « Me situer » centre la carte sur le point bleu, à chaque toucher, puis le point suit la position (2 min).
 // Position simulée par Playwright (navigator.geolocation). Animations réduites : la caméra saute, pas d'attente.
 
-const SAINT_OUEN = { latitude: 48.9116, longitude: 2.3338, accuracy: 25 }
+const NANTES = { latitude: 47.2184, longitude: -1.5536, accuracy: 25 }
 const me = (page: Page) => page.locator('[title="Vous êtes ici"]')
 
 /** Le centre du point bleu, en px dans l'écran. */
@@ -17,7 +17,7 @@ async function dotAt(page: Page) {
 test('R-114 · Me situer : la carte se centre sur moi à chaque toucher, le point suit', async ({ context }) => {
   await skipOpening(context)
   await context.grantPermissions(['geolocation'])
-  await context.setGeolocation(SAINT_OUEN)
+  await context.setGeolocation(NANTES)
   const user = await newUser()
   await seedProfile(user.uid)
   const page = await context.newPage()
@@ -45,6 +45,6 @@ test('R-114 · Me situer : la carte se centre sur moi à chaque toucher, le poin
 
   // Je marche : le point bleu suit (watchPosition, pendant 2 min).
   const before = await dotAt(page)
-  await context.setGeolocation({ ...SAINT_OUEN, latitude: SAINT_OUEN.latitude + 0.002 })
+  await context.setGeolocation({ ...NANTES, latitude: NANTES.latitude + 0.002 })
   await expect.poll(async () => (await dotAt(page)).y).toBeLessThan(before.y - 20)
 })

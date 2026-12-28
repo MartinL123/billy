@@ -54,7 +54,7 @@ describe('R-110 · un seul journal', () => {
     expect(journalPath()).toBe('/territoire')
     expect(journalPath('balades')).toBe('/territoire?voir=balades')
     expect(journalPath('souvenirs')).toBe('/territoire?voir=souvenirs')
-    expect(journalPath('balades', 'commune:Saint-Ouen-sur-Seine')).toBe('/territoire?voir=balades&filtre=commune%3ASaint-Ouen-sur-Seine')
+    expect(journalPath('balades', 'commune:Nantes')).toBe('/territoire?voir=balades&filtre=commune%3ANantes')
     expect(journalPath('tout', 'toutes')).toBe('/territoire')
   })
 })

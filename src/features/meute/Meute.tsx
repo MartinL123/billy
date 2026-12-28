@@ -533,7 +533,7 @@ function NewSpotSheet({ onCancel, onCreate }: { onCancel: () => void; onCreate: 
       <p className="text-[0.8824rem] text-muted">Un lieu public que la meute peut retrouver. Jamais un domicile.</p>
       <label className="flex flex-col gap-1.5">
         <span className="text-[0.8824rem] font-semibold">Son nom</span>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Grand Parc des Docks" autoComplete="off" className={`field ${error ? 'border-danger' : ''}`} />
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Grand Parc des Érables" autoComplete="off" className={`field ${error ? 'border-danger' : ''}`} />
       </label>
       {error && (
         <p role="alert" className="text-[0.8824rem] font-semibold text-danger">

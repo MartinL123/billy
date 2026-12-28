@@ -153,7 +153,7 @@ export default function Explorer() {
   const loopTitles = useMemo(() => ideaTitles(loops.map((l) => l.item)), [loops])
   // R-114 : le cadrage sur les balades du coin ne suit pas « Me situer » (la carte vole sur le point bleu).
   const start = position ?? (last ? { lat: last.route.points[0]![0], lng: last.route.points[0]![1] } : undefined)
-  // La carte se cadre sur les balades du coin (Saint-Ouen, la Bretagne…), pas sur toute la France.
+  // La carte se cadre sur les balades du coin (Nantes, la Bretagne…), pas sur toute la France.
   const local = useMemo(() => walksNear(shown, start), [shown, start?.lat, start?.lng]) // eslint-disable-line react-hooks/exhaustive-deps
   // Une idée choisie : la carte se cadre sur sa boucle.
   const frame = useMemo(() => (ideaShown ? ideaShown.route.points : local.flatMap((w) => w.route.points)), [local, ideaShown])

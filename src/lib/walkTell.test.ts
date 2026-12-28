@@ -7,7 +7,7 @@ const route: Route = {
   distanceM: 1000,
   moments: [],
   stops: [
-    { at: 120, durS: 60, lat: 48.851, lng: 2.35, street: 'Square Ampère' },
+    { at: 120, durS: 60, lat: 48.851, lng: 2.35, street: 'Square des Tilleuls' },
     { at: 600, durS: 40, lat: 48.86, lng: 2.35 },
   ],
 }
@@ -19,7 +19,7 @@ describe('raconter la balade (V6 § 6.2)', () => {
 
   it('le repère se pose à la place de l’arrêt, avec sa rue, et s’y rattache', () => {
     const moments = momentOnStop(route, 0, 'reniflage')!
-    expect(moments).toEqual([{ lat: 48.851, lng: 2.35, type: 'reniflage', street: 'Square Ampère' }])
+    expect(moments).toEqual([{ lat: 48.851, lng: 2.35, type: 'reniflage', street: 'Square des Tilleuls' }])
     const stored = storeRoute({ ...route, moments })
     expect(stored.stops![0]!.momentIndex).toBe(0)
     expect(stored.stops![1]!.momentIndex).toBeUndefined()

@@ -77,7 +77,7 @@ describe('arrêt dans un parc (T-103)', () => {
 
 describe('T-124 · l’adresse d’un proche', () => {
   it('la première réponse de la recherche, 5 décimales', () => {
-    expect(placeFromSearch([{ lat: '48.911612345', lon: '2.333812345' }, { lat: '1', lon: '1' }])).toEqual({ lat: 48.91161, lng: 2.33381 })
+    expect(placeFromSearch([{ lat: '47.218412345', lon: '-1.553612345' }, { lat: '1', lon: '1' }])).toEqual({ lat: 47.21841, lng: -1.55361 })
     expect(placeFromSearch([])).toBeUndefined()
     expect(placeFromSearch(null)).toBeUndefined()
   })

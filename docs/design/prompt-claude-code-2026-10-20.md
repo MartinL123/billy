@@ -64,7 +64,7 @@ De haut en bas :
    pastille « +15 os », titre de la prochaine partie, 5 petits points (sans chiffre), pilule « Répondre ». Remplace la
    carte « Compléter son profil ».
 5. **Sa vie avec vous** : 4 lignes dans une seule carte (icône dans un carré de couleur, titre, détail, chevron) :
-   Ses progrès (« 3 compétences en route ») · Ses balades (« 4,7 km ensemble · 4 % de Saint-Ouen découvert ») ·
+   Ses progrès (« 3 compétences en route ») · Ses balades (« 4,7 km ensemble · 4 % de Nantes découvert ») ·
    Sa santé (« Tout est à jour » ou le soin en retard) · Ses souvenirs (« Le dernier : 19 octobre 2026 »).
 6. Bandeau d'installation (web) inchangé, en bas.
 

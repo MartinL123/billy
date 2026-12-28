@@ -144,7 +144,7 @@ export function ProcheForm({ proches, onAdded, withAddress = false }: { proches:
     <div className="flex flex-col gap-3">
       <TextField label="Prénom" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" maxLength={40} {...(error ? { error } : {})} />
       <TextField label={<>Numéro ou e-mail<Optional /></>} value={contact} onChange={(e) => setContact(e.target.value)} autoComplete="off" inputMode="email" maxLength={80} />
-      {withAddress && <TextField label={<>Son adresse<Optional /></>} value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="off" maxLength={160} placeholder="12 rue des Lilas, Saint-Ouen" />}
+      {withAddress && <TextField label={<>Son adresse<Optional /></>} value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="off" maxLength={160} placeholder="12 rue des Lilas, Nantes" />}
       <button type="button" disabled={busy} onClick={() => void add()} className="btn btn-tertiary min-h-12">
         {busy ? 'Recherche de l’adresse…' : 'Ajouter ce proche'}
       </button>

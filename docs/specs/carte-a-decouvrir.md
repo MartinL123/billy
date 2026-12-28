@@ -11,7 +11,7 @@ vidéo, et Billy conseille quoi découvrir autour : points de vue, plages, parcs
 - **La carte est privée.** Elle montre où Martin vit ; la meute ne la voit jamais.
 
 Maquettes (canvas, section « Balades — la carte qui se découvre ») : `V3-Explorer`, `V3-ExplorerIdees`,
-`V3-ImportStrava`, `V3-ImportResultat`, `V3-Balades`, `V3-NotifBalade`, `V3-AjouterStrava`. Elles sont construites sur la vraie balade du 17 octobre à Saint-Briac
+`V3-ImportStrava`, `V3-ImportResultat`, `V3-Balades`, `V3-NotifBalade`, `V3-AjouterStrava`. Elles sont construites sur la vraie balade du 17 octobre à Pornic
 (1,4 km selon Strava, 24 min, 1 418 points GPS).
 
 ## 1. Où ça vit
@@ -27,13 +27,13 @@ Maquettes (canvas, section « Balades — la carte qui se découvre ») : `V3-Ex
   restent à peine visibles dessous. Les zones découvertes sont percées dans le brouillard avec un bord flou.
 - Le trajet de chaque balade est dessiné en pointillés orange (#D9661F) par-dessus.
 - **Lieux à découvrir** : dans le brouillard, un rond « ? » en pointillés blancs (36 px). Quand la zone est découverte,
-  il devient l'icône du lieu avec son nom (ex. « Plage du Béchet »).
+  il devient l'icône du lieu avec son nom (ex. « Grande Plage »).
 - **Prochaine découverte hors de l'écran** : une pastille au bord de la carte avec une flèche dans sa direction
   (« ↗ Point de vue · 1,4 km »). La toucher ouvre `V3-ExplorerIdees`.
 - En haut : « ‹ L'arbre » à gauche, « Importer » à droite (→ `V3-ImportStrava`). Boutons blancs de 44 px.
 - **Panneau du bas** (dans la moitié basse, pour le pouce) :
   - « Le territoire de Billy » + nombre de cases découvertes (« 56 cases ») ;
-  - une barre de progression et « 2 % de Saint-Briac-sur-Mer découvert » (la commune où se trouve la carte) ;
+  - une barre de progression et « 2 % de Pornic découvert » (la commune où se trouve la carte) ;
   - la carte « Prochaine découverte » : icône, nom, type, raison adaptée à Billy ; toucher → `V3-ExplorerIdees` ;
   - **action principale** : « Y aller · 1,4 km », qui ouvre l'itinéraire à pied dans Plans
     (`https://maps.apple.com/?daddr=lat,lng&dirflg=w`).
@@ -46,7 +46,7 @@ Maquettes (canvas, section « Balades — la carte qui se découvre ») : `V3-Ex
 - **3D** : la carte s'incline (MapLibre GL, déjà dans l'app : `pitch` 60°, relief si la source le permet). Les
   repères (?, lieux découverts) restent droits, lisibles.
 - **Plein écran** : on glisse le panneau du bas vers le bas ; il se réduit à une barre de 72 px
-  (« 2 % de Saint-Briac découvert · 12 balades » + ⌃). On le remonte en le glissant ou en touchant la barre.
+  (« 2 % de Pornic découvert · 12 balades » + ⌃). On le remonte en le glissant ou en touchant la barre.
 - En satellite, le brouillard devient des **nuages blancs** (opacité 0,7 + texture), le trajet en pointillés
   orange clair (#FFB23F) pour rester visible sur les photos.
 - **Source satellite gratuite** : Esri World Imagery (attribution « Imagerie © Esri », usage perso non commercial,
@@ -152,7 +152,7 @@ Maquettes (canvas, section « Balades — la carte qui se découvre ») : `V3-Ex
 - Dans le panneau du bas, le lien « 12 balades › » ouvre la liste `V3-Balades`.
 - `V3-Balades` : titre « Ses balades », résumé « 12 balades · 18,4 km · 9 h 40 ensemble » (recalculé selon le filtre),
   filtres en pastilles (Tout · Ce mois · un par commune visitée · Avec une peur · Plus de 3 km), liste groupée par
-  mois. Chaque ligne : mini-carte du trajet, nom, « 17 oct. · Saint-Briac · 1,4 km · 24 min », étiquettes (Strava ou
+  mois. Chaque ligne : mini-carte du trajet, nom, « 17 oct. · Pornic · 1,4 km · 24 min », étiquettes (Strava ou
   Tracé à la main, moments : 1 peur, Super rappel). Toucher une ligne → le détail du moment (`V3-CarnetTrajet`).
 - Action principale en bas : « Voir ces 12 balades sur la carte » (garde le filtre choisi).
 - La commune de chaque balade vient de Nominatim (géocodage inverse du premier point), gardée dans le moment.

@@ -22,7 +22,7 @@ Cause probable, dans src/features/balades/Explorer.tsx (`locate`) :
 Maquette : docs/maquettes/V6-balade-auto.html. App iOS seulement, sous isNative().
 - Réglage « Enregistrer le tracé en partant de chez moi » dans Son profil › Réglages › Balades détectées, ÉTEINT par défaut.
   Au premier allumage : une phrase d'explication, puis la demande de position « Toujours ».
-- Points de départ : proposer les 2 départs les plus fréquents des balades passées (Saint-Ouen, Bretagne), modifiables,
+- Points de départ : proposer les 2 départs les plus fréquents des balades passées (Nantes, Bretagne), modifiables,
   « + Ajouter un point de départ » ; rayon 150 m.
 - Natif (FlairNativePlugin.swift) : CLLocationManager.startMonitoring(for: CLCircularRegion) sur chaque point.
   À la sortie de la zone : iOS réveille l'app, qui lance l'enregistrement GPS en arrière-plan (même code que la balade

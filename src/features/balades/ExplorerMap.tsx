@@ -302,7 +302,7 @@ export function ExplorerMap({ cells, tracks, frame, frameKey, me, meAccuracy, lo
     } else if (center) m.jumpTo({ center: [center[1], center[0]] })
   }, [tracks, center]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Nouveau coin (retour à Saint-Ouen, position demandée) ou nouveau filtre : la carte se recadre (T-020).
+  // Nouveau coin (retour à Nantes, position demandée) ou nouveau filtre : la carte se recadre (T-020).
   const lastFrameKey = useRef(frameKey)
   useEffect(() => {
     const m = map.current

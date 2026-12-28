@@ -58,7 +58,7 @@ De haut en bas :
 1. **La carte** (environ 55 % de l'écran) : spots de la meute + marques du jour. Bouton « Marquer » (orange, en bas
    à droite de la carte, zone du pouce) et bouton « Ma position » (centre la carte, sans rien partager).
 2. **Filtres en pastilles** : Tout · Balades · Parcs · Eau · Cafés & restos · Jeux · Calme.
-3. **Aujourd'hui dans la meute** : « Oslo a marqué le Grand Parc des Docks », « Billy et Oslo sont passés au
+3. **Aujourd'hui dans la meute** : « Oslo a marqué le Grand Parc des Érables », « Billy et Oslo sont passés au
    même spot aujourd'hui », moments partagés. Sans heure précise.
 4. **La meute** : les chiens (photo, nom, maître, niveau). Toucher un chien : son profil public (photo, âge, race,
    niveau, badges — pas de santé ni de Carnet sauf moments partagés).
@@ -83,7 +83,7 @@ De haut en bas :
 
 - Bouton « Marquer » sur la carte → l'app propose **les spots de la meute à moins de 300 m** ; on choisit, ou on
   crée le spot. On ne marque **jamais** un point GPS libre.
-- Confirmation joyeuse : goutte qui tombe, « Billy a marqué le Grand Parc des Docks ! », « +5 os » (nouveau spot
+- Confirmation joyeuse : goutte qui tombe, « Billy a marqué le Grand Parc des Érables ! », « +5 os » (nouveau spot
   pour Billy : +10 os ; une marque par spot et par jour maximum).
 - Chaque chien a sa couleur ; sur la carte, un spot marqué aujourd'hui porte les petites gouttes des chiens passés.
 - **Le territoire** de Billy = les spots qu'il a marqués, visible dans son profil (« 12 spots marqués ») et en

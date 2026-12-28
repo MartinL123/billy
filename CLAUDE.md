@@ -28,6 +28,8 @@ Quatre onglets : **Aujourd'hui, Apprendre, Journal, Santé** ; le profil s'ouvre
 La mission du jour reste toujours en haut d'Aujourd'hui. Les maquettes validées (« Flair — toutes les maquettes ») font foi.
 Carte, GPS, suivi en direct et boutique sont **cachés, pas supprimés** : `WALK_MAP` dans `src/features.ts`
 (`VITE_CARTE=1` au build les remontre). Ne jamais effacer les balades ni leurs tracés déjà enregistrés.
+Le style est « La piste » (`docs/style-guide.html#piste`) : un terrain de couleur par onglet, posé par `data-terrain` dans `Shell` ;
+un écran commence par `Terrain` et `BigTitle` (`src/components/Terrain.tsx`). Revenir à la version d’avant : `docs/setup/revenir-en-arriere.md`.
 Couleurs, tailles et largeurs passent par les tokens de `src/index.css`, jamais en dur dans un écran.
 
 **iPhone, iPad, ordinateur : un seul code.** Moins de 768 px : une colonne et la barre du bas. À partir de 768 px (`md`) :

@@ -77,7 +77,7 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <h1 style="margin-top:6px">Style guide</h1>
 <p class="lead">Couleurs, typographie, composants et règles d'écriture de l'app. Les tokens correspondent à <code>src/index.css</code> (<code>@theme</code>) et à <code>docs/maquettes/README.md</code>. Mis à jour le 22 octobre 2026 (rendu façon Komoot, spec V6 § 1 : graisses moyennes, retour en chevron, actions en texte, Stats, mini-cartes, tracés verts).</p>
 <nav class="toc" aria-label="Sommaire">
-<a href="#principes">Principes</a><a href="#couleurs">Couleurs</a><a href="#territoires">Territoires</a><a href="#typo">Typographie</a><a href="#formes">Formes</a><a href="#boutons">Boutons</a><a href="#composants">Composants</a><a href="#jeu">Éléments de jeu</a><a href="#icones">Icônes</a><a href="#ecriture">Écriture</a><a href="#a11y">Accessibilité</a><a href="#mouvement">Mouvement</a>
+<a href="#principes">Principes</a><a href="#piste">La piste</a><a href="#couleurs">Couleurs</a><a href="#territoires">Territoires</a><a href="#typo">Typographie</a><a href="#formes">Formes</a><a href="#boutons">Boutons</a><a href="#composants">Composants</a><a href="#jeu">Éléments de jeu</a><a href="#icones">Icônes</a><a href="#ecriture">Écriture</a><a href="#a11y">Accessibilité</a><a href="#mouvement">Mouvement</a>
 </nav>
 </header>
 
@@ -91,6 +91,19 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <div class="card"><h3 style="margin-top:0">Rien ne baisse à cause d'un mauvais jour</h3>Seule une correction volontaire change ce qui est acquis. Jamais de rouge pour un jour sans entraînement.</div>
 <div class="card"><h3 style="margin-top:0">Jamais d'écran vide</h3>Un état vide explique et propose le bouton pour le remplir.</div>
 <div class="card"><h3 style="margin-top:0">Ajout en 2 touchers</h3>Noter, ajouter une photo ou un événement : 2 touchers maximum depuis l'accueil.</div>
+</div>
+</section>
+
+<section id="piste">
+<h2>La piste</h2>
+<p class="note">Le style des écrans depuis le 28 décembre 2026 (T-131, T-136). En cas de divergence avec une section plus bas, celle-ci fait foi.</p>
+<div class="grid g3">
+<div class="card"><h3 style="margin-top:0">Un terrain par onglet</h3>Menthe <code>#A9DCC6</code> pour Aujourd'hui, le départ et le profil. Miel <code>#FFD569</code> pour Apprendre. Ciel <code>#AED4F4</code> pour le Journal, la mission et une compétence. Pêche <code>#FFC2A3</code> pour la Santé. Vert foncé <code>#1E5A50</code> pour « Bravo ».</div>
+<div class="card"><h3 style="margin-top:0">Un grand titre, un mot souligné</h3>46 px sur iPhone, 64 px sur iPad, 72 px dès 1440 px. Un seul mot souligné à la main par écran, jamais dans un formulaire.</div>
+<div class="card"><h3 style="margin-top:0">La piste en pointillés</h3>Elle ferme le terrain et relie les étapes de la journée. Elle se trace une fois, à la première ouverture de l'écran.</div>
+<div class="card"><h3 style="margin-top:0">Une seule action orange</h3><code>btn-main</code> <code>#BF5519</code>, 60 px de haut, une fois par écran. Sur un terrain, les autres boutons sont blancs (<code>btn-blanc</code>).</div>
+<div class="card"><h3 style="margin-top:0">Des mouvements courts</h3>De 150 à 400 ms, sur <code>transform</code> et <code>opacity</code>. Tout s'arrête quand l'iPhone demande moins d'animations.</div>
+<div class="card"><h3 style="margin-top:0">Dans le code</h3><code>&lt;Terrain&gt;</code>, <code>&lt;BigTitle&gt;</code>, <code>&lt;Stops&gt;</code> dans <code>src/components/Terrain.tsx</code>. Les couleurs viennent de <code>data-terrain</code> : <code>bg-terrain</code>, <code>text-encre</code>, <code>bg-clair</code>.</div>
 </div>
 </section>
 

@@ -17,8 +17,8 @@ La version d'octobre est dans `docs/archives/contexte-flair-2026-10-22.md`.
 
 | Onglet | À quoi il sert |
 | --- | --- |
-| Aujourd'hui | La mission du jour en haut, puis la journée |
-| Apprendre | Ce que le chien apprend et où il en est |
+| Aujourd'hui | La mission du jour, puis une courte liste pour la journée. Seule page avec « Commencer » |
+| Apprendre | Le chemin du chien : ce qu'il apprend et où il en est. Pas de mission ici |
 | Journal | Sorties, souvenirs, progrès |
 | Santé | Soins, poids, repas, documents |
 
@@ -76,4 +76,4 @@ Un seul document par sujet : ajouter une page à un document existant, ne pas en
 Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Flair au public demande l'accord de Martin.
 
 **Choix de Claude, à confirmer** : la mission dure 3 minutes pour tous les chiens, comme promis (« Trois minutes par
-jour »). À valider par l'éducateur ou l'éducatrice (T-069). Le code passait à 5 minutes dès 6 mois ; correction dans T-136.
+jour »). En ligne depuis le 28 décembre 2026 ; à valider par l'éducateur ou l'éducatrice (T-069).

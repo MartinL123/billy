@@ -15,8 +15,7 @@ import { useQuest } from '../today/useQuest'
 const COUNT = ['', 'une chose', 'deux choses', 'trois choses']
 
 /**
- * Une compétence en cours, sur la couleur de sa zone : son but en clair, ses cinq étapes, la prochaine. Sur téléphone, les
- * cartes se posent l’une sur l’autre quand on fait défiler (`.pile`).
+ * Une compétence en cours, sur la couleur de sa zone : son but en clair, ses cinq étapes, la prochaine.
  */
 function GoalCard({ bossId, level, index }: { bossId: string; level: number; index: number }) {
   return (
@@ -25,7 +24,7 @@ function GoalCard({ bossId, level, index }: { bossId: string; level: number; ind
       state={{ retour: 'Apprendre' }}
       data-terrain={mondeOf(territoryOf(bossId))}
       style={{ '--n': index } as CSSProperties}
-      className="carte-pile bloc-entre flex flex-col gap-4 rounded-[28px] bg-terrain p-5 text-text no-underline"
+      className="bloc-entre flex flex-col gap-4 rounded-[28px] bg-terrain p-5 text-text no-underline"
     >
       <span className="flex items-start gap-3">
         <span className="min-w-0 flex-1 font-display text-[1.5294rem] leading-[1.12] font-bold tracking-[-0.01em] md:text-[1.2941rem] land:text-[1.5294rem]">{goalTitle(bossId)}</span>
@@ -85,7 +84,7 @@ export default function Learn() {
         </Terrain>
       )}
 
-      <div className="pile">
+      <div className="cartes">
         {active.map((id, i) => (
           <GoalCard key={id} bossId={id} level={bossProgress[id]?.level ?? 0} index={i} />
         ))}

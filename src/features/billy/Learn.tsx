@@ -1,7 +1,5 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/Icons'
-import { Row, RowCard } from '../../components/Rows'
 import { TabHead } from '../../components/TabBar'
 import { BigTitle, Dots, mondeOf, Terrain } from '../../components/Terrain'
 import { goalNext, goalTitle, missionTitle, territoryOf } from '../../content/phrases'
@@ -10,7 +8,6 @@ import { useData } from '../../firebase/store'
 import { useReadOnly } from '../../firebase/viewer'
 import { dogName } from '../../lib/dogName'
 import { place } from '../../lib/garden'
-import { stepsAcquired } from '../../lib/level'
 import { BossIcon } from '../training/BossIcon'
 import { TerrainScene } from '../training/Illustration'
 import { useQuest } from '../today/useQuest'
@@ -49,7 +46,6 @@ export default function Learn() {
   const { dog, bossProgress } = useData()
   const readOnly = useReadOnly()
   const { quest, minutes, done, active } = useQuest()
-  const known = stepsAcquired(bossProgress)
   const exercise = quest.planned?.exercise
   const title = place('Il apprend, pas à pas')
   const intro = active.length ? `${dogName(dog, 'debut')} travaille ${COUNT[active.length]} en ce moment.` : `Choisissez ce que ${dogName(dog)} apprend en ce moment.`
@@ -94,15 +90,16 @@ export default function Learn() {
           <GoalCard key={id} bossId={id} level={bossProgress[id]?.level ?? 0} index={i} />
         ))}
       </div>
-      <div className="flex flex-col gap-4 md:grid md:grid-cols-2 md:items-center md:gap-(--gap)">
+      {/* Deux boutons du même gabarit : le principal change ce qu’il apprend, le secondaire montre. L’orange reste à la mission. */}
+      <div className={`grid gap-3 ${readOnly ? 'md:max-w-[420px]' : 'md:grid-cols-2 md:gap-(--gap)'}`}>
         {!readOnly && (
-          <Link to="/en-cours" className="btn btn-tertiary min-h-14 md:order-1">
+          <Link to="/en-cours" className="btn btn-primary min-h-14 md:order-1">
             {place('Changer ce qu’il apprend')}
           </Link>
         )}
-        <RowCard>
-          <Row icon={<StarIcon />} tone="or" title={place('Ce qu’il sait déjà faire')} detail={known ? `${known} étape${known > 1 ? 's' : ''} acquise${known > 1 ? 's' : ''}` : 'Ses étapes acquises s’afficheront ici'} to="/billy/progres" />
-        </RowCard>
+        <Link to="/billy/progres" className="btn btn-secondary min-h-14">
+          {place('Ce qu’il sait déjà faire')}
+        </Link>
       </div>
     </div>
   )

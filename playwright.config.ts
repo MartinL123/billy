@@ -28,7 +28,8 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     ...devices['iPhone 13'],
-    browserName: 'webkit',
+    // Safari par défaut ; E2E_NAVIGATEUR=chromium là où WebKit ne s’installe pas.
+    browserName: (process.env.E2E_NAVIGATEUR as 'webkit' | 'chromium' | undefined) ?? 'webkit',
     viewport: { width: 390, height: 844 },
     locale: 'fr-FR',
     timezoneId: 'Europe/Paris',

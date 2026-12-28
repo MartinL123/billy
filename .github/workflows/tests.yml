@@ -1,0 +1,46 @@
+name: Tests
+
+# T-142 : les tests unitaires et les parcours, dans le moteur de Safari (WebKit), que l'on n'a pas partout ailleurs.
+# Données fictives seulement : tout se passe dans les émulateurs Firebase, aucun secret n'est lu.
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parcours:
+    name: Parcours ${{ matrix.projet }} (WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        projet: [v1, carte]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm test
+        if: matrix.projet == 'v1'
+      - run: npx playwright install --with-deps webkit
+      - run: npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-billy "npx playwright test --project ${{ matrix.projet }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-${{ matrix.projet }}
+          path: playwright-report
+          retention-days: 7

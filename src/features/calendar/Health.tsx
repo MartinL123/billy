@@ -54,7 +54,7 @@ export default function Health() {
   const empty = !readOnly && events.every(isLifeStep) && documents.length === 0
 
   const weightDetail = weight && `${formatKg(weight.kg)}\u00a0kg le ${dayText(weight.date, today)}`
-  const mealsDetail = dog.feeding && meals > 0 && `${meals} par jour, ${dog.feeding.gramsPerDay}\u00a0g en tout`
+  const mealsDetail = dog.feeding && meals > 0 && `${meals} par jour${dog.feeding.gramsPerDay ? `, ${dog.feeding.gramsPerDay}\u00a0g en tout` : ''}`
 
   if (empty)
     return (

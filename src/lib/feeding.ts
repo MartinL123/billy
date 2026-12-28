@@ -21,7 +21,15 @@ export function nextMealIndex(meals: Meal[], now: string): number | undefined {
   return index === -1 ? undefined : index
 }
 
+const MEAL_LABELS = ['Matin', 'Midi', 'Après-midi', 'Soir']
+
+/** Le nom d’un repas d’après son heure. */
+export const mealLabel = (time: string): string => MEAL_LABELS[time < '11:00' ? 0 : time < '13:30' ? 1 : time < '18:00' ? 2 : 3]!
+
 export const sortMeals = (meals: Meal[]): Meal[] => [...meals].sort((a, b) => a.time.localeCompare(b.time))
+
+/** Les repas dont l’heure est choisie, dans l’ordre de la journée. */
+export const validMeals = (meals: Meal[]): Meal[] => sortMeals(meals.filter((m) => /^\d{2}:\d{2}$/.test(m.time)))
 
 /** T-111 : 1, 2, 3 ou 4 repas par jour (1 est possible). */
 export const MEAL_COUNTS = [1, 2, 3, 4] as const
@@ -35,12 +43,13 @@ const DEFAULT_TIMES: Record<number, string[]> = {
 }
 
 /**
- * Passer à `count` repas : les heures déjà choisies restent (les premières de la journée), les repas en plus prennent
- * les heures proposées encore libres. `label` donne le nom d’un repas d’après son heure (« Matin »…).
+ * Passer à `count` repas : les heures déjà choisies restent (de trois à deux : le premier et le dernier de la journée),
+ * les repas en plus prennent les heures proposées encore libres. `label` donne le nom d’un repas d’après son heure (« Matin »…).
  */
 export function resizeMeals(meals: Meal[], count: number, label: (time: string) => string): Meal[] {
   const n = Math.min(4, Math.max(1, Math.round(count)))
-  const kept = sortMeals(meals).slice(0, n)
+  const sorted = sortMeals(meals)
+  const kept = sorted.length <= n ? sorted : Array.from({ length: n }, (_, i) => sorted[n === 1 ? 0 : Math.round((i * (sorted.length - 1)) / (n - 1))]!)
   // Les heures proposées les plus éloignées des repas déjà là d’abord (pas deux repas à 30 min d’écart).
   const min = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5))
   const gap = (t: string) => Math.min(Infinity, ...kept.map((m) => Math.abs(min(m.time) - min(t))))
@@ -55,8 +64,9 @@ export function mealPortion(gramsPerDay: number, count: number): number | undefi
   return Math.round(gramsPerDay / count)
 }
 
-/** « 280 g par jour · 140 g par repas ». */
+/** « 280 g par jour · 140 g par repas », ou « 2 repas par jour » sans ration connue. */
 export function mealsNote(feeding: Feeding): string {
   const grams = portion(feeding)
+  if (!feeding.gramsPerDay) return `${feeding.meals.length} repas par jour`
   return `${feeding.gramsPerDay}\u00a0g par jour${grams ? ` · ${grams}\u00a0g par repas` : ''}`
 }

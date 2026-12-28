@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { useData } from '../../firebase/store'
 import { useToday } from '../../lib/useToday'
 import { Meals } from '../today/Meals'
+import { MealsSheet } from '../today/MealsSheet'
 import { mealsNote } from '../../lib/feeding'
 import { SubScreen } from './SubScreen'
 import { useReadOnly } from '../../firebase/viewer'
@@ -11,6 +12,7 @@ export default function HealthMeals() {
   const readOnly = useReadOnly()
   const { dog } = useData()
   const today = useToday()
+  const [adding, setAdding] = useState(false)
   return (
     <SubScreen title="Repas" info={dog.feeding && dog.feeding.meals.length > 0 && <p className="text-[0.9412rem] text-body">{mealsNote(dog.feeding)}</p>}>
       {dog.feeding && dog.feeding.meals.length > 0 ? (
@@ -21,10 +23,11 @@ export default function HealthMeals() {
         <div className="card flex flex-col items-start gap-3 p-4 md:max-w-[620px]">
           <p className="text-[1rem] font-semibold">Ses repas ne sont pas encore renseignés.</p>
           {!readOnly && (
-            <Link to="/questionnaire?etape=repas" className="btn btn-tertiary">
+            <button type="button" onClick={() => setAdding(true)} className="btn btn-main">
               Indiquer ses repas
-            </Link>
+            </button>
           )}
+          {adding && <MealsSheet onClose={() => setAdding(false)} />}
         </div>
       )}
     </SubScreen>

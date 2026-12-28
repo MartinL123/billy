@@ -4,6 +4,8 @@ import { formatTime, type ISODate } from '../../lib/dates'
 import { nextMealIndex, portion, sortMeals, type Feeding } from '../../lib/feeding'
 import { shareFiles } from '../../lib/share'
 import { ofName } from '../../lib/gender'
+import { useReadOnly } from '../../firebase/viewer'
+import { MealsSheet } from './MealsSheet'
 
 function useClock(): string {
   const read = () => new Date().toTimeString().slice(0, 5)
@@ -20,9 +22,11 @@ function useClock(): string {
   return now
 }
 
-/** Ration du jour, heures des repas, et rappels à installer dans le calendrier de l’iPhone. */
+/** Ration du jour, heures des repas, « Modifier ses repas », et rappels à installer dans le calendrier de l’iPhone. */
 export function Meals({ dogName, feeding, today }: { dogName: string; feeding: Feeding; today: ISODate }) {
   const now = useClock()
+  const readOnly = useReadOnly()
+  const [editing, setEditing] = useState(false)
   const [message, setMessage] = useState('')
   const meals = sortMeals(feeding.meals)
   const grams = portion(feeding)
@@ -49,6 +53,11 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
             )
           })}
         </ul>
+        {!readOnly && (
+          <button type="button" onClick={() => setEditing(true)} className="btn btn-main">
+            Modifier ses repas
+          </button>
+        )}
         <button type="button" onClick={() => void installReminders()} className="btn btn-tertiary">
           Recevoir les rappels
         </button>
@@ -57,6 +66,7 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
             {message}
           </p>
         )}
+        {editing && <MealsSheet feeding={feeding} onClose={() => setEditing(false)} onSaved={(moved) => setMessage(moved ? 'Rappels déjà installés ? Supprimez les anciens dans l’app Calendrier, puis touchez « Recevoir les rappels ».' : '')} />}
       </section>
   )
 }

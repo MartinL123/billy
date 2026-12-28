@@ -41,9 +41,11 @@ export function DailyLife() {
       <div className="cols">
         <div className="col">
       {fed && <Meals dogName={dog.name} feeding={dog.feeding!} today={today} />}
-      <Link to="/questionnaire?etape=repas" className="btn btn-tertiary">
-        {fed ? 'Modifier ses repas' : 'Indiquer ses repas'}
-      </Link>
+      {!fed && (
+        <Link to="/sante/repas" className="btn btn-tertiary">
+          Indiquer ses repas
+        </Link>
+      )}
         </div>
         <div className="col">
           <WalkSettings />

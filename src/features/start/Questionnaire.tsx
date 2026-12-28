@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BackLink } from '../../components/BackLink'
 import { Terrain } from '../../components/Terrain'
-import { NativePickerInput, Segmented } from '../../components/Form'
+import { NativePickerInput } from '../../components/Form'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FileImage } from '../../components/FileImage'
 import { FilePicker } from '../../components/FilePicker'
@@ -14,7 +14,8 @@ import { useData } from '../../firebase/store'
 import { declarePreApp } from '../../firebase/training'
 import type { Dog } from '../../firebase/types'
 import { isValidISO } from '../../lib/dates'
-import { MEAL_COUNTS, mealPortion, resizeMeals, sortMeals, type Meal } from '../../lib/feeding'
+import { sortMeals, validMeals, type Meal } from '../../lib/feeding'
+import { MealFields } from '../today/MealFields'
 import { nextTrainerSession, STERILISATION_PLANNED, sterilisationReminder, trainerSession } from '../../lib/events'
 import { lastDone } from '../../lib/health'
 import { agree, forSex, ofName } from '../../lib/gender'
@@ -50,9 +51,6 @@ const input = 'field min-h-14 text-[1rem]'
 const option = (on: boolean) =>
   `flex min-h-[64px] w-full items-center gap-3.5 rounded-field border-2 border-solid px-4 py-3 text-left ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`
 const chipClass = (on: boolean) => `min-h-12 rounded-full border-2 border-solid px-4 text-left text-[0.8824rem] leading-tight font-semibold ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`
-
-const MEAL_LABELS = ['Matin', 'Midi', 'Après-midi', 'Soir']
-const mealLabel = (time: string) => MEAL_LABELS[time < '11:00' ? 0 : time < '13:30' ? 1 : time < '18:00' ? 2 : 3]!
 
 function Tick({ on }: { on: boolean }) {
   return (
@@ -245,7 +243,7 @@ export default function Questionnaire() {
     else if (id === 'nourriture') save({ foodType: text(id), foodBrand: text('nourriture-marque') })
     else if (id === 'repas') {
       const perDay = Number(grams)
-      const kept = sortMeals(meals.filter((m) => /^\d{2}:\d{2}$/.test(m.time)))
+      const kept = validMeals(meals)
       save(perDay > 0 || kept.length ? { feeding: { gramsPerDay: perDay || 0, meals: kept } } : {})
     } else if (id === 'friandises') save({ treats: text(id) })
     else if (id === 'jeux') save({ games: text('jeux') ? text('jeux').split('|') : [] })
@@ -433,30 +431,7 @@ export default function Questionnaire() {
         )}
 
         {step.kind === 'meals' && (
-          <>
-            <label className="flex flex-col gap-2">
-              <span className={label}>Grammes par jour</span>
-              <input inputMode="numeric" value={grams} onChange={(e) => setGrams(e.target.value.replace(/[^\d]/g, ''))} autoComplete="off" className={input} />
-            </label>
-            {/* T-111 : 1, 2, 3 ou 4 repas par jour (1 est possible), leurs heures, puis la portion de chacun. */}
-            <Segmented legend={<span className={label}>Repas par jour</span>} options={MEAL_COUNTS.map((n) => ({ value: String(n), label: String(n) }))} value={String(meals.length)} onChange={(n) => setMeals(resizeMeals(meals, Number(n), mealLabel))} />
-            {meals.length > 0 && (
-              <div className="flex flex-col gap-2">
-                <span className={label}>{meals.length > 1 ? 'Leurs heures' : 'Son heure'}</span>
-                {meals.map((meal, i) => (
-                  <label key={i} className="flex items-center gap-3">
-                    <span className="w-24 shrink-0 text-[1rem] font-semibold">{meal.label}</span>
-                    <NativePickerInput aria-label={`Heure du repas ${i + 1}`} type="time" value={meal.time} onChange={(e) => setMeals(meals.map((m, j) => (j === i ? { time: e.target.value, label: mealLabel(e.target.value) } : m)))} className={`${input} min-w-0 flex-1 px-3`} />
-                  </label>
-                ))}
-              </div>
-            )}
-            {mealPortion(Number(grams), meals.length) !== undefined && (
-              <p role="status" className="rounded-field bg-primary-soft px-4 py-3 text-[1rem] font-semibold text-primary-dark">
-                Soit {mealPortion(Number(grams), meals.length)} g par repas
-              </p>
-            )}
-          </>
+          <MealFields grams={grams} onGrams={setGrams} meals={meals} onMeals={setMeals} />
         )}
 
         {step.kind === 'reactions' && (

@@ -116,7 +116,7 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
       {/* Dans l’app iOS, elle est déjà installée. */}
       {!isNative() && (
         <button type="button" onClick={() => setInstalling(true)} className={onCreate ? 'btn-text mt-2 min-h-11 self-center px-3' : 'btn btn-tertiary mt-6'}>
-          Comment installer l’app sur mon téléphone ?
+          Mettre l’app sur mon téléphone
         </button>
       )}
 

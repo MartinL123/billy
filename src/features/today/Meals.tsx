@@ -57,7 +57,7 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
           })}
         </ul>
         <button type="button" onClick={() => void installReminders()} className="btn btn-tertiary">
-          Recevoir les rappels sur l’iPhone
+          Recevoir les rappels
         </button>
         {message && (
           <p role="status" className="text-sm text-muted">

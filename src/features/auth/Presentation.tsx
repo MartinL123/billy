@@ -18,12 +18,14 @@ export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; on
   return (
     <main className="mx-auto flex min-h-dvh max-w-page flex-col px-6 pt-[calc(env(safe-area-inset-top)+28px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
       {/* Petit écran (320 × 568) : le logo et les précisions laissent la place à l’action principale. */}
-      <div className="flex items-center gap-3 [@media(max-height:640px)]:hidden">
+      <div className="flex items-center gap-3 md:hidden [@media(max-height:640px)]:hidden">
         <Logo />
         <span className="font-display text-[1.6471rem] font-semibold">{APP_NAME}</span>
       </div>
-      <h1 className="mt-8 font-display text-[2rem] leading-[1.12] font-semibold tracking-[-0.5px] text-balance [@media(max-height:640px)]:mt-0">{APP_PITCH}</h1>
-      <p className="mt-3 text-[1.0588rem] leading-[1.4] text-body">Et chaque jour, un petit pas pensé pour lui.</p>
+      <h1 className="mt-8 md:hidden font-display text-[2rem] leading-[1.12] font-semibold tracking-[-0.5px] text-balance [@media(max-height:640px)]:mt-0">{APP_PITCH}</h1>
+      <p className="mt-3 text-[1.0588rem] leading-[1.4] text-body md:hidden">Et chaque jour, un petit pas pensé pour lui.</p>
+      {/* Grand écran : la promesse est dans le panneau vert. */}
+      <h1 className="title-screen hidden md:block">{APP_NAME} vous guide, pas à pas</h1>
       <ul className="m-0 mt-7 flex list-none flex-col gap-5 p-0">
         {POINTS.map((p) => (
           <li key={p.title} className="flex items-center gap-3.5">

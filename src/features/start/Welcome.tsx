@@ -26,27 +26,33 @@ export default function Welcome() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+32px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <DogPhoto size={112} />
-        <h1 className="title-screen">Tout est prêt pour {dogName(dog)}</h1>
-        <p className="text-[1rem] leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
-      </div>
-      {exercise && (
-        <section aria-label="Sa première mission" className="card flex flex-col gap-3 p-[18px]">
-          <p className="eyebrow">Sa première mission</p>
-          <h2 className="title-mission">{missionTitle(exercise)}</h2>
-          {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg [@media(max-height:40em)]:hidden [.texte-grand_&]:hidden" />}
-          <p className="text-[1rem] leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart) ?? goalPurpose(quest.bossId)}</p>
-        </section>
-      )}
-      <div className="mt-auto flex flex-col gap-2 pt-2">
-        <Link to={exercise ? '/mission' : '/'} replace className="btn btn-main min-h-14">
-          Commencer
-        </Link>
-        <Link to="/" replace className="btn-text min-h-11 self-center px-4">
-          Voir sa journée
-        </Link>
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+32px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
+      <div className="cols md:items-center">
+        <div className="col">
+          <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-left">
+            <DogPhoto size={112} />
+            <h1 className="title-screen">Tout est prêt pour {dogName(dog)}</h1>
+            <p className="text-[1rem] leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
+          </div>
+          <div className="order-2 mt-auto flex md:order-none md:mt-0 flex-col gap-2 pt-2">
+            <Link to={exercise ? '/mission' : '/'} replace className="btn btn-main min-h-14">
+              Commencer
+            </Link>
+            <Link to="/" replace className="btn-text min-h-11 self-center px-4">
+              Voir sa journée
+            </Link>
+          </div>
+        </div>
+        <div className="col">
+          {exercise && (
+            <section aria-label="Sa première mission" className="card order-1 flex md:order-none flex-col gap-3 p-[18px]">
+              <p className="eyebrow">Sa première mission</p>
+              <h2 className="title-mission">{missionTitle(exercise)}</h2>
+              {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg md:h-[240px] [@media(max-height:40em)]:hidden [.texte-grand_&]:hidden" />}
+              <p className="text-[1rem] leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart) ?? goalPurpose(quest.bossId)}</p>
+            </section>
+          )}
+        </div>
       </div>
     </main>
   )

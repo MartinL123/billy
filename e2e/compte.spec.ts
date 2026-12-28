@@ -41,7 +41,7 @@ async function leftovers(uid: string): Promise<string[]> {
 
 test('T-126 · un inconnu comprend l’app, crée son compte et arrive aux questions', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByText('Toute la vie de votre chien au même endroit')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Toute la vie de votre chien au même endroit' })).toBeVisible()
   // L'action principale est visible sans défiler.
   await expect(page.getByRole('button', { name: 'Commencer' })).toBeInViewport()
   await signUp(page, newEmail())

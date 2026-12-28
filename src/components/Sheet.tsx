@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { DangerButton } from './Buttons'
+import { CloseIcon } from './Icons'
 
 /** Hauteur masquée par le clavier iOS, pour garder la feuille au-dessus. */
 function useKeyboardInset(): number {
@@ -31,7 +32,7 @@ const CLOSE_DISTANCE = 100
 const CLOSE_SPEED = 0.5
 
 /**
- * Feuille qui glisse depuis le bas : poignée, tap sur le fond pour fermer, glisser la poignée vers le bas pour fermer
+ * Feuille qui glisse depuis le bas (à partir de l’iPad, une fenêtre de 480 px au centre) : poignée, tap sur le fond pour fermer, glisser la poignée vers le bas pour fermer
  * (R-058). À l’ouverture, le focus entre dans la feuille et l’écran du dessous devient inerte (VoiceOver, clavier) ;
  * à la fermeture, il revient au bouton qui l’a ouverte.
  */
@@ -84,7 +85,7 @@ export function Sheet({ label, onClose, children }: SheetProps) {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-50 md:flex md:items-center md:justify-center md:p-6">
       <button type="button" aria-label="Fermer" tabIndex={-1} onClick={onClose} className="absolute inset-0 animate-fade border-0 bg-[rgba(24,32,30,0.35)]" />
       <div
         ref={dialog}
@@ -93,7 +94,7 @@ export function Sheet({ label, onClose, children }: SheetProps) {
         aria-label={label}
         tabIndex={-1}
         style={{ bottom: keyboard, transform: drag ? `translateY(${drag}px)` : undefined, transition: drag || start.current ? 'none' : undefined }}
-        className="absolute inset-x-0 flex max-h-[92dvh] animate-sheet flex-col gap-3 overflow-y-auto rounded-t-panel bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+24px)] outline-none transition-transform duration-200"
+        className="absolute inset-x-0 flex max-h-[92dvh] animate-sheet flex-col gap-3 overflow-y-auto rounded-t-panel bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+24px)] outline-none transition-transform duration-200 md:relative md:inset-x-auto md:max-h-full md:w-[480px] md:animate-fade md:rounded-panel md:p-7 md:shadow-panel md:[&_h2]:pr-12"
       >
         {/* La poignée : on la tire vers le bas pour fermer, ou on la touche (VoiceOver : « Fermer »). */}
         <button
@@ -107,9 +108,13 @@ export function Sheet({ label, onClose, children }: SheetProps) {
             start.current = null
             setDrag(0)
           }}
-          className="-mx-5 -mb-2 flex min-h-11 shrink-0 touch-none items-center justify-center border-0 bg-transparent"
+          className="-mx-5 -mb-2 flex min-h-11 shrink-0 touch-none items-center justify-center border-0 bg-transparent md:hidden"
         >
           <span className="h-[5px] w-10 rounded-full bg-line-strong" />
+        </button>
+        {/* iPad et ordinateur : une fenêtre au centre, avec sa croix. */}
+        <button type="button" aria-label="Fermer" onClick={onClose} className="absolute top-5 right-5 z-10 hidden size-11 items-center justify-center rounded-full border-0 bg-bg text-text md:flex">
+          <CloseIcon size={20} />
         </button>
         {children}
       </div>

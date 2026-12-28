@@ -118,14 +118,14 @@ function RestDay() {
     back()
   }
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="flex flex-col gap-3 rounded-b-panel bg-primary px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white">
+    <div className="mx-auto min-h-dvh max-w-page md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:items-start md:gap-x-(--gap) md:gap-y-4 md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
+      <header className="flex flex-col gap-3 rounded-b-panel bg-primary px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white md:rounded-panel md:px-5 md:pt-3.5">
         <BackLink label="Aujourd’hui" onClick={back} onDark />
         <p className="surtitre">Mission du jour</p>
         <h1 className="title-screen">Aujourd’hui, repos</h1>
         <p className="text-[0.8824rem] leading-snug text-white/90">{quest.afterHardDay ? 'Hier était difficile : aujourd’hui, on souffle.' : 'Un jour sans exercice l’aide à retenir ce qu’il apprend.'}</p>
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+120px)]">
+      <main className="flex flex-col gap-4 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+120px)] md:col-start-2 md:row-span-4 md:row-start-1 md:p-0">
         <h2 className={sectionTitle}>Des idées pour {dogName(dog)}</h2>
         <ul className="card m-0 flex list-none flex-col p-0">
           {REST_IDEAS.map((idea, i) => (
@@ -136,8 +136,8 @@ function RestDay() {
         </ul>
         <p className="text-[0.8824rem] leading-snug text-muted">Aucun exercice aujourd’hui. Le repos compte comme une vraie action.</p>
       </main>
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-page px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="dock md:row-start-2">
+        <div className="dock-in">
           {done ? (
             <p className="flex min-h-[58px] items-center justify-center gap-2 rounded-full bg-gold-soft text-[1rem] font-bold text-gold-ink">
               <CheckIcon size={22} strokeWidth={3} />
@@ -196,8 +196,8 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const pill = 'flex min-h-9 items-center rounded-full bg-white/16 px-3 text-[0.8824rem] font-bold'
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white" style={{ background: inkOn(territory) }}>
+    <div className="mx-auto min-h-dvh max-w-page md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:items-start md:gap-x-(--gap) md:gap-y-4 md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
+      <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white md:rounded-panel md:px-5 md:pt-3.5" style={{ background: inkOn(territory) }}>
         <BackLink label={fromQuest ? 'Aujourd’hui' : 'Retour'} onClick={back} onDark />
         {fromQuest && <p className="surtitre">Mission du jour</p>}
         <h1 className="title-screen">{exercise.name}</h1>
@@ -213,8 +213,12 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
         </div>
       </header>
 
-      <main className="flex flex-col gap-5 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+170px)]">
-        {exercise.scene && <Illustration scene={exercise.scene} className="h-[150px] bg-surface" />}
+      <main className="flex flex-col gap-5 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+170px)] md:col-start-2 md:row-span-4 md:row-start-1 md:p-0">
+        {exercise.scene && (
+          <div className="md:hidden">
+            <Illustration scene={exercise.scene} className="h-[150px] bg-surface" />
+          </div>
+        )}
 
         <section className="card flex flex-col gap-2 p-4">
           <h2 className={sectionTitle}>Ce qu’il faut</h2>
@@ -280,8 +284,13 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
         )}
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto flex max-w-page flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      {exercise.scene && (
+        <div className="hidden md:row-start-2 md:block">
+          <Illustration scene={exercise.scene} className="h-[240px] bg-surface" />
+        </div>
+      )}
+      <div className="dock md:row-start-3">
+        <div className="dock-in">
           {timer.running ? (
             <div role="timer" aria-live="off" className="flex min-h-[58px] items-center justify-between gap-3 rounded-full bg-primary pr-1.5 pl-6 text-white">
               <span className="font-display text-[1.7647rem] leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>

@@ -51,10 +51,10 @@ export default function EntryView() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label={backLabel} onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)]">
+      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
         {route ? (
           <div>
             <p className="text-[0.8824rem] text-muted">{formatDayHeading(entry.date)}</p>
@@ -63,32 +63,38 @@ export default function EntryView() {
         ) : (
           <h1 className="title-screen">Le {formatLong(entry.date)}</h1>
         )}
-        {route && (
-          <section aria-label="En chiffres" className="card p-[18px]">
-            <Stats items={walkStats(route)} />
-          </section>
-        )}
-        <Pending show={entry.pending} />
-        {text && <p className="text-[1.1176rem] leading-[1.45] whitespace-pre-wrap">{text}</p>}
-        <MomentChips entry={entry} />
-        {entry.photos.length > 0 && (
-          <div className={`grid gap-1.5 ${entry.photos.length > 1 ? 'grid-cols-2' : ''}`}>
-            {entry.photos.map((photo, i) => (
-              <button key={photo.fileId} type="button" aria-label={`Voir la photo ${i + 1} en plein écran`} onClick={() => setViewer(i)} className="block overflow-hidden rounded-field border-0 bg-transparent p-0">
-                <FileImage fileId={photo.thumbFileId} alt="" className={entry.photos.length > 1 ? 'aspect-square w-full' : 'h-[260px] w-full'} hideMissing />
-              </button>
-            ))}
+        <div className="cols">
+          {entry.photos.length > 0 && <div className="col">
+            {entry.photos.length > 0 && (
+              <div className={`order-1 grid gap-1.5 md:order-none ${entry.photos.length > 1 ? 'grid-cols-2' : ''}`}>
+                {entry.photos.map((photo, i) => (
+                  <button key={photo.fileId} type="button" aria-label={`Voir la photo ${i + 1} en plein écran`} onClick={() => setViewer(i)} className="block overflow-hidden rounded-field border-0 bg-transparent p-0">
+                    <FileImage fileId={photo.thumbFileId} alt="" className={entry.photos.length > 1 ? 'aspect-square w-full' : 'h-[260px] w-full md:h-[380px]'} hideMissing />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>}
+          <div className="col">
+            {route && (
+              <section aria-label="En chiffres" className="card p-[18px]">
+                <Stats items={walkStats(route)} />
+              </section>
+            )}
+            <Pending show={entry.pending} />
+            {text && <p className="text-[1.1176rem] leading-[1.45] whitespace-pre-wrap">{text}</p>}
+            <MomentChips entry={entry} />
+            {/* Visiteur (T-048) : il regarde le souvenir, sans le partager ni le modifier. */}
+            {!readOnly && (
+              <>
+                {/* Gelé (T-072) : « Partager avec la meute » n’est plus proposé (SharedWithPack reste plus bas). */}
+                <Link to={`/souvenir/${entry.id}/modifier`} className="btn btn-tertiary order-2 mt-2 md:order-none">
+                  Modifier
+                </Link>
+              </>
+            )}
           </div>
-        )}
-        {/* Visiteur (T-048) : il regarde le souvenir, sans le partager ni le modifier. */}
-        {!readOnly && (
-          <>
-            {/* Gelé (T-072) : « Partager avec la meute » n’est plus proposé (SharedWithPack reste plus bas). */}
-            <Link to={`/souvenir/${entry.id}/modifier`} className="btn btn-tertiary mt-2">
-              Modifier
-            </Link>
-          </>
-        )}
+        </div>
       </main>
       {viewer !== null && <PhotoViewer photos={entry.photos} start={viewer} onClose={() => setViewer(null)} />}
     </div>

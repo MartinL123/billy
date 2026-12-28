@@ -49,7 +49,7 @@ export default function Shop() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="screen-bar flex items-center justify-between px-4 md:px-page">
         <BackLink label="L’arbre" onClick={back} />
         <span className="flex items-center gap-1.5 rounded-full bg-[#FFF8E6] px-3.5 py-2 text-[1rem] font-bold text-gold-dark" aria-label={`${solde} os`}>
           <BoneIcon size={22} />

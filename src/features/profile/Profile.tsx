@@ -150,64 +150,74 @@ export default function Profile() {
   const open = (to: string) => (readOnly ? {} : { to, back: 'Profil' })
 
   return (
-    <div className="mx-auto flex max-w-page flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+40px)]">
-      <header className="sticky top-0 z-10 -mx-5 flex items-center justify-between bg-bg px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+    <div className="mx-auto flex max-w-page flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+40px)] md:gap-(--gap) md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)]">
+      <header className="screen-bar -mx-5 flex items-center justify-between px-5 md:px-page md:hidden">
         <BackLink label="Aujourd’hui" onClick={back} />
       </header>
 
       <div className="flex items-center gap-4">
         <DogPhoto size={84} alt={`Photo ${ofName(dog.name)}`} />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="title-screen [overflow-wrap:anywhere]">{dog.name}</h1>
           <p className="text-[1rem] leading-[1.4] text-body">{[isValidISO(dog.birthDate) ? formatAgeShort(dog.birthDate, today) : '', breed].filter(Boolean).join(', ')}</p>
         </div>
+        {!readOnly && (
+          <Link to="/profil/modifier" className="btn btn-tertiary hidden px-6 md:flex">
+            Modifier
+          </Link>
+        )}
       </div>
       <Pending show={dog.pending} />
 
-      <h2 className="title-section mt-2 -mb-1">Son quotidien</h2>
-      <RowCard label="Son quotidien">
-        <Row icon={<PawIcon size={22} color="currentColor" />} title="Son identité" detail={(readOnly && identity) || 'Naissance, puce, race'} {...open('/profil/modifier')} />
-        <Row icon={<InfoIcon />} title={place('Ce qui l’inquiète')} detail={worries.length ? worries.map((p, i) => (i ? `${p.label.charAt(0).toLocaleLowerCase('fr')}${p.label.slice(1)}` : p.label)).join(', ') : 'Pas encore renseigné'} {...open('/questionnaire?etape=reactions')} />
-        <Row icon={<CalendarIcon />} title="Ses repas et ses sorties" detail={`${meals ? `${meals} repas` : 'Repas à renseigner'}, 3 sorties`} {...open('/profil/quotidien')} />
-        {!readOnly && <Row icon={<NoteIcon />} title={status.complete ? 'Ses réponses de départ' : 'Compléter son profil'} detail={statusLabel(status)} to={status.complete ? '/questionnaire?etape=fin' : '/questionnaire'} />}
-      </RowCard>
-
-      <h2 className="title-section mt-2 -mb-1">Ses contacts</h2>
-      <RowCard label="Ses contacts">
-        <ContactRow role="Vétérinaire" action="le vétérinaire" contact={dog.vet} />
-        <ContactRow role="Éducateur" action="l’éducateur" contact={dog.trainer} />
-      </RowCard>
-
-      {readOnly ? (
-        <VisitorAccount />
-      ) : (
-        <>
-          <h2 className="title-section mt-2 -mb-1">Vous</h2>
-          {(pendingCount > 0 || !online || spaceLevel !== 'ok') && (
-            <div role="status" className="flex flex-col gap-1 rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug font-semibold text-info-ink">
-              {!online && <p>Hors ligne. Tout reste gardé sur ce téléphone.</p>}
-              {pendingCount > 0 && <p>{pendingCount > 1 ? `${pendingCount} éléments en attente d’envoi` : '1 élément en attente d’envoi'}</p>}
-              {spaceLevel !== 'ok' && <p>{spaceLevel === 'plein' ? FULL_MESSAGE : ALMOST_FULL_MESSAGE}</p>}
-            </div>
-          )}
-          <RowCard label="Vous">
-            <Row icon={<HeartIcon />} title="Partager avec un proche" detail="Il voit tout, sans rien modifier" to="/profil/proches" />
-            {isNative() && <Row icon={<InfoIcon />} title="Notifications" detail="Missions, soins, sorties" onClick={() => setSetting('notifications')} />}
-            {isNative() && WALK_MAP && <Row icon={<PawIcon size={22} color="currentColor" />} title="Balades détectées" detail="Apple Watch et iPhone" onClick={() => setSetting('detectees')} />}
-            {isNative() && WALK_MAP && <Row icon={<ShareIcon />} title="Partage en direct" detail="Les proches qui suivent la balade" onClick={() => setSetting('proches')} />}
-            {!isStandalone() && <Row icon={<ShareIcon />} title={`Mettre ${APP_NAME} sur le téléphone`} to="/installer" />}
-            <Row icon={<LockIcon />} title="Changer mon mot de passe" onClick={() => setChangingPassword(true)} />
-            <Row icon={<InfoIcon />} title="Vos données et vous" to="/confidentialite" />
+      <div className="cols">
+        <div className="col">
+          <h2 className="title-section mt-2 -mb-1 md:mt-0">Son quotidien</h2>
+          <RowCard label="Son quotidien">
+            <Row icon={<PawIcon size={22} color="currentColor" />} title="Son identité" detail={(readOnly && identity) || 'Naissance, puce, race'} {...open('/profil/modifier')} />
+            <Row icon={<InfoIcon />} title={place('Ce qui l’inquiète')} detail={worries.length ? worries.map((p, i) => (i ? `${p.label.charAt(0).toLocaleLowerCase('fr')}${p.label.slice(1)}` : p.label)).join(', ') : 'Pas encore renseigné'} {...open('/questionnaire?etape=reactions')} />
+            <Row icon={<CalendarIcon />} title="Ses repas et ses sorties" detail={`${meals ? `${meals} repas` : 'Repas à renseigner'}, 3 sorties`} {...open('/profil/quotidien')} />
+            {!readOnly && <Row icon={<NoteIcon />} title={status.complete ? 'Ses réponses de départ' : 'Compléter son profil'} detail={statusLabel(status)} to={status.complete ? '/questionnaire?etape=fin' : '/questionnaire'} />}
           </RowCard>
-          <button type="button" onClick={() => setConfirmLogout(true)} className="btn btn-tertiary min-h-14">
-            Se déconnecter
-          </button>
-          <button type="button" onClick={() => setDeleting(true)} className="btn-text min-h-11 self-center px-4 text-danger">
-            Supprimer mon compte
-          </button>
-          <p className="text-center text-[0.8235rem] leading-snug [overflow-wrap:anywhere] text-muted">Connecté avec {email}</p>
-        </>
-      )}
+
+          <h2 className="title-section mt-2 -mb-1 md:mt-0">Ses contacts</h2>
+          <RowCard label="Ses contacts">
+            <ContactRow role="Vétérinaire" action="le vétérinaire" contact={dog.vet} />
+            <ContactRow role="Éducateur" action="l’éducateur" contact={dog.trainer} />
+          </RowCard>
+        </div>
+        <div className="col">
+          {readOnly ? (
+            <VisitorAccount />
+          ) : (
+            <>
+              <h2 className="title-section mt-2 -mb-1 md:mt-0">Vous</h2>
+              {(pendingCount > 0 || !online || spaceLevel !== 'ok') && (
+                <div role="status" className="flex flex-col gap-1 rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug font-semibold text-info-ink">
+                  {!online && <p>Hors ligne. Tout reste gardé sur ce téléphone.</p>}
+                  {pendingCount > 0 && <p>{pendingCount > 1 ? `${pendingCount} éléments en attente d’envoi` : '1 élément en attente d’envoi'}</p>}
+                  {spaceLevel !== 'ok' && <p>{spaceLevel === 'plein' ? FULL_MESSAGE : ALMOST_FULL_MESSAGE}</p>}
+                </div>
+              )}
+              <RowCard label="Vous">
+                <Row icon={<HeartIcon />} title="Partager avec un proche" detail="Il voit tout, sans rien modifier" to="/profil/proches" />
+                {isNative() && <Row icon={<InfoIcon />} title="Notifications" detail="Missions, soins, sorties" onClick={() => setSetting('notifications')} />}
+                {isNative() && WALK_MAP && <Row icon={<PawIcon size={22} color="currentColor" />} title="Balades détectées" detail="Apple Watch et iPhone" onClick={() => setSetting('detectees')} />}
+                {isNative() && WALK_MAP && <Row icon={<ShareIcon />} title="Partage en direct" detail="Les proches qui suivent la balade" onClick={() => setSetting('proches')} />}
+                {!isStandalone() && <Row icon={<ShareIcon />} title={`Mettre ${APP_NAME} sur le téléphone`} to="/installer" />}
+                <Row icon={<LockIcon />} title="Changer mon mot de passe" onClick={() => setChangingPassword(true)} />
+                <Row icon={<InfoIcon />} title="Vos données et vous" to="/confidentialite" />
+              </RowCard>
+              <button type="button" onClick={() => setConfirmLogout(true)} className="btn btn-tertiary min-h-14">
+                Se déconnecter
+              </button>
+              <button type="button" onClick={() => setDeleting(true)} className="btn-text min-h-11 self-center px-4 text-danger">
+                Supprimer mon compte
+              </button>
+              <p className="text-center text-[0.8235rem] leading-snug [overflow-wrap:anywhere] text-muted">Connecté avec {email}</p>
+            </>
+          )}
+        </div>
+      </div>
 
       <p className="text-center text-[0.8235rem] text-muted">{versionLabel(new Date(__BUILD_TIME__))}</p>
 

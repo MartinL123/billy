@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom'
-import { TabLayout } from './components/TabBar'
+import { Shell, TabLayout } from './components/TabBar'
 import { ToastProvider } from './components/Toast'
 import Door from './features/auth/Door'
 import { Privacy } from './features/auth/Privacy'
@@ -262,6 +262,7 @@ export default function App() {
             </>
           )}
           <ScrollToTop />
+          <Shell>
           <Screen>
           <Routes>
             <Route element={<TabLayout />}>
@@ -330,6 +331,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Screen>
+          </Shell>
         </HashRouter>
       </ToastProvider>
     </DataProvider>

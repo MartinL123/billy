@@ -32,7 +32,7 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
         e.preventDefault()
         if (!disabled) onSubmit()
       }}
-      className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)]"
+      className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[760px] md:justify-center"
     >
       <header className="flex items-center gap-3">
         <BackLink label="Retour" onClick={onBack} className="self-center" />
@@ -45,13 +45,15 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
           {step} sur {STEPS}
         </span>
       </header>
-      <main key={step} className="q-next flex flex-1 flex-col gap-5 pt-5">
+      <main key={step} className="q-next flex flex-1 flex-col gap-5 pt-5 md:flex-none md:gap-6">
+        <div className="contents md:card md:flex md:flex-col md:gap-5 md:p-8">
         <div className="flex flex-col gap-2">
           <h1 className="title-screen">{title}</h1>
           {text && <p className="text-[1rem] leading-[1.4] text-body">{text}</p>}
         </div>
         {children}
-        <div className="mt-auto flex flex-col gap-2 pt-4">
+        </div>
+        <div className="mt-auto flex flex-col gap-2 pt-4 md:mt-0 md:flex-row-reverse md:items-center md:gap-4 md:pt-0 md:[&>.btn]:px-9">
           <button type="submit" disabled={disabled} className="btn btn-main min-h-14">
             {submitLabel}
           </button>
@@ -137,6 +139,7 @@ export default function Depart() {
   if (step === 1)
     return (
       <StartStep step={1} title={'Comment s’appelle votre chien\u00a0?'} onBack={() => navigate('/', { replace: true })} onSubmit={saveIdentity} submitLabel="Continuer" disabled={sending}>
+        <div className="contents md:grid md:grid-cols-2 md:items-start md:gap-4">
         <TextField label="Son nom" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} autoComplete="off" autoCapitalize="words" />
         <div className="flex flex-col gap-1.5">
           <label htmlFor={birthId} className="text-[0.8824rem] font-semibold">
@@ -147,7 +150,8 @@ export default function Depart() {
             {errors.birth ?? 'Une date approximative convient.'}
           </p>
         </div>
-        <FilePicker accept="image/*" multiple={false} onFiles={(files) => void choosePhoto(files)} className="tap card flex min-h-20 items-center gap-3.5 p-4 text-left">
+        </div>
+        <FilePicker accept="image/*" multiple={false} onFiles={(files) => void choosePhoto(files)} className="tap card flex min-h-20 items-center gap-3.5 p-4 text-left md:self-start md:border-2 md:border-dashed md:border-line-strong md:pr-8 md:shadow-none">
           <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-primary">{dog.photoThumbFileId ? <FileImage fileId={dog.photoThumbFileId} alt="" className="size-full" eager /> : <PhotoIcon size={24} />}</span>
           <span className="flex flex-col gap-0.5">
             <span className="text-[1rem] font-bold">{sending ? 'Un instant…' : dog.photoThumbFileId ? 'Changer sa photo' : 'Ajouter sa photo'}</span>
@@ -165,7 +169,7 @@ export default function Depart() {
   if (step === 2)
     return (
       <StartStep step={2} title={`Par quoi commencer avec ${name.trim() || dog.name}\u00a0?`} text="Ce sera sa première mission." onBack={() => go(1)} onSubmit={saveChoice} submitLabel="Continuer" disabled={!choice}>
-        <div role="radiogroup" aria-label="Par quoi commencer" className="flex flex-col gap-2.5">
+        <div role="radiogroup" aria-label="Par quoi commencer" className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-3 md:[&>:last-child]:col-span-2">
           {START_CHOICES.map(({ value, label }) => {
             const on = choice === value
             return (
@@ -196,7 +200,7 @@ export default function Depart() {
       }
     >
       {CARES.map((c) => (
-        <section key={c} className="card flex items-center gap-3 px-4 py-3">
+        <section key={c} className="card flex items-center gap-3 px-4 py-3 md:bg-bg md:shadow-none">
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="text-[1rem] font-bold">{LAST_CARES[c].label}</span>
             <span className="text-[0.8824rem] text-muted">{LAST_CARES[c].next}</span>

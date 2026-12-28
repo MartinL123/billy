@@ -30,6 +30,11 @@ Carte, GPS, suivi en direct et boutique sont **cachés, pas supprimés** : `WALK
 (`VITE_CARTE=1` au build les remontre). Ne jamais effacer les balades ni leurs tracés déjà enregistrés.
 Couleurs, tailles et largeurs passent par les tokens de `src/index.css`, jamais en dur dans un écran.
 
+**iPhone, iPad, ordinateur : un seul code.** Moins de 768 px : une colonne et la barre du bas. À partir de 768 px (`md`) :
+menu à gauche de 92 px, fenêtres centrées. À partir de 1100 px (`land`) : le souvenir s'ouvre à droite de la liste du Journal.
+À partir de 1280 px (`xl`) : menu de 232 px avec les noms. Un écran met ses deux colonnes avec `cols` / `col` (sans effet sur
+téléphone), ses marges avec `px-page`, son action avec `dock` ; le menu vient de `Shell` (`src/components/TabBar.tsx`).
+
 Lire avant toute nouvelle fonctionnalité (l'index complet est dans `docs/README.md`) :
 - **`docs/specs/spec-v6-balades-komoot.md` : la spec en cours pour les balades et le style des écrans (rendu façon Komoot, fiche de balade, arrêts, données Watch, partage en direct). Elle fait foi sur la V5, la V4 et la V3 pour ces sujets.**
 - **`docs/design/contexte-flair.md` : le contexte du produit (personas, règles, décisions, où vivent les choses). À lire en premier.**

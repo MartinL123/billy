@@ -116,7 +116,108 @@ export default function EventForm() {
 
   return (
     <>
-      <FormScreen title={existing ? "Modifier l’événement" : 'Nouvel événement'} submitLabel="Enregistrer" onCancel={back} onSubmit={save}>
+      <FormScreen title={existing ? "Modifier l’événement" : 'Nouvel événement'} submitLabel="Enregistrer" onCancel={back} onSubmit={save}
+        side={
+          <>
+            <div className="grid grid-cols-2 gap-3">
+              <TextField label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} error={errors.date} className="px-3" />
+              <TextField
+                label={
+                  <>
+                    Heure
+                    <Optional />
+                  </>
+                }
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                className="px-3"
+              />
+            </div>
+
+            <Segmented
+              legend="Se répète"
+              options={RECURRENCES}
+              value={recurrence}
+              onChange={setRecurrence}
+              hint={
+                recurrence !== 'none' && (
+                  <>
+                    {suggested && `Suggéré pour ${suggested}. `}
+                    Le suivant sera créé quand vous marquerez celui-ci comme fait.
+                  </>
+                )
+              }
+            />
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="note" className="text-[1rem] font-semibold">
+                Note
+                <Optional />
+              </label>
+              <textarea
+                id="note"
+                rows={3}
+                placeholder="Produit, dose, remarque…"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="field resize-none py-3.5"
+              />
+            </div>
+
+            {linked.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <span className="text-[1rem] font-semibold">Documents joints</span>
+                <div className="card px-4 py-1">
+                  {linked.map((document, i) => (
+                    <Link
+                      key={document.id}
+                      to={`/document/${document.id}`}
+                      className={`flex min-h-12 items-center gap-3 text-base font-semibold text-text no-underline ${i ? 'border-t border-divider' : ''}`}
+                    >
+                      <PaperclipIcon size={20} className="shrink-0 text-primary" />
+                      <span className="truncate">{document.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={attach}
+              className="flex h-[52px] items-center justify-center gap-2 rounded-field border-2 border-dashed border-line-strong bg-transparent text-[1rem] font-semibold text-primary"
+            >
+              <PaperclipIcon size={20} />
+              Joindre un document
+            </button>
+
+            {existing && (
+              <div className="flex flex-col gap-1 pt-2">
+                {existing.date && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEventDone(existing, !existing.done)
+                      back()
+                    }}
+                    className="btn btn-tertiary"
+                  >
+                    {existing.done ? 'Remettre à faire' : 'Marquer comme fait'}
+                  </button>
+                )}
+                {existing.date && !existing.done && (
+                  <button type="button" onClick={exportToCalendar} className="btn btn-tertiary">
+                    <CalendarIcon size={20} />
+                    Ajouter à mon calendrier
+                  </button>
+                )}
+                <DangerButton onClick={() => setConfirmDelete(true)}>Supprimer l’événement</DangerButton>
+              </div>
+            )}
+          </>
+        }
+      >
         <fieldset className="m-0 border-0 p-0">
           <legend className="mb-2.5 p-0 text-[1rem] font-semibold">Type</legend>
           {/* T-111 : les pastilles communes (« chip »), chacune sur une ligne, jamais compressées ; les rangées passent à la ligne comme sur la maquette. */}
@@ -140,103 +241,6 @@ export default function EventForm() {
         </fieldset>
 
         <TextField label="Titre" value={title} onChange={(e) => setTitle(e.target.value)} error={errors.title} enterKeyHint="done" />
-
-        <div className="grid grid-cols-2 gap-3">
-          <TextField label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} error={errors.date} className="px-3" />
-          <TextField
-            label={
-              <>
-                Heure
-                <Optional />
-              </>
-            }
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-            className="px-3"
-          />
-        </div>
-
-        <Segmented
-          legend="Se répète"
-          options={RECURRENCES}
-          value={recurrence}
-          onChange={setRecurrence}
-          hint={
-            recurrence !== 'none' && (
-              <>
-                {suggested && `Suggéré pour ${suggested}. `}
-                Le suivant sera créé quand vous marquerez celui-ci comme fait.
-              </>
-            )
-          }
-        />
-
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="note" className="text-[1rem] font-semibold">
-            Note
-            <Optional />
-          </label>
-          <textarea
-            id="note"
-            rows={3}
-            placeholder="Produit, dose, remarque…"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className="field resize-none py-3.5"
-          />
-        </div>
-
-        {linked.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <span className="text-[1rem] font-semibold">Documents joints</span>
-            <div className="card px-4 py-1">
-              {linked.map((document, i) => (
-                <Link
-                  key={document.id}
-                  to={`/document/${document.id}`}
-                  className={`flex min-h-12 items-center gap-3 text-base font-semibold text-text no-underline ${i ? 'border-t border-divider' : ''}`}
-                >
-                  <PaperclipIcon size={20} className="shrink-0 text-primary" />
-                  <span className="truncate">{document.title}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={attach}
-          className="flex h-[52px] items-center justify-center gap-2 rounded-field border-2 border-dashed border-line-strong bg-transparent text-[1rem] font-semibold text-primary"
-        >
-          <PaperclipIcon size={20} />
-          Joindre un document
-        </button>
-
-        {existing && (
-          <div className="flex flex-col gap-1 pt-2">
-            {existing.date && (
-              <button
-                type="button"
-                onClick={() => {
-                  setEventDone(existing, !existing.done)
-                  back()
-                }}
-                className="btn btn-tertiary"
-              >
-                {existing.done ? 'Remettre à faire' : 'Marquer comme fait'}
-              </button>
-            )}
-            {existing.date && !existing.done && (
-              <button type="button" onClick={exportToCalendar} className="btn btn-tertiary">
-                <CalendarIcon size={20} />
-                Ajouter au calendrier de l’iPhone
-              </button>
-            )}
-            <DangerButton onClick={() => setConfirmDelete(true)}>Supprimer l’événement</DangerButton>
-          </div>
-        )}
       </FormScreen>
 
       {confirmDelete && existing && (

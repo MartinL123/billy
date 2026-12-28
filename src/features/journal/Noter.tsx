@@ -183,15 +183,15 @@ export default function Noter() {
       }}
       className="mx-auto max-w-page"
     >
-      <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="screen-bar flex items-center justify-between px-4 md:flex-col md:items-start md:gap-1 md:px-page">
         <button type="button" onClick={leave} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
         </button>
-        <h1 className="text-lg font-bold">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
-        <div className="w-[76px]" />
+        <h1 className="text-lg font-bold md:title-screen md:font-semibold">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
+        <div className="w-[76px] md:hidden" />
       </header>
 
-      <div className="flex flex-col gap-6 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)]">
+      <div className="flex flex-col gap-6 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
         {fromQuest && (
           <div className="flex flex-wrap items-center gap-2">
             <SkillPill bossId={skills[0] ?? ''} />
@@ -199,129 +199,133 @@ export default function Noter() {
           </div>
         )}
 
-        {/* 1. La photo : une grande zone, la photothèque (jamais l’appareil photo). */}
-        <div className="flex flex-col gap-2">
-          {photos.length > 0 && (
-            <div className={`grid gap-2 ${photos.length > 1 ? 'grid-cols-3' : ''}`}>
-              {photos.map((photo, i) => (
-                <div key={photo.key} className={`relative overflow-hidden rounded-field bg-placeholder ${photos.length > 1 ? 'aspect-square' : 'h-[220px]'}`}>
-                  <img src={photo.previewUrl} alt={`Photo ${i + 1}`} className="size-full object-cover" />
-                  <button
-                    type="button"
-                    aria-label={`Retirer la photo ${i + 1}`}
-                    onClick={() => {
-                      URL.revokeObjectURL(photo.previewUrl)
-                      setPhotos(photos.filter((p) => p.key !== photo.key))
-                    }}
-                    className="absolute inset-x-0 bottom-0 flex min-h-12 items-center justify-center border-0 bg-[rgba(24,32,30,0.72)] text-[1rem] font-bold text-white"
-                  >
-                    Retirer
-                  </button>
+        <div className="cols">
+          <div className="col">
+            {/* 1. La photo : une grande zone, la photothèque (jamais l’appareil photo). */}
+            <div className="flex flex-col gap-2">
+              {photos.length > 0 && (
+                <div className={`grid gap-2 ${photos.length > 1 ? 'grid-cols-3' : ''}`}>
+                  {photos.map((photo, i) => (
+                    <div key={photo.key} className={`relative overflow-hidden rounded-field bg-placeholder ${photos.length > 1 ? 'aspect-square' : 'h-[220px] md:h-[340px]'}`}>
+                      <img src={photo.previewUrl} alt={`Photo ${i + 1}`} className="size-full object-cover" />
+                      <button
+                        type="button"
+                        aria-label={`Retirer la photo ${i + 1}`}
+                        onClick={() => {
+                          URL.revokeObjectURL(photo.previewUrl)
+                          setPhotos(photos.filter((p) => p.key !== photo.key))
+                        }}
+                        className="absolute inset-x-0 bottom-0 flex min-h-12 items-center justify-center border-0 bg-[rgba(24,32,30,0.72)] text-[1rem] font-bold text-white"
+                      >
+                        Retirer
+                      </button>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
-          {photos.length < MAX_PHOTOS && (
-            <FilePicker accept="image/*" onFiles={(files) => void addPhotos(files)} className={photos.length ? 'btn btn-tertiary' : 'flex h-[200px] flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line-strong bg-surface text-[1rem] font-bold text-primary'}>
-              <PhotoIcon size={photos.length ? 22 : 36} />
-              Ajouter une photo
-            </FilePicker>
-          )}
-          {progress && (
-            <p role="status" className="text-[0.8824rem] text-muted">
-              {progress}
-            </p>
-          )}
-        </div>
-
-        {/* 2. Un mot. */}
-        <label className="flex flex-col gap-2">
-          <span className="text-lg font-bold">Un mot ?</span>
-          <textarea
-            rows={3}
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value)
-              setError('')
-            }}
-            placeholder={`Une balade, un jeu, un progrès ${ofName(dog.name)}…`}
-            className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-[1rem] leading-[1.45] text-text focus:border-primary"
-          />
-        </label>
-
-        <fieldset className="m-0 border-0 p-0">
-          <legend className={legend}>Comment c’était ?</legend>
-          <FeelingPicker value={feeling} onChange={setFeeling} />
-        </fieldset>
-
-        {fear && (
-          <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
-            <legend className={legend}>C’était difficile : qu’avez-vous fait ?</legend>
-            <label className={`flex min-h-16 items-center gap-3.5 rounded-field border-2 border-solid px-4 py-3 ${movedAway ? 'border-primary bg-primary-soft' : 'border-border bg-surface'}`}>
-              <input type="checkbox" checked={movedAway} onChange={(e) => setMovedAway(e.target.checked)} className="size-7 shrink-0 accent-primary" />
-              <span className="flex flex-col gap-0.5">
-                <span className="text-[1rem] leading-snug font-bold">{place('On s’est éloignés pour qu’il se sente mieux')}</span>
-                <span className="text-[0.8824rem] text-muted">C’est la bonne réaction</span>
-              </span>
-            </label>
-          </fieldset>
-        )}
-
-        {askable &&
-          !answered &&
-          stepSkills.map((id) => {
-            const skill = SKILLS.find((s) => s.id === id)!
-            const state = bossProgress[id] ?? EMPTY_PROGRESS
-            const left = remaining(state)
-            const already = state.validations.some((v) => v.level === left.target && v.date === date)
-            const done = left.done + (yes[id] && !already ? 1 : 0)
-            const missing = Math.max(0, left.needed - done)
-            return (
-              <fieldset key={id} className="card m-0 flex flex-col gap-3 border-0 p-4">
-                <legend className="sr-only">{skill.name} : prochaine étape</legend>
-                <span className="text-milestone-dark surtitre">{skill.name} · prochaine étape</span>
-                <p className="text-[1rem] leading-snug font-semibold">
-                  {stepPhrase(id, left.target ?? 1)}. {date === today ? "C’est réussi aujourd’hui ?" : "C’est réussi ?"}
+              )}
+              {photos.length < MAX_PHOTOS && (
+                <FilePicker accept="image/*" onFiles={(files) => void addPhotos(files)} className={photos.length ? 'btn btn-tertiary' : 'flex h-[200px] md:h-[280px] flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line-strong bg-surface text-[1rem] font-bold text-primary'}>
+                  <PhotoIcon size={photos.length ? 22 : 36} />
+                  Ajouter une photo
+                </FilePicker>
+              )}
+              {progress && (
+                <p role="status" className="text-[0.8824rem] text-muted">
+                  {progress}
                 </p>
-                <div className="flex items-center gap-3">
-                  <span className="flex gap-1.5" aria-hidden="true">
-                    {[0, 1, 2].map((i) => (
-                      <span key={i} className={`h-2.5 w-9 rounded-full ${i < done ? 'bg-milestone' : 'bg-placeholder'}`} />
-                    ))}
+              )}
+            </div>
+          </div>
+          <div className="col">
+            {/* 2. Un mot. */}
+            <label className="flex flex-col gap-2">
+              <span className="text-lg font-bold">Un mot ?</span>
+              <textarea
+                rows={3}
+                value={text}
+                onChange={(e) => {
+                  setText(e.target.value)
+                  setError('')
+                }}
+                placeholder={`Une balade, un jeu, un progrès ${ofName(dog.name)}…`}
+                className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-[1rem] leading-[1.45] text-text focus:border-primary"
+              />
+            </label>
+
+            <fieldset className="m-0 border-0 p-0">
+              <legend className={legend}>Comment c’était ?</legend>
+              <FeelingPicker value={feeling} onChange={setFeeling} />
+            </fieldset>
+
+            {fear && (
+              <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
+                <legend className={legend}>C’était difficile : qu’avez-vous fait ?</legend>
+                <label className={`flex min-h-16 items-center gap-3.5 rounded-field border-2 border-solid px-4 py-3 ${movedAway ? 'border-primary bg-primary-soft' : 'border-border bg-surface'}`}>
+                  <input type="checkbox" checked={movedAway} onChange={(e) => setMovedAway(e.target.checked)} className="size-7 shrink-0 accent-primary" />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[1rem] leading-snug font-bold">{place('On s’est éloignés pour qu’il se sente mieux')}</span>
+                    <span className="text-[0.8824rem] text-muted">C’est la bonne réaction</span>
                   </span>
-                  <span className="text-[0.8824rem] text-muted">
-                    {already ? 'Déjà réussi ce jour-là' : missing === 0 ? 'Étape acquise !' : done === 0 ? 'À réussir 3 jours différents' : `Encore ${missing} fois, un autre jour`}
-                  </span>
-                </div>
-                {!already && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <button type="button" aria-pressed={yes[id] === true} onClick={() => setYes({ ...yes, [id]: true })} className={choice(yes[id] === true)}>
-                      Oui
-                    </button>
-                    <button type="button" aria-pressed={yes[id] === false} onClick={() => setYes({ ...yes, [id]: false })} className={choice(yes[id] === false)}>
-                      Pas encore
-                    </button>
-                  </div>
-                )}
+                </label>
               </fieldset>
-            )
-          })}
-        {!askable && stepSkills.length > 0 && (
-          <p className="rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Les jours difficiles comptent aussi. La prochaine étape attendra un meilleur jour.</p>
-        )}
+            )}
 
-        {error && (
-          <p role="alert" className="rounded-field bg-danger-soft px-4 py-3 text-[0.8824rem] font-semibold text-danger">
-            {error}
-          </p>
-        )}
-      </div>
+            {askable &&
+              !answered &&
+              stepSkills.map((id) => {
+                const skill = SKILLS.find((s) => s.id === id)!
+                const state = bossProgress[id] ?? EMPTY_PROGRESS
+                const left = remaining(state)
+                const already = state.validations.some((v) => v.level === left.target && v.date === date)
+                const done = left.done + (yes[id] && !already ? 1 : 0)
+                const missing = Math.max(0, left.needed - done)
+                return (
+                  <fieldset key={id} className="card m-0 flex flex-col gap-3 border-0 p-4">
+                    <legend className="sr-only">{skill.name} : prochaine étape</legend>
+                    <span className="text-milestone-dark surtitre">{skill.name} · prochaine étape</span>
+                    <p className="text-[1rem] leading-snug font-semibold">
+                      {stepPhrase(id, left.target ?? 1)}. {date === today ? "C’est réussi aujourd’hui ?" : "C’est réussi ?"}
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <span className="flex gap-1.5" aria-hidden="true">
+                        {[0, 1, 2].map((i) => (
+                          <span key={i} className={`h-2.5 w-9 rounded-full ${i < done ? 'bg-milestone' : 'bg-placeholder'}`} />
+                        ))}
+                      </span>
+                      <span className="text-[0.8824rem] text-muted">
+                        {already ? 'Déjà réussi ce jour-là' : missing === 0 ? 'Étape acquise !' : done === 0 ? 'À réussir 3 jours différents' : `Encore ${missing} fois, un autre jour`}
+                      </span>
+                    </div>
+                    {!already && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <button type="button" aria-pressed={yes[id] === true} onClick={() => setYes({ ...yes, [id]: true })} className={choice(yes[id] === true)}>
+                          Oui
+                        </button>
+                        <button type="button" aria-pressed={yes[id] === false} onClick={() => setYes({ ...yes, [id]: false })} className={choice(yes[id] === false)}>
+                          Pas encore
+                        </button>
+                      </div>
+                    )}
+                  </fieldset>
+                )
+              })}
+            {!askable && stepSkills.length > 0 && (
+              <p className="rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Les jours difficiles comptent aussi. La prochaine étape attendra un meilleur jour.</p>
+            )}
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
-          <button type="submit" disabled={saving || Boolean(progress)} aria-busy={saving || Boolean(progress) || undefined} className="btn btn-main min-h-[60px] w-full px-6 text-[1.1176rem]">
-            <span>{saving ? 'Enregistrement…' : 'Enregistrer'}</span>
-          </button>
+            {error && (
+              <p role="alert" className="rounded-field bg-danger-soft px-4 py-3 text-[0.8824rem] font-semibold text-danger">
+                {error}
+              </p>
+            )}
+            <div className="dock">
+              <div className="dock-in">
+                <button type="submit" disabled={saving || Boolean(progress)} aria-busy={saving || Boolean(progress) || undefined} className="btn btn-main min-h-[60px] w-full px-6 text-[1.1176rem]">
+                  <span>{saving ? 'Enregistrement…' : 'Enregistrer'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </form>

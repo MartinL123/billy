@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { PlusIcon } from '../../components/Icons'
 import { Fab } from '../../components/TabBar'
 import { useData } from '../../firebase/store'
 import { CARE_FILTERS, filterInfo, filterSummary, matchesFilter, upcoming, type CareFilter } from '../../lib/events'
@@ -45,80 +46,95 @@ export default function HealthEvents() {
   const done = events.filter((e) => e.done && matchesFilter(e, filter)).sort((a, b) => (b.doneAt ?? b.date).localeCompare(a.doneAt ?? a.date))
 
   return (
-    <SubScreen title="Tous les événements">
-      {toComplete.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="title-section">À compléter</h2>
-          <div className="card overflow-hidden">
-            {toComplete.map((event, i) => (
-              <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
-            ))}
-          </div>
-        </section>
-      )}
+    <SubScreen
+      title="Tous les événements"
+      action={
+        !readOnly && (
+          <Link to="/evenement/nouveau" className="btn btn-tertiary px-6">
+            <PlusIcon size={20} />
+            Ajouter un soin
+          </Link>
+        )
+      }
+    >
+      <div className="cols">
+        <div className="col">
+          {toComplete.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <h2 className="title-section">À compléter</h2>
+              <div className="card overflow-hidden">
+                {toComplete.map((event, i) => (
+                  <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
+                ))}
+              </div>
+            </section>
+          )}
 
-      <section className="flex flex-col gap-3">
-        <h2 className="title-section">À venir</h2>
-        <div role="group" aria-label="Filtrer par catégorie" className="scroll-row -mx-5 flex gap-2 px-5 pt-0.5 pb-1">
-          {CARE_FILTERS.map((item) => {
-            const on = filter === item.id
-            const count = allNext.filter((e) => matchesFilter(e, item.id)).length
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setFilter(item.id)}
-                className="chip min-h-12"
-                style={on ? { background: item.color, borderColor: item.color, color: '#FFFFFF' } : { background: '#FFFFFF', borderColor: '#C9D1CD', color: '#18201E' }}
-              >
-                {item.id !== 'tout' && <span className="size-2.5 rounded-full" style={{ background: on ? '#FFFFFF' : item.color }} />}
-                {item.label}
-                <span className="text-[0.7647rem] font-semibold">{count}</span>
-              </button>
-            )
-          })}
-        </div>
-        {next.length > 0 ? (
-          <>
-            {filter !== 'tout' && <p className="text-[0.8824rem] font-semibold text-muted">{filterSummary(filter, next.length)}</p>}
-            <div className="card overflow-hidden">
-              {next.map((event, i) => (
-                <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
-              ))}
+          <section className="flex flex-col gap-3">
+            <h2 className="title-section">À venir</h2>
+            <div role="group" aria-label="Filtrer par catégorie" className="scroll-row -mx-5 flex gap-2 px-5 pt-0.5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+              {CARE_FILTERS.map((item) => {
+                const on = filter === item.id
+                const count = allNext.filter((e) => matchesFilter(e, item.id)).length
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setFilter(item.id)}
+                    className="chip min-h-12"
+                    style={on ? { background: item.color, borderColor: item.color, color: '#FFFFFF' } : { background: '#FFFFFF', borderColor: '#C9D1CD', color: '#18201E' }}
+                  >
+                    {item.id !== 'tout' && <span className="size-2.5 rounded-full" style={{ background: on ? '#FFFFFF' : item.color }} />}
+                    {item.label}
+                    <span className="text-[0.7647rem] font-semibold">{count}</span>
+                  </button>
+                )
+              })}
             </div>
-          </>
-        ) : (
-          <div className="card flex flex-col items-start gap-3 p-4">
-            <p className="text-[1rem] font-semibold">{info.empty}</p>
-            {!readOnly && (
-              <Link to={info.type ? `/evenement/nouveau?type=${info.type}` : '/evenement/nouveau'} className="btn btn-tertiary">
-                {info.add}
-              </Link>
+            {next.length > 0 ? (
+              <>
+                {filter !== 'tout' && <p className="text-[0.8824rem] font-semibold text-muted">{filterSummary(filter, next.length)}</p>}
+                <div className="card overflow-hidden">
+                  {next.map((event, i) => (
+                    <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="card flex flex-col items-start gap-3 p-4">
+                <p className="text-[1rem] font-semibold">{info.empty}</p>
+                {!readOnly && (
+                  <Link to={info.type ? `/evenement/nouveau?type=${info.type}` : '/evenement/nouveau'} className="btn btn-tertiary">
+                    {info.add}
+                  </Link>
+                )}
+              </div>
             )}
-          </div>
-        )}
-      </section>
-
-      {done.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="title-section">Faits</h2>
-          <div className="card overflow-hidden">
-            {(showAllDone ? done : done.slice(0, DONE_PREVIEW)).map((event, i) => (
-              <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
-            ))}
-            {done.length > DONE_PREVIEW && (
-              <button
-                type="button"
-                onClick={() => setShowAllDone(!showAllDone)}
-                className="btn btn-tertiary w-full border-t border-divider"
-              >
-                {showAllDone ? 'Réduire' : `Voir les ${done.length} événements faits`}
-              </button>
-            )}
-          </div>
-        </section>
-      )}
+          </section>
+        </div>
+        <div className="col">
+          {done.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <h2 className="title-section">Faits</h2>
+              <div className="card overflow-hidden">
+                {(showAllDone ? done : done.slice(0, DONE_PREVIEW)).map((event, i) => (
+                  <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
+                ))}
+                {done.length > DONE_PREVIEW && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllDone(!showAllDone)}
+                    className="btn btn-tertiary w-full border-t border-divider"
+                  >
+                    {showAllDone ? 'Réduire' : `Voir les ${done.length} événements faits`}
+                  </button>
+                )}
+              </div>
+            </section>
+          )}
+        </div>
+      </div>
 
       {!readOnly && <Fab label="Ajouter un rendez-vous ou un soin" onClick={() => navigate('/evenement/nouveau')} />}
     </SubScreen>

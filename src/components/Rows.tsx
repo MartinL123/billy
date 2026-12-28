@@ -37,6 +37,8 @@ interface RowProps {
   /** Libellé du retour sur l’écran ouvert. */
   back?: string
   onClick?: () => void
+  /** Ouverte à côté de la liste (journal, grand écran). */
+  current?: boolean
   /** À droite, à la place du chevron (« C’est fait », « Appeler »). */
   action?: ReactNode
 }
@@ -45,7 +47,7 @@ interface RowProps {
  * Une ligne (T-136) : pastille, titre, précision, puis un chevron si elle s’ouvre, ou son action. Une seule façon de
  * montrer une liste dans les quatre onglets et le profil.
  */
-export function Row({ icon, tone, title, detail, to, back, onClick, action }: RowProps) {
+export function Row({ icon, tone, title, detail, to, back, onClick, action, current }: RowProps) {
   const body = (
     <>
       {icon && <RoundIcon tone={tone}>{icon}</RoundIcon>}
@@ -59,7 +61,7 @@ export function Row({ icon, tone, title, detail, to, back, onClick, action }: Ro
   const cls = 'flex min-h-16 w-full items-center gap-3 border-x-0 border-b-0 bg-transparent px-0 py-2 text-left text-text no-underline'
   if (to)
     return (
-      <Link to={to} state={back ? { retour: back } : undefined} className={`tap ${cls}`}>
+      <Link to={to} replace={current !== undefined} aria-current={current || undefined} state={back ? { retour: back } : undefined} className={`tap ${cls} ${current ? 'relative before:absolute before:inset-y-1 before:-inset-x-2.5 before:rounded-field before:border-2 before:border-solid before:border-primary' : ''}`}>
         {body}
       </Link>
     )

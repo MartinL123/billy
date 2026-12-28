@@ -159,6 +159,85 @@ export default function EntryForm() {
         busy={saving || Boolean(progress)}
         onCancel={back}
         onSubmit={() => void save()}
+        side={
+          <>
+            <fieldset className="m-0 border-0 p-0">
+              <legend className="mb-2.5 p-0 text-[1rem] font-semibold">Tags</legend>
+              <div className="flex flex-wrap gap-2">
+                {choices.map((tag) => {
+                  const active = tags.some((t) => sameTag(t, tag))
+                  return (
+                    <button key={tag} type="button" aria-pressed={active} onClick={() => toggleTag(tag)} className={chipClass(active)}>
+                      {tag}
+                    </button>
+                  )
+                })}
+                {newTag === null ? (
+                  <button
+                    type="button"
+                    onClick={() => setNewTag('')}
+                    className="whitespace-nowrap min-h-12 rounded-full border-2 border-dashed border-line-strong bg-transparent px-3.5 text-[1rem] font-semibold text-primary"
+                  >
+                    + Nouveau
+                  </button>
+                ) : (
+                  <input
+                    autoFocus
+                    aria-label="Nouveau tag"
+                    placeholder="Nouveau tag"
+                    maxLength={24}
+                    enterKeyHint="done"
+                    value={newTag}
+                    onChange={(e) => setNewTag(e.target.value)}
+                    onBlur={commitNewTag}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault()
+                        commitNewTag()
+                      }
+                    }}
+                    className="h-11 w-40 rounded-full border-2 border-primary bg-surface px-3.5"
+                  />
+                )}
+              </div>
+            </fieldset>
+
+            <div className="card flex min-h-[56px] items-center justify-between gap-3 rounded-field px-4">
+              <label htmlFor="dt" className="text-[1rem] font-semibold">
+                Date
+              </label>
+              <NativePickerInput
+                id="dt"
+                type="date"
+                max={today}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="min-h-11 justify-end rounded-field px-1 text-right text-[1rem] font-bold whitespace-nowrap text-primary"
+              />
+            </div>
+
+            {/* T-107 (maquette ModifierSouvenir) : un seul « Modifier » ; l’écran Ajuster s’ouvre d’ici (trajet daté seulement). */}
+            {WALK_MAP && existing && route?.track && (
+              <Link to={`/souvenir/${existing.id}/recadrer`} state={{ retour: 'modifier' }} className="card tap flex min-h-[64px] items-center gap-3 rounded-field px-4 py-3 text-text no-underline">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-[1rem] font-bold">Début et fin du trajet</span>
+                  <span className="text-[0.8235rem] leading-snug text-muted">{[walkHours({ startTime: route.startTime, endTime: route.endTime, trimmed: route.trimmed }), 'retirer un départ en trop'].filter(Boolean).join(' · ')}</span>
+                </span>
+                <ChevronRightIcon size={20} className="shrink-0 text-muted" />
+              </Link>
+            )}
+
+            {error && (
+              <div role="alert" className="rounded-field bg-danger-soft px-3.5 py-3 text-sm leading-snug font-medium text-danger">
+                {error}
+              </div>
+            )}
+
+            {existing && (
+              <DangerButton onClick={() => setConfirmDelete(true)}>Supprimer ce souvenir</DangerButton>
+            )}
+          </>
+        }
       >
         <div className="flex flex-col gap-2.5">
           <div className="flex items-baseline justify-between">
@@ -209,82 +288,6 @@ export default function EntryForm() {
           </label>
           <textarea id="texte" rows={4} value={text} onChange={(e) => setText(e.target.value)} className="field resize-none py-3.5 leading-[1.45]" />
         </div>
-
-        <fieldset className="m-0 border-0 p-0">
-          <legend className="mb-2.5 p-0 text-[1rem] font-semibold">Tags</legend>
-          <div className="flex flex-wrap gap-2">
-            {choices.map((tag) => {
-              const active = tags.some((t) => sameTag(t, tag))
-              return (
-                <button key={tag} type="button" aria-pressed={active} onClick={() => toggleTag(tag)} className={chipClass(active)}>
-                  {tag}
-                </button>
-              )
-            })}
-            {newTag === null ? (
-              <button
-                type="button"
-                onClick={() => setNewTag('')}
-                className="whitespace-nowrap min-h-12 rounded-full border-2 border-dashed border-line-strong bg-transparent px-3.5 text-[1rem] font-semibold text-primary"
-              >
-                + Nouveau
-              </button>
-            ) : (
-              <input
-                autoFocus
-                aria-label="Nouveau tag"
-                placeholder="Nouveau tag"
-                maxLength={24}
-                enterKeyHint="done"
-                value={newTag}
-                onChange={(e) => setNewTag(e.target.value)}
-                onBlur={commitNewTag}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault()
-                    commitNewTag()
-                  }
-                }}
-                className="h-11 w-40 rounded-full border-2 border-primary bg-surface px-3.5"
-              />
-            )}
-          </div>
-        </fieldset>
-
-        <div className="card flex min-h-[56px] items-center justify-between gap-3 rounded-field px-4">
-          <label htmlFor="dt" className="text-[1rem] font-semibold">
-            Date
-          </label>
-          <NativePickerInput
-            id="dt"
-            type="date"
-            max={today}
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="min-h-11 justify-end rounded-field px-1 text-right text-[1rem] font-bold whitespace-nowrap text-primary"
-          />
-        </div>
-
-        {/* T-107 (maquette ModifierSouvenir) : un seul « Modifier » ; l’écran Ajuster s’ouvre d’ici (trajet daté seulement). */}
-        {WALK_MAP && existing && route?.track && (
-          <Link to={`/souvenir/${existing.id}/recadrer`} state={{ retour: 'modifier' }} className="card tap flex min-h-[64px] items-center gap-3 rounded-field px-4 py-3 text-text no-underline">
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-[1rem] font-bold">Début et fin du trajet</span>
-              <span className="text-[0.8235rem] leading-snug text-muted">{[walkHours({ startTime: route.startTime, endTime: route.endTime, trimmed: route.trimmed }), 'retirer un départ en trop'].filter(Boolean).join(' · ')}</span>
-            </span>
-            <ChevronRightIcon size={20} className="shrink-0 text-muted" />
-          </Link>
-        )}
-
-        {error && (
-          <div role="alert" className="rounded-field bg-danger-soft px-3.5 py-3 text-sm leading-snug font-medium text-danger">
-            {error}
-          </div>
-        )}
-
-        {existing && (
-          <DangerButton onClick={() => setConfirmDelete(true)}>Supprimer ce souvenir</DangerButton>
-        )}
       </FormScreen>
 
       {confirmDelete && existing && (

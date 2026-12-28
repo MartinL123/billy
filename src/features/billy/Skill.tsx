@@ -89,7 +89,9 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   const [opened, setOpened] = useState<number | null>(null)
 
   // On arrive sur l’étape en cours, là où Billy est posé.
+  // À partir de l’iPad, tout le chemin est à côté de l’en-tête : la page reste en haut.
   useEffect(() => {
+    if (window.matchMedia('(min-width: 768px)').matches) return
     document.getElementById('etape-en-cours')?.scrollIntoView({ block: 'center' })
   }, [id])
 
@@ -130,8 +132,8 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   const photo = (size: number) => <DogPhoto size={size} />
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page bg-bg">
-      <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white" style={{ background: inkOn(territory) }}>
+    <div className="mx-auto min-h-dvh max-w-page bg-bg md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:items-start md:gap-x-(--gap) md:gap-y-4 md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
+      <header className="flex flex-col gap-3 rounded-b-panel px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-[22px] text-white md:rounded-panel md:px-5 md:pt-3.5" style={{ background: inkOn(territory) }}>
         <BackLink label={overlay ? 'Retour' : 'Apprendre'} onClick={back} onDark />
         <div className="flex items-center gap-3.5">
           <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white" style={{ color: territory.color }}>
@@ -144,7 +146,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
         </div>
       </header>
 
-      <main className={`flex flex-col gap-3 px-0 pt-2 ${overlay ? 'pb-[calc(env(safe-area-inset-bottom)+40px)]' : 'pb-[calc(env(safe-area-inset-bottom)+170px)]'}`}>
+      <main className={`flex flex-col gap-3 px-0 pt-2 md:col-start-2 md:row-span-3 md:row-start-1 md:pt-0 md:pb-0 ${overlay ? 'max-md:pb-[calc(env(safe-area-inset-bottom)+40px)]' : 'max-md:pb-[calc(env(safe-area-inset-bottom)+170px)]'}`}>
         <Pending show={Boolean(stored?.pending)} />
         <p className="px-5 text-center text-[0.8824rem] text-muted">Touchez une étape pour la cocher ou la décocher.</p>
         <ol className="relative m-0 w-full list-none p-0" style={{ aspectRatio: `${W} / ${H}` }}>
@@ -225,8 +227,8 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
       </main>
 
       {!overlay && !readOnly && (
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto flex max-w-page flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="dock md:row-start-2">
+        <div className="dock-in">
           <Link to={`/exercice?competence=${skill.id}`} className="btn btn-main min-h-[58px] text-[1.0588rem]">
             <TargetIcon size={22} />
             S’entraîner · {minutes}{'\u00a0'}min

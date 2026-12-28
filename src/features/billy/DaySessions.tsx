@@ -15,10 +15,10 @@ export default function DaySessions() {
   const sessions = entries.filter((e) => e.date === date && isTrainingEntry(e)).sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? ''))
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="Apprendre" onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)]">
+      <main className="flex flex-col gap-4 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
         <h1 className="title-screen">{/^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDayHeading(date) : 'Ses séances'}</h1>
         {sessions.length === 0 && <p className="text-muted">Aucune séance notée ce jour-là.</p>}
         <ul className="m-0 flex list-none flex-col gap-2.5 p-0">

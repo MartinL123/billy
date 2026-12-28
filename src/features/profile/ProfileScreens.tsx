@@ -17,10 +17,10 @@ function ProfileScreen({ title, children }: { title: string; children: ReactNode
   const back = useBack('/profil')
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="screen-bar flex items-center px-5 md:px-page">
         <BackLink label="Profil" onClick={back} />
       </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)]">
+      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
         <h1 className="title-screen">{title}</h1>
         {children}
       </main>
@@ -35,11 +35,17 @@ export function DailyLife() {
   const fed = dog.feeding && dog.feeding.meals.length > 0
   return (
     <ProfileScreen title="Ses repas et ses sorties">
+      <div className="cols">
+        <div className="col">
       {fed && <Meals dogName={dog.name} feeding={dog.feeding!} today={today} />}
       <Link to="/questionnaire?etape=repas" className="btn btn-tertiary">
         {fed ? 'Modifier ses repas' : 'Indiquer ses repas'}
       </Link>
-      <WalkSettings />
+        </div>
+        <div className="col">
+          <WalkSettings />
+        </div>
+      </div>
     </ProfileScreen>
   )
 }
@@ -48,7 +54,9 @@ export function DailyLife() {
 export function ShareWith() {
   return (
     <ProfileScreen title="Partager avec un proche">
-      <FamilySection />
+      <div className="flex flex-col gap-5 md:max-w-[620px]">
+        <FamilySection />
+      </div>
     </ProfileScreen>
   )
 }

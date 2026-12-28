@@ -70,8 +70,14 @@
   --radius-card: 20px;
   --radius-panel: 26px;
 
-  /* T-136 : la largeur d’une page, à un seul endroit (`max-w-page`). L’iPad et l’ordinateur (T-131) l’élargiront ici. */
+  /* T-136 : la largeur d’une page, à un seul endroit (`max-w-page`) ; avec le menu de gauche, `.shell` l’élargit. */
   --container-page: 430px;
+
+  /*
+   * T-131 : les tailles d’écran. `md` (768 px, Tailwind) : menu de gauche et deux colonnes ; `land` (iPad couché) :
+   * le journal ouvre un souvenir à droite de la liste ; `xl` (1280 px, Tailwind) : le menu a ses libellés à côté.
+   */
+  --breakpoint-land: 68.75rem; /* 1100 px, en rem comme ceux de Tailwind : sinon l’ordre des règles se perd */
 
   --shadow-card: 0 1px 2px rgba(24, 32, 30, 0.06);
   /* Ce qui flotte sur la carte (boutons « Affichage », « Me situer », bandeaux) et le haut d’un panneau. */
@@ -107,6 +113,127 @@
   }
 }
 
+/*
+ * T-131 : la mise en page iPad et ordinateur, à un seul endroit.
+ *   --rail   largeur du menu de gauche (0 sur téléphone) ;
+ *   --gutter marge de la page (sur téléphone, chaque écran garde ses 16 à 24 px) ;
+ *   --gap    espace entre les deux colonnes et entre les cartes ;
+ *   --page   largeur utile du contenu.
+ */
+:root {
+  --rail: 0px;
+  --gutter: 20px;
+  --gap: 16px;
+  --page: 1120px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --gap: 20px;
+  }
+  /* Les écrans avec le menu de gauche : tout sauf la mission, le départ, l’ouverture et la connexion. */
+  .shell {
+    --rail: calc(92px + env(safe-area-inset-left));
+    padding-left: var(--rail);
+  }
+  /* La page large, avec ou sans menu (« Vos données et vous » avant la connexion). */
+  .shell,
+  .wide {
+    --container-page: calc(var(--page) + 2 * var(--gutter));
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --gutter: 40px;
+    --gap: 24px;
+  }
+}
+@media (min-width: 1280px) {
+  .shell {
+    --rail: calc(232px + env(safe-area-inset-left));
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 44px;
+    --gap: 28px;
+  }
+}
+
+/* La marge de la page, à partir de l’iPad (`md:px-page`). */
+@utility px-page {
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Deux colonnes : <div class="cols"><div class="col">…</div><div class="col">…</div></div>. Sur téléphone, les deux
+ * boîtes disparaissent (display: contents) et leurs éléments suivent la page ; `order-N md:order-none` les réordonne.
+ * Avec un très grand texte, une seule colonne.
+ */
+@utility cols {
+  display: contents;
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+    .texte-tres-grand & {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+@utility col {
+  display: contents;
+  @media (min-width: 768px) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+}
+
+/* L’en-tête d’un écran de détail : collé en haut sur téléphone, posé dans la page ensuite. */
+@utility screen-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  padding-top: calc(env(safe-area-inset-top) + 4px);
+  padding-bottom: 4px;
+  @media (min-width: 768px) {
+    position: static;
+    padding-inline: var(--gutter);
+    padding-top: calc(env(safe-area-inset-top) + 24px);
+  }
+}
+
+/* L’action principale d’un écran : fixée sous le pouce sur téléphone, à la suite du contenu ensuite. */
+@utility dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-bg);
+  @media (min-width: 768px) {
+    position: static;
+    border-top: 0;
+    background: transparent;
+  }
+}
+@utility dock-in {
+  margin-inline: auto;
+  display: flex;
+  max-width: 430px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 20px calc(env(safe-area-inset-bottom) + 16px);
+  @media (min-width: 768px) {
+    max-width: none;
+    padding: 0;
+  }
+}
+
 @utility card {
   background: var(--color-surface);
   border-radius: var(--radius-card);
@@ -123,6 +250,10 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.2px;
+  /* iPad et ordinateur : 34 px. */
+  @media (min-width: 768px) {
+    font-size: 2rem;
+  }
 }
 @utility title-section {
   font-family: var(--font-display);

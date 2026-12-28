@@ -37,7 +37,7 @@ export default function DogPublic() {
   const shared = feed.filter((f) => f.uid === id).sort((a, b) => b.date.localeCompare(a.date))
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="La meute" onClick={back} />
       </header>
       <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)]">

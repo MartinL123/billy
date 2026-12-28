@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { APP_NAME } from '../appName'
 import { useData } from '../firebase/store'
 import { lateCare } from '../lib/healthScreen'
+import { hasRail, sectionOf, type Section } from '../lib/shell'
 import { useToday } from '../lib/useToday'
+import { DogPhoto } from '../features/shop/DogPhoto'
 import { LiveShareBanner } from '../features/live/LiveShare'
 import { VisitorBanner } from '../features/visitor/VisitorBanner'
 import { HeartIcon, HomeIcon, NoteIcon, PlusIcon, TargetIcon } from './Icons'
@@ -25,19 +28,80 @@ function Tab({ to, label, icon, dot }: { to: string; label: string; icon: ReactN
   )
 }
 
-/** Les quatre onglets (T-136) : Aujourd’hui, Apprendre, Journal, Santé. */
-function TabBar() {
+/** Ce que dit le point orange de Santé, s’il y a un soin à faire. */
+function useDue(): string | undefined {
   const { events } = useData()
   const due = lateCare(events, useToday()).length
+  return due ? (due === 1 ? 'Un soin à faire' : `${due} soins à faire`) : undefined
+}
+
+/** Les quatre onglets (T-136), en bas du téléphone : Aujourd’hui, Apprendre, Journal, Santé. */
+function TabBar() {
+  const due = useDue()
   return (
-    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-20 border-t border-solid border-divider bg-surface px-2 pt-2 pb-[max(8px,calc(env(safe-area-inset-bottom)-8px))]">
+    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-20 md:hidden border-t border-solid border-divider bg-surface px-2 pt-2 pb-[max(8px,calc(env(safe-area-inset-bottom)-8px))]">
       <div className="mx-auto grid max-w-page grid-cols-4">
         <Tab to="/" label="Aujourd’hui" icon={<HomeIcon size={24} />} />
         <Tab to="/apprendre" label="Apprendre" icon={<TargetIcon size={24} />} />
         <Tab to="/journal" label="Journal" icon={<NoteIcon size={24} />} />
-        <Tab to="/sante" label="Santé" icon={<HeartIcon size={24} />} dot={due ? (due === 1 ? 'Un soin à faire' : `${due} soins à faire`) : undefined} />
+        <Tab to="/sante" label="Santé" icon={<HeartIcon size={24} />} dot={due} />
       </div>
     </nav>
+  )
+}
+
+const RAIL: { section: Section; to: string; label: string; icon: ReactNode }[] = [
+  { section: 'aujourdhui', to: '/', label: 'Aujourd’hui', icon: <HomeIcon size={24} /> },
+  { section: 'apprendre', to: '/apprendre', label: 'Apprendre', icon: <TargetIcon size={24} /> },
+  { section: 'journal', to: '/journal', label: 'Journal', icon: <NoteIcon size={24} /> },
+  { section: 'sante', to: '/sante', label: 'Santé', icon: <HeartIcon size={24} /> },
+]
+
+/**
+ * Le menu de gauche (T-131), à partir de l’iPad : les quatre onglets et, tout en bas, la photo du chien pour son profil.
+ * 92 px, icône au-dessus du nom ; 232 px à partir de 1280 px, nom à côté.
+ */
+function Rail() {
+  const { dog } = useData()
+  const due = useDue()
+  const { pathname } = useLocation()
+  const here = sectionOf(pathname)
+  return (
+    <nav aria-label="Navigation principale" className="fixed inset-y-0 left-0 z-20 hidden w-(--rail) flex-col gap-3.5 overflow-y-auto border-r border-solid border-divider bg-surface pt-[calc(env(safe-area-inset-top)+32px)] pr-1 pb-[calc(env(safe-area-inset-bottom)+24px)] pl-[calc(env(safe-area-inset-left)+4px)] md:flex xl:gap-1.5 xl:pt-7 xl:pr-4 xl:pb-5 xl:pl-[calc(env(safe-area-inset-left)+16px)]">
+      <span className="hidden px-4 pb-4 font-display text-[1.5294rem] font-bold text-primary xl:block">{APP_NAME}</span>
+      {RAIL.map(({ section, to, label, icon }) => {
+        const on = section === here
+        const dot = section === 'sante' ? due : undefined
+        return (
+          <Link key={section} to={to} aria-label={dot ? `${label}. ${dot}` : undefined} aria-current={on ? 'page' : undefined} className={`tap flex min-h-[66px] shrink-0 flex-col items-center justify-center gap-1 text-[0.8235rem] leading-tight no-underline xl:min-h-[52px] xl:flex-row xl:justify-start xl:gap-3.5 xl:rounded-field xl:px-4 xl:text-[1rem] ${on ? 'font-bold text-primary xl:bg-primary-soft' : 'font-semibold text-body'}`}>
+            <span className={`relative flex h-9 w-[60px] shrink-0 items-center justify-center rounded-full xl:size-6 xl:rounded-none xl:bg-transparent ${on ? 'bg-primary-soft' : ''}`}>
+              {icon}
+              {dot && <span aria-hidden="true" className="absolute top-0.5 right-3 size-3 rounded-full border-2 border-solid border-surface bg-milestone xl:hidden" />}
+            </span>
+            <span>{label}</span>
+            {dot && <span aria-hidden="true" className="ml-auto hidden size-2 rounded-full bg-milestone xl:block" />}
+          </Link>
+        )
+      })}
+      <Link to="/profil" aria-label={`${dog.name}, son profil`} aria-current={here === 'profil' ? 'page' : undefined} className={`tap mt-auto flex shrink-0 items-center self-center rounded-full text-text no-underline xl:min-h-[60px] xl:gap-3 xl:self-stretch xl:rounded-field xl:px-2.5 ${here === 'profil' ? 'ring-3 ring-primary xl:bg-primary-soft xl:ring-0' : ''}`}>
+        <DogPhoto size={48} />
+        <span className="hidden min-w-0 flex-col leading-snug xl:flex">
+          <span className="truncate text-[0.9412rem] font-bold">{dog.name}</span>
+          <span className="text-[0.8824rem] text-body">Son profil</span>
+        </span>
+      </Link>
+    </nav>
+  )
+}
+
+/** À partir de l’iPad, le menu de gauche reste à côté de l’écran, sauf pendant la mission et le départ. */
+export function Shell({ children }: { children: ReactNode }) {
+  const rail = hasRail(useLocation().pathname)
+  return (
+    <div className={rail ? 'shell' : undefined}>
+      {rail && <Rail />}
+      {children}
+    </div>
   )
 }
 
@@ -45,11 +109,11 @@ function TabBar() {
 export function TabLayout() {
   return (
     <>
-      <main className="mx-auto max-w-page pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+108px)]">
+      <main className="mx-auto max-w-page pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+108px)] md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
         <OfflineBanner />
         <VisitorBanner />
         {/* T-087 : tant qu’une balade est partagée en direct (app iOS). */}
-        <LiveShareBanner className="mx-4 mb-3" />
+        <LiveShareBanner className="mx-4 mb-3 md:mx-(--gutter)" />
         <Outlet />
       </main>
       <TabBar />
@@ -57,18 +121,21 @@ export function TabLayout() {
   )
 }
 
-/** Le titre d’un onglet et sa phrase. */
-export function TabHead({ title, children }: { title: string; children?: ReactNode }) {
+/** Le titre d’un onglet et sa phrase. `actions` : à droite du titre à partir de l’iPad ; sur téléphone, l’écran les place lui-même. */
+export function TabHead({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="flex flex-col gap-1.5">
-      <h1 className="title-screen">{title}</h1>
-      {children && <p className="text-[1rem] leading-[1.4] text-body">{children}</p>}
+    <header className="flex items-center gap-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <h1 className="title-screen">{title}</h1>
+        {children && <p className="text-[1rem] leading-[1.4] text-body">{children}</p>}
+      </div>
+      {actions && <div className="hidden shrink-0 gap-3 md:flex">{actions}</div>}
     </header>
   )
 }
 
 const fabClass =
-  'fixed right-5 bottom-[calc(env(safe-area-inset-bottom)+104px)] z-20 flex size-16 items-center justify-center rounded-full border-0 bg-primary text-white shadow-fab'
+  'fixed right-5 bottom-[calc(env(safe-area-inset-bottom)+104px)] z-20 flex md:hidden size-16 items-center justify-center rounded-full border-0 bg-primary text-white shadow-fab'
 
 /** Action principale de l’écran, sous le pouce. */
 export function Fab({ label, onClick }: { label: string; onClick: () => void }) {

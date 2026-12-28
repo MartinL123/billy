@@ -84,7 +84,7 @@ function MissionCard({ allDone }: { allDone: boolean }) {
       </p>
       <h2 className="title-mission">{missionTitle(exercise)}</h2>
       {/* Texte agrandi ou écran bas : l’illustration disparaît d’abord, « Commencer » reste visible. */}
-      {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg [@media(max-height:34em)]:hidden [.texte-grand_&]:hidden" />}
+      {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg md:h-[200px] xl:h-[270px] [@media(max-height:34em)]:hidden [.texte-grand_&]:hidden" />}
       <p className="text-[1rem] leading-[1.4] text-body">{goalPurpose(quest.bossId)}</p>
       <Link to="/mission" className="btn btn-main min-h-14">
         Commencer
@@ -120,7 +120,9 @@ function CareRow() {
   if (!care?.date) return null
   const done = !readOnly && canCheck(care, today)
   return (
-    <RowCard label="Son prochain soin">
+    <>
+      <h2 className="title-section hidden md:block">À ne pas oublier</h2>
+      <RowCard label="Son prochain soin">
       <Row
         icon={<HeartIcon />}
         tone="soin"
@@ -136,7 +138,8 @@ function CareRow() {
             }
           : { to: '/sante' })}
       />
-    </RowCard>
+      </RowCard>
+    </>
   )
 }
 
@@ -193,49 +196,63 @@ export default function Today() {
   const firstOuting = [...plan.slots].reverse().find((s) => timeToMinutes(times[s.slot]) <= now)?.slot ?? 'matin'
 
   return (
-    <div className={`flex flex-col gap-4 px-5 ${(state as { fromOpening?: boolean } | null)?.fromOpening ? 'op-arrive' : ''}`}>
+    <div className={`flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page ${(state as { fromOpening?: boolean } | null)?.fromOpening ? 'op-arrive' : ''}`}>
       <header className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[0.9412rem] leading-[1.4] text-muted">{formatDayHeading(today)}</p>
           <h1 className="title-screen [overflow-wrap:anywhere]">La journée {ofDog(dog)}</h1>
         </div>
-        <Link to="/profil" aria-label={`Le profil ${ofDog(dog)}`} className="tap flex rounded-full no-underline">
+        <Link to="/profil" aria-label={`Le profil ${ofDog(dog)}`} className="tap flex rounded-full no-underline md:hidden">
           <DogPhoto size={52} />
         </Link>
+        {/* iPad et ordinateur : la photo est dans le menu, « Noter un souvenir » prend sa place. */}
+        {!readOnly && !fresh && (
+          <Link to="/noter" className="btn btn-tertiary hidden px-6 md:flex">
+            <PlusIcon size={20} />
+            Noter un souvenir
+          </Link>
+        )}
       </header>
 
-      {!readOnly && <MissionCard allDone={allDone} />}
-      {!readOnly && <UnfinishedWalk />}
-
-      {fresh ? (
-        <NextSteps onNote={() => note(firstOuting)} />
-      ) : (
-        <>
-          <CareRow />
-          <Outings plan={plan} times={times} advised={budget?.next} onNote={note} />
-          {!readOnly && allDone && (
-            <RowCard label="Demain">
-              <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes}\u00a0min` : 'Journée de repos'} to="/apprendre" />
-            </RowCard>
+      <div className="cols xl:grid-cols-[5fr_4fr]">
+        <div className="col">
+          {!readOnly && <MissionCard allDone={allDone} />}
+          {!readOnly && <UnfinishedWalk />}
+        </div>
+        <div className="col">
+          {fresh ? (
+            <NextSteps onNote={() => note(firstOuting)} />
+          ) : (
+            <>
+              <div className="flex flex-col gap-3 empty:hidden md:order-1">
+                <CareRow />
+              </div>
+              <Outings plan={plan} times={times} advised={budget?.next} onNote={note} />
+              {!readOnly && allDone && (
+                <RowCard label="Demain">
+                  <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes}\u00a0min` : 'Journée de repos'} to="/apprendre" />
+                </RowCard>
+              )}
+              {!readOnly && (
+                <Link to="/noter" className="btn btn-tertiary min-h-14 md:hidden">
+                  <PlusIcon size={20} />
+                  Noter un souvenir
+                </Link>
+              )}
+            </>
           )}
-          {!readOnly && (
-            <Link to="/noter" className="btn btn-tertiary min-h-14">
-              <PlusIcon size={20} />
-              Noter un souvenir
-            </Link>
-          )}
-        </>
-      )}
 
-      {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}
-      {WALK_MAP && !readOnly && (
-        <>
-          <DetectedBanner />
-          <AutoWalkCard />
-        </>
-      )}
-      {/* Une balade déjà enregistrée par l’iPhone et pas encore confirmée reste proposée : rien n’est perdu. */}
-      {!readOnly && <AutoWalkPrompt />}
+          {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}
+          {WALK_MAP && !readOnly && (
+            <>
+              <DetectedBanner />
+              <AutoWalkCard />
+            </>
+          )}
+          {/* Une balade déjà enregistrée par l’iPhone et pas encore confirmée reste proposée : rien n’est perdu. */}
+          {!readOnly && <AutoWalkPrompt />}
+        </div>
+      </div>
 
       {noting && <NoteSheet walk={noting} onClose={() => setNoting(undefined)} />}
     </div>

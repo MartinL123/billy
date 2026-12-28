@@ -38,32 +38,34 @@ const SECTIONS = [
 export function Privacy({ onBack, backLabel = 'Retour', children }: { onBack: () => void; backLabel?: string; /** Depuis le profil : son espace, l’envoi en cours, l’export. */ children?: ReactNode }) {
   const contact = contactEmail(import.meta.env)
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+    <div className="wide mx-auto min-h-dvh max-w-page">
+      <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label={backLabel} onClick={onBack} />
       </header>
-      <main className="flex flex-col gap-6 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)]">
+      <main className="flex flex-col gap-6 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
         <h1 className="title-screen">Vos données et vous</h1>
-        {SECTIONS.map((s) => (
-          <section key={s.title} className="flex flex-col gap-2">
-            <h2 className="title-section">{s.title}</h2>
-            {s.text.map((line) => (
-              <p key={line} className="text-[1rem] leading-snug text-body">
-                {line}
-              </p>
-            ))}
-          </section>
-        ))}
-        {children}
-        {contact && (
-          <section className="flex flex-col gap-2">
-            <h2 className="title-section">Une question</h2>
-            <p className="text-[1rem] leading-snug text-body">Pour demander une copie de vos données, les corriger ou les faire effacer, écrivez à Martin, responsable de {APP_NAME}. Vous pouvez aussi vous adresser à la CNIL.</p>
-            <a href={`mailto:${contact}`} className="btn btn-tertiary break-all">
-              {contact}
-            </a>
-          </section>
-        )}
+        <div className="contents md:block md:columns-2 md:gap-10">
+          {SECTIONS.map((s) => (
+            <section key={s.title} className="flex flex-col gap-2 md:mb-7 md:break-inside-avoid">
+              <h2 className="title-section">{s.title}</h2>
+              {s.text.map((line) => (
+                <p key={line} className="text-[1rem] leading-snug text-body">
+                  {line}
+                </p>
+              ))}
+            </section>
+          ))}
+          <div className="contents md:mb-7 md:block md:break-inside-avoid">{children}</div>
+          {contact && (
+            <section className="flex flex-col gap-2 md:break-inside-avoid">
+              <h2 className="title-section">Une question</h2>
+              <p className="text-[1rem] leading-snug text-body">Pour demander une copie de vos données, les corriger ou les faire effacer, écrivez à Martin, responsable de {APP_NAME}. Vous pouvez aussi vous adresser à la CNIL.</p>
+              <a href={`mailto:${contact}`} className="btn btn-tertiary break-all">
+                {contact}
+              </a>
+            </section>
+          )}
+        </div>
       </main>
     </div>
   )

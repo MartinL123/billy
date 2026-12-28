@@ -13,10 +13,12 @@ export default function HealthMeals() {
   return (
     <SubScreen title="Repas" titleInContent={Boolean(dog.feeding?.meals.length)}>
       {dog.feeding && dog.feeding.meals.length > 0 ? (
-        <Meals dogName={dog.name} feeding={dog.feeding} today={today} />
+        <div className="md:max-w-[620px]">
+          <Meals dogName={dog.name} feeding={dog.feeding} today={today} />
+        </div>
       ) : (
         // Rien de renseigné : le titre de l'écran s'affiche (sinon c'est la carte des repas qui le porte).
-        <div className="card flex flex-col items-start gap-3 p-4">
+        <div className="card flex flex-col items-start gap-3 p-4 md:max-w-[620px]">
           <p className="text-[1rem] font-semibold">Ses repas ne sont pas encore renseignés.</p>
           {!readOnly && (
             <Link to="/questionnaire?etape=repas" className="btn btn-tertiary">

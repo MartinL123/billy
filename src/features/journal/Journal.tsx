@@ -16,8 +16,10 @@ import { useToday } from '../../lib/useToday'
 import { walkBudget } from '../../lib/walkBudget'
 import { walkItems } from '../../lib/walkList'
 import { sortieName, walkTimes } from '../../lib/walks'
+import { LAND, useMedia } from '../../lib/useMedia'
 import { NoteSheet } from '../today/NoteSheet'
 import { Illustration } from '../training/Illustration'
+import { Opened } from './Opened'
 
 /** Les lignes montrées d’abord ; les suivantes arrivent quand on approche du bas. */
 const PAGE = 30
@@ -30,11 +32,20 @@ const ICONS: Record<JournalRow['icon'], { icon: React.ReactNode; tone: 'vert' | 
   sante: { icon: <HeartIcon />, tone: 'soin' },
 }
 
+/** Grand écran : le moment ouvert à droite, et l’adresse qui en ouvre un autre. */
+interface Beside {
+  key?: string
+  link: (row: JournalRow) => string
+}
+
+/** Un souvenir ou une sortie s’ouvre à côté de la liste ; un soin, une pesée ou une étape gardent leur écran. */
+const opensBeside = (row: JournalRow) => row.to.startsWith('/souvenir/') || row.to.startsWith('/sortie/')
+
 /** Un moment avec une photo : l’image en grand, le titre et le ressenti dessous. */
-function PhotoCard({ row }: { row: JournalRow }) {
+function PhotoCard({ row, beside }: { row: JournalRow; beside?: Beside }) {
   const feeling = feelingLabel(row.feeling)
   return (
-    <Link to={row.to} state={{ retour: 'Journal' }} className="tap card block overflow-hidden text-text no-underline">
+    <Link to={beside ? beside.link(row) : row.to} replace={Boolean(beside)} aria-current={beside?.key === row.key || undefined} state={{ retour: 'Journal' }} className={`tap card block overflow-hidden text-text no-underline ${beside?.key === row.key ? 'ring-2 ring-primary' : ''}`}>
       <FileImage fileId={row.thumb!} alt="" className="h-[190px] w-full" hideMissing />
       <span className="flex items-center gap-3 px-[18px] py-3.5">
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -48,7 +59,7 @@ function PhotoCard({ row }: { row: JournalRow }) {
 }
 
 /** Les lignes d’un jour : celles qui se suivent sans photo partagent un même bloc blanc. */
-function DayRows({ rows }: { rows: JournalRow[] }) {
+function DayRows({ rows, beside }: { rows: JournalRow[]; beside?: Beside }) {
   const blocks: JournalRow[][] = []
   for (const row of rows) {
     const last = blocks[blocks.length - 1]
@@ -57,11 +68,11 @@ function DayRows({ rows }: { rows: JournalRow[] }) {
   }
   return blocks.map((block) =>
     block[0]!.thumb ? (
-      <PhotoCard key={block[0]!.key} row={block[0]!} />
+      <PhotoCard key={block[0]!.key} row={block[0]!} beside={beside} />
     ) : (
       <RowCard key={block[0]!.key}>
         {block.map((row) => (
-          <Row key={row.key} {...ICONS[row.icon]} title={row.title} detail={row.line || feelingLabel(row.feeling)} to={row.to} back="Journal" />
+          <Row key={row.key} {...ICONS[row.icon]} title={row.title} detail={row.line || feelingLabel(row.feeling)} {...(beside && opensBeside(row) ? { to: beside.link(row), current: beside.key === row.key } : { to: row.to })} back="Journal" />
         ))}
       </RowCard>
     ),
@@ -100,6 +111,7 @@ export default function Journal() {
   const filter = journalFilter(params.get('voir'))
   const [count, setCount] = useState(PAGE)
   const [adding, setAdding] = useState(false)
+  const wide = useMedia(LAND)
   const more = useRef<HTMLDivElement>(null)
 
   const rows = useMemo(
@@ -117,15 +129,20 @@ export default function Journal() {
     return () => observer.disconnect()
   }, [count, total])
 
+  // iPad couché et ordinateur : le moment choisi, sinon le premier de la liste, reste ouvert à droite.
+  const shown = days.flatMap((d) => d.rows).filter(opensBeside)
+  const opened = wide ? (shown.find((r) => r.key === params.get('ouvert')) ?? shown[0]) : undefined
+  const beside: Beside | undefined = opened && { key: opened.key, link: (row) => `/journal?${new URLSearchParams({ ...(filter === 'tout' ? {} : { voir: filter }), ouvert: row.key })}` }
+
   const addOuting = () => (openSlots(walks, today).length ? setAdding(true) : toast('Ses sorties d’hier et d’aujourd’hui sont toutes notées.'))
   const sheet = adding && <OutingChooser onClose={() => setAdding(false)} />
 
   if (rows.length === 0)
     return (
-      <div className="flex flex-col gap-4 px-5">
+      <div className="flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page">
         <TabHead title={`Le journal ${ofDog(dog)}`}>Tout ce que vous vivez ensemble se range ici.</TabHead>
-        <section className="card flex flex-col gap-3.5 p-[18px] text-center">
-          <Illustration scene="flair" className="h-[190px] bg-bg [.texte-grand_&]:hidden" />
+        <section className="card flex flex-col gap-3.5 p-[18px] text-center md:grid md:grid-cols-2 md:content-center md:gap-x-7 md:p-7 md:text-left md:[&>*]:col-start-2">
+          <Illustration scene="flair" className="h-[190px] bg-bg md:col-start-1! md:row-span-4 md:h-[300px] [.texte-grand_&]:hidden" />
           <h2 className="title-mission">Son histoire commence ici</h2>
           <p className="text-[1rem] leading-[1.4] text-balance text-body">{readOnly ? 'Rien n’est encore noté.' : 'Une photo ou quelques mots suffisent. Vous les retrouverez toujours ici.'}</p>
           {!readOnly && (
@@ -133,7 +150,7 @@ export default function Journal() {
               <Link to="/noter" className="btn btn-main min-h-14">
                 Noter un souvenir
               </Link>
-              <button type="button" onClick={addOuting} className="btn-text min-h-12 self-center px-4">
+              <button type="button" onClick={addOuting} className="btn-text min-h-12 self-center px-4 md:justify-self-center">
                 Noter une sortie
               </button>
             </>
@@ -144,11 +161,29 @@ export default function Journal() {
     )
 
   return (
-    <div className="flex flex-col gap-4 px-5">
-      <TabHead title={`Le journal ${ofDog(dog)}`}>Ses sorties, ses souvenirs et ses progrès, jour après jour.</TabHead>
+    <div className="flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page">
+      <TabHead
+        title={`Le journal ${ofDog(dog)}`}
+        actions={
+          !readOnly && (
+            <>
+              <button type="button" onClick={addOuting} className="btn btn-secondary px-6 text-primary-dark">
+                <PlusIcon size={20} />
+                Une sortie
+              </button>
+              <Link to="/noter" className="btn btn-main px-6">
+                <PlusIcon size={20} />
+                Un souvenir
+              </Link>
+            </>
+          )
+        }
+      >
+        Ses sorties, ses souvenirs et ses progrès, jour après jour.
+      </TabHead>
 
       {!readOnly && (
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 md:hidden">
           <Link to="/noter" className="btn btn-main px-2.5">
             <PlusIcon size={20} />
             Un souvenir
@@ -160,7 +195,7 @@ export default function Journal() {
         </div>
       )}
 
-      <div role="group" aria-label="Filtrer le journal" className="scroll-row -mx-5 flex gap-2 px-5">
+      <div role="group" aria-label="Filtrer le journal" className="scroll-row -mx-5 flex gap-2 px-5 md:mx-0 md:px-0">
         {JOURNAL_FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setParams(f.id === 'tout' ? {} : { voir: f.id }, { replace: true })} className={`chip px-4 text-[0.9412rem] ${filter === f.id ? 'chip-on' : ''}`}>
             {f.label}
@@ -169,13 +204,23 @@ export default function Journal() {
       </div>
 
       {days.length === 0 && <p className="text-[1rem] leading-[1.4] text-body">{EMPTY_FILTER[filter]}</p>}
-      {days.map((day) => (
-        <section key={day.date} aria-label={day.label} className="flex flex-col gap-2.5">
-          <h2 className="text-[1rem] font-bold text-body">{day.label}</h2>
-          <DayRows rows={day.rows} />
-        </section>
-      ))}
-      {count < total && <div ref={more} aria-hidden="true" className="h-px" />}
+      {/* Téléphone : une colonne. iPad debout : deux colonnes de jours. Ensuite : la liste, et le moment ouvert à droite. */}
+      <div className={opened ? 'grid grid-cols-[5fr_6fr] items-start gap-(--gap)' : 'contents'}>
+        <div className="contents md:block md:columns-2 md:gap-(--gap) land:columns-1">
+          {days.map((day) => (
+            <section key={day.date} aria-label={day.label} className="flex flex-col gap-2.5 md:mb-(--gap) md:break-inside-avoid">
+              <h2 className="text-[1rem] font-bold text-body">{day.label}</h2>
+              <DayRows rows={day.rows} beside={beside} />
+            </section>
+          ))}
+          {count < total && <div ref={more} aria-hidden="true" className="h-px" />}
+        </div>
+        {opened && (
+          <div className="sticky top-8 max-h-[calc(100dvh-64px)] overflow-y-auto rounded-card">
+            <Opened key={opened.key} row={opened} />
+          </div>
+        )}
+      </div>
       {sheet}
     </div>
   )

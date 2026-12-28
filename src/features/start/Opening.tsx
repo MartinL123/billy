@@ -62,7 +62,7 @@ export default function Opening() {
   }, [])
 
   return (
-    <main className={`relative mx-auto flex min-h-dvh max-w-page flex-col items-center overflow-hidden bg-primary px-6 pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+32px)] text-white ${entering ? 'op-leave' : ''}`}>
+    <main className={`relative mx-auto flex min-h-dvh max-w-page md:max-w-none flex-col items-center overflow-hidden bg-primary px-6 pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+32px)] text-white ${entering ? 'op-leave' : ''}`}>
       {PAWS.map((paw, i) => (
         <span key={i} aria-hidden="true" className="op-paw pointer-events-none absolute" style={{ ...paw.style, ['--r' as string]: paw.r, animationDelay: paw.delay }}>
           <PawIcon size={paw.size} color="#FFFFFF" />

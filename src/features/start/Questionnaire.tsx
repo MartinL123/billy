@@ -294,7 +294,7 @@ export default function Questionnaire() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[680px] md:pt-10 md:pb-16">
       <header className="flex flex-col gap-3 pb-5">
         {/* « Retour » toujours en haut à gauche, sur toutes les questions (audit R-019). */}
         <div className="flex items-center justify-between gap-3">

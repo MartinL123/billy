@@ -126,11 +126,11 @@ export default function DocumentView() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="sticky top-0 z-10 flex items-center bg-bg px-4 pb-1 pt-[calc(env(safe-area-inset-top)+4px)]">
+      <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="Retour" onClick={back} />
       </header>
 
-      <main className="flex flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+120px)]">
+      <main className="flex flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pb-10">
         <div className="flex flex-col gap-1">
           <h1 className="title-screen">{document_.title}</h1>
           <p className="text-[0.8824rem] text-muted">
@@ -148,35 +148,40 @@ export default function DocumentView() {
           )}
         </div>
 
-        {failed && (
-          <p className="rounded-field bg-danger-soft px-3.5 py-3 text-sm font-medium text-danger">
-            Ce document n’est pas encore sur cet appareil. Reconnectez-vous à Internet pour le télécharger une première fois.
-          </p>
-        )}
-        {!failed && !blobs && <Skeleton className="mx-auto my-4 h-[60vh] w-full rounded-field" />}
-        {blobs && (document_.kind === 'pdf' && blobs[0] ? <PdfPages blob={blobs[0]} /> : <ImagePages blobs={blobs} />)}
-        <DangerButton onClick={() => setConfirmDelete(true)}>Supprimer ce document</DangerButton>
-        {message && (
-          <p role="status" className="text-sm text-muted">
-            {message}
-          </p>
-        )}
-      </main>
-
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
-          <button
-            type="button"
-            disabled={!blobs}
-            aria-busy={!blobs || undefined}
-            onClick={() => void share()}
-            className="btn btn-main w-full"
-          >
-            <ImportIcon size={20} />
-            Partager
-          </button>
+        <div className="cols md:grid-cols-[5fr_3fr]">
+          <div className="col">
+            {failed && (
+              <p className="rounded-field bg-danger-soft px-3.5 py-3 text-sm font-medium text-danger">
+                Ce document n’est pas encore sur cet appareil. Reconnectez-vous à Internet pour le télécharger une première fois.
+              </p>
+            )}
+            {!failed && !blobs && <Skeleton className="mx-auto my-4 h-[60vh] w-full rounded-field" />}
+            {blobs && (document_.kind === 'pdf' && blobs[0] ? <PdfPages blob={blobs[0]} /> : <ImagePages blobs={blobs} />)}
+          </div>
+          <div className="col">
+            <div className="dock">
+              <div className="dock-in">
+                <button
+                  type="button"
+                  disabled={!blobs}
+                  aria-busy={!blobs || undefined}
+                  onClick={() => void share()}
+                  className="btn btn-main w-full"
+                >
+                  <ImportIcon size={20} />
+                  Partager
+                </button>
+              </div>
+            </div>
+            <DangerButton onClick={() => setConfirmDelete(true)}>Supprimer ce document</DangerButton>
+            {message && (
+              <p role="status" className="text-sm text-muted">
+                {message}
+              </p>
+            )}
+          </div>
         </div>
-      </div>
+      </main>
 
       {confirmDelete && (
         <ConfirmSheet

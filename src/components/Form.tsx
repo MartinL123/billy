@@ -8,29 +8,40 @@ interface FormScreenProps {
   onSubmit: () => void
   busy?: boolean
   children: ReactNode
+  /** À partir de l’iPad : la colonne de droite, au-dessus du bouton. Sur téléphone, à la suite. */
+  side?: ReactNode
+  /** Formulaire long : à partir de l’iPad, le bouton est en haut à droite, toujours visible en arrivant. */
+  long?: boolean
 }
 
-/** Formulaire plein écran : « Annuler » en haut à gauche, titre centré, bouton fixé en bas. */
-export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, children }: FormScreenProps) {
+/** Formulaire plein écran : « Annuler » en haut à gauche, titre centré, bouton fixé en bas ; à partir de l’iPad, deux colonnes et le bouton à la suite. */
+export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, children, side, long }: FormScreenProps) {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!busy) onSubmit()
   }
   return (
-    <form onSubmit={submit} noValidate className="mx-auto max-w-page">
-      <header className="sticky top-0 z-10 flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+    <form onSubmit={submit} noValidate className="relative mx-auto max-w-page">
+      <header className="screen-bar flex items-center justify-between px-4 md:px-page md:flex-col md:items-start md:gap-1">
         <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
         </button>
-        <h1 className="text-[1rem] font-bold">{title}</h1>
-        <div className="w-[76px]" />
+        <h1 className="text-[1rem] font-bold md:title-screen md:font-semibold">{title}</h1>
+        <div className="w-[76px] md:hidden" />
       </header>
-      <div className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+120px)]">{children}</div>
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
-          <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main w-full">
-            {submitLabel}
-          </button>
+      <div className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pt-6 md:pb-10">
+        <div className="cols">
+          <div className="col">{children}</div>
+          <div className="col">
+            {side}
+            <div className={`dock ${long ? 'md:absolute md:inset-x-auto md:top-[calc(env(safe-area-inset-top)+48px)] md:right-(--gutter) md:bottom-auto md:w-60' : ''}`}>
+              <div className="dock-in">
+                <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main w-full">
+                  {submitLabel}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </form>

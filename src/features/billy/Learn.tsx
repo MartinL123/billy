@@ -46,47 +46,69 @@ export default function Learn() {
   const exercise = quest.planned?.exercise
 
   return (
-    <div className="flex flex-col gap-4 px-5">
-      <TabHead title="Apprendre">{active.length ? `${dogName(dog, 'debut')} travaille ${COUNT[active.length]} en ce moment.` : `Choisissez ce que ${dogName(dog)} apprend en ce moment.`}</TabHead>
+    <div className="flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page">
+      <TabHead
+        title="Apprendre"
+        actions={
+          !readOnly && (
+            <Link to="/en-cours" className="btn btn-tertiary px-6">
+              Changer
+            </Link>
+          )
+        }
+      >
+        {active.length ? `${dogName(dog, 'debut')} travaille ${COUNT[active.length]} en ce moment.` : `Choisissez ce que ${dogName(dog)} apprend en ce moment.`}
+      </TabHead>
 
-      {!readOnly && (
-        <section aria-label="La mission du jour" className="card flex flex-col gap-3.5 p-[18px]">
-          <div className="flex items-center gap-3.5">
-            {done ? (
-              <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                <CheckIcon size={28} strokeWidth={3} />
-              </span>
-            ) : (
-              <span className="w-24 shrink-0 [.texte-tres-grand_&]:hidden">
-                <Illustration scene={exercise?.scene ?? 'nuit'} className="h-20 bg-bg" />
-              </span>
-            )}
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="eyebrow">{done ? 'Aujourd’hui' : exercise ? `Aujourd’hui · ${minutes}\u00a0min` : 'Aujourd’hui'}</p>
-              <h2 className="title-section">{done ? 'Sa mission est faite' : exercise ? missionTitle(exercise) : 'Journée de repos'}</h2>
-            </div>
+      <div className="cols">
+        <div className="col">
+          {!readOnly && (
+            <section aria-label="La mission du jour" className="card flex flex-col gap-3.5 p-[18px]">
+              <div className="flex items-center gap-3.5">
+                {done ? (
+                  <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                    <CheckIcon size={28} strokeWidth={3} />
+                  </span>
+                ) : (
+                  <span className="w-24 shrink-0 md:hidden [.texte-tres-grand_&]:hidden">
+                    <Illustration scene={exercise?.scene ?? 'nuit'} className="h-20 bg-bg" />
+                  </span>
+                )}
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="eyebrow">{done ? 'Aujourd’hui' : exercise ? `Aujourd’hui · ${minutes}\u00a0min` : 'Aujourd’hui'}</p>
+                  <h2 className="title-section">{done ? 'Sa mission est faite' : exercise ? missionTitle(exercise) : 'Journée de repos'}</h2>
+                </div>
+              </div>
+              {!done && (
+                <div className="hidden md:block [.texte-grand_&]:hidden">
+                  <Illustration scene={exercise?.scene ?? 'nuit'} className="h-[200px] bg-bg xl:h-[250px]" />
+                </div>
+              )}
+              {!done && exercise && (
+                <Link to="/mission" className="btn btn-main min-h-14">
+                  Commencer
+                </Link>
+              )}
+            </section>
+          )}
+          {/* Sur téléphone : après ce qu’il apprend en ce moment. */}
+          <div className="order-1 md:order-none">
+            <RowCard>
+              <Row icon={<StarIcon />} tone="or" title={place('Ce qu’il sait déjà faire')} detail={known ? `${known} étape${known > 1 ? 's' : ''} acquise${known > 1 ? 's' : ''}` : 'Ses étapes acquises s’afficheront ici'} to="/billy/progres" />
+            </RowCard>
           </div>
-          {!done && exercise && (
-            <Link to="/mission" className="btn btn-main min-h-14">
-              Commencer
+        </div>
+        <div className="col">
+          {active.map((id) => (
+            <GoalCard key={id} bossId={id} level={bossProgress[id]?.level ?? 0} />
+          ))}
+          {!readOnly && (
+            <Link to="/en-cours" className="btn btn-tertiary min-h-14 md:hidden">
+              {place('Changer ce qu’il apprend')}
             </Link>
           )}
-        </section>
-      )}
-
-      {active.map((id) => (
-        <GoalCard key={id} bossId={id} level={bossProgress[id]?.level ?? 0} />
-      ))}
-
-      {!readOnly && (
-        <Link to="/en-cours" className="btn btn-tertiary min-h-14">
-          {place('Changer ce qu’il apprend')}
-        </Link>
-      )}
-
-      <RowCard>
-        <Row icon={<StarIcon />} tone="or" title={place('Ce qu’il sait déjà faire')} detail={known ? `${known} étape${known > 1 ? 's' : ''} acquise${known > 1 ? 's' : ''}` : 'Ses étapes acquises s’afficheront ici'} to="/billy/progres" />
-      </RowCard>
+        </div>
+      </div>
     </div>
   )
 }

@@ -6,7 +6,7 @@ export function Skeleton({ className = '' }: { className?: string }) {
 /** Un écran qui charge : la forme de l’accueil (en-tête, une carte, des tuiles), sans rien de vide. */
 export function SkeletonScreen() {
   return (
-    <div role="status" aria-label="Chargement" className="mx-auto flex min-h-dvh max-w-page flex-col gap-4 bg-bg px-5 pt-[calc(env(safe-area-inset-top)+24px)]">
+    <div role="status" aria-label="Chargement" className="mx-auto flex min-h-dvh max-w-page md:max-w-[760px] flex-col gap-4 bg-bg px-5 pt-[calc(env(safe-area-inset-top)+24px)]">
       <div className="flex items-center gap-3">
         <Skeleton className="size-14 rounded-full" />
         <div className="flex flex-1 flex-col gap-2">

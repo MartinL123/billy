@@ -6,7 +6,7 @@ elle expire au bout de 7 jours). Rien n'est ouvert, fusionné ni publié sans l'
 
 > **28 décembre 2026 : Martin veut d'abord une app de test privée**, réservée aux personnes qu'il choisit (T-127,
 > `docs/setup/test-prive.md`). L'ouverture à tous (session 5) est en attente ; la création de compte reste fermée.
-> Pour ouvrir un jour, il faudra aussi retirer la liste `testeurs` de `firestore.rules`.
+> Pour ouvrir un jour, il faudra aussi réactiver la création de compte dans la console Firebase.
 
 ## Les sessions (chacune finit par un test de Martin)
 
@@ -34,5 +34,4 @@ La création de compte est **fermée par défaut** : fusionner cette branche ne 
 
 ## Essayer sur son Mac, sans toucher aux vraies données
 
-`npm run emulators` dans un terminal, `npm run dev:emu` dans un autre, puis `npm run emulators:user` pour créer un testeur (`test@billy.test`, mot de passe `billy-emulateur`),
-et http://localhost:5173/billy/. Un compte créé dans l'app, lui, n'est pas sur la liste : il voit « Flair est en test privé ».
+`npm run emulators` dans un terminal, `npm run dev:emu` dans un autre, puis http://localhost:5173/billy/ (création ouverte).

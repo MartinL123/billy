@@ -1,33 +1,19 @@
 rules_version = '2';
 
 // Billy — règles de sécurité Firestore.
-// Seuls les comptes choisis par Martin (testeurs/{uid}, T-127) ont accès à quelque chose.
-// Chacun ne peut lire et écrire que ses propres données, sous users/{uid}/…
+// Chaque utilisateur ne peut lire et écrire que ses propres données, sous users/{uid}/…
 // Exceptions : la meute, les invitations de la famille et le partage en direct (live/{jeton}, T-087).
 // Tout le reste est refusé.
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // T-127 : app de test privée. Un compte ne sert à rien tant que Martin n'a pas créé testeurs/{uid} dans la console
-    // Firebase. Toutes les règles passent par signedIn() ou isOwner() : aucune n'ouvre quoi que ce soit sans cette liste
-    // (seule exception : `get` d'un partage en direct, par qui a son lien). Retirer le document coupe l'accès aussitôt.
-    function isTester() {
-      return exists(/databases/$(database)/documents/testeurs/$(request.auth.uid));
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
     }
 
     function signedIn() {
-      return request.auth != null && isTester();
-    }
-
-    function isOwner(uid) {
-      return signedIn() && request.auth.uid == uid;
-    }
-
-    // Chacun sait s'il est sur la liste (l'app l'explique) ; personne ne la lit en entier ni ne la modifie depuis l'app.
-    match /testeurs/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-      allow list, write: if false;
+      return request.auth != null;
     }
 
     // Mode visiteur (T-048, docs/specs/famille.md) : un proche invité lit le compte qui l'a invité, sans jamais écrire.

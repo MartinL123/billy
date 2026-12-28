@@ -1,28 +1,28 @@
 # Flair en test privé (T-127)
 
-Décision de Martin (28 décembre 2026) : l'app n'est ouverte qu'aux personnes qu'il choisit, et la restriction tient côté
-serveur. Un compte n'a accès à rien tant que sa fiche `testeurs/{uid}` n'existe pas dans Firestore. L'app ne peut ni la
-créer ni la modifier : seule la console Firebase (ou une clé d'administration) le peut.
+Décision de Martin (28 décembre 2026) : l'app n'est ouverte qu'aux personnes qu'il choisit. Les inscriptions sont fermées
+côté serveur, dans Firebase : sans compte créé par Martin, personne n'entre. La liste des comptes est donc la liste des
+testeurs ; il n'y en a pas de deuxième à tenir (une collection `testeurs` a été essayée puis retirée le même jour).
 
-## À faire une fois, dans cet ordre
+## Réglages dans la console Firebase
 
-1. **Fermer les inscriptions.** Authentication › Paramètres › Actions des utilisateurs : décocher « Activer la création
-   (inscription) ». Garder « Activer la suppression » : les testeurs peuvent effacer leur compte. Dans « Mode de
-   connexion », ne laisser que « Adresse e-mail/Mot de passe ».
-2. **Faire le tri.** Authentication › Utilisateurs : supprimer tout compte inconnu.
-3. **Créer la liste, avant les règles.** Firestore › Données › nouvelle collection `testeurs` ; pour chaque personne, un
-   document dont l'identifiant est son **UID** (copié dans Utilisateurs), sans champ. **Commencer par soi-même**, puis les
-   amis et les proches invités à regarder. Un oublié ne perd pas ses données déjà envoyées, mais ce qu'il ajoute
-   entre-temps est refusé.
-4. **Publier les règles**, depuis cette branche : `npx firebase deploy --only firestore:rules --project billy-suivi-chien`
-5. **Vérifier.** Créer un compte d'essai dans la console sans le mettre sur la liste : il ne doit rien pouvoir
-   enregistrer. Ajouter sa fiche : il entre. Le supprimer ensuite, compte et fiche.
+1. **Inscriptions fermées.** Authentication › Paramètres › Actions des utilisateurs : « Activer la création
+   (inscription) » décoché, puis **Enregistrer**. Garder « Activer la suppression ». Dans « Mode de connexion », ne laisser
+   que « Adresse e-mail/Mot de passe ».
+2. **Comptes connus seulement.** Authentication › Utilisateurs : supprimer tout compte inconnu.
+3. **Règles** (sans urgence) : cette branche ferme la meute aux comptes qui n'en font pas déjà partie. Les publier ne
+   bloque aucun compte existant : `npx firebase deploy --only firestore:rules --project billy-suivi-chien`
 
 ## Ajouter ou retirer quelqu'un
 
-- Ajouter : créer le compte dans la console (mot de passe long et unique), puis sa fiche dans `testeurs`.
-- Retirer : supprimer sa fiche. Le serveur lui refuse tout aussitôt ; ce que son téléphone a déjà en mémoire y reste.
-  Désactiver aussi son compte. Ses liens « Suivre » encore ouverts restent lisibles : les supprimer dans `live`.
+- Ajouter : créer le compte dans la console, avec un mot de passe long et unique.
+- Retirer : désactiver ou supprimer son compte. Une session déjà ouverte peut encore marcher jusqu'à une heure ; ce que son
+  téléphone a en mémoire y reste. Supprimer ses liens « Suivre » dans `live`, et sa fiche dans `viewers` s'il suivait un chien.
+
+## Ce qu'un compte voit
+
+- Ses propres données. Jamais celles d'un autre, sauf si cette personne l'a invité à suivre son chien.
+- L'espace commun de la meute : prénoms, spots, passages. Après publication des règles, seulement s'il y était déjà.
 
 ## Ce que cela ne couvre pas
 
@@ -30,7 +30,7 @@ créer ni la modifier : seule la console Firebase (ou une clé d'administration)
 - La clé de service (secret GitHub `FIREBASE_SERVICE_ACCOUNT`, rappel du soir) passe outre les règles.
 - Un testeur qui donne son mot de passe donne son accès : pas de deuxième facteur dans l'app.
 - Un lien « Suivre » se lit sans compte, par qui le reçoit : c'est son rôle.
-- Le site et le dépôt sont publics : le code et les documents se lisent, pas les données.
-- Quelqu'un peut appeler le serveur en boucle et épuiser le quota gratuit du jour : l'app serait bloquée jusqu'au
-  lendemain, sans fuite. App Check réduirait ce risque ; pas encore en place.
+- Le site est public : son code compilé se lit, pas les données.
+- Un compte existant peut appeler le serveur en boucle et épuiser le quota gratuit du jour : l'app serait bloquée jusqu'au
+  lendemain, sans fuite.
 - Les données ne sont pas chiffrées de bout en bout : Martin et Google peuvent techniquement les lire.

@@ -48,8 +48,6 @@ import Questionnaire from './features/start/Questionnaire'
 import Welcome from './features/start/Welcome'
 import Today from './features/today/Today'
 import Exercise from './features/training/Exercise'
-import { PrivateTest } from './features/auth/PrivateTest'
-import { isRefused } from './firebase/access'
 import { watchUser, type User } from './firebase/auth'
 import { setClosingAccount } from './firebase/erase'
 import { DataProvider } from './firebase/store'
@@ -179,18 +177,6 @@ export default function App() {
     }
   }, [user])
 
-  // T-127 : app de test privée. En arrière-plan, pour ne pas ralentir l’ouverture ni gêner le hors ligne.
-  const [refused, setRefused] = useState(false)
-  useEffect(() => {
-    setRefused(false)
-    if (!user) return
-    let alive = true
-    void isRefused(user.uid).then((value) => alive && setRefused(value))
-    return () => {
-      alive = false
-    }
-  }, [user])
-
   // T-087 : « Suivre » une balade partagée en direct s’ouvre sans compte (le jeton du lien est la clé).
   const [followToken, setFollowToken] = useState(() => followTokenFromHash(window.location.hash))
   useEffect(() => {
@@ -202,7 +188,6 @@ export default function App() {
   if (followToken !== undefined) return <Follow token={followToken} />
   if (user === undefined || (user && owner === undefined)) return <Splash />
   if (!user) return <Door />
-  if (refused) return <PrivateTest />
   const visitor = Boolean(owner)
 
   return (

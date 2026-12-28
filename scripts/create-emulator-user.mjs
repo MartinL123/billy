@@ -11,13 +11,6 @@ for (const user of [TEST_USER, VISITOR_USER]) {
     body: JSON.stringify({ ...user, returnSecureToken: true }),
   })
   const body = await response.json()
-  // T-127 : sans cette fiche, le compte ne voit que « Flair est en test privé ».
-  if (body.localId)
-    await fetch(`http://127.0.0.1:8080/v1/projects/demo-billy/databases/(default)/documents/testeurs/${body.localId}`, {
-      method: 'PATCH',
-      headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
-      body: '{"fields":{}}',
-    })
   if (response.ok) console.log(`Compte de test créé : ${user.email}`)
   else if (body.error?.message === 'EMAIL_EXISTS') console.log(`Le compte ${user.email} existe déjà.`)
   else {

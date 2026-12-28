@@ -11,16 +11,6 @@ export interface TestUser {
   uid: string
 }
 
-/** T-127 : mettre un compte sur la liste des testeurs, comme Martin le fait dans la console. */
-export async function addTester(uid: string): Promise<void> {
-  const response = await fetch(`${FIRESTORE_URL}/v1/projects/${PROJECT}/databases/(default)/documents/testeurs/${uid}`, {
-    method: 'PATCH',
-    headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
-    body: '{"fields":{}}',
-  })
-  if (!response.ok) throw new Error(`Testeur impossible à ajouter : ${response.status}`)
-}
-
 /** Un compte neuf par test : aucune balade d'un autre test ne s'y mélange. */
 export async function newUser(): Promise<TestUser> {
   const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@billy.test`
@@ -31,7 +21,6 @@ export async function newUser(): Promise<TestUser> {
   })
   const body = (await response.json()) as { localId?: string; error?: { message?: string } }
   if (!response.ok || !body.localId) throw new Error(`Compte de test impossible : ${body.error?.message ?? response.status}`)
-  await addTester(body.localId)
   return { email, password: PASSWORD, uid: body.localId }
 }
 

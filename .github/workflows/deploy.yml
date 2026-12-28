@@ -44,11 +44,12 @@ jobs:
       - name: Publier le site construit
         env:
           SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           test -n "$SITE_DEPLOY_KEY" || { echo "Secret SITE_DEPLOY_KEY absent : rien n'est publié."; exit 1; }
           install -m 700 -d ~/.ssh
           (umask 077; printf '%s\n' "$SITE_DEPLOY_KEY" > ~/.ssh/site)
-          curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
           cd dist
           touch .nojekyll
           git init -q -b main

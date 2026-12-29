@@ -29,6 +29,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
+      # Sur le Mac de GitHub, Firestore ne peut pas prendre le port 8080 : on en prend un autre, dans cette copie seulement.
+      - run: grep -rl 8080 firebase.json src scripts | xargs sed -i '' 's/8080/8281/g'
       - run: VITE_USE_EMULATORS=true VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/v1 --emptyOutDir
       - name: Démarrer l'iPhone
         run: |
@@ -37,9 +39,6 @@ jobs:
           xcrun simctl bootstatus "$id" -b
       - name: Parcourir Flair
         run: |
-          # Le Mac de GitHub occupe parfois le port 8080 de Firestore : machine jetable, on le libère.
-          sudo lsof -nP -iTCP:8080 -sTCP:LISTEN || true
-          sudo lsof -tiTCP:8080 -sTCP:LISTEN | xargs sudo kill -9 || true
           npx vite preview --outDir .e2e-dist/v1 --host 127.0.0.1 --port 4179 --strictPort &
           safaridriver -p 4444 &
           npx --yes firebase-tools@14 emulators:exec --only auth,firestore --project demo-billy "node scripts/demo.mjs && node scripts/iphone-simulateur.mjs"

@@ -11,6 +11,7 @@ import EntryForm from './features/journal/EntryForm'
 import EntryView, { ReplayRedirect } from './features/journal/EntryView'
 import ShareEntry from './features/journal/ShareEntry'
 import Journal from './features/journal/Journal'
+import Month from './features/journal/Month'
 import Outing from './features/journal/Outing'
 import TellWalk from './features/trajets/TellWalk'
 import TrimWalk from './features/trajets/TrimWalk'
@@ -314,6 +315,7 @@ export default function App() {
             <Route path="evenement/nouveau" element={<EventForm />} />
             <Route path="evenement/:id" element={<EventForm />} />
             <Route path="souvenir/nouveau" element={<Navigate to="/noter" replace />} />
+            <Route path="journal/mois/:month" element={<Month />} />
             <Route path="sortie/:id" element={<Outing />} />
             <Route path="souvenir/:id" element={<EntryView />} />
             <Route path="souvenir/:id/partager" element={<ShareEntry />} />

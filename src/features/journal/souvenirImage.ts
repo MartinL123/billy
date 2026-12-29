@@ -10,12 +10,12 @@ import { wrapLines } from '../../lib/souvenirCard'
  * « Flair ». Aucun lieu n’est ajouté.
  */
 
-const DISPLAY = '"Bricolage Grotesque Variable", system-ui, sans-serif'
-const SANS = '"Figtree Variable", system-ui, sans-serif'
+export const DISPLAY = '"Bricolage Grotesque Variable", system-ui, sans-serif'
+export const SANS = '"Figtree Variable", system-ui, sans-serif'
 /** Les couleurs du style « La piste » ; un canvas ne lit pas les variables CSS. */
-const C = { text: '#18201E', discret: '#4A5551', primary: '#1E5A50', paper: '#FFFFFF', ciel: '#B7D2E8', encre: '#1B4585' }
-const LEFT = 72
-const WIDTH = W - 2 * LEFT
+export const C = { text: '#18201E', discret: '#4A5551', primary: '#1E5A50', paper: '#FFFFFF', ciel: '#B7D2E8', encre: '#1B4585' }
+export const LEFT = 72
+export const WIDTH = W - 2 * LEFT
 const FOOT = H - 72
 
 export interface SouvenirInput {
@@ -27,7 +27,7 @@ export interface SouvenirInput {
   dateLine: string
 }
 
-async function photoOf(fileId: string): Promise<HTMLImageElement> {
+export async function photoOf(fileId: string): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(await loadFile(fileId))
   try {
     return await loadImage(url)
@@ -37,7 +37,7 @@ async function photoOf(fileId: string): Promise<HTMLImageElement> {
 }
 
 /** La colline : tout ce qui est sous elle devient blanc, et la piste en pointillés la suit (même tracé que `Terrain`). */
-function crest(ctx: CanvasRenderingContext2D, top: number, height: number) {
+export function crest(ctx: CanvasRenderingContext2D, top: number, height: number) {
   const x = (v: number) => (v * W) / 390
   const y = (v: number) => top + (v * height) / 40
   ctx.beginPath()
@@ -76,19 +76,37 @@ function paw(ctx: CanvasRenderingContext2D, left: number, top: number, size: num
   ctx.restore()
 }
 
-export async function drawSouvenir(input: SouvenirInput): Promise<Blob> {
+/** Une image vierge de 1080 × 1350, et les polices de l’app prêtes (sinon le canvas prend celle du système). */
+export async function newCard(): Promise<{ canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D }> {
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('canvas indisponible')
-  // Les polices de l’app, avant d’écrire (sinon le canvas prend celle du système).
   await Promise.all([`700 100px ${DISPLAY}`, `500 56px ${SANS}`].map((font) => document.fonts?.load(font).catch(() => undefined)))
+  ctx.fillStyle = C.paper
+  ctx.fillRect(0, 0, W, H)
+  return { canvas, ctx }
+}
+
+/** Le bas de l’image : une ligne à gauche (la date), « Flair » à droite. */
+export function footer(ctx: CanvasRenderingContext2D, line: string) {
+  ctx.font = `700 58px ${DISPLAY}`
+  const mark = ctx.measureText(APP_NAME).width
+  ctx.fillStyle = C.primary
+  ctx.fillText(APP_NAME, W - LEFT - mark, FOOT)
+  paw(ctx, W - LEFT - mark - 78, FOOT - 54, 66)
+  ctx.fillStyle = C.discret
+  ctx.fillText(fitText(ctx, line, 500, SANS, 50, 36, WIDTH - mark - 120), LEFT, FOOT)
+}
+
+export const toJpeg = (canvas: HTMLCanvasElement) => new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('image vide'))), 'image/jpeg', 0.9))
+
+export async function drawSouvenir(input: SouvenirInput): Promise<Blob> {
+  const { canvas, ctx } = await newCard()
   // Une photo qui ne se charge pas arrête tout : jamais de carte sans la photo attendue.
   const photo = input.photoFileId ? await photoOf(input.photoFileId) : undefined
 
-  ctx.fillStyle = C.paper
-  ctx.fillRect(0, 0, W, H)
   const measure = (t: string) => ctx.measureText(t).width
   let y: number
   if (photo) {
@@ -127,13 +145,6 @@ export async function drawSouvenir(input: SouvenirInput): Promise<Blob> {
   ctx.fillStyle = C.text
   ctx.fillText(fitText(ctx, input.title, 700, DISPLAY, 100, 60, WIDTH), LEFT, y)
 
-  ctx.font = `700 58px ${DISPLAY}`
-  const mark = measure(APP_NAME)
-  ctx.fillStyle = C.primary
-  ctx.fillText(APP_NAME, W - LEFT - mark, FOOT)
-  paw(ctx, W - LEFT - mark - 78, FOOT - 54, 66)
-  ctx.fillStyle = C.discret
-  ctx.fillText(fitText(ctx, input.dateLine, 500, SANS, 50, 36, WIDTH - mark - 120), LEFT, FOOT)
-
-  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('image vide'))), 'image/jpeg', 0.9))
+  footer(ctx, input.dateLine)
+  return toJpeg(canvas)
 }

@@ -124,14 +124,14 @@ export function WalkSheet({ entry, route, pins, backLabel, onBack, onReplay, onC
     if (item && !readOnly && (event.kind === 'stop' || event.kind === 'moment'))
       return (
         <div className="flex flex-col gap-2">
-          <span className="text-[0.8824rem] font-bold">Que s’est-il passé ici ?</span>
+          <span className="text-size-regular font-bold">Que s’est-il passé ici ?</span>
           {/* T-103 : un long arrêt dans un parc propose « Jeu ? », confirmé d’un toucher (jamais compté avant). */}
           {event.kind === 'stop' && route.stops?.[event.stopIndex] && suggestedMoment(route.stops[event.stopIndex]!, event.moment) && (
             <SuggestedMoment type={suggestedMoment(route.stops[event.stopIndex]!, event.moment)!} place={route.stops[event.stopIndex]!.park} onConfirm={(type) => placeOnStop(item, type)} />
           )}
           <StopTiles stop={event.kind === 'moment' ? event.moment : event} onPick={(type, note) => placeOnStop(item, type, note)} />
           {item.momentIndex !== undefined && (
-            <button type="button" aria-label="Retirer le repère À raconter" onClick={() => removeMoment(item.momentIndex!)} className="btn-text -ml-1 self-start text-[0.8824rem] text-muted">
+            <button type="button" aria-label="Retirer le repère À raconter" onClick={() => removeMoment(item.momentIndex!)} className="btn-text -ml-1 self-start text-size-regular text-muted">
               Retirer
             </button>
           )}
@@ -141,7 +141,7 @@ export function WalkSheet({ entry, route, pins, backLabel, onBack, onReplay, onC
     return (
       <div className="flex flex-wrap items-center gap-x-4">
         <ToProfile reaction={momentReaction(event.moment)} />
-        <button type="button" aria-label={`Retirer le repère ${routeMomentInfo(event.moment.type).label}`} onClick={() => removeMoment(event.momentIndex)} className="btn-text -ml-1 text-[0.8824rem] text-muted">
+        <button type="button" aria-label={`Retirer le repère ${routeMomentInfo(event.moment.type).label}`} onClick={() => removeMoment(event.momentIndex)} className="btn-text -ml-1 text-size-regular text-muted">
           Retirer
         </button>
       </div>
@@ -157,8 +157,8 @@ export function WalkSheet({ entry, route, pins, backLabel, onBack, onReplay, onC
         <div className="flex flex-col gap-1">
           <span className="surtitre text-primary">{number ? `Balade n° ${number} avec ${dogName(dog)}` : `Balade avec ${dogName(dog)}`}</span>
           <h1 className="title-screen">{name || 'Balade'}</h1>
-          <p className="text-[1rem] leading-snug text-muted">{[formatDayHeading(entry.date), walkHours({ startTime: route.startTime, endTime: route.endTime, trimmed: route.track ? route.trimmed : undefined })].filter(Boolean).join(' · ')}</p>
-          {(age || entry.commune) && <p className="text-[0.8824rem] leading-snug text-muted">{[age, entry.commune].filter(Boolean).join(' · ')}</p>}
+          <p className="text-size-large leading-snug text-muted">{[formatDayHeading(entry.date), walkHours({ startTime: route.startTime, endTime: route.endTime, trimmed: route.track ? route.trimmed : undefined })].filter(Boolean).join(' · ')}</p>
+          {(age || entry.commune) && <p className="text-size-regular leading-snug text-muted">{[age, entry.commune].filter(Boolean).join(' · ')}</p>}
           <Pending show={Boolean(entry.pending)} />
         </div>
         {/* Durée · distance · en marche · arrêts (ou l’allure moyenne) : 3 ou 4 cases, jamais à 0 (R-095). */}
@@ -185,7 +185,7 @@ export function WalkSheet({ entry, route, pins, backLabel, onBack, onReplay, onC
       </div>
 
       <div className="flex flex-col gap-4 pt-1">
-        {notes && <p className="text-[1rem] leading-[1.45] whitespace-pre-wrap">{notes}</p>}
+        {notes && <p className="text-size-large leading-[1.45] whitespace-pre-wrap">{notes}</p>}
         <MomentChips entry={entry} />
 
         {/* L’allure : courbe (le doigt dessus pose un rond doré sur la carte) et sa ligne de résumé. */}
@@ -219,7 +219,7 @@ export function WalkSheet({ entry, route, pins, backLabel, onBack, onReplay, onC
           <section className="flex flex-col gap-2">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="title-section">Photos</h2>
-              {pins.length > 0 && <span className="min-w-0 text-right text-[0.7647rem] leading-snug text-muted">aussi sur la carte, là où elles ont été prises</span>}
+              {pins.length > 0 && <span className="min-w-0 text-right text-size-caption leading-snug text-muted">aussi sur la carte, là où elles ont été prises</span>}
             </div>
             <div className="grid grid-cols-3 gap-1.5">
               {entry.photos.map((photo, i) => (

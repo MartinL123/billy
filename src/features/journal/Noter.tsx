@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FeelingPicker } from '../../components/FeelingPicker'
+import { FormBar } from '../../components/Form'
 import { Terrain } from '../../components/Terrain'
 import { FilePicker } from '../../components/FilePicker'
 import { PhotoIcon } from '../../components/Icons'
@@ -189,7 +190,7 @@ export default function Noter() {
   if (auto && !error)
     return (
       <main className="mx-auto flex min-h-dvh max-w-page items-center justify-center px-5">
-        <p role="status" className="text-[1rem] font-semibold text-muted">
+        <p role="status" className="text-size-large font-semibold text-muted">
           Enregistrement…
         </p>
       </main>
@@ -204,20 +205,14 @@ export default function Noter() {
       }}
       className="mx-auto max-w-page"
     >
-      <header className="screen-bar flex items-center justify-between px-4 md:flex-col md:items-start md:gap-1 md:px-page">
-        <button type="button" onClick={leave} className="btn-text -ml-1 min-w-[76px] justify-start">
-          Annuler
-        </button>
-        <h1 className="text-lg font-bold md:title-screen">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
-        <div className="w-[76px] md:hidden" />
-      </header>
+      <FormBar title={fromQuest ? 'Sa mission' : 'Un souvenir'} onCancel={leave} />
       <Terrain />
 
-      <main className="flex flex-col gap-6 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-6 px-5 pt-2 pb-safe-32.5 md:px-page md:pb-10">
         {fromQuest && (
           <div className="flex flex-wrap items-center gap-2">
             <SkillPill bossId={skills[0] ?? ''} />
-            <span className="text-[0.8824rem] font-semibold text-muted">Mission du jour</span>
+            <span className="text-size-regular font-semibold text-muted">Mission du jour</span>
           </div>
         )}
 
@@ -237,7 +232,7 @@ export default function Noter() {
                           URL.revokeObjectURL(photo.previewUrl)
                           setPhotos(photos.filter((p) => p.key !== photo.key))
                         }}
-                        className="absolute inset-x-0 bottom-0 flex min-h-12 items-center justify-center border-0 bg-[rgba(24,32,30,0.72)] text-[1rem] font-bold text-white"
+                        className="absolute inset-x-0 bottom-0 flex min-h-12 items-center justify-center border-0 bg-[rgba(24,32,30,0.72)] text-size-large font-bold text-white"
                       >
                         Retirer
                       </button>
@@ -246,13 +241,13 @@ export default function Noter() {
                 </div>
               )}
               {photos.length < MAX_PHOTOS && (
-                <FilePicker accept="image/*" onFiles={(files) => void addPhotos(files)} className={photos.length ? 'btn btn-tertiary' : 'flex h-[200px] md:h-[280px] flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line-strong bg-surface text-[1rem] font-bold text-primary'}>
+                <FilePicker accept="image/*" onFiles={(files) => void addPhotos(files)} className={photos.length ? 'btn btn-tertiary' : 'flex h-[200px] md:h-[280px] flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line-strong bg-surface text-size-large font-bold text-primary'}>
                   <PhotoIcon size={photos.length ? 22 : 36} />
                   Ajouter une photo
                 </FilePicker>
               )}
               {progress && (
-                <p role="status" className="text-[0.8824rem] text-muted">
+                <p role="status" className="text-size-regular text-muted">
                   {progress}
                 </p>
               )}
@@ -270,7 +265,7 @@ export default function Noter() {
                   setError('')
                 }}
                 placeholder={`Une sortie, un jeu, un progrès ${ofName(dog.name)}…`}
-                className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-[1rem] leading-[1.45] text-text focus:border-primary"
+                className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-size-large leading-[1.45] text-text focus:border-primary"
               />
             </label>
 
@@ -285,8 +280,8 @@ export default function Noter() {
                 <label className={`flex min-h-16 items-center gap-3.5 rounded-field border-2 border-solid px-4 py-3 ${movedAway ? 'border-primary bg-primary-soft' : 'border-border bg-surface'}`}>
                   <input type="checkbox" checked={movedAway} onChange={(e) => setMovedAway(e.target.checked)} className="size-7 shrink-0 accent-primary" />
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-[1rem] leading-snug font-bold">{place('On s’est éloignés pour qu’il se sente mieux')}</span>
-                    <span className="text-[0.8824rem] text-muted">C’est la bonne réaction</span>
+                    <span className="text-size-large leading-snug font-bold">{place('On s’est éloignés pour qu’il se sente mieux')}</span>
+                    <span className="text-size-regular text-muted">C’est la bonne réaction</span>
                   </span>
                 </label>
               </fieldset>
@@ -305,7 +300,7 @@ export default function Noter() {
                   <fieldset key={id} className="card m-0 flex flex-col gap-3 border-0 p-4">
                     <legend className="sr-only">{skill.name} : prochaine étape</legend>
                     <span className="text-milestone-dark surtitre">{skill.name} · prochaine étape</span>
-                    <p className="text-[1rem] leading-snug font-semibold">
+                    <p className="text-size-large leading-snug font-semibold">
                       {stepPhrase(id, left.target ?? 1)}. {date === today ? "C’est réussi aujourd’hui ?" : "C’est réussi ?"}
                     </p>
                     <div className="flex items-center gap-3">
@@ -314,7 +309,7 @@ export default function Noter() {
                           <span key={i} className={`h-2.5 w-9 rounded-full ${i < done ? 'bg-milestone' : 'bg-placeholder'}`} />
                         ))}
                       </span>
-                      <span className="text-[0.8824rem] text-muted">
+                      <span className="text-size-regular text-muted">
                         {already ? 'Déjà réussi ce jour-là' : missing === 0 ? 'Étape acquise !' : done === 0 ? 'À réussir 3 jours différents' : `Encore ${missing} fois, un autre jour`}
                       </span>
                     </div>
@@ -332,11 +327,11 @@ export default function Noter() {
                 )
               })}
             {!askable && stepSkills.length > 0 && (
-              <p className="rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Les jours difficiles comptent aussi. La prochaine étape attendra un meilleur jour.</p>
+              <p className="rounded-field bg-info-soft px-4 py-3 text-size-regular leading-snug text-info-ink">Les jours difficiles comptent aussi. La prochaine étape attendra un meilleur jour.</p>
             )}
 
             {error && (
-              <p role="alert" className="rounded-field bg-danger-soft px-4 py-3 text-[0.8824rem] font-semibold text-danger">
+              <p role="alert" className="rounded-field bg-danger-soft px-4 py-3 text-size-regular font-semibold text-danger">
                 {error}
               </p>
             )}

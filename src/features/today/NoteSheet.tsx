@@ -46,7 +46,7 @@ export function NoteSheet({ walk, onClose, children }: { walk: ToNote; onClose: 
     onClose()
   }
 
-  const choice = (on: boolean) => `tap min-h-[52px] rounded-field border-2 border-solid text-[1rem] font-bold ${on ? 'border-primary bg-primary-soft text-primary-dark' : 'border-line-strong bg-surface text-text'}`
+  const choice = (on: boolean) => `tap min-h-[52px] rounded-field border-2 border-solid text-size-large font-bold ${on ? 'border-primary bg-primary-soft text-primary-dark' : 'border-line-strong bg-surface text-text'}`
   return (
     <Sheet label={`Noter ${walk.name.toLowerCase()}`} onClose={onClose}>
       <div>
@@ -65,12 +65,12 @@ export function NoteSheet({ walk, onClose, children }: { walk: ToNote; onClose: 
         </button>
       </div>
       {pick === 'autre' && (
-        <label className="flex flex-col gap-1.5 text-[0.8824rem] font-bold">
+        <label className="flex flex-col gap-1.5 text-size-regular font-bold">
           Durée en minutes
           <input type="number" inputMode="numeric" min={1} max={300} value={other} onChange={(e) => {
               setOther(e.target.value)
               setError(false)
-            }} autoFocus aria-invalid={error || undefined} aria-describedby={error ? 'duree-err' : undefined} className={`min-h-12 rounded-field border-2 border-solid px-3.5 text-[1rem] font-normal ${error ? 'border-danger' : 'border-line-strong'}`} />
+            }} autoFocus aria-invalid={error || undefined} aria-describedby={error ? 'duree-err' : undefined} className={`min-h-12 rounded-field border-2 border-solid px-3.5 text-size-large font-normal ${error ? 'border-danger' : 'border-line-strong'}`} />
         </label>
       )}
       {pick === 'autre' && error && (
@@ -78,7 +78,7 @@ export function NoteSheet({ walk, onClose, children }: { walk: ToNote; onClose: 
           Entrez une durée entre 1 et 300{'\u00a0'}min
         </p>
       )}
-      {WALK_MAP && isNative() && <p className="text-[0.8235rem] leading-snug text-body">Sans tracé, cette sortie n’est pas sur la carte. Pour l’y voir, lancez la marche sur la Watch ou « Partir en balade » sur l’iPhone.</p>}
+      {WALK_MAP && isNative() && <p className="text-size-small leading-snug text-body">Sans tracé, cette sortie n’est pas sur la carte. Pour l’y voir, lancez la marche sur la Watch ou « Partir en balade » sur l’iPhone.</p>}
       <button type="button" onClick={save} className="btn btn-main">
         C’est noté
       </button>

@@ -92,7 +92,7 @@ export function TrimChart({ pace, first, last, startS, endS, onChange, label }: 
         {handle('start')}
         {handle('end')}
       </div>
-      <p aria-hidden="true" className="m-0 flex justify-between text-[0.8824rem] font-semibold tabular-nums">
+      <p aria-hidden="true" className="m-0 flex justify-between text-size-regular font-semibold tabular-nums">
         <span>{label(startS)}</span>
         <span>{label(endS)}</span>
       </p>

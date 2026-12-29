@@ -6,7 +6,7 @@ import { SubScreen } from './SubScreen'
 export default function HealthDocuments() {
   const count = useData().documents.length
   return (
-    <SubScreen title="Documents" info={count > 0 && <p className="text-[0.9412rem] text-body">{`${count} document${count > 1 ? 's' : ''}`}</p>}>
+    <SubScreen title="Documents" info={count > 0 && <p className="text-size-medium text-body">{`${count} document${count > 1 ? 's' : ''}`}</p>}>
       <DocumentsSection />
     </SubScreen>
   )

@@ -47,8 +47,8 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
             return (
               <li key={`${meal.time}-${i}`} className={`flex flex-col items-center gap-0.5 rounded-field px-1 py-2.5 text-center ${isNext ? 'bg-primary-soft' : 'bg-bg'}`}>
                 <span className={`font-display text-xl font-bold ${isNext ? 'text-primary-dark' : 'text-text'}`}>{formatTime(meal.time)}</span>
-                <span className="text-[0.7647rem] text-muted">{meal.label}</span>
-                {isNext && <span className="text-[0.7647rem] font-semibold text-primary-dark">Prochain</span>}
+                <span className="text-size-caption text-muted">{meal.label}</span>
+                {isNext && <span className="text-size-caption font-semibold text-primary-dark">Prochain</span>}
               </li>
             )
           })}

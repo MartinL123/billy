@@ -369,9 +369,9 @@ export default function LiveWalk() {
 
   if (phase === 'denied')
     return (
-      <main className="flex min-h-dvh flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+      <main className="flex min-h-dvh flex-col justify-end gap-4 px-5 pt-safe-6 pb-safe-6">
         <h1 className="title-screen">La position n’est pas autorisée</h1>
-        <p className="text-[1rem] leading-snug text-body">Pour enregistrer la balade : Réglages › {APP_NAME} › Position › « Pendant l’utilisation de l’app ».</p>
+        <p className="text-size-large leading-snug text-body">Pour enregistrer la balade : Réglages › {APP_NAME} › Position › « Pendant l’utilisation de l’app ».</p>
         <button type="button" onClick={() => navigate('/', { replace: true })} className="btn btn-main">
           Retour à l’accueil
         </button>
@@ -383,7 +383,7 @@ export default function LiveWalk() {
       <div className="relative min-h-0 flex-1">
         {/* La carte suit le chien : centrée sur le dernier point, au-dessus du panneau. */}
         <ExplorerMap cells={cells} tracks={tracks} me={here} center={here} focus={here} recenter={recenter} places={[]} satellite={false} three={false} fog={fogShown} dogName={dog.name} />
-        <div className="pointer-events-none absolute inset-x-4 top-[calc(env(safe-area-inset-top)+12px)] flex flex-col items-start gap-2.5">
+        <div className="pointer-events-none absolute inset-x-4 top-safe-3 flex flex-col items-start gap-2.5">
           <div className="flex w-full items-start justify-between gap-2">
             {/* T-109 : plus de pilule « Ne pas garder » en haut : « Annuler la balade » est sous « Terminer ». */}
             <span />
@@ -399,9 +399,9 @@ export default function LiveWalk() {
           {park.offer && !ended && !gone && (
             // T-101 : le bandeau en haut ; « Commencer » ouvre la mission par-dessus, la balade continue.
             <div role="status" className="anim-pop pointer-events-auto flex flex-col gap-2 self-stretch rounded-field bg-surface px-4 pt-3 pb-1.5 shadow-float">
-              <p className="text-[0.9412rem] leading-snug font-semibold">{park.offer.text}</p>
+              <p className="text-size-medium leading-snug font-semibold">{park.offer.text}</p>
               <div className="flex items-center gap-3">
-                <button type="button" onClick={() => navigate('/mission?balade=1')} className="btn btn-primary min-h-11 px-5 text-[0.9412rem]">
+                <button type="button" onClick={() => navigate('/mission?balade=1')} className="btn btn-primary min-h-11 px-5 text-size-medium">
                   Commencer
                 </button>
                 <button type="button" onClick={park.later} className="btn-text px-2">
@@ -411,17 +411,17 @@ export default function LiveWalk() {
             </div>
           )}
           {storageFull && !ended && (
-            <p role="alert" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-[0.8824rem] leading-snug text-danger shadow-float">
+            <p role="alert" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-size-regular leading-snug text-danger shadow-float">
               <strong>L’iPhone est plein.</strong> Les nouveaux points ne s’enregistrent plus. Libérez de la place, puis touchez Terminer.
             </p>
           )}
           {reduced && !ended && (
-            <p role="status" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-[0.8824rem] leading-snug shadow-float">
+            <p role="status" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-size-regular leading-snug shadow-float">
               <strong>Position approximative.</strong> Pour un tracé, activez « Position exacte » dans Réglages › {APP_NAME} › Position.
             </p>
           )}
           {weak && !ended && (
-            <p role="status" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-[0.8824rem] leading-snug shadow-float">
+            <p role="status" className="pointer-events-auto self-stretch rounded-field bg-surface px-4 py-3 text-size-regular leading-snug shadow-float">
               <strong>Le GPS cherche le ciel.</strong> La balade continue, le tracé se recolle tout seul.
             </p>
           )}
@@ -432,9 +432,9 @@ export default function LiveWalk() {
         // « Belle balade ! » (V6 § 6.3) : les chiffres, les os, et « Raconter la balade » s’il y a des arrêts.
         <WalkRecap entryId={ended.entryId} fallback={{ distanceM: ended.distanceM }} {...(ended.slotName ? { subtitle: `${ended.slotName} notée` } : {})} />
       ) : gone ? null : (
-        <section aria-label="Balade en cours" className="panel flex flex-col gap-3.5 px-4 pt-5 pb-[calc(env(safe-area-inset-bottom)+20px)]">
+        <section aria-label="Balade en cours" className="panel flex flex-col gap-3.5 px-4 pt-5 pb-safe-5">
           <span className="flex items-center gap-2 text-milestone-dark surtitre">
-            {!stoppedAt && <span aria-hidden="true" className="live-dot size-2.5 rounded-full bg-[#BF5519]" />}
+            {!stoppedAt && <span aria-hidden="true" className="live-dot size-2.5 rounded-full bg-action" />}
             {stoppedAt ? 'Arrêtée après 3 h' : `Balade en cours avec ${dogName(dog)}`}
           </span>
           <Stats
@@ -444,7 +444,7 @@ export default function LiveWalk() {
             ]}
           />
           {slotLabel && advised && elapsed >= advised * 60_000 && (
-            <span className="anim-pop flex items-center gap-1.5 self-start rounded-full bg-primary-soft px-3 py-1.5 text-[0.8235rem] font-bold text-primary-dark">
+            <span className="anim-pop flex items-center gap-1.5 self-start rounded-full bg-primary-soft px-3 py-1.5 text-size-small font-bold text-primary-dark">
               <CheckIcon size={16} />
               Durée conseillée atteinte pour la sortie {slotLabel.replace(/^Sortie /, '')}
             </span>
@@ -453,7 +453,7 @@ export default function LiveWalk() {
           {startedAt && phase === 'walking' && <LiveShareLine startedAt={startedAt} points={points} />}
           {phase === 'failed' ? (
             <>
-              <p role="alert" className="text-[0.8824rem] leading-snug font-semibold text-danger">
+              <p role="alert" className="text-size-regular leading-snug font-semibold text-danger">
                 {startFailed ? `La balade n’a pas pu démarrer (${failure?.step}).` : 'La balade n’a pas pu être enregistrée. Elle est gardée sur l’iPhone\u00a0: rien n’est perdu.'}
               </p>
               <button type="button" onClick={() => (startFailed ? window.location.reload() : void finish())} className="btn btn-main">
@@ -465,7 +465,7 @@ export default function LiveWalk() {
             </>
           ) : (
             <>
-              <p className="text-[0.8824rem] text-body">{stoppedAt ? 'L’enregistrement s’est arrêté tout seul au bout de 3 h.' : 'Vous pouvez verrouiller l’iPhone : le GPS continue.'}</p>
+              <p className="text-size-regular text-body">{stoppedAt ? 'L’enregistrement s’est arrêté tout seul au bout de 3 h.' : 'Vous pouvez verrouiller l’iPhone : le GPS continue.'}</p>
               <button type="button" onClick={() => void finish()} disabled={phase !== 'walking'} className="btn btn-main">
                 {phase === 'saving' ? 'Enregistrement…' : 'Terminer'}
               </button>
@@ -484,7 +484,7 @@ export default function LiveWalk() {
         // T-060 : le GPS n’a presque rien donné. On ne perd pas la sortie : on la note, ou on choisit de ne pas la garder.
         <Sheet label="Le GPS n’a presque rien enregistré" onClose={() => setFewPoints(undefined)}>
           <h2 className="title-section mt-1">Le GPS n’a presque rien enregistré</h2>
-          <p className="text-[0.9412rem] leading-snug text-body">
+          <p className="text-size-medium leading-snug text-body">
             {fewPoints.minutes} min de sortie, mais trop peu de positions pour un tracé. Vous pouvez noter la sortie : elle compte dans sa journée.
           </p>
           <button
@@ -520,7 +520,7 @@ export default function LiveWalk() {
         // retour à l’onglet Balades (T-099).
         <Sheet label="Annuler la balade ?" onClose={() => setConfirmCancel(false)}>
           <h2 className="title-section mt-1">Annuler la balade ?</h2>
-          <p className="text-[0.9412rem] leading-snug text-body">Rien ne sera enregistré : le tracé sera effacé, sans os.</p>
+          <p className="text-size-medium leading-snug text-body">Rien ne sera enregistré : le tracé sera effacé, sans os.</p>
           <button type="button" onClick={() => setConfirmCancel(false)} className="btn btn-main">
             Continuer la balade
           </button>

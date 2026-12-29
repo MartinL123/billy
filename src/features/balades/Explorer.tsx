@@ -60,8 +60,8 @@ const ExplorerMap = lazy(() =>
 /** La carte n’a pas pu se charger : un message calme à la place. */
 function MapUnavailable() {
   return (
-    <div className="absolute inset-x-0 top-[calc(env(safe-area-inset-top)+72px)] flex justify-center px-4">
-      <p role="status" className="rounded-full bg-surface px-4 py-2 text-[0.8824rem] font-semibold text-text shadow-float">
+    <div className="absolute inset-x-0 top-safe-18 flex justify-center px-4">
+      <p role="status" className="rounded-full bg-surface px-4 py-2 text-size-regular font-semibold text-text shadow-float">
         La carte s’affichera avec le réseau.
       </p>
     </div>
@@ -69,7 +69,7 @@ function MapUnavailable() {
 }
 
 /** Une pastille de filtre (maquette V6-Billy-et-journal) : 32 px dessinés dans une zone de 44 px. */
-const chip = (on: boolean) => `flex h-8 items-center rounded-full border border-solid px-3 text-[0.8235rem] font-bold whitespace-nowrap ${on ? 'border-primary bg-primary text-white' : 'border-[#D3D9D6] bg-surface text-text'}`
+const chip = (on: boolean) => `flex h-8 items-center rounded-full border border-solid px-3 text-size-small font-bold whitespace-nowrap ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`
 
 
 /** T-098 : le cran du panneau gardé dans l’adresse (« ?cran= ») ; R-094 : aussi le cran où s’ouvre une balade. */
@@ -78,7 +78,7 @@ const SNAPS: Snap[] = ['collapsed', 'half', 'full']
 /** Ce qu’on dit au détail d’un souvenir (sans trajet) pour son bouton retour. */
 const FROM_MAP = { retour: 'La carte' }
 
-const toggle = (on: boolean) => `min-h-11 rounded-full border-0 px-3.5 text-[0.8824rem] font-bold whitespace-nowrap ${on ? 'bg-text text-white' : 'bg-transparent text-text'}`
+const toggle = (on: boolean) => `min-h-11 rounded-full border-0 px-3.5 text-size-regular font-bold whitespace-nowrap ${on ? 'bg-text text-white' : 'bg-transparent text-text'}`
 
 /**
  * La carte qui se découvre (maquettes V3-Explorer, V4-Balades) : le territoire de Billy. R-094 « Une seule carte » :
@@ -389,7 +389,7 @@ export default function Explorer() {
   }
 
   return (
-    <div ref={rootRef} className="fixed inset-x-0 top-0 bottom-[calc(env(safe-area-inset-bottom)+88px)] overflow-hidden bg-[#22332F]">
+    <div ref={rootRef} className="fixed inset-x-0 top-0 bottom-safe-22 overflow-hidden bg-[#22332F]">
       <Suspense fallback={null}>
         <ExplorerMap cells={cells} tracks={tracks} frame={frame} frameKey={frameKey} me={myPos ? [myPos.lat, myPos.lng] : undefined} meAccuracy={myPos?.accuracy} locateKey={locateKey} onWalk={onTrack} places={places} satellite={prefs.satellite} three={prefs.three} fog={prefs.fog} heat={heat} center={start ? [start.lat, start.lng] : undefined} focus={focus} onPlace={setSelectedId} onMapTap={onMapTap} onBearing={setBearing} north={north} walk={walk} dogName={dog.name} covered={display} />
       </Suspense>
@@ -397,8 +397,8 @@ export default function Explorer() {
       {/* En haut, 2 pilules seulement (V5) : « Affichage » à gauche, « Me situer » à droite. Pincer pour zoomer. */}
       {/* Toujours au-dessus du panneau du bas (R-033), même ouvert sur un petit écran. */}
       {/* R-096 : pendant la relecture, l’heure et la rue à leur place (la carte suit le chien). */}
-      {kind === 'replay' && <div ref={setPillSlot} className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-end px-3 pt-[calc(env(safe-area-inset-top)+8px)] pl-16" />}
-      <div className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] ${kind === 'replay' ? 'hidden' : ''}`}>
+      {kind === 'replay' && <div ref={setPillSlot} className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-end px-3 pt-safe-2 pl-16" />}
+      <div className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-3 pt-safe-2 ${kind === 'replay' ? 'hidden' : ''}`}>
         <div className="flex flex-col items-start gap-2">
           <MapButton kind="display" aria-expanded={display} onClick={() => setDisplay(!display)} />
           {display && (
@@ -454,12 +454,12 @@ export default function Explorer() {
         aria-label={kind === 'journal' ? 'Son journal' : kind === 'sheet' ? 'La balade' : kind === 'outing' ? 'La sortie' : kind === 'idea' ? 'Idée de balade' : 'Revoir la balade'}
         {...sheet.handlers}
         style={sheet.style}
-        className={`absolute inset-x-0 top-[calc(env(safe-area-inset-top)+62px)] bottom-0 z-10 mx-auto flex max-w-page ${selected ? 'invisible' : ''} flex-col rounded-t-panel bg-surface px-4 shadow-[0_-6px_20px_rgba(0,0,0,0.10)]`}
+        className={`absolute inset-x-0 top-safe-15.5 bottom-0 z-10 mx-auto flex max-w-page ${selected ? 'invisible' : ''} flex-col rounded-t-panel bg-surface px-4 shadow-[0_-6px_20px_rgba(0,0,0,0.10)]`}
       >
         {/* La poignée : 36 × 5 px, 14 px d’air dessus et dessous (marge intérieure : pas de fusion de marges) ; sa zone
             tactile descend jusqu’à 44 px. Réduit → moitié → haut → moitié. */}
         <button type="button" onClick={sheet.cycle} aria-expanded={!sheet.collapsed} aria-label={sheet.handleLabel} className="relative mx-auto flex h-[33px] w-24 shrink-0 touch-none items-center justify-center border-0 bg-transparent p-0 before:absolute before:inset-x-0 before:top-0 before:-bottom-[11px] before:content-['']">
-          <span className="block h-[5px] w-9 rounded-full bg-[#D3D9D6]" />
+          <span className="block h-[5px] w-9 rounded-full bg-border" />
         </button>
         {/* R-103 : la fiche et la sortie notée, réduites, s’arrêtent au même endroit que le journal : une copie invisible
             de l’en-tête du journal, posée en haut du contenu, donne ce repère. */}
@@ -613,7 +613,7 @@ function JournalHead({ peekRef }: { peekRef: RefObject<HTMLDivElement | null> })
 function WeekLine({ items, today }: { items: JournalItem<WalkItem>[]; today: string }) {
   const parts = weekSummary(items, today)
   return (
-    <p className="text-[0.8824rem] leading-snug text-body tabular-nums" aria-live="polite">
+    <p className="text-size-regular leading-snug text-body tabular-nums" aria-live="polite">
       {parts.length === 0
         ? 'Rien de noté cette semaine.'
         : parts.map((part, i) => (
@@ -637,8 +637,8 @@ function Switch({ label, hint, on, onChange }: { label: string; hint: string; on
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex min-h-11 w-[16.5rem] max-w-full items-center gap-3 rounded-field border-0 bg-transparent px-2 py-1.5 text-left text-text">
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[0.8824rem] font-bold whitespace-nowrap">{label}</span>
-        <span className="text-[0.7647rem] leading-snug text-body">{hint}</span>
+        <span className="text-size-regular font-bold whitespace-nowrap">{label}</span>
+        <span className="text-size-caption leading-snug text-body">{hint}</span>
       </span>
       <span aria-hidden="true" className={`relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors duration-150 motion-reduce:transition-none ${on ? 'bg-primary' : 'bg-line-strong'}`}>
         <span className={`absolute top-[2px] left-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-transform duration-150 motion-reduce:transition-none ${on ? 'translate-x-5' : ''}`} />
@@ -650,7 +650,7 @@ function Switch({ label, hint, on, onChange }: { label: string; hint: string; on
 /** T-097 : l’idée choisie, « Le tour du square · ≈ 15 min · 1,2 km », et ✕ pour la relâcher. */
 function IdeaLine({ idea, title, onClose }: { idea: Loop; title: string; onClose: () => void }) {
   return (
-    <div className="anim-pop -mx-1 flex min-h-12 items-center gap-2.5 rounded-field bg-bg py-1 pl-3 text-[0.9412rem]">
+    <div className="anim-pop -mx-1 flex min-h-12 items-center gap-2.5 rounded-field bg-bg py-1 pl-3 text-size-medium">
       <span className="flex min-w-0 flex-1 gap-1">
         <span className="min-w-0 truncate font-bold">{title}</span>
         <span className="shrink-0 text-body">
@@ -710,7 +710,7 @@ function Journal({ items, pill, today, filter, empty }: { items: JournalItem<Wal
     return (
       <div className="flex flex-col gap-3 pt-1">
         {!readOnly && <WatchStale />}
-        <p className="text-[0.9412rem] leading-snug text-body">{filter !== 'toutes' && pill === 'balades' ? 'Aucune balade pour ce filtre.' : emptyPillText(pill)}</p>
+        <p className="text-size-medium leading-snug text-body">{filter !== 'toutes' && pill === 'balades' ? 'Aucune balade pour ce filtre.' : emptyPillText(pill)}</p>
         {action && (
           <Link to={action.to} className="btn-text -ml-1 self-start">
             {action.label}
@@ -727,7 +727,7 @@ function Journal({ items, pill, today, filter, empty }: { items: JournalItem<Wal
       {!readOnly && <WatchStale />}
       {days.map((day) => (
         <section key={day.date} aria-label={day.label} className="flex flex-col gap-2.5">
-          <h2 className="mt-1 font-display text-[1rem] font-semibold">{day.label}</h2>
+          <h2 className="mt-1 font-display text-size-large font-semibold">{day.label}</h2>
           {day.items.map((item) =>
             item.kind === 'walk' ? (
               // R-094 : la balade s’ouvre dans le panneau, sur la même carte (au cran du milieu).
@@ -751,7 +751,7 @@ function JournalRow({ item, filter }: { item: Exclude<JournalItem<WalkItem>, { k
   const to = item.kind === 'outing' ? outingOnMap(item.id, { filter }) : item.kind === 'care' ? `/evenement/${encodeURIComponent(item.id)}` : item.kind === 'weight' ? '/sante/poids' : `/souvenir/${encodeURIComponent(item.id)}`
   const [icon, tint] = ROW_ICONS[item.kind]
   return (
-    <Link to={to} replace={item.kind === 'outing'} state={item.kind === 'outing' ? undefined : FROM_MAP} className="tap grid min-h-14 grid-cols-[44px_minmax(0,1fr)] items-center gap-3 rounded-field border border-solid border-[#E6EAE7] bg-surface p-2.5 text-text no-underline">
+    <Link to={to} replace={item.kind === 'outing'} state={item.kind === 'outing' ? undefined : FROM_MAP} className="tap grid min-h-14 grid-cols-[44px_minmax(0,1fr)] items-center gap-3 rounded-field border border-solid border-divider bg-surface p-2.5 text-text no-underline">
       {item.kind === 'memo' && item.thumb ? (
         <FileImage fileId={item.thumb} alt="" className="size-11 rounded-[10px]" />
       ) : (
@@ -760,8 +760,8 @@ function JournalRow({ item, filter }: { item: Exclude<JournalItem<WalkItem>, { k
         </span>
       )}
       <span className="flex min-w-0 flex-col">
-        <b className="text-[0.9412rem] leading-snug">{item.title}</b>
-        {item.line && <span className="text-[0.8235rem] leading-snug text-body">{item.line}</span>}
+        <b className="text-size-medium leading-snug">{item.title}</b>
+        {item.line && <span className="text-size-small leading-snug text-body">{item.line}</span>}
       </span>
     </Link>
   )

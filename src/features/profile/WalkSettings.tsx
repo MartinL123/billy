@@ -17,11 +17,11 @@ export function WalkSettings() {
     <section className="flex flex-col gap-2.5">
       <h2 className="title-section">Sorties</h2>
       <div className="card flex flex-col gap-3 p-4">
-        <p className="text-[0.8824rem] leading-snug text-muted">{isNative() ? '3 sorties par jour. Elles se cochent toutes seules avec vos balades et les sorties repérées par l’iPhone.' : '3 sorties par jour, à noter depuis l’accueil.'}</p>
+        <p className="text-size-regular leading-snug text-muted">{isNative() ? '3 sorties par jour. Elles se cochent toutes seules avec vos balades et les sorties repérées par l’iPhone.' : '3 sorties par jour, à noter depuis l’accueil.'}</p>
         {WALK_SLOTS.map((slot) => (
           <label key={slot.id} className="flex items-center justify-between gap-3 border-t border-divider pt-3">
-            <span className="text-[1rem] font-semibold">{slot.label}</span>
-            <NativePickerInput type="time" value={times[slot.id]} onChange={(e) => changeTime(slot.id, e.target.value)} className="field min-h-12 w-[130px] px-3 text-[1rem]" />
+            <span className="text-size-large font-semibold">{slot.label}</span>
+            <NativePickerInput type="time" value={times[slot.id]} onChange={(e) => changeTime(slot.id, e.target.value)} className="field min-h-12 w-[130px] px-3 text-size-large" />
           </label>
         ))}
       </div>

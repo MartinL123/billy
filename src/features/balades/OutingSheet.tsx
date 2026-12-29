@@ -35,12 +35,12 @@ export function OutingSheet({ outing, backLabel, onBack, onDeleted }: { outing: 
           <h1 className="title-screen">
             {formatDuration(outing.minutes)} avec {dogName(dog)}
           </h1>
-          <p className="text-[1rem] leading-snug text-muted">{[formatDayHeading(outing.date), outingAbout(outing)].filter(Boolean).join(' · ')}</p>
+          <p className="text-size-large leading-snug text-muted">{[formatDayHeading(outing.date), outingAbout(outing)].filter(Boolean).join(' · ')}</p>
         </div>
       </div>
 
       <div className="flex flex-col gap-4 pt-1">
-        <p className="m-0 rounded-card border-[1.5px] border-dashed border-line-strong px-3.5 py-3 text-[0.8824rem] leading-snug text-body">
+        <p className="m-0 rounded-card border-[1.5px] border-dashed border-line-strong px-3.5 py-3 text-size-regular leading-snug text-body">
           {outing.iphoneMeters ? (
             `Repérée par l’iPhone (${distanceLabel(outing.iphoneMeters)} à pied), sans GPS\u00a0: pas de trajet. La carte reste sur toutes les balades.`
           ) : (

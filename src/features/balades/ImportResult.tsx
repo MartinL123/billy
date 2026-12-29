@@ -32,10 +32,10 @@ export default function ImportResult() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <main className="flex flex-col gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+120px)]">
+      <main className="flex flex-col gap-4 px-5 pt-safe-6 pb-safe-30">
         <div className="flex flex-col gap-1">
           <h1 className="title-screen">{nothing ? `Tout était déjà dans ${APP_NAME}` : result.walks.length > 1 ? 'Balades ajoutées !' : 'Balade ajoutée !'}</h1>
-          <p className="text-[1rem] text-muted">{nothing ? 'Aucune nouvelle balade dans ces fichiers.' : `${result.walks.length > 1 ? 'Elles sont' : 'Elle est'} sur la carte ${ofDog(dog)}.`}</p>
+          <p className="text-size-large text-muted">{nothing ? 'Aucune nouvelle balade dans ces fichiers.' : `${result.walks.length > 1 ? 'Elles sont' : 'Elle est'} sur la carte ${ofDog(dog)}.`}</p>
         </div>
         {!nothing && (
           <>
@@ -47,7 +47,7 @@ export default function ImportResult() {
                 ...(newStreets !== undefined ? [{ value: newStreets ? `+${newStreets}` : '0', label: newStreets > 1 ? 'Nouvelles rues' : 'Nouvelle rue', spoken: `${newStreets} nouvelle${newStreets > 1 ? 's' : ''} rue${newStreets > 1 ? 's' : ''}` }] : []),
               ]}
             />
-            {notice && <p className="rounded-field bg-info-soft px-4 py-3 text-[1rem] leading-snug text-info-ink">{notice}</p>}
+            {notice && <p className="rounded-field bg-info-soft px-4 py-3 text-size-large leading-snug text-info-ink">{notice}</p>}
             <ul className="card m-0 flex list-none flex-col p-0">
               {result.walks.slice(0, 30).map((w, i) => (
                 <li key={w.entryId} className={i ? 'border-t border-divider' : ''}>
@@ -55,20 +55,20 @@ export default function ImportResult() {
                     <RouteThumb points={w.points} size={56} />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="title-card">{w.name}</span>
-                      <span className="text-[0.8824rem] text-muted">{formatLong(w.date)}</span>
+                      <span className="text-size-regular text-muted">{formatLong(w.date)}</span>
                       <Stats items={[{ value: formatRouteDistance(w.distanceM), label: 'Distance' }, { value: w.durationMin ? formatDuration(w.durationMin) : '', label: 'Durée' }]} className="mt-1" />
                     </span>
                   </Link>
                 </li>
               ))}
             </ul>
-            {result.walks.length > 30 && <p className="text-[0.8824rem] text-muted">Et les autres, dans ses balades.</p>}
+            {result.walks.length > 30 && <p className="text-size-regular text-muted">Et les autres, dans ses balades.</p>}
           </>
         )}
-        {result.line && <p className="text-[0.8824rem] text-muted">{result.line}</p>}
+        {result.line && <p className="text-size-regular text-muted">{result.line}</p>}
       </main>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto max-w-page px-5 pt-3 pb-safe-4">
           <Link to="/territoire" replace className="btn btn-main w-full">
             Voir la carte
           </Link>

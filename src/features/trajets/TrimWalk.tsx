@@ -58,14 +58,14 @@ export default function TrimWalk() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-page flex-col">
-      <header className="flex items-center px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="flex items-center px-4 pt-safe-1 pb-1">
         <BackLink label={fromForm ? 'Modifier' : 'La balade'} onClick={back} />
       </header>
       <WalkMap route={preview} className="h-[30dvh] min-h-[150px]" />
-      <div className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+112px)]">
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-safe-28">
         <div className="flex flex-col gap-1">
           <h1 className="title-section">Ajuster le début et la fin</h1>
-          <p className="text-[0.9412rem] leading-snug text-body">Déplacez les poignées pour retirer un départ ou une fin enregistrés en trop.</p>
+          <p className="text-size-medium leading-snug text-body">Déplacez les poignées pour retirer un départ ou une fin enregistrés en trop.</p>
         </div>
         <TrimChart pace={fullPace} first={first} last={last} startS={range[0]} endS={range[1]} label={label} onChange={(a, b) => setRange([a, b])} />
         <Stats items={sheetStats(preview)} />
@@ -77,7 +77,7 @@ export default function TrimWalk() {
         )}
       </div>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-        <div className="mx-auto max-w-page px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <div className="mx-auto max-w-page px-5 pt-3 pb-safe-4">
           <button type="button" onClick={save} disabled={!changed} className="btn btn-main w-full">
             Enregistrer
           </button>

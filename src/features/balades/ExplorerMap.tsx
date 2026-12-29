@@ -589,7 +589,7 @@ export function ExplorerMap({ cells, tracks, frame, frameKey, me, meAccuracy, lo
       {!ready && <span aria-hidden="true" className="skeleton pointer-events-none absolute inset-0 z-[5] rounded-none" />}
       {!ready && !covered && (
         <div role="status" className="pointer-events-none absolute inset-x-0 top-[40%] z-10 flex justify-center">
-          <span className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-[0.8824rem] font-semibold text-text shadow-float">
+          <span className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-size-regular font-semibold text-text shadow-float">
             <span className="size-4 animate-spin rounded-full border-2 border-solid border-primary border-t-transparent" aria-hidden="true" />
             Chargement de la carte…
           </span>

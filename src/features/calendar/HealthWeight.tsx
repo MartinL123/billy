@@ -32,9 +32,9 @@ export default function HealthWeight() {
       title="Poids"
       info={
         <div className="flex flex-1 flex-wrap items-end justify-between gap-x-4">
-          <p className="text-[0.9412rem] text-body">{lastWeight ? `Pesé le ${formatShort(lastWeight.date, year)}` : 'Aucune pesée pour l’instant'}</p>
+          <p className="text-size-medium text-body">{lastWeight ? `Pesé le ${formatShort(lastWeight.date, year)}` : 'Aucune pesée pour l’instant'}</p>
           {lastWeight && (
-            <p className="font-display text-[1.7647rem] leading-tight font-bold whitespace-nowrap tabular-nums">
+            <p className="font-display text-size-figure leading-tight font-bold whitespace-nowrap tabular-nums">
               {formatKg(lastWeight.kg)} <span className="font-sans text-base font-semibold text-body">kg</span>
             </p>
           )}
@@ -43,7 +43,7 @@ export default function HealthWeight() {
     >
       <section className="card flex flex-col gap-3 p-4 md:grid md:grid-cols-2 md:items-start md:gap-x-10 md:p-6">
         <div className="flex flex-col gap-3">
-          {!lastWeight && <p className="text-[1rem] leading-[1.4]">Quelques pesées suffisent{'\u00a0'}: sa courbe se dessine ici.</p>}
+          {!lastWeight && <p className="text-size-large leading-[1.4]">Quelques pesées suffisent{'\u00a0'}: sa courbe se dessine ici.</p>}
           {lastWeight && <Pending show={lastWeight.pending} />}
           <WeightChart weights={weights} />
         </div>
@@ -57,11 +57,11 @@ export default function HealthWeight() {
                   aria-label={`Modifier la pesée du ${formatLong(weight.date)}`}
                   disabled={readOnly}
                   onClick={() => setWeightSheet({ editing: weight })}
-                  className="flex min-h-12 items-center gap-3 border-0 border-t border-solid border-divider bg-transparent px-0 text-left text-[1rem] text-text"
+                  className="flex min-h-12 items-center gap-3 border-0 border-t border-solid border-divider bg-transparent px-0 text-left text-size-large text-text"
                 >
                   <span className="flex-1">{formatShort(weight.date, year)}</span>
                   <span className="font-semibold">{formatKg(weight.kg)} kg</span>
-                  <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
+                  <ChevronRightIcon size={20} className="shrink-0 text-chevron" />
                 </button>
               ))}
             </div>

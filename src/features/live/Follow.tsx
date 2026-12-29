@@ -124,7 +124,7 @@ export default function Follow({ token }: { token: string }) {
   if (live === undefined)
     return (
       <main className="flex min-h-dvh items-center justify-center bg-bg px-5">
-        <p role="status" className="text-[1rem] text-muted">
+        <p role="status" className="text-size-large text-muted">
           Un instant…
         </p>
       </main>
@@ -134,7 +134,7 @@ export default function Follow({ token }: { token: string }) {
     return (
       <main className="flex min-h-dvh flex-col justify-center gap-3 bg-bg px-6 text-center">
         <h1 className="title-screen">Ce lien ne mène plus à une balade</h1>
-        <p className="text-[1rem] leading-snug text-body">Le partage est terminé depuis un moment, ou le lien est incomplet. Demandez-en un nouveau à la personne qui vous l’a envoyé.</p>
+        <p className="text-size-large leading-snug text-body">Le partage est terminé depuis un moment, ou le lien est incomplet. Demandez-en un nouveau à la personne qui vous l’a envoyé.</p>
       </main>
     )
 
@@ -144,16 +144,16 @@ export default function Follow({ token }: { token: string }) {
   return (
     <main className="fixed inset-0 flex flex-col bg-bg">
       <div className="relative min-h-0 flex-1 bg-placeholder">{(at || track.length > 1) && <FollowMap {...(at ? { at } : {})} track={track} dogName={live.dogName} />}</div>
-      <section aria-label="La balade" className="panel flex flex-col gap-1.5 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+24px)]">
+      <section aria-label="La balade" className="panel flex flex-col gap-1.5 px-5 pt-5 pb-safe-6">
         <span className="flex items-center gap-2 text-milestone-dark surtitre">
-          {!ended && <span aria-hidden="true" className="live-dot size-2.5 rounded-full bg-[#BF5519]" />}
+          {!ended && <span aria-hidden="true" className="live-dot size-2.5 rounded-full bg-action" />}
           {ended ? 'Partage terminé' : 'En direct'}
         </span>
         <h1 className="title-section" aria-live="polite">
           {followSentence(live, now)}
         </h1>
-        {!ended && <p className="text-[0.9412rem] text-body">{updatedSentence(live.updatedAt, now)}</p>}
-        {ended && <p className="text-[0.9412rem] text-body">{track.length > 1 ? 'La position n’est plus partagée. Le trajet reste visible 1\u00a0h.' : 'La position n’est plus partagée.'}</p>}
+        {!ended && <p className="text-size-medium text-body">{updatedSentence(live.updatedAt, now)}</p>}
+        {ended && <p className="text-size-medium text-body">{track.length > 1 ? 'La position n’est plus partagée. Le trajet reste visible 1\u00a0h.' : 'La position n’est plus partagée.'}</p>}
       </section>
     </main>
   )

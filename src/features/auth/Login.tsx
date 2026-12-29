@@ -58,7 +58,7 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
   const fieldClass = (field: AuthMessage['field']) => `field ${error?.field === field ? 'border-danger' : ''}`
 
   return (
-    <main className={`mx-auto flex min-h-dvh max-w-page flex-col px-5 ${onBack ? 'pt-[calc(env(safe-area-inset-top)+4px)]' : 'pt-[calc(env(safe-area-inset-top)+72px)]'} pb-[calc(env(safe-area-inset-bottom)+32px)]`}>
+    <main className={`mx-auto flex min-h-dvh max-w-page flex-col px-5 ${onBack ? 'pt-safe-1' : 'pt-safe-18'} pb-safe-8`}>
       {onBack && (
         <div className="-ml-2 mb-3 flex">
           <BackLink label="Retour" onClick={onBack} />
@@ -66,12 +66,12 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
       )}
       <Terrain className="terrain-tel">
         <h1 className="title-screen">Bon retour</h1>
-        <p className="mt-2 text-[1rem] leading-[1.4] text-body">Votre chien vous attend.</p>
+        <p className="mt-2 text-size-large leading-[1.4] text-body">Votre chien vous attend.</p>
       </Terrain>
 
       <form onSubmit={submit} noValidate className="mt-5 flex flex-1 flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-[0.8824rem] font-semibold">
+          <label htmlFor="email" className="text-size-regular font-semibold">
             E-mail
           </label>
           <input
@@ -117,7 +117,7 @@ export default function Login({ initialEmail = '', onBack, onCreate, onPrivacy }
               Mettre {APP_NAME} sur mon téléphone
             </button>
           )}
-          <button type="button" onClick={onPrivacy} className="btn-text min-h-11 self-center px-3 text-[0.8824rem]">
+          <button type="button" onClick={onPrivacy} className="btn-text min-h-11 self-center px-3 text-size-regular">
             Vos données et vous
           </button>
         </div>

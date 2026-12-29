@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { FileImage } from '../../components/FileImage'
 import { HeartIcon, NoteIcon, PawIcon, StarIcon, TargetIcon } from '../../components/Icons'
 import { Row, RowCard } from '../../components/Rows'
@@ -50,14 +50,12 @@ export default function Month() {
   const newer = months[at - 1]
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-4 md:px-page">
-        <BackLink label="Journal" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+28px)] md:gap-(--gap) md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Journal" onBack={back} />
+      <ScreenBody>
         <Terrain>
           <h1 className="title-screen [overflow-wrap:anywhere]">{title}</h1>
-          {age && <p className="mt-1 text-[1rem] leading-[1.4] text-body">À {age}</p>}
+          {age && <p className="mt-1 text-size-large leading-[1.4] text-body">À {age}</p>}
         </Terrain>
 
         {/* Un proche invité regarde ; il ne partage pas à la place du maître. */}
@@ -118,7 +116,7 @@ export default function Month() {
             )}
           </nav>
         )}
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }

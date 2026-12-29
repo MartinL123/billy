@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Row, RowCard } from '../../components/Rows'
 import { BigTitle, Terrain } from '../../components/Terrain'
 import { GAME_MOMENTS, gameOfDay, GAMES, type GameMoment } from '../../content/games'
@@ -27,11 +27,9 @@ export default function Games() {
   const suggestion = gameOfDay(today, quest.kind === 'repos')
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Retour" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:gap-(--gap) md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Retour" onBack={back} />
+      <ScreenBody>
         <Terrain
           scene={<TerrainScene scene={suggestion.scene} className="h-[150px] md:h-[250px] [.texte-grand_&]:hidden" />}
           action={
@@ -41,7 +39,7 @@ export default function Games() {
           }
         >
           <BigTitle mot={dogName(dog)}>{`Jouer avec ${dogName(dog)}`}</BigTitle>
-          <p className="text-[1rem] leading-[1.4] text-body">
+          <p className="text-size-large leading-[1.4] text-body">
             L’idée du jour{'\u00a0'}: <strong className="text-text">{suggestion.name}</strong>, {suggestion.minutes}
             {'\u00a0'}min.
           </p>
@@ -64,8 +62,8 @@ export default function Games() {
             </RowCard>
           ))}
         </section>
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }
 

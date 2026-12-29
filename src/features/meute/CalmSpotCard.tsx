@@ -25,8 +25,8 @@ export function CalmSpotCard() {
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-muted surtitre">Un spot calme pour ça</span>
-        <span className="text-[1rem] font-bold">{spot.name}</span>
-        <span className="text-[0.8824rem] text-muted">{[spot.headline, spot.meters !== undefined ? formatDistance(spot.meters) : ''].filter(Boolean).join(' · ')}</span>
+        <span className="text-size-large font-bold">{spot.name}</span>
+        <span className="text-size-regular text-muted">{[spot.headline, spot.meters !== undefined ? formatDistance(spot.meters) : ''].filter(Boolean).join(' · ')}</span>
       </span>
     </Link>
   )

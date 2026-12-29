@@ -10,7 +10,7 @@ export function BackLink({ label, onClick, onDark = false, className = '' }: { l
     <button
       type="button"
       onClick={onClick}
-      className={`-ml-[7px] flex min-h-11 shrink-0 items-center gap-0.5 self-start border-0 bg-transparent py-0 pr-2 pl-0 text-[0.9412rem] font-semibold transition-opacity duration-150 active:opacity-55 ${onDark ? 'text-white' : 'text-primary'} ${className}`}
+      className={`-ml-[7px] flex min-h-11 shrink-0 items-center gap-0.5 self-start border-0 bg-transparent py-0 pr-2 pl-0 text-size-medium font-semibold transition-opacity duration-150 active:opacity-55 ${onDark ? 'text-white' : 'text-primary'} ${className}`}
     >
       <ChevronLeftIcon size={24} strokeWidth={2.4} />
       {label}

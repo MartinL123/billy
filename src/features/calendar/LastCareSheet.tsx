@@ -17,7 +17,7 @@ export function LastCareSheet({ type, onClose, onSaved }: { type: LastCareType; 
   return (
     <Sheet label={care.question} onClose={onClose}>
       <h2 className="title-section">{care.question}</h2>
-      <p className="text-[1rem] leading-[1.4] text-body">{care.next}</p>
+      <p className="text-size-large leading-[1.4] text-body">{care.next}</p>
       <NativePickerInput type="date" aria-label="Date" value={date} max={today} onChange={(e) => setDate(e.target.value)} className="field" />
       <button
         type="button"

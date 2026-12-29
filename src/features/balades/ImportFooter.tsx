@@ -24,10 +24,10 @@ export function ImportFooter({ label, multiple = true }: { label: string; multip
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-10 border-t border-divider bg-bg">
-      <div className="mx-auto flex max-w-page flex-col gap-2 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="mx-auto flex max-w-page flex-col gap-2 px-5 pt-3 pb-safe-4">
         {progress ? (
           <div role="status" className="flex flex-col gap-2">
-            <span className="text-[1rem] font-bold">
+            <span className="text-size-large font-bold">
               Import en cours… {progress.done} sur {progress.total}
             </span>
             <span className="h-3 overflow-hidden rounded-full bg-placeholder">

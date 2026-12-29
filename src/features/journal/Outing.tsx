@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { DangerButton } from '../../components/Buttons'
 import { FeelingPicker } from '../../components/FeelingPicker'
@@ -40,18 +40,17 @@ export default function Outing() {
   const time = outing.time ?? times[outing.slot]
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-page flex-col">
-      <header className="screen-bar flex items-center justify-between px-5 md:px-page">
-        <BackLink label={(location.state as { retour?: string } | null)?.retour ?? 'Journal'} onClick={back} />
+    <Screen>
+      <ScreenBar back={(location.state as { retour?: string } | null)?.retour ?? 'Journal'} onBack={back}>
         {!readOnly && (
           <button type="button" onClick={() => setEditing(true)} className="btn-text">
             Modifier
           </button>
         )}
-      </header>
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+24px)] md:gap-(--gap) md:px-page">
+      </ScreenBar>
+      <ScreenBody>
         <Terrain>
-          <p className="text-[0.9412rem] text-body">{formatDayHeading(outing.date)}</p>
+          <p className="text-size-medium text-body">{formatDayHeading(outing.date)}</p>
           <h1 className="title-screen">{outing.name}</h1>
         </Terrain>
         <div className="cols">
@@ -88,7 +87,7 @@ export default function Outing() {
             )}
           </div>
         </div>
-      </main>
+      </ScreenBody>
       {editing && <NoteSheet walk={{ date: outing.date, slot: outing.slot, time, name: outing.name, minutes: outing.minutes }} onClose={() => setEditing(false)} />}
       {deleting && (
         <ConfirmSheet
@@ -102,6 +101,6 @@ export default function Outing() {
           }}
         />
       )}
-    </div>
+    </Screen>
   )
 }

@@ -18,7 +18,7 @@ export function SkeletonScreen() {
     return (
       <main className="mx-auto flex min-h-dvh max-w-page flex-col items-center justify-center gap-4 px-6 text-center">
         <h1 className="title-section">C’est plus long que prévu</h1>
-        <p role="status" className="text-[1rem] leading-[1.4] text-body">
+        <p role="status" className="text-size-large leading-[1.4] text-body">
           Le réseau répond mal. Rien n’est perdu.
         </p>
         <button type="button" onClick={() => window.location.reload()} className="btn btn-main">
@@ -27,7 +27,7 @@ export function SkeletonScreen() {
       </main>
     )
   return (
-    <div role="status" aria-label="Chargement" className="mx-auto flex min-h-dvh max-w-page md:max-w-[760px] flex-col gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)]">
+    <div role="status" aria-label="Chargement" className="mx-auto flex min-h-dvh max-w-page md:max-w-[760px] flex-col gap-4 px-5 pt-safe-6">
       <Terrain className="h-[340px]">
         <div className="flex items-center gap-3">
           <Skeleton className="size-14 rounded-full" />

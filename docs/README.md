@@ -13,6 +13,7 @@ Pour coder, lire dans cet ordre : `design/contexte-flair.md`, puis `../CLAUDE.md
 | Le produit, les personas, les règles, les décisions | `design/contexte-flair.md` |
 | L'image des écrans | [Billy Flair — toutes les maquettes](https://claude.ai/artifact/3Tg6sSoK86qXZCyisRjN1X), qui remplace `maquettes/` |
 | Couleurs, tailles, composants, écriture | `style-guide.html`, section `#piste` d'abord |
+| Comment le code est rangé, ajouter un écran ou un composant | `code.md` |
 | Ce qu'il y a dans la première version publique | `specs/version-publique.md` |
 | Les 10 compétences et leurs étapes | `specs/arbre-competences.md` |
 | Les questions sur le chien | `specs/questionnaire-depart.md` |

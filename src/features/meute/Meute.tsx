@@ -140,7 +140,7 @@ export default function Meute() {
     return (
       <div className="flex flex-col gap-5 px-5">
         <h1 className="title-screen">La meute</h1>
-        <p className="text-[1rem] leading-snug text-body">La meute, ce sont les amis qui ont un compte {APP_NAME}. Pas d’invitation, pas de classement.</p>
+        <p className="text-size-large leading-snug text-body">La meute, ce sont les amis qui ont un compte {APP_NAME}. Pas d’invitation, pas de classement.</p>
         <ul className="card m-0 flex list-none flex-col gap-3.5 p-4">
           {[
             ['Les bons spots', 'Les balades, parcs et cafés que la meute aime, avec leur niveau de calme.'],
@@ -150,13 +150,13 @@ export default function Meute() {
             <li key={title} className="flex gap-3">
               <CheckIcon size={22} className="mt-0.5 shrink-0 text-primary" />
               <span className="flex flex-col gap-0.5">
-                <span className="text-[1rem] font-bold">{title}</span>
-                <span className="text-[0.8824rem] leading-snug text-muted">{text}</span>
+                <span className="text-size-large font-bold">{title}</span>
+                <span className="text-size-regular leading-snug text-muted">{text}</span>
               </span>
             </li>
           ))}
         </ul>
-        <p className="text-[0.8824rem] leading-snug text-muted">Votre position sert seulement à trier les spots par distance et à proposer ceux tout proches. Elle n’est jamais enregistrée ni partagée.</p>
+        <p className="text-size-regular leading-snug text-muted">Votre position sert seulement à trier les spots par distance et à proposer ceux tout proches. Elle n’est jamais enregistrée ni partagée.</p>
         <button
           type="button"
           onClick={() => {
@@ -185,7 +185,7 @@ export default function Meute() {
     <div className="flex flex-col gap-4">
       <header className="flex flex-col gap-0.5 px-5">
         <h1 className="title-screen">La meute</h1>
-        <p className="text-[0.8824rem] text-muted">
+        <p className="text-size-regular text-muted">
           {members.length} chien{members.length > 1 ? 's' : ''} · seulement les amis qui ont un compte
         </p>
       </header>
@@ -203,14 +203,14 @@ export default function Meute() {
         </button>
       </div>
       {locating && (
-        <p role="status" className="px-5 text-[0.8824rem] text-muted">
+        <p role="status" className="px-5 text-size-regular text-muted">
           {locating}
         </p>
       )}
 
       <div role="group" aria-label="Filtrer les spots" className="scroll-row flex gap-2 px-5 pb-1">
         {([['tout', 'Tout'], ['calme', 'Calme'], ...SPOT_CATEGORIES.filter((c) => c.id !== 'eviter').map((c) => [c.id, c.filter]), ['territoire', `Territoire ${ofName(dog.name)}`]] as [Filter, string][]).map(([id, label]) => (
-          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`min-h-12 shrink-0 rounded-full px-4 text-[0.8824rem] font-bold whitespace-nowrap ${filter === id ? 'border-0 bg-primary text-white' : 'border-2 border-solid border-border bg-surface text-text'}`}>
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`min-h-12 shrink-0 rounded-full px-4 text-size-regular font-bold whitespace-nowrap ${filter === id ? 'border-0 bg-primary text-white' : 'border-2 border-solid border-border bg-surface text-text'}`}>
             {label}
           </button>
         ))}
@@ -218,7 +218,7 @@ export default function Meute() {
 
       <section aria-label="Les spots" className="flex flex-col gap-2 px-5">
         {shown.length === 0 ? (
-          <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Aucun spot ici. Touchez « Marquer » puis « Nouveau spot ici » pendant une balade.</p>
+          <p className="rounded-[18px] bg-info-soft px-4 py-3 text-size-regular leading-snug text-info-ink">Aucun spot ici. Touchez « Marquer » puis « Nouveau spot ici » pendant une balade.</p>
         ) : (
           <ul className="card m-0 flex list-none flex-col p-0">
             {(position ? shown.map((s) => ({ ...s, meters: distanceMeters(position, s) })).sort((a, b) => a.meters - b.meters) : [...shown].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({ ...s, meters: NaN }))).map((s, i) => (
@@ -226,14 +226,14 @@ export default function Meute() {
                 <button type="button" onClick={() => setOpenSpot(s.id)} className="flex min-h-14 w-full items-center gap-3 border-0 bg-transparent px-4 py-2 text-left text-text">
                   <span className="size-3 shrink-0 rounded-full" style={{ background: categoryInfo(s.category).color }} />
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-[1rem] font-bold">{s.name}</span>
+                    <span className="truncate text-size-large font-bold">{s.name}</span>
                     <span className="text-sm text-muted">
                       {categoryInfo(s.category).label}
                       {Number.isFinite(s.meters) ? ` · ${formatDistance(s.meters)}` : ''}
                       {drops[s.id]?.length ? ' · marqué récemment' : ''}
                     </span>
                   </span>
-                  <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
+                  <ChevronRightIcon size={20} className="shrink-0 text-chevron" />
                 </button>
               </li>
             ))}
@@ -246,14 +246,14 @@ export default function Meute() {
         <h2 className="title-section">Aujourd’hui dans la meute</h2>
         <div className="card flex flex-col p-1">
           {todayMarks.length === 0 && feed.filter((f) => diffDays(f.date, today) <= 1).length === 0 ? (
-            <p className="px-3 py-3 text-[0.8824rem] text-muted">Rien encore aujourd’hui. Touchez « Marquer » pendant votre balade.</p>
+            <p className="px-3 py-3 text-size-regular text-muted">Rien encore aujourd’hui. Touchez « Marquer » pendant votre balade.</p>
           ) : (
             <>
               {todayMarks.map((m) => {
                 const together = m.uid !== me && todayMarks.some((x) => x.uid === me && x.spotId === m.spotId)
                 const member = memberOf(m.uid)
                 return (
-                  <p key={m.id} className="flex items-center gap-3 px-3 py-2.5 text-[0.8824rem] leading-snug">
+                  <p key={m.id} className="flex items-center gap-3 px-3 py-2.5 text-size-regular leading-snug">
                     {member && <MemberAvatar member={member} size={32} />}
                     <span>{together ? `${dog.name} et ${m.dogName} sont passés au même spot aujourd’hui · ${spotName(m.spotId)}` : `${m.dogName} a marqué ${spotName(m.spotId)} aujourd’hui`}</span>
                   </p>
@@ -264,7 +264,7 @@ export default function Meute() {
                 .map((f) => {
                   const member = memberOf(f.uid)
                   return (
-                    <div key={f.id} className="flex items-start gap-3 px-3 py-2.5 text-[0.8824rem] leading-snug">
+                    <div key={f.id} className="flex items-start gap-3 px-3 py-2.5 text-size-regular leading-snug">
                       {member && <MemberAvatar member={member} size={32} />}
                       <span className="min-w-0 flex-1">
                         <strong>{f.dogName}</strong> · {f.date === today ? "aujourd’hui" : 'hier'} : {f.text}
@@ -280,19 +280,19 @@ export default function Meute() {
 
       <section className="flex flex-col gap-2.5 px-5">
         <h2 className="title-section">La meute</h2>
-        {others.length === 0 && <p className="rounded-[18px] bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">Vous êtes seul pour l’instant. Martin peut créer un compte pour un ami.</p>}
+        {others.length === 0 && <p className="rounded-[18px] bg-info-soft px-4 py-3 text-size-regular leading-snug text-info-ink">Vous êtes seul pour l’instant. Martin peut créer un compte pour un ami.</p>}
         <div className="flex flex-col gap-2">
           {members.map((m) => (
             <Link key={m.id} to={`/meute/chien/${m.id}`} className="card-link">
               <MemberAvatar member={m} />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[1rem] font-bold">
+                <span className="text-size-large font-bold">
                   {m.dogName}
                   {m.id === me ? ' (vous)' : ''}
                 </span>
                 {m.breed && <span className="text-sm text-muted">{m.breed}</span>}
               </span>
-              <ChevronRightIcon size={20} className="shrink-0 text-[#8C9692]" />
+              <ChevronRightIcon size={20} className="shrink-0 text-chevron" />
             </Link>
           ))}
         </div>
@@ -319,7 +319,7 @@ export default function Meute() {
       {marking && (
         <Sheet label={place(`Où ${dog.name} marque-t-il ?`)} onClose={() => setMarking(false)}>
           <h2 className="title-section mt-1">{place(`Où ${dog.name} marque-t-il ?`)}</h2>
-          <p className="text-[0.8824rem] text-muted">{position ? 'Les spots de la meute à moins de 300 m.' : 'Sans votre position, choisissez le spot où vous êtes.'}</p>
+          <p className="text-size-regular text-muted">{position ? 'Les spots de la meute à moins de 300 m.' : 'Sans votre position, choisissez le spot où vous êtes.'}</p>
           {position === null && (
             <button type="button" onClick={() => locate()} className="btn btn-tertiary">
               <PinIcon size={18} />
@@ -327,12 +327,12 @@ export default function Meute() {
             </button>
           )}
           <div className="flex flex-col gap-2">
-            {nearby.length === 0 && <p className="rounded-field bg-bg px-3.5 py-3 text-[0.8824rem]">Aucun spot de la meute ici. Créez-le !</p>}
+            {nearby.length === 0 && <p className="rounded-field bg-bg px-3.5 py-3 text-size-regular">Aucun spot de la meute ici. Créez-le !</p>}
             {nearby.map((s) => (
               <button key={s.id} type="button" onClick={() => mark(s)} className="flex min-h-14 items-center gap-3 rounded-[18px] border-2 border-solid border-border bg-surface px-4 text-left">
                 <span className="size-3 shrink-0 rounded-full" style={{ background: categoryInfo(s.category).color }} />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[1rem] font-bold">{s.name}</span>
+                  <span className="text-size-large font-bold">{s.name}</span>
                   <span className="text-sm text-muted">
                     {categoryInfo(s.category).label}
                     {Number.isFinite(s.meters) ? ` · ${formatDistance(s.meters)}` : ''}
@@ -353,7 +353,7 @@ export default function Meute() {
           >
             Nouveau spot ici
           </button>
-          <p className="text-[0.7647rem] leading-snug text-muted">Seule votre meute voit les marques, avec le jour, jamais l’heure ni votre position.</p>
+          <p className="text-size-caption leading-snug text-muted">Seule votre meute voit les marques, avec le jour, jamais l’heure ni votre position.</p>
         </Sheet>
       )}
 
@@ -392,11 +392,11 @@ export default function Meute() {
           <h1 className="title-screen cel-text">
             {dog.name} a marqué {marked.spot} !
           </h1>
-          {marked.first && <p className="cel-text text-[1rem] text-[#F7D58A]">Nouveau spot pour {dog.name}</p>}
+          {marked.first && <p className="cel-text text-size-large text-gold-light">Nouveau spot pour {dog.name}</p>}
           <p className="cel-text text-xl">
             <BonesGained amount={marked.bones} />
           </p>
-          <button type="button" onClick={() => setMarked(null)} className="mt-6 flex min-h-[60px] w-full max-w-[360px] items-center justify-center rounded-full border-0 bg-gold text-[1.1176rem] font-bold text-gold-dark">
+          <button type="button" onClick={() => setMarked(null)} className="mt-6 flex min-h-[60px] w-full max-w-[360px] items-center justify-center rounded-full border-0 bg-gold text-size-subtitle font-bold text-gold-dark">
             Continuer
           </button>
         </div>
@@ -429,10 +429,10 @@ function SpotSheet({ spot, votes, dogs, meters, dogName, canMark, onVote, onTip,
             Marquer ce spot
           </button>
         ) : (
-          <p className="rounded-field bg-bg px-3.5 py-3 text-center text-[0.8824rem] text-muted">Approchez-vous à moins de 300 m pour marquer ce spot.</p>
+          <p className="rounded-field bg-bg px-3.5 py-3 text-center text-size-regular text-muted">Approchez-vous à moins de 300 m pour marquer ce spot.</p>
         )}
         <fieldset className="m-0 border-0 p-0">
-          <legend className="mb-2 p-0 text-[0.8824rem] font-bold">{slot === 'tot' || slot === 'matin' ? 'Ce matin' : slot === 'midi' ? 'Cet après-midi' : 'Ce soir'}, c’était…</legend>
+          <legend className="mb-2 p-0 text-size-regular font-bold">{slot === 'tot' || slot === 'matin' ? 'Ce matin' : slot === 'midi' ? 'Cet après-midi' : 'Ce soir'}, c’était…</legend>
           <div className="grid grid-cols-3 gap-2">
             {CALM_LEVELS.map((l) => (
               <button
@@ -465,7 +465,7 @@ function SpotSheet({ spot, votes, dogs, meters, dogName, canMark, onVote, onTip,
             }}
           >
             <label className="flex flex-col gap-1.5">
-              <span className="text-[0.8824rem] font-semibold">Un conseil pour la meute, signé {dogName}</span>
+              <span className="text-size-regular font-semibold">Un conseil pour la meute, signé {dogName}</span>
               <textarea value={tip} onChange={(e) => setTip(e.target.value)} maxLength={TIP_MAX} rows={2} placeholder="L’entrée côté rivière est plus calme." className="field resize-none" />
             </label>
             <button type="submit" className="btn-text -ml-1 self-start">
@@ -483,13 +483,13 @@ function DuplicateSheet({ candidates, onPick, onNew, onClose }: { candidates: (W
   return (
     <Sheet label="C’est l’un de ceux-là ?" onClose={onClose}>
       <h2 className="title-section mt-1">C’est l’un de ceux-là ?</h2>
-      <p className="text-[0.8824rem] text-muted">Des spots de la meute existent déjà tout près.</p>
+      <p className="text-size-regular text-muted">Des spots de la meute existent déjà tout près.</p>
       <div className="flex flex-col gap-2">
         {candidates.map((s) => (
           <button key={s.id} type="button" onClick={() => onPick(s)} className="flex min-h-14 items-center gap-3 rounded-[18px] border-2 border-solid border-border bg-surface px-4 text-left">
             <span className="size-3 shrink-0 rounded-full" style={{ background: categoryInfo(s.category).color }} />
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-[1rem] font-bold">{s.name}</span>
+              <span className="text-size-large font-bold">{s.name}</span>
               <span className="text-sm text-muted">
                 {categoryInfo(s.category).label} · {formatDistance(s.meters)}
               </span>
@@ -530,13 +530,13 @@ function NewSpotSheet({ onCancel, onCreate }: { onCancel: () => void; onCreate: 
   return (
     <Sheet label="Nouveau spot" onClose={onCancel}>
       <h2 className="title-section mt-1">Nouveau spot</h2>
-      <p className="text-[0.8824rem] text-muted">Un lieu public que la meute peut retrouver. Jamais un domicile.</p>
+      <p className="text-size-regular text-muted">Un lieu public que la meute peut retrouver. Jamais un domicile.</p>
       <label className="flex flex-col gap-1.5">
-        <span className="text-[0.8824rem] font-semibold">Son nom</span>
+        <span className="text-size-regular font-semibold">Son nom</span>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Grand Parc des Érables" autoComplete="off" className={`field ${error ? 'border-danger' : ''}`} />
       </label>
       {error && (
-        <p role="alert" className="text-[0.8824rem] font-semibold text-danger">
+        <p role="alert" className="text-size-regular font-semibold text-danger">
           {error}
         </p>
       )}
@@ -545,15 +545,15 @@ function NewSpotSheet({ onCancel, onCreate }: { onCancel: () => void; onCreate: 
         {photo ? 'Changer la photo' : 'Ajouter une photo'}
       </FilePicker>
       {photoError && (
-        <p role="alert" className="text-[0.8824rem] font-semibold text-danger">
+        <p role="alert" className="text-size-regular font-semibold text-danger">
           {photoError}
         </p>
       )}
       <fieldset className="m-0 border-0 p-0">
-        <legend className="mb-2 p-0 text-[0.8824rem] font-semibold">Catégorie</legend>
+        <legend className="mb-2 p-0 text-size-regular font-semibold">Catégorie</legend>
         <div className="grid grid-cols-2 gap-2">
           {SPOT_CATEGORIES.map((c) => (
-            <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => setCategory(c.id)} className={`flex min-h-12 items-center gap-2 rounded-field border-2 border-solid px-3 text-left text-[0.8824rem] font-bold ${category === c.id ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`}>
+            <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => setCategory(c.id)} className={`flex min-h-12 items-center gap-2 rounded-field border-2 border-solid px-3 text-left text-size-regular font-bold ${category === c.id ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`}>
               <span className="size-3 shrink-0 rounded-full" style={{ background: category === c.id ? '#FFFFFF' : c.color }} />
               {c.label}
             </button>
@@ -561,7 +561,7 @@ function NewSpotSheet({ onCancel, onCreate }: { onCancel: () => void; onCreate: 
         </div>
       </fieldset>
       <fieldset className="m-0 border-0 p-0">
-        <legend className="mb-2 p-0 text-[0.8824rem] font-semibold">En ce moment, c’est…</legend>
+        <legend className="mb-2 p-0 text-size-regular font-semibold">En ce moment, c’est…</legend>
         <div className="grid grid-cols-3 gap-2">
           {CALM_LEVELS.map((l) => (
             <button key={l.id} type="button" aria-pressed={calmNow === l.id} onClick={() => setCalmNow(calmNow === l.id ? null : l.id)} className={`btn px-2 ${calmNow === l.id ? 'btn-on' : 'btn-tertiary'}`}>
@@ -571,14 +571,14 @@ function NewSpotSheet({ onCancel, onCreate }: { onCancel: () => void; onCreate: 
         </div>
       </fieldset>
       <fieldset className="m-0 border-0 p-0">
-        <legend className="mb-2 p-0 text-[0.8824rem] font-semibold">
+        <legend className="mb-2 p-0 text-size-regular font-semibold">
           Infos <span className="font-normal text-muted">(facultatif)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {SPOT_INFOS.map((i) => {
             const on = info.includes(i)
             return (
-              <button key={i} type="button" aria-pressed={on} onClick={() => setInfo(on ? info.filter((x) => x !== i) : [...info, i])} className={`min-h-11 rounded-full border-2 border-solid px-3.5 text-[0.8824rem] font-semibold ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`}>
+              <button key={i} type="button" aria-pressed={on} onClick={() => setInfo(on ? info.filter((x) => x !== i) : [...info, i])} className={`min-h-11 rounded-full border-2 border-solid px-3.5 text-size-regular font-semibold ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`}>
                 {i}
               </button>
             )

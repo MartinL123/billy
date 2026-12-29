@@ -51,21 +51,21 @@ export default function Shop() {
     <div className="mx-auto min-h-dvh max-w-page">
       <header className="screen-bar flex items-center justify-between px-4 md:px-page">
         <BackLink label="L’arbre" onClick={back} />
-        <span className="flex items-center gap-1.5 rounded-full bg-[#FFF8E6] px-3.5 py-2 text-[1rem] font-bold text-gold-dark" aria-label={`${solde} os`}>
+        <span className="flex items-center gap-1.5 rounded-full bg-gold-pale px-3.5 py-2 text-size-large font-bold text-gold-dark" aria-label={`${solde} os`}>
           <BoneIcon size={22} />
           {solde}
         </span>
       </header>
 
-      <main className="flex flex-col gap-4 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)]">
+      <main className="flex flex-col gap-4 px-5 pt-1 pb-safe-10">
         <h1 className="title-screen">La boutique</h1>
 
         <section aria-label="Aperçu" className="card flex items-center gap-4 p-4">
           <DogPhoto size={96} tryOn={tryOn} />
           <span className="flex min-w-0 flex-col gap-1">
             <span className="title-section">{dog.name}</span>
-            <span className="text-[0.8824rem] font-semibold text-body">{trying ? `Essaie : ${trying.name.toLocaleLowerCase('fr')}` : wearing ? `Porte : ${wearing.name.toLocaleLowerCase('fr')}` : 'Ne porte rien pour l’instant'}</span>
-            <span className="text-[0.7647rem] leading-snug text-muted">Touchez un objet pour l’essayer avant de l’acheter.</span>
+            <span className="text-size-regular font-semibold text-body">{trying ? `Essaie : ${trying.name.toLocaleLowerCase('fr')}` : wearing ? `Porte : ${wearing.name.toLocaleLowerCase('fr')}` : 'Ne porte rien pour l’instant'}</span>
+            <span className="text-size-caption leading-snug text-muted">Touchez un objet pour l’essayer avant de l’acheter.</span>
           </span>
         </section>
 
@@ -76,7 +76,7 @@ export default function Shop() {
               type="button"
               aria-pressed={category === c.id}
               onClick={() => setCategory(c.id)}
-              className={`min-h-12 shrink-0 rounded-full px-4 text-[0.8824rem] font-bold whitespace-nowrap ${category === c.id ? 'border-0 bg-primary text-white' : 'border-2 border-solid border-border bg-surface text-text'}`}
+              className={`min-h-12 shrink-0 rounded-full px-4 text-size-regular font-bold whitespace-nowrap ${category === c.id ? 'border-0 bg-primary text-white' : 'border-2 border-solid border-border bg-surface text-text'}`}
             >
               {c.label}
             </button>
@@ -91,21 +91,21 @@ export default function Shop() {
                 <button type="button" onClick={() => setTrying(item)} aria-label={`Essayer : ${item.name}`} className="flex min-h-[92px] w-full items-center justify-center rounded-2xl border-0 bg-bg p-2">
                   <ItemArt id={item.id} category={item.category} />
                 </button>
-                <span className="text-[0.8824rem] leading-tight font-bold">{item.name}</span>
-                {owned(item.id) && <span className="text-[0.7647rem] font-semibold text-primary">À vous</span>}
+                <span className="text-size-regular leading-tight font-bold">{item.name}</span>
+                {owned(item.id) && <span className="text-size-caption font-semibold text-primary">À vous</span>}
                 {/* Le bouton est collé en bas : sur une même rangée, les boutons sont à la même hauteur. */}
                 <button
                   type="button"
                   onClick={() => act(item)}
                   disabled={state.kind === 'manque'}
-                  className={`mt-auto flex min-h-11 w-full items-center justify-center gap-1 rounded-full px-2 text-[0.8824rem] font-bold ${
+                  className={`mt-auto flex min-h-11 w-full items-center justify-center gap-1 rounded-full px-2 text-size-regular font-bold ${
                     state.kind === 'acheter'
-                      ? 'border-2 border-solid border-gold bg-[#FFF8E6] text-gold-dark'
+                      ? 'border-2 border-solid border-gold bg-gold-pale text-gold-dark'
                       : state.kind === 'porter'
                         ? 'border-2 border-solid border-primary bg-surface text-primary'
                         : state.kind === 'porte'
                           ? 'border-0 bg-primary text-white'
-                          : 'border-0 bg-[#EEF0EE] text-muted'
+                          : 'border-0 bg-neutral text-muted'
                   }`}
                 >
                   {state.kind === 'acheter' && (
@@ -134,10 +134,10 @@ export default function Shop() {
         </div>
 
         <section className="card mt-2 flex flex-col gap-2 p-4">
-          <h2 className="text-[1rem] font-bold">Comment gagner des os</h2>
+          <h2 className="text-size-large font-bold">Comment gagner des os</h2>
           <ul className="m-0 flex list-none flex-col p-0">
             {HOW_TO_EARN.map((row, i) => (
-              <li key={row.label} className={`flex items-center justify-between gap-3 py-2 text-[0.8824rem] ${i ? 'border-t border-divider' : ''}`}>
+              <li key={row.label} className={`flex items-center justify-between gap-3 py-2 text-size-regular ${i ? 'border-t border-divider' : ''}`}>
                 <span>{row.label}</span>
                 <span className="flex shrink-0 items-center gap-1 font-bold text-gold-dark">
                   +{row.amount}
@@ -146,7 +146,7 @@ export default function Shop() {
               </li>
             ))}
           </ul>
-          <p className="text-[0.8824rem] leading-snug text-muted">Les os récompensent vos efforts, pas ce que {dog.name} sait faire : ils ne se perdent jamais.</p>
+          <p className="text-size-regular leading-snug text-muted">Les os récompensent vos efforts, pas ce que {dog.name} sait faire : ils ne se perdent jamais.</p>
         </section>
       </main>
 
@@ -156,7 +156,7 @@ export default function Shop() {
             <ItemArt id={buying.id} category={buying.category} />
             <span className="flex flex-col gap-1">
               <span className="title-section">{buying.name}</span>
-              <span className="flex items-center gap-1 text-[1rem] font-bold text-gold-dark">
+              <span className="flex items-center gap-1 text-size-large font-bold text-gold-dark">
                 {buying.price}
                 <BoneIcon size={18} />
                 <span className="font-normal text-muted">· il vous restera {solde - buying.price}</span>

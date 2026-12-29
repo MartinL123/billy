@@ -36,7 +36,7 @@ export function JournalWalkCard({ walk, photos, to, replace = false }: { walk: W
       <RouteMap route={route} photos={photos} untold={untold} />
       <span className="flex min-w-0 flex-col gap-1.5 px-3.5 pt-2.5 pb-3">
         <span className="title-card">{walk.name}</span>
-        <span className="flex gap-3 text-[0.8235rem] text-body">
+        <span className="flex gap-3 text-size-small text-body">
           {route.durationMin ? <b className="text-text">{formatDuration(route.durationMin)}</b> : null}
           <b className="text-text">{formatRouteDistance(route.distanceM)}</b>
           {stops > 0 && (
@@ -45,11 +45,11 @@ export function JournalWalkCard({ walk, photos, to, replace = false }: { walk: W
             </span>
           )}
         </span>
-        {route.auto && <span className="text-[0.8235rem] text-body">Enregistrée seule</span>}
+        {route.auto && <span className="text-size-small text-body">Enregistrée seule</span>}
         {pills.length > 0 && (
           <span className="-mr-3.5 flex gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,#000_85%,transparent)]">
             {pills.map((p) => (
-              <span key={p.label} className={`shrink-0 rounded-full px-2.5 py-1 text-[0.7647rem] font-bold whitespace-nowrap ${p.hard ? 'bg-[#FBE6D4] text-[#8A3E0C]' : 'bg-primary-soft text-primary'}`}>
+              <span key={p.label} className={`shrink-0 rounded-full px-2.5 py-1 text-size-caption font-bold whitespace-nowrap ${p.hard ? 'bg-milestone-soft text-milestone-dark' : 'bg-primary-soft text-primary'}`}>
                 {p.label}
               </span>
             ))}
@@ -137,7 +137,7 @@ export function RouteMap({ route, photos = [], untold = 0, height = MAP_H, pad =
             </span>
           )
         })}
-      {untold > 0 && <span className="whitespace-nowrap absolute top-2 right-2 rounded-full bg-gold-soft px-2.5 py-1 text-[0.7647rem] font-bold text-[#8A6514]">{untold} à raconter</span>}
+      {untold > 0 && <span className="whitespace-nowrap absolute top-2 right-2 rounded-full bg-gold-soft px-2.5 py-1 text-size-caption font-bold text-[#8A6514]">{untold} à raconter</span>}
     </span>
   )
 }

@@ -50,11 +50,11 @@ export function Opened({ row }: { row: JournalRow }) {
       )}
       <div className="flex flex-col gap-4 p-6">
         <div>
-          <p className="text-[0.9412rem] text-muted">{formatDayHeading(row.date)}</p>
+          <p className="text-size-medium text-muted">{formatDayHeading(row.date)}</p>
           <h2 className="title-mission mt-1 [overflow-wrap:anywhere]">{row.title}</h2>
         </div>
         {stats.length > 0 && <Stats items={stats} className="max-w-[360px]" />}
-        {text && <p className="text-[1rem] leading-[1.45] whitespace-pre-wrap">{text}</p>}
+        {text && <p className="text-size-large leading-[1.45] whitespace-pre-wrap">{text}</p>}
         {entry && <MomentChips entry={entry} />}
         {entry && <Pending show={entry.pending} />}
         {others.length > 0 && (

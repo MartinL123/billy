@@ -33,7 +33,7 @@ export function MapButton({ kind, active = false, busy = false, className = '', 
   const Icon = kind === 'display' ? LayersIcon : LocateIcon
   return (
     <button type={type} className={`tap map-btn ${className}`} {...button}>
-      <Icon size={18} className={`${busy ? 'animate-pulse' : ''} ${active ? 'text-[#2F7BF6]' : ''}`} />
+      <Icon size={18} className={`${busy ? 'animate-pulse' : ''} ${active ? 'text-locate' : ''}`} />
       {kind === 'display' ? 'Affichage' : 'Me situer'}
     </button>
   )

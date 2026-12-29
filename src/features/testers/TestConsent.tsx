@@ -26,7 +26,7 @@ export function TestConsentCard() {
       <h2 id="test-prive" className="title-section">
         Aider Martin à améliorer l’app{'\u00a0'}?
       </h2>
-      <p className="text-[1rem] leading-[1.4] text-body">Pendant 4 semaines, il verrait votre <span className="whitespace-nowrap">e-mail</span> et les semaines où vous notez quelque chose. Jamais quoi.</p>
+      <p className="text-size-large leading-[1.4] text-body">Pendant 4 semaines, il verrait votre <span className="whitespace-nowrap">e-mail</span> et les semaines où vous notez quelque chose. Jamais quoi.</p>
       <div className="grid grid-cols-2 gap-2.5 md:max-w-[420px]">
         <button type="button" onClick={() => leaveTest(false)} className="btn btn-secondary">
           Non merci
@@ -51,7 +51,7 @@ export function TestConsentSetting() {
   return (
     <section className="mb-6 flex flex-col gap-3">
       <h2 className="title-section">Votre accord pour le test</h2>
-      <p className="text-[1rem] leading-snug text-body">
+      <p className="text-size-large leading-snug text-body">
         {startedOn ? `Vous avez dit oui le ${formatLong(startedOn)}. Si vous arrêtez, votre ligne est effacée.` : 'Martin ne voit pas vos semaines. Vous pouvez dire oui quand vous voulez.'}
       </p>
       <button type="button" onClick={() => (startedOn ? leaveTest(true) : joinTest())} className="btn btn-tertiary">

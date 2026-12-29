@@ -29,7 +29,7 @@ function DateTile({ date }: { date: string }) {
   return (
     <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-[16px] bg-terrain leading-none">
       <span className="font-display text-[1.4118rem] font-bold">{day}</span>
-      <span className="mt-0.5 text-[0.7647rem] font-bold">{month}</span>
+      <span className="mt-0.5 text-size-caption font-bold">{month}</span>
     </span>
   )
 }
@@ -70,7 +70,7 @@ export default function Health() {
         >
           <p className="eyebrow">Santé · pour commencer</p>
           <BigTitle mot="carnet">Gardez son carnet de santé</BigTitle>
-          <p className="text-[1rem] leading-[1.4] text-body">Prenez-le en photo{'\u00a0'}: vous l’aurez toujours sur vous chez le vétérinaire.</p>
+          <p className="text-size-large leading-[1.4] text-body">Prenez-le en photo{'\u00a0'}: vous l’aurez toujours sur vous chez le vétérinaire.</p>
         </Terrain>
         <div className="flex flex-col gap-4 md:max-w-[620px]">
             <h2 className="title-section -mb-1">Quand vous voulez</h2>
@@ -105,7 +105,7 @@ export default function Health() {
         >
           <p className="eyebrow">Santé · une chose à faire</p>
           <BigTitle>{todo.title}</BigTitle>
-          <p className="text-[1rem] leading-[1.4] text-body">
+          <p className="text-size-large leading-[1.4] text-body">
             {plannedLong(todo.date, today)}.{QUICK.includes(todo.type) && ' Une minute suffit.'}
           </p>
         </Terrain>
@@ -129,7 +129,7 @@ export default function Health() {
               Ajouter un soin ou un RDV
             </button>
           )}
-          <p className="order-2 text-center md:text-left text-[0.8824rem] leading-snug text-balance text-discret">Les dates proposées sont des repères : son vétérinaire a le dernier mot.</p>
+          <p className="order-2 text-center md:text-left text-size-regular leading-snug text-balance text-discret">Les dates proposées sont des repères : son vétérinaire a le dernier mot.</p>
         </div>
         <div className="col">
           <div className="-mb-1 flex items-center justify-between gap-3">
@@ -146,7 +146,7 @@ export default function Health() {
               ))}
             </RowCard>
           ) : (
-            <p className="text-[1rem] leading-[1.4] text-body">Rien de prévu pour l’instant.</p>
+            <p className="text-size-large leading-[1.4] text-body">Rien de prévu pour l’instant.</p>
           )}
         </div>
       </div>

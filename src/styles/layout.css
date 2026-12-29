@@ -1,0 +1,79 @@
+/* La marge de la page, à partir de l’iPad (`md:px-page`). */
+@utility px-page {
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Deux colonnes : <div class="cols"><div class="col">…</div><div class="col">…</div></div>. Sur téléphone, les deux
+ * boîtes disparaissent (display: contents) et leurs éléments suivent la page ; `order-N md:order-none` les réordonne.
+ * Avec un très grand texte, une seule colonne.
+ */
+@utility cols {
+  display: contents;
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+    .texte-tres-grand & {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+@utility col {
+  display: contents;
+  @media (min-width: 768px) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+}
+
+/* L’en-tête d’un écran de détail : collé en haut sur téléphone, posé dans la page ensuite. */
+@utility screen-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* La couleur du terrain va d’un bord à l’autre, même quand la page est plus étroite que l’écran. */
+  background: var(--terrain);
+  box-shadow: 0 0 0 100vmax var(--terrain);
+  clip-path: inset(0 -100vmax);
+  padding-top: calc(env(safe-area-inset-top) + 4px);
+  padding-bottom: 4px;
+  @media (min-width: 768px) {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    clip-path: none;
+    padding-inline: var(--gutter);
+    padding-top: calc(env(safe-area-inset-top) + 24px);
+  }
+}
+
+/* L’action principale d’un écran : fixée sous le pouce sur téléphone, à la suite du contenu ensuite. */
+@utility dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-bg);
+  @media (min-width: 768px) {
+    position: static;
+    border-top: 0;
+    background: transparent;
+  }
+}
+@utility dock-in {
+  margin-inline: auto;
+  display: flex;
+  max-width: 430px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 20px calc(env(safe-area-inset-bottom) + 16px);
+  @media (min-width: 768px) {
+    max-width: none;
+    padding: 0;
+  }
+}

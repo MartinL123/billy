@@ -5,7 +5,7 @@ import { progressDate, type ProgressItem } from '../../lib/billyPage'
 function Mark({ kind }: { kind: ProgressItem['kind'] }) {
   const gold = kind === 'etape'
   return (
-    <span aria-hidden="true" className={`flex size-7 items-center justify-center rounded-full ${gold ? 'bg-[#E8B33A] text-gold-dark' : 'bg-primary-soft text-primary'}`}>
+    <span aria-hidden="true" className={`flex size-7 items-center justify-center rounded-full ${gold ? 'bg-gold text-gold-dark' : 'bg-primary-soft text-primary'}`}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill={kind === 'rappel' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={kind === 'rappel' ? 0 : 3} strokeLinecap="round" strokeLinejoin="round">
         {kind === 'etape' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
         {kind === 'rappel' && <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" />}
@@ -30,11 +30,11 @@ export function ProgressList({ items, today, back }: { items: ProgressItem[]; to
       {items.map((item) => (
         <li key={item.id} className="col-span-3 grid grid-cols-subgrid border-0 border-b border-solid border-divider last:border-b-0">
           <Link to={item.to} state={{ retour: back }} className="tap col-span-3 grid min-h-11 grid-cols-subgrid items-start py-2.5 text-text no-underline">
-            <span className="pt-0.5 text-[0.7647rem] font-bold whitespace-nowrap text-muted">{progressDate(item.date, today)}</span>
+            <span className="pt-0.5 text-size-caption font-bold whitespace-nowrap text-muted">{progressDate(item.date, today)}</span>
             <Mark kind={item.kind} />
             <span className="flex min-w-0 flex-col">
               <span className="leading-snug font-semibold">{item.title}</span>
-              {item.detail && <span className="truncate text-[0.8235rem] text-muted">{item.detail}</span>}
+              {item.detail && <span className="truncate text-size-small text-muted">{item.detail}</span>}
             </span>
           </Link>
         </li>

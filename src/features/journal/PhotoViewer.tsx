@@ -69,8 +69,8 @@ export function PhotoViewer({ photos, start, onClose, captions, onShowOnMap }: P
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Photos" className="fixed inset-0 z-50 flex animate-fade flex-col bg-[#0F1413] text-white">
-      <div className="flex items-center justify-between px-4 pt-[calc(env(safe-area-inset-top)+12px)] pb-3">
-        <span aria-live="polite" className="text-[0.9412rem] font-bold tabular-nums">
+      <div className="flex items-center justify-between px-4 pt-safe-3 pb-3">
+        <span aria-live="polite" className="text-size-medium font-bold tabular-nums">
           {photos.length > 1 ? `${index + 1} sur ${photos.length}` : ''}
         </span>
         <button type="button" onClick={onClose} aria-label="Fermer" className="flex size-11 items-center justify-center rounded-full border-0 bg-white/20 p-0 text-white">
@@ -105,13 +105,13 @@ export function PhotoViewer({ photos, start, onClose, captions, onShowOnMap }: P
           ))}
         </div>
       )}
-      <div className="flex min-h-[72px] items-center gap-3 px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="flex min-h-[72px] items-center gap-3 px-4 pt-4 pb-safe-4">
         <div className="flex min-w-0 flex-1 flex-col">
-          {caption?.place && <span className="truncate text-[1rem] font-bold">{caption.place}</span>}
-          {caption?.when && <span className="text-[0.8824rem] text-white/75">{caption.when}</span>}
+          {caption?.place && <span className="truncate text-size-large font-bold">{caption.place}</span>}
+          {caption?.when && <span className="text-size-regular text-white/75">{caption.when}</span>}
         </div>
         {caption?.onMap && onShowOnMap && (
-          <button type="button" onClick={() => onShowOnMap(index)} className="flex min-h-11 shrink-0 items-center rounded-button border-2 border-solid border-white/85 bg-transparent px-4 text-[0.8824rem] font-bold whitespace-nowrap text-white">
+          <button type="button" onClick={() => onShowOnMap(index)} className="flex min-h-11 shrink-0 items-center rounded-button border-2 border-solid border-white/85 bg-transparent px-4 text-size-regular font-bold whitespace-nowrap text-white">
             Voir sur la carte
           </button>
         )}

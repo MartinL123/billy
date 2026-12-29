@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { CheckIcon } from '../../components/Icons'
 import { useToast } from '../../components/Toast'
@@ -38,21 +38,16 @@ export default function EnCours() {
   }
 
   return (
-    <div className="relative mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center justify-between px-4 md:px-page">
-        <BackLink label="Apprendre" onClick={back} className="min-w-[92px]" />
-        <span className="text-lg font-bold md:hidden">En cours</span>
-        <div className="w-[92px] md:hidden" />
-      </header>
-
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+130px)] md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Apprendre" onBack={back} />
+      <ScreenBody end="dock">
         <Terrain>
           <h1 className="title-screen md:pr-72">Sur quoi travailler en ce moment ?</h1>
         </Terrain>
-        <p className="text-[1rem] leading-[1.4] text-body md:max-w-[640px]">
+        <p className="text-size-large leading-[1.4] text-body md:max-w-[640px]">
           Choisissez jusqu’à <strong>{MAX_ACTIVE} compétences</strong>. La mission du jour vous proposera leurs exercices, à tour de rôle. Les autres ne sont pas oubliées : elles reviennent de temps en temps en révision.
         </p>
-        <p aria-live="polite" className="self-start rounded-full bg-primary-soft px-3.5 py-1.5 text-[0.8824rem] font-bold text-primary-dark">
+        <p aria-live="polite" className="self-start rounded-full bg-primary-soft px-3.5 py-1.5 text-size-regular font-bold text-primary-dark">
           {chosen.length} choisie{chosen.length > 1 ? 's' : ''} sur {MAX_ACTIVE}
         </p>
 
@@ -69,13 +64,13 @@ export default function EnCours() {
                 const hint = hints[skill.id]
                 const body = (
                   <>
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full" style={{ background: on ? territory.color : territory.soft, color: on ? '#FFFFFF' : territory.color }}>
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full" style={{ background: on ? territory.color : territory.soft, color: on ? 'var(--color-surface)' : territory.color }}>
                       <BossIcon bossId={skill.id} size={22} />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="text-[1rem] leading-tight font-bold">{skill.name}</span>
+                      <span className="text-size-large leading-tight font-bold">{skill.name}</span>
                       <span className="text-sm leading-snug text-body">{mastered ? 'Maîtrisé · revu de temps en temps' : stepShort(skill.id, acquired + 1)}</span>
-                      {hint && !mastered && <span className={`text-[0.7647rem] leading-snug font-semibold ${hint.kind === 'doux' ? 'text-milestone-dark' : 'text-primary'}`}>{hint.text}</span>}
+                      {hint && !mastered && <span className={`text-size-caption leading-snug font-semibold ${hint.kind === 'doux' ? 'text-milestone-dark' : 'text-primary'}`}>{hint.text}</span>}
                     </span>
                   </>
                 )
@@ -83,7 +78,7 @@ export default function EnCours() {
                   return (
                     <div key={skill.id} className="flex min-h-16 w-full break-inside-avoid items-center gap-3 rounded-field border-2 border-solid border-border bg-surface px-3.5 py-2.5">
                       {body}
-                      <span className="shrink-0 rounded-lg bg-gold-soft px-2 py-1 text-[0.7647rem] font-bold text-gold-ink">Maîtrisé</span>
+                      <span className="shrink-0 rounded-lg bg-gold-soft px-2 py-1 text-size-caption font-bold text-gold-ink">Maîtrisé</span>
                     </div>
                   )
                 }
@@ -95,10 +90,10 @@ export default function EnCours() {
                     aria-checked={on}
                     onClick={() => toggle(skill.id)}
                     className="flex min-h-16 w-full break-inside-avoid items-center gap-3 rounded-field border-2 border-solid px-3.5 py-2.5 text-left text-text"
-                    style={{ borderColor: on ? territory.color : '#D3D9D6', background: on ? territory.soft : '#FFFFFF' }}
+                    style={{ borderColor: on ? territory.color : 'var(--color-border)', background: on ? territory.soft : 'var(--color-surface)' }}
                   >
                     {body}
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border-2 border-solid text-white" style={{ borderColor: on ? territory.color : '#7D8783', background: on ? territory.color : '#FFFFFF' }}>
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border-2 border-solid text-white" style={{ borderColor: on ? territory.color : 'var(--color-line-strong)', background: on ? territory.color : 'var(--color-surface)' }}>
                       {on && <CheckIcon size={18} strokeWidth={3} />}
                     </span>
                   </button>
@@ -107,12 +102,12 @@ export default function EnCours() {
             </section>
           ))}
         </div>
-      </main>
+      </ScreenBody>
 
-      <div className="dock md:absolute md:inset-x-auto md:top-[calc(env(safe-area-inset-top)+64px)] md:right-(--gutter) md:bottom-auto md:w-64">
+      <div className="dock md:absolute md:inset-x-auto md:top-safe-16 md:right-(--gutter) md:bottom-auto md:w-64">
         <div className="dock-in">
           {refused && (
-            <p role="alert" className="rounded-field bg-info-soft px-3.5 py-2.5 text-[0.8824rem] leading-snug text-info-ink">
+            <p role="alert" className="rounded-field bg-info-soft px-3.5 py-2.5 text-size-regular leading-snug text-info-ink">
               Pour en choisir une autre, décochez-en d’abord une. {place('Ce qu’il a déjà appris reste acquis.')}
             </p>
           )}
@@ -121,6 +116,6 @@ export default function EnCours() {
           </button>
         </div>
       </div>
-    </div>
+    </Screen>
   )
 }

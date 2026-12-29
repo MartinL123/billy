@@ -56,7 +56,7 @@ export function ExportButton() {
       <button type="button" onClick={() => (ready ? void save(ready) : void prepare())} disabled={Boolean(progress)} className={`btn ${ready ? 'btn-primary' : 'btn-secondary'}`}>
         <span aria-live="polite">{progress ?? (ready ? 'Enregistrer le fichier' : 'Exporter mes données')}</span>
       </button>
-      <p className="text-[0.9412rem] leading-snug text-muted">Un fichier avec vos textes, vos photos et vos documents. Gardez-le pour vous.</p>
+      <p className="text-size-medium leading-snug text-muted">Un fichier avec vos textes, vos photos et vos documents. Gardez-le pour vous.</p>
     </div>
   )
 }

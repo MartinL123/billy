@@ -28,8 +28,8 @@ export function OutingsCard({ plan, times, advised, onNote }: { plan: WalkDayPla
   return (
     <section aria-label="Ses sorties" className="card flex flex-col gap-3 p-[18px]">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h3 className="font-display text-[1.1765rem] leading-tight font-bold">Ses sorties</h3>
-        {note && <p className="text-[0.8824rem] text-discret">{note}</p>}
+        <h3 className="font-display text-size-title leading-tight font-bold">Ses sorties</h3>
+        {note && <p className="text-size-regular text-discret">{note}</p>}
       </div>
       <div className="grid grid-cols-3 gap-2 [.texte-tres-grand_&]:grid-cols-1">
         {plan.slots.map(({ slot, state, minutes }) => {
@@ -37,10 +37,10 @@ export function OutingsCard({ plan, times, advised, onNote }: { plan: WalkDayPla
           const body = (line: ReactNode) => (
             <>
               {name}
-              <span className="flex items-center gap-1 text-[0.8824rem] font-semibold text-primary">{line}</span>
+              <span className="flex items-center gap-1 text-size-regular font-semibold text-primary">{line}</span>
             </>
           )
-          const box = 'flex min-h-[84px] flex-col items-center justify-center gap-0.5 rounded-field border-[1.5px] border-solid px-1 text-center text-[1rem] leading-tight font-bold text-primary-dark no-underline'
+          const box = 'flex min-h-[84px] flex-col items-center justify-center gap-0.5 rounded-field border-[1.5px] border-solid px-1 text-center text-size-large leading-tight font-bold text-primary-dark no-underline'
           if (state === 'faite') {
             const walkId = slotWalkId(entries, today, slot, times)
             const time = minutes ? minutesLabel(minutes) : ''
@@ -74,7 +74,7 @@ export function OutingsCard({ plan, times, advised, onNote }: { plan: WalkDayPla
           )
         })}
       </div>
-      {!online && plan.slots.some((s) => s.state === 'faite') && <p className="text-[0.8824rem] text-discret">Sans réseau{'\u00a0'}: vos ajouts partiront au retour de la connexion.</p>}
+      {!online && plan.slots.some((s) => s.state === 'faite') && <p className="text-size-regular text-discret">Sans réseau{'\u00a0'}: vos ajouts partiront au retour de la connexion.</p>}
     </section>
   )
 }

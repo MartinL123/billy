@@ -86,17 +86,17 @@ export function Stops({ items, label }: { items: Stop[]; label: string }) {
           <span className="flex min-w-0 flex-1 flex-col [text-wrap:balance] md:flex-initial">
             {s.title}
             {s.done && <span className="sr-only">, fait</span>}
-            {s.detail && <span className="mt-0.5 text-[0.9412rem] font-medium text-discret">{s.detail}</span>}
+            {s.detail && <span className="mt-0.5 text-size-medium font-medium text-discret">{s.detail}</span>}
           </span>
         )
         const opens = (
           <>
             {text}
             <ChevronRightIcon size={20} className="shrink-0 text-discret md:hidden" />
-            {!s.done && <span aria-hidden="true" className="hidden min-h-11 items-center rounded-button bg-primary-soft px-4 text-[0.9412rem] text-primary-dark md:flex">Ouvrir</span>}
+            {!s.done && <span aria-hidden="true" className="hidden min-h-11 items-center rounded-button bg-primary-soft px-4 text-size-medium text-primary-dark md:flex">Ouvrir</span>}
           </>
         )
-        const cls = 'flex min-w-0 flex-1 text-left text-[1.0588rem] leading-[1.25] font-bold text-text no-underline [overflow-wrap:anywhere] md:flex-none'
+        const cls = 'flex min-w-0 flex-1 text-left text-size-lead leading-[1.25] font-bold text-text no-underline [overflow-wrap:anywhere] md:flex-none'
         const open = `tap items-center gap-3 border-0 bg-transparent p-0 md:flex-col md:items-start ${cls}`
         return (
           <li key={s.key} className="arret bloc-entre" style={{ '--n': Math.min(i, 8) } as React.CSSProperties}>

@@ -53,14 +53,14 @@ export function NotificationSettings() {
         {KINDS.map((kind, i) => (
           <label key={kind.id} className={`flex min-h-14 items-center justify-between gap-3.5 py-2 ${i ? 'border-t border-divider' : ''}`}>
             <span className="flex flex-col gap-0.5">
-              <span className="text-[1rem] font-bold">{kind.title}</span>
-              <span className="text-[0.8824rem] leading-snug text-muted">{kind.detail(dog.name)}</span>
+              <span className="text-size-large font-bold">{kind.title}</span>
+              <span className="text-size-regular leading-snug text-muted">{kind.detail(dog.name)}</span>
             </span>
             <input type="checkbox" role="switch" {...SWITCH} checked={prefs[kind.id]} onChange={() => void toggle(kind.id)} className="shrink-0 accent-primary" />
           </label>
         ))}
         {permission === 'denied' && (
-          <p role="status" className="mt-2 text-[0.8824rem] leading-snug text-primary-dark">
+          <p role="status" className="mt-2 text-size-regular leading-snug text-primary-dark">
             Les notifications sont coupées pour {APP_NAME}, les interrupteurs restent éteints. Pour les recevoir : Réglages › Notifications › {APP_NAME}.
           </p>
         )}

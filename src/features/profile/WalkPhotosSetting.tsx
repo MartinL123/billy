@@ -29,13 +29,13 @@ export function WalkPhotosSetting() {
       <div className="card flex flex-col p-4">
         <label className="flex min-h-14 items-center justify-between gap-3.5 py-1">
           <span className="flex flex-col gap-0.5">
-            <span className="text-[1rem] font-bold">Retrouver les photos de mes balades</span>
-            <span className="text-[0.8824rem] leading-snug text-muted">Les photos prises pendant une balade s’ajoutent à son souvenir. Rien n’est partagé.</span>
+            <span className="text-size-large font-bold">Retrouver les photos de mes balades</span>
+            <span className="text-size-regular leading-snug text-muted">Les photos prises pendant une balade s’ajoutent à son souvenir. Rien n’est partagé.</span>
           </span>
           <input type="checkbox" role="switch" {...SWITCH} checked={on} onChange={() => void toggle()} className="shrink-0 accent-primary" />
         </label>
         {denied && (
-          <p role="status" className="mt-2 text-[0.8824rem] leading-snug text-primary-dark">
+          <p role="status" className="mt-2 text-size-regular leading-snug text-primary-dark">
             {`L’accès aux photos est refusé. Pour l’activer : Réglages › ${APP_NAME} › Photos.`}
           </p>
         )}

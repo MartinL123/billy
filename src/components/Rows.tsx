@@ -55,8 +55,8 @@ export function Row({ icon, lead, tone, title, detail, to, back, onClick, action
       {lead}
       {icon && <RoundIcon tone={tone}>{icon}</RoundIcon>}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-[1rem] leading-[1.3] font-bold [overflow-wrap:anywhere]">{title}</span>
-        {detail && <span className="text-[0.9412rem] leading-[1.35] text-discret">{detail}</span>}
+        <span className="text-size-large leading-[1.3] font-bold [overflow-wrap:anywhere]">{title}</span>
+        {detail && <span className="text-size-medium leading-[1.35] text-discret">{detail}</span>}
       </span>
       {action ?? ((to || onClick) && <ChevronRightIcon size={20} className="shrink-0 text-muted" />)}
     </>

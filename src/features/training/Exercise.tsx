@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRightIcon } from '../../components/Icons'
 import { Sheet } from '../../components/Sheet'
@@ -123,15 +123,15 @@ export default function Exercise() {
   const easier = level > 1 ? place(exercise.levels[level - 2] ?? '') : undefined
   const skill = exercise.bossIds.includes(skillId) ? skillId : exercise.bossIds[0]!
   const step = Math.min(MAX_LEVEL, (bossProgress[skill]?.level ?? 0) + 1)
-  const pill = 'flex min-h-9 items-center rounded-full bg-surface px-3.5 py-1 text-[0.9412rem] font-bold'
+  const pill = 'flex min-h-9 items-center rounded-full bg-surface px-3.5 py-1 text-size-medium font-bold'
   const note = () => navigate(`/noter?depuis=exercice&competences=${skill}`)
 
   const actions = (
     <>
       {timer.running ? (
         <div role="timer" aria-live="off" className="flex min-h-[60px] items-center justify-between gap-6 rounded-button bg-primary pr-1.5 pl-6 text-white">
-          <span className="font-display text-[1.7647rem] leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>
-          <button type="button" onClick={timer.stop} className="min-h-12 rounded-button border-2 border-solid border-white/70 bg-transparent px-5 text-[1rem] font-bold whitespace-nowrap text-white">
+          <span className="font-display text-size-figure leading-none font-bold tabular-nums">{formatCountdown(timer.left)}</span>
+          <button type="button" onClick={timer.stop} className="min-h-12 rounded-button border-2 border-solid border-white/70 bg-transparent px-5 text-size-large font-bold whitespace-nowrap text-white">
             Arrêter
           </button>
         </div>
@@ -147,15 +147,12 @@ export default function Exercise() {
   )
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Retour" onClick={back} />
-      </header>
-
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+170px)] md:gap-(--gap) md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Retour" onBack={back} />
+      <ScreenBody end="dock-double">
         <Terrain scene={exercise.scene && <TerrainScene scene={exercise.scene} className="h-[180px] md:h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />} action={actions} actionDes="ipad">
           <h1 className="title-screen">{exercise.name}</h1>
-          <p className="text-[1rem] leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
+          <p className="text-size-large leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
           <div className="flex flex-wrap gap-2">
             <span className={pill}>
               {minutes}{'\u00a0'}min
@@ -173,8 +170,8 @@ export default function Exercise() {
                 {exercise.steps.map((text, i) => (
                   <li key={text} className="bloc-entre relative flex min-h-16 items-start gap-3.5 pb-4 last:min-h-0 last:pb-0" style={{ '--n': Math.min(i, 8) } as CSSProperties}>
                     {/* Rond de 34 px, centré sur la première ligne : le texte a un interligne de 28 px. */}
-                    <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-terrain text-[1rem] leading-none font-bold text-encre">{i + 1}</span>
-                    <span className="pt-[3px] text-[1rem] leading-7">{place(text)}</span>
+                    <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-terrain text-size-large leading-none font-bold text-encre">{i + 1}</span>
+                    <span className="pt-[3px] text-size-large leading-7">{place(text)}</span>
                   </li>
                 ))}
               </ol>
@@ -183,7 +180,7 @@ export default function Exercise() {
           <div className="col">
             <section className="card flex flex-col gap-1.5 p-[18px]">
               <h2 className="title-card">Ce qu’il faut</h2>
-              <p className="text-[1rem] leading-[1.4] text-body">
+              <p className="text-size-large leading-[1.4] text-body">
                 {neededTreats(dog.treats)}
                 {exercise.needs ? `. ${exercise.needs}` : ''}.
               </p>
@@ -193,18 +190,18 @@ export default function Exercise() {
 
             <section className="order-2 flex flex-col gap-2 rounded-card bg-gold-soft p-[18px] md:order-none">
               <h2 className="title-card">Bon à savoir</h2>
-              {exercise.caution && <p className="text-[1rem] leading-[1.4] font-semibold">{exercise.caution}</p>}
-              <p className="text-[1rem] leading-[1.4]">{place(GENERIC_TIP)}</p>
-              {easier && <p className="text-[1rem] leading-[1.4]">Trop difficile aujourd’hui{'\u00a0'}? Revenez à « {easier} ». L’étape, elle, ne recule pas.</p>}
-              {!exercise.verified && <p className="text-[0.9412rem]">Exercice à vérifier avec votre éducateur.</p>}
+              {exercise.caution && <p className="text-size-large leading-[1.4] font-semibold">{exercise.caution}</p>}
+              <p className="text-size-large leading-[1.4]">{place(GENERIC_TIP)}</p>
+              {easier && <p className="text-size-large leading-[1.4]">Trop difficile aujourd’hui{'\u00a0'}? Revenez à « {easier} ». L’étape, elle, ne recule pas.</p>}
+              {!exercise.verified && <p className="text-size-medium">Exercice à vérifier avec votre éducateur.</p>}
             </section>
 
             <button type="button" onClick={() => setPicking(true)} className="card-link order-2 w-full md:order-none">
-                <span className="flex-1 text-[1rem] font-bold">Choisir un autre exercice</span>
+                <span className="flex-1 text-size-large font-bold">Choisir un autre exercice</span>
                 <ChevronRightIcon size={20} className="shrink-0 text-muted" />
               </button>
 
-            <p className="order-2 flex min-h-11 flex-wrap items-center gap-x-1 text-[0.9412rem] text-discret md:order-none">
+            <p className="order-2 flex min-h-11 flex-wrap items-center gap-x-1 text-size-medium text-discret md:order-none">
               Source :{' '}
               {exercise.source.url ? (
                 <a href={exercise.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline">
@@ -220,7 +217,7 @@ export default function Exercise() {
             </p>
           </div>
         </div>
-      </main>
+      </ScreenBody>
 
       <div className="dock md:hidden">
         <div className="dock-in">{actions}</div>
@@ -229,7 +226,7 @@ export default function Exercise() {
       {timer.finished && (
         <Sheet label="Temps écoulé" onClose={timer.dismiss}>
           <h2 className="title-section mt-1">C’est fini, bravo !</h2>
-          <p className="text-[1rem] leading-snug">Les {minutes} minutes sont passées. On s’arrête sur une réussite.</p>
+          <p className="text-size-large leading-snug">Les {minutes} minutes sont passées. On s’arrête sur une réussite.</p>
           <button type="button" onClick={note} className="btn btn-main">
             C’est fait, je le note
           </button>
@@ -256,13 +253,13 @@ export default function Exercise() {
               >
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="title-card">{item.name}</span>
-                  <span className={`text-[0.8824rem] ${item.id === exercise.id ? 'text-white/85' : 'text-muted'}`}>{item.bossIds.map((id) => bossById(id)?.short).join(' · ')}</span>
+                  <span className={`text-size-regular ${item.id === exercise.id ? 'text-white/85' : 'text-muted'}`}>{item.bossIds.map((id) => bossById(id)?.short).join(' · ')}</span>
                 </span>
               </button>
             ))}
           </div>
         </Sheet>
       )}
-    </div>
+    </Screen>
   )
 }

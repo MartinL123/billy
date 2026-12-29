@@ -93,7 +93,7 @@ export default function Mission() {
         {said}
         <h2 className="title-section">Comment c’était{'\u00a0'}?</h2>
         <FeelingPicker value={feeling} onChange={setFeeling} />
-        <p className="text-[0.9412rem] leading-[1.4] text-discret">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
+        <p className="text-size-medium leading-[1.4] text-discret">« Difficile » n’efface rien : la prochaine sera plus facile.</p>
         <button type="button" disabled={!feeling} onClick={finish} className="btn btn-main">
           Terminer
         </button>
@@ -105,7 +105,7 @@ export default function Mission() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-terrain">
-      <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+10px)] pb-[calc(env(safe-area-inset-bottom)+16px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:px-page md:pt-[calc(env(safe-area-inset-top)+24px)] md:pb-10">
+      <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-5 pt-safe-2.5 pb-safe-4 md:max-w-[calc(var(--page)+2*var(--gutter))] md:px-page md:pt-safe-6 md:pb-10">
         <header className="flex items-center gap-3">
           <button type="button" onClick={close} aria-label="Fermer la mission" className="flex size-12 shrink-0 items-center justify-center rounded-full border-0 bg-surface text-text">
             <CloseIcon size={22} />
@@ -113,7 +113,7 @@ export default function Mission() {
           <span className="max-w-[420px] flex-1">
             <Dots total={steps.length} filled={index + 1} />
           </span>
-          <span className="shrink-0 text-[0.9412rem] font-bold">{`${index + 1} sur ${steps.length}`}</span>
+          <span className="shrink-0 text-size-medium font-bold">{`${index + 1} sur ${steps.length}`}</span>
         </header>
         {said}
 
@@ -122,7 +122,7 @@ export default function Mission() {
             <div className="terrain-texte">
               <p className="eyebrow">{reminder}</p>
               <h1 className="title-screen">{step.title}</h1>
-              {step.help && <p className="text-[1rem] leading-[1.4] text-body">{step.help}</p>}
+              {step.help && <p className="text-size-large leading-[1.4] text-body">{step.help}</p>}
             </div>
             <div className="terrain-dessin">
               {step.seconds ? (
@@ -132,9 +132,9 @@ export default function Mission() {
               )}
             </div>
             <div className="terrain-action flex-1 md:flex-none">
-              {!step.seconds && needs && <p className="w-full rounded-card bg-surface px-[18px] py-3.5 text-[1rem] leading-[1.4]">Il vous faut : {needs}.</p>}
+              {!step.seconds && needs && <p className="w-full rounded-card bg-surface px-[18px] py-3.5 text-size-large leading-[1.4]">Il vous faut : {needs}.</p>}
               {/* R-088 : la même mention que l’écran de l’exercice (le choix des exercices ne change pas). */}
-              {exercise && !exercise.verified && <p className="w-full text-[0.9412rem]">Exercice à vérifier avec votre éducateur.</p>}
+              {exercise && !exercise.verified && <p className="w-full text-size-medium">Exercice à vérifier avec votre éducateur.</p>}
               <button type="button" onClick={() => setIndex(index + 1)} className="btn btn-main mt-auto md:mt-0 md:min-w-44">
                 {step.seconds ? 'C’est fini' : 'Suivant'}
               </button>
@@ -151,10 +151,10 @@ export default function Mission() {
       {more && exercise && (
         <Sheet label="En savoir plus" onClose={() => setMore(false)}>
           <h2 className="title-section mt-1">Bon à savoir</h2>
-          {exercise.caution && <p className="text-[1rem] leading-snug font-semibold">{exercise.caution}</p>}
-          <p className="text-[1rem] leading-snug">{place('S’il ne mange plus, il est trop stressé : arrêtez et revenez plus facile la prochaine fois.')}</p>
-          {!exercise.verified && <p className="text-[0.8824rem] text-gold-dark">Exercice à vérifier avec votre éducateur.</p>}
-          <p className="text-[0.8824rem] text-muted">
+          {exercise.caution && <p className="text-size-large leading-snug font-semibold">{exercise.caution}</p>}
+          <p className="text-size-large leading-snug">{place('S’il ne mange plus, il est trop stressé : arrêtez et revenez plus facile la prochaine fois.')}</p>
+          {!exercise.verified && <p className="text-size-regular text-gold-dark">Exercice à vérifier avec votre éducateur.</p>}
+          <p className="text-size-regular text-muted">
             Source :{' '}
             {exercise.source.url ? (
               <a href={exercise.source.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">

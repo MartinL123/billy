@@ -86,7 +86,7 @@ export interface FilterInfo {
 }
 
 export const CARE_FILTERS: FilterInfo[] = [
-  { id: 'tout', label: 'Tout', color: '#18201E', one: 'événement à venir', many: 'événements à venir', empty: 'Rien de prévu pour l’instant', add: 'Ajouter un rendez-vous ou un soin' },
+  { id: 'tout', label: 'Tout', color: '#1E5A50', one: 'événement à venir', many: 'événements à venir', empty: 'Rien de prévu pour l’instant', add: 'Ajouter un rendez-vous ou un soin' },
   { id: 'soins', label: 'Soins', color: '#7B4FC9', one: 'soin à venir', many: 'soins à venir', empty: 'Aucun soin à venir', add: 'Ajouter un soin', type: 'antiparasitaire' },
   { id: 'vaccins', label: 'Vaccins', color: '#2F6FD0', one: 'vaccin à venir', many: 'vaccins à venir', empty: 'Aucun vaccin à venir', add: 'Ajouter un vaccin', type: 'vaccin' },
   { id: 'veto', label: 'Véto', color: '#C4423A', one: 'rendez-vous véto à venir', many: 'rendez-vous véto à venir', empty: 'Aucun rendez-vous véto à venir', add: 'Ajouter un rendez-vous véto', type: 'veto' },

@@ -1,0 +1,33 @@
+/* Badge qui rebondit et texte qui apparaît (gelé avec la meute, T-072 : seule la carte « Marquer » s'en sert).
+   Réduire les animations : simple fondu. */
+.cel-badge {
+  animation: cel-bounce 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.cel-text {
+  animation: cel-appear 0.45s ease-out 1.05s both;
+}
+@keyframes cel-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cel-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cel-badge,
+  .cel-text {
+    animation: fade-in 0.3s ease-out both;
+  }
+}

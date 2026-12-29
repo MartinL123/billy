@@ -35,7 +35,7 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
       }}
       className="md:bg-terrain"
     >
-      <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[760px] md:justify-center">
+      <div className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-safe-1 pb-safe-5 md:max-w-[760px] md:justify-center">
       <header className="flex items-center gap-3">
         <BackLink label="Retour" onClick={onBack} className="self-center" />
         <div role="progressbar" aria-label="Avancement" aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={step} aria-valuetext={`Question ${step} sur ${STEPS}`} className="flex flex-1 gap-1.5">
@@ -43,7 +43,7 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
             <span key={i} className={`h-2 flex-1 rounded-full ${i < step ? 'bg-primary' : 'bg-white/70'}`} />
           ))}
         </div>
-        <span aria-hidden="true" className="shrink-0 text-[0.9412rem] font-bold">
+        <span aria-hidden="true" className="shrink-0 text-size-medium font-bold">
           {step} sur {STEPS}
         </span>
       </header>
@@ -52,7 +52,7 @@ function StartStep({ step, title, text, onBack, onSubmit, submitLabel, disabled,
           <Terrain className="terrain-tel">
             <div key={step} className="q-next flex flex-col gap-2">
               <h1 className="title-screen">{title}</h1>
-              {text && <p className="text-[1rem] leading-[1.4] text-body">{text}</p>}
+              {text && <p className="text-size-large leading-[1.4] text-body">{text}</p>}
             </div>
           </Terrain>
           <div key={step} className="q-next flex flex-col gap-5">
@@ -149,11 +149,11 @@ export default function Depart() {
         <div className="contents md:grid md:grid-cols-2 md:items-start md:gap-4">
         <TextField label="Son nom" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} autoComplete="off" autoCapitalize="words" />
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={birthId} className="text-[0.8824rem] font-semibold">
+          <label htmlFor={birthId} className="text-size-regular font-semibold">
             Sa date de naissance
           </label>
           <NativePickerInput id={birthId} type="date" max={today} value={birth} onChange={(e) => setBirth(e.target.value)} aria-describedby={`${birthId}-aide`} className={`field ${errors.birth ? 'border-danger' : ''}`} />
-          <p id={`${birthId}-aide`} className={`text-[0.8824rem] ${errors.birth ? 'font-medium text-danger' : 'text-muted'}`}>
+          <p id={`${birthId}-aide`} className={`text-size-regular ${errors.birth ? 'font-medium text-danger' : 'text-muted'}`}>
             {errors.birth ?? 'Une date approximative convient.'}
           </p>
         </div>
@@ -161,12 +161,12 @@ export default function Depart() {
         <FilePicker accept="image/*" multiple={false} onFiles={(files) => void choosePhoto(files)} className="tap card flex min-h-20 items-center gap-3.5 p-4 text-left md:self-start md:border-2 md:border-dashed md:border-line-strong md:pr-8 md:shadow-none">
           <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-primary">{dog.photoThumbFileId ? <FileImage fileId={dog.photoThumbFileId} alt="" className="size-full" eager /> : <PhotoIcon size={24} />}</span>
           <span className="flex flex-col gap-0.5">
-            <span className="text-[1rem] font-bold">{sending ? 'Un instant…' : dog.photoThumbFileId ? 'Changer sa photo' : 'Ajouter sa photo'}</span>
-            <span className="text-[0.8824rem] text-muted">Facultatif</span>
+            <span className="text-size-large font-bold">{sending ? 'Un instant…' : dog.photoThumbFileId ? 'Changer sa photo' : 'Ajouter sa photo'}</span>
+            <span className="text-size-regular text-muted">Facultatif</span>
           </span>
         </FilePicker>
         {errors.photo && (
-          <p role="alert" className="text-[0.8824rem] font-medium text-danger">
+          <p role="alert" className="text-size-regular font-medium text-danger">
             {errors.photo}
           </p>
         )}
@@ -180,7 +180,7 @@ export default function Depart() {
           {START_CHOICES.map(({ value, label }) => {
             const on = choice === value
             return (
-              <button key={value} type="button" role="radio" aria-checked={on} onClick={() => setChoice(value)} className={`tap flex min-h-16 items-center gap-3 rounded-field border-2 border-solid px-4 py-3 text-left text-[1rem] leading-[1.3] font-bold text-text ${on ? 'border-primary bg-primary-soft' : 'border-line-strong bg-surface'}`}>
+              <button key={value} type="button" role="radio" aria-checked={on} onClick={() => setChoice(value)} className={`tap flex min-h-16 items-center gap-3 rounded-field border-2 border-solid px-4 py-3 text-left text-size-large leading-[1.3] font-bold text-text ${on ? 'border-primary bg-primary-soft' : 'border-line-strong bg-surface'}`}>
                 <span className="flex-1">{label}</span>
                 <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full ${on ? 'bg-primary text-white' : 'border-2 border-solid border-line-strong'}`}>
                   {on && <CheckIcon size={16} strokeWidth={3} />}
@@ -209,18 +209,18 @@ export default function Depart() {
       {CARES.map((c) => (
         <section key={c} className="card flex items-center gap-3 px-4 py-3 md:bg-bg md:shadow-none">
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-[1rem] font-bold">{LAST_CARES[c].label}</span>
-            <span className="text-[0.8824rem] text-muted">{LAST_CARES[c].next}</span>
+            <span className="text-size-large font-bold">{LAST_CARES[c].label}</span>
+            <span className="text-size-regular text-muted">{LAST_CARES[c].next}</span>
           </span>
           <CareDate label={LAST_CARES[c].question} value={dates[c]} max={today} onChange={(date) => setDates({ ...dates, [c]: date })} />
         </section>
       ))}
       {errors.dates && (
-        <p role="alert" className="text-[0.8824rem] font-medium text-danger">
+        <p role="alert" className="text-size-regular font-medium text-danger">
           {errors.dates}
         </p>
       )}
-      <p className="text-[0.8824rem] leading-snug text-muted">Ces dates sont des repères{'\u00a0'}: son vétérinaire a le dernier mot.</p>
+      <p className="text-size-regular leading-snug text-muted">Ces dates sont des repères{'\u00a0'}: son vétérinaire a le dernier mot.</p>
     </StartStep>
   )
 }
@@ -228,9 +228,9 @@ export default function Depart() {
 /** La pastille d’une date : « Choisir », puis « 31 juillet ». Le sélecteur natif est posé dessus. */
 function CareDate({ label, value, max, onChange }: { label: string; value: string; max: string; onChange: (date: string) => void }) {
   return (
-    <span className={`relative flex min-h-11 shrink-0 items-center rounded-full border-2 border-solid px-4 text-[0.9412rem] font-bold focus-within:ring-2 focus-within:ring-primary ${value ? 'border-primary bg-primary-soft text-primary-dark' : 'border-line-strong bg-surface text-primary'}`}>
+    <span className={`relative flex min-h-11 shrink-0 items-center rounded-full border-2 border-solid px-4 text-size-medium font-bold focus-within:ring-2 focus-within:ring-primary ${value ? 'border-primary bg-primary-soft text-primary-dark' : 'border-line-strong bg-surface text-primary'}`}>
       <span aria-hidden="true">{isValidISO(value) ? dayText(value, max) : 'Choisir'}</span>
-      <input type="date" aria-label={label} value={value} max={max} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 size-full cursor-pointer appearance-none text-[1rem] opacity-0" />
+      <input type="date" aria-label={label} value={value} max={max} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 size-full cursor-pointer appearance-none text-size-large opacity-0" />
     </span>
   )
 }

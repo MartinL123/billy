@@ -41,7 +41,7 @@ export function SkillPill({ bossId, see = false }: { bossId: string; /** T-111 (
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`Pour : ${goal}. Voir son chemin`}
-          className="flex min-h-12 max-w-full items-center gap-2 self-start rounded-[22px] border-2 border-solid px-3.5 py-1.5 text-left text-[0.8824rem] leading-snug font-bold"
+          className="flex min-h-12 max-w-full items-center gap-2 self-start rounded-[22px] border-2 border-solid px-3.5 py-1.5 text-left text-size-regular leading-snug font-bold"
           style={{ background: territory.soft, borderColor: territory.color, color: inkOn(territory) }}
         >
           <BossIcon bossId={bossId} size={18} />

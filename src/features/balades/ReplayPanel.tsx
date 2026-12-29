@@ -100,7 +100,7 @@ export function ReplayPanel({ route, channel, onBack, peekRef, pillSlot }: { rou
             className="h-11 w-full accent-primary"
           />
           {(start?.clock || end?.clock) && (
-            <div aria-hidden="true" className="-mt-1.5 flex justify-between text-[0.7647rem] text-muted tabular-nums">
+            <div aria-hidden="true" className="-mt-1.5 flex justify-between text-size-caption text-muted tabular-nums">
               <span>{start?.clock}</span>
               <span>{end?.clock}</span>
             </div>
@@ -115,7 +115,7 @@ export function ReplayPanel({ route, channel, onBack, peekRef, pillSlot }: { rou
         </span>
         <div role="group" aria-labelledby="vitesse" className="grid grid-cols-4 gap-2">
           {REPLAY_SPEEDS.map((v) => (
-            <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)} className={`tap min-h-11 rounded-full border text-[0.8824rem] font-bold whitespace-nowrap ${v === speed ? 'border-primary bg-primary text-white' : 'border-divider bg-surface text-text'}`}>
+            <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)} className={`tap min-h-11 rounded-full border text-size-regular font-bold whitespace-nowrap ${v === speed ? 'border-primary bg-primary text-white' : 'border-divider bg-surface text-text'}`}>
               {speedLabel(v)}
             </button>
           ))}
@@ -129,7 +129,7 @@ export function ReplayPanel({ route, channel, onBack, peekRef, pillSlot }: { rou
       {pillSlot &&
         label &&
         createPortal(
-          <span aria-hidden="true" className="pointer-events-auto flex min-h-11 max-w-full min-w-0 items-center truncate rounded-full bg-surface px-3.5 text-[0.8824rem] font-bold whitespace-nowrap text-text shadow-float tabular-nums">
+          <span aria-hidden="true" className="pointer-events-auto flex min-h-11 max-w-full min-w-0 items-center truncate rounded-full bg-surface px-3.5 text-size-regular font-bold whitespace-nowrap text-text shadow-float tabular-nums">
             {label}
           </span>,
           pillSlot,

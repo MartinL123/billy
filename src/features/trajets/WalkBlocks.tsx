@@ -30,7 +30,7 @@ function ShortList<T>({ items, render, label }: { items: T[]; render: (item: T, 
     <>
       <ul id={id} aria-label={label} className="m-0 flex list-none flex-col p-0">
         {shown.map((item, i) => (
-          <li key={i} className="flex min-h-11 items-center gap-2 border-b border-divider py-1.5 text-[1rem] leading-snug last:border-b-0">
+          <li key={i} className="flex min-h-11 items-center gap-2 border-b border-divider py-1.5 text-size-large leading-snug last:border-b-0">
             {render(item, i)}
           </li>
         ))}
@@ -52,7 +52,7 @@ export function PaceBlock({ route, line, onScrub }: { route: Route; line?: strin
   return (
     <Block title="Allure">
       <PaceChart route={route} onScrub={onScrub} />
-      {line && <p className="m-0 -mt-1 text-[0.8235rem] leading-snug text-muted">{line}</p>}
+      {line && <p className="m-0 -mt-1 text-size-small leading-snug text-muted">{line}</p>}
     </Block>
   )
 }
@@ -73,7 +73,7 @@ export function RouteBlock({ streets, places }: { streets: RouteStreet[]; places
         render={(row) => (
           <>
             <span className={`min-w-0 flex-1 ${row.tag === 'nouvelle' ? 'font-bold' : ''}`}>{row.name}</span>
-            {row.tag && <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.7059rem] font-bold whitespace-nowrap ${row.tag === 'nouvelle' ? 'bg-primary-soft text-primary' : 'bg-[#EEF1EF] text-muted'}`}>{row.tag}</span>}
+            {row.tag && <span className={`shrink-0 rounded-full px-2 py-0.5 text-size-tiny font-bold whitespace-nowrap ${row.tag === 'nouvelle' ? 'bg-primary-soft text-primary' : 'bg-[#EEF1EF] text-muted'}`}>{row.tag}</span>}
           </>
         )}
       />
@@ -140,7 +140,7 @@ export function BodyBlock({ route, healthSource }: { route: Route; healthSource?
 export function WeatherBlock({ line }: { line: string }) {
   return (
     <Block title="La météo">
-      <p className="m-0 text-[1rem] leading-snug">{line}</p>
+      <p className="m-0 text-size-large leading-snug">{line}</p>
     </Block>
   )
 }

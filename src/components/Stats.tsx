@@ -31,10 +31,10 @@ export function Stats({ items, className = '' }: { items: Stat[]; className?: st
           const { value, unit } = statParts(s.value)
           return (
             <div key={s.label} className="flex flex-col-reverse items-center justify-end">
-              <dt className="text-[0.7647rem] leading-tight whitespace-nowrap text-muted">{s.label}</dt>
-              <dd className="m-0 font-display text-[1.1765rem] leading-tight font-bold whitespace-nowrap tabular-nums" {...(s.spoken ? { 'aria-label': s.spoken } : {})}>
+              <dt className="text-size-caption leading-tight whitespace-nowrap text-muted">{s.label}</dt>
+              <dd className="m-0 font-display text-size-title leading-tight font-bold whitespace-nowrap tabular-nums" {...(s.spoken ? { 'aria-label': s.spoken } : {})}>
                 {value}
-                {unit && <span className="text-[0.8824rem] font-semibold">{' '}{unit}</span>}
+                {unit && <span className="text-size-regular font-semibold">{' '}{unit}</span>}
               </dd>
             </div>
           )

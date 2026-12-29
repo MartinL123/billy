@@ -28,7 +28,7 @@ export default function Welcome() {
   }, [])
   return (
     <div className="md:bg-terrain">
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+32px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-safe-8 pb-safe-5 md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
       <div className="cols md:items-center">
         <div className="col">
           <Terrain className="terrain-tel">
@@ -37,7 +37,7 @@ export default function Welcome() {
                 <DogPhoto size={112} />
               </span>
               <BigTitle mot={dogName(dog)}>{`Tout est prêt pour ${dogName(dog)}`}</BigTitle>
-              <p className="text-[1rem] leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
+              <p className="text-size-large leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
             </div>
           </Terrain>
           <div className="order-2 mt-auto flex md:order-none md:mt-0 flex-col gap-2 pt-2">
@@ -55,7 +55,7 @@ export default function Welcome() {
               <p className="eyebrow">Sa première mission</p>
               <h2 className="title-mission">{missionTitle(exercise)}</h2>
               {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg md:h-[240px] [@media(max-height:40em)]:hidden [.texte-grand_&]:hidden" />}
-              <p className="text-[1rem] leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart) ?? goalPurpose(quest.bossId)}</p>
+              <p className="text-size-large leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart) ?? goalPurpose(quest.bossId)}</p>
             </section>
           )}
         </div>

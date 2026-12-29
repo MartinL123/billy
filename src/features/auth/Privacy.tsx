@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { APP_NAME } from '../../appName'
-import { WALK_MAP } from '../../features'
+import { PRIVATE_TEST, WALK_MAP } from '../../features'
 import { BackLink } from '../../components/BackLink'
 import { Terrain } from '../../components/Terrain'
 import { contactEmail } from '../../lib/signup'
@@ -33,6 +33,17 @@ const SECTIONS = [
     title: 'Où c’est rangé',
     text: [`Chez Google (Firebase). Vous seul et les proches que vous invitez le voient. Martin, qui gère ${APP_NAME}, peut techniquement y accéder.`, 'Martin en garde aussi des copies de secours sur son ordinateur, pour pouvoir tout remettre en cas de panne.'],
   },
+  ...(PRIVATE_TEST
+    ? [
+        {
+          title: 'Pendant le test privé',
+          text: [
+            'Seulement si vous dites oui, Martin voit votre e-mail et les semaines où vous avez noté au moins une chose, pendant 4 semaines. Il s’en sert pour savoir si l’app est utile.',
+            'Cette liste ne dit pas ce que vous avez noté. Elle ne contient ni texte, ni photo, ni document. Vous pouvez arrêter quand vous voulez, depuis cette page dans votre profil.',
+          ],
+        },
+      ]
+    : []),
   {
     title: 'Tout effacer',
     text: ['Dans son profil, « Supprimer mon compte » efface tout ce qui est en ligne, tout de suite et pour toujours. Les copies de secours sont remplacées ensuite, ou effacées si vous le demandez. Vous pouvez aussi modifier ou supprimer chaque élément un par un.'],

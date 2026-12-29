@@ -27,6 +27,7 @@ import { useCurrentWalk } from '../balades/useCurrentWalk'
 import { useToggleDone } from '../calendar/EventRows'
 import { DetectedBanner } from '../detected/DetectedOutings'
 import { DogPhoto } from '../shop/DogPhoto'
+import { TestConsentCard } from '../testers/TestConsent'
 import { TerrainScene } from '../training/Illustration'
 import { NoteSheet, type ToNote } from './NoteSheet'
 import { OutingsCard } from './Outings'
@@ -292,6 +293,7 @@ export default function Today() {
         <MissionTop allDone={allDone} />
       )}
       {!readOnly && <UnfinishedWalk />}
+      <TestConsentCard />
       {fresh ? <NextSteps onNote={() => note(firstOuting)} /> : <NextToday allDone={allDone} outings={<OutingsCard plan={plan} times={times} {...(budget ? { advised: budget.next } : {})} onNote={note} />} />}
 
       {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}

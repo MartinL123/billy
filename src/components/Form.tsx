@@ -51,7 +51,7 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
 }
 
 export function Optional() {
-  return <span className="font-normal text-muted"> (option)</span>
+  return <span className="font-normal text-muted"> (facultatif)</span>
 }
 
 interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {

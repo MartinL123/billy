@@ -19,6 +19,8 @@ const sessionKnown = speedUpSessionCheck()
 // Dans l’app iOS (WebView), getAuth chargerait des outils de connexion par pop-up qui n’y marchent pas :
 // on initialise Auth avec la seule persistance IndexedDB. Le web garde getAuth.
 export const auth = isNative() ? initializeAuth(app, { persistence: indexedDBLocalPersistence }) : getAuth(app)
+// Les e-mails de Firebase (mot de passe oublié, adresse à confirmer) partent en français.
+auth.languageCode = 'fr'
 const stopWaiting = onAuthStateChanged(auth, () => {
   sessionKnown()
   stopWaiting()

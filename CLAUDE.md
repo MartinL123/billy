@@ -27,7 +27,8 @@ Carte, GPS, suivi en direct et boutique sont **cachés, pas supprimés** : `WALK
 (`VITE_CARTE=1` au build les remontre). Ne jamais effacer les balades ni leurs tracés déjà enregistrés.
 Le style est « La piste » (`docs/style-guide.html#piste`) : un terrain de couleur par onglet, posé par `data-terrain` dans `Shell` ;
 un écran commence par `Terrain` et `BigTitle` (`src/components/Terrain.tsx`). Revenir à la version d’avant : `docs/setup/revenir-en-arriere.md`.
-Couleurs, tailles et largeurs passent par les tokens de `src/index.css`, jamais en dur dans un écran.
+Couleurs, tailles et marges passent par les tokens de `src/styles/tokens.css`, jamais en dur dans un écran (`npm test` le vérifie).
+Un écran de détail part de `Screen`, `ScreenBar`, `ScreenBody` (`src/components/Screen.tsx`), un formulaire de `FormScreen`.
 
 **iPhone, iPad, ordinateur : un seul code.** Moins de 768 px : une colonne et la barre du bas. À partir de 768 px (`md`) :
 menu à gauche de 92 px, fenêtres centrées. À partir de 1100 px (`land`) : le souvenir s'ouvre à droite de la liste du Journal.
@@ -44,6 +45,7 @@ Lire avant toute nouvelle fonctionnalité (l'index complet est dans `docs/README
 - `docs/specs/questionnaire-depart.md` : le questionnaire de départ, question par question
 - `docs/specs/spec-v1.md` : santé, calendrier, journal, documents, connexion — toujours valable hors des points changés depuis
 - `docs/specs/spec-v2-dressage.md` : logique interne du dressage (catalogue, paliers, XP) toujours utilisée ; son interface est remplacée
+- **`docs/code.md` : comment le code est rangé, les noms, comment ajouter un écran ou un composant (T-150)**
 - `docs/style-guide.html` : style guide (couleurs et contrastes, typo, boutons, composants, éléments de jeu, écriture) — à respecter pour tout nouvel écran
 - Contexte seulement : `docs/recherche/` (audit UX, recherche dressage)
 - `.claude/skills/apple-design/` : skill de revue UI fondé sur les guidelines d'Apple (HIG).
@@ -83,7 +85,7 @@ Lire avant toute nouvelle fonctionnalité (l'index complet est dans `docs/README
 | Rôle | Choix |
 | --- | --- |
 | Build | Vite + React + TypeScript (strict) |
-| Style | Tailwind CSS, tokens dans `src/index.css` |
+| Style | Tailwind CSS, un fichier par sujet dans `src/styles/`, tokens dans `tokens.css` |
 | Routing | React Router en `HashRouter` (compatible GitHub Pages) |
 | Connexion | Firebase Authentication, **e-mail + mot de passe** (comptes créés par Martin dans la console) |
 | Données | Cloud Firestore avec `persistentLocalCache` (taille de cache illimitée) |
@@ -136,6 +138,7 @@ src/
     training/   # onglet Dressage : boss, séances, expositions (logique : docs/specs/spec-v2-dressage.md ; interface : docs/specs/spec-v3-simplification.md)
     profile/    # profil de Billy, contacts, documents, compte
   content/      # catalogue commun du dressage (boss, paliers, exercices, traits), le même pour tous
+  styles/       # les styles, un fichier par sujet ; toutes les valeurs dans tokens.css
   components/   # composants UI partagés (Button, Sheet, TabBar, EmptyState, Field…)
   native.ts     # isNative() : seul point d'entrée du code propre à l'app iOS
   lib/          # utilitaires (âge, récurrences, compression d'image, découpage de fichiers, export .ics, XP, paliers, météo)

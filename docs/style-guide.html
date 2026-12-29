@@ -45,10 +45,12 @@ th{background:#FAFBFA;font-size:12px;text-transform:uppercase;letter-spacing:.5p
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .stack{display:flex;flex-direction:column;gap:10px}
 /* composants */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 22px;border-radius:999px;border:2px solid transparent;font:700 18px 'Figtree',sans-serif;text-decoration:none;cursor:pointer}
-.btn-main{background:var(--action);border-color:var(--action);color:#fff}
-.btn-outline{background:#fff;border-color:var(--primary);color:var(--primary);min-height:48px;font-size:16px}
-.btn-quiet{background:#fff;border-color:var(--border);color:var(--text);min-height:44px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 22px;border-radius:14px;border:2px solid transparent;font:700 17px 'Figtree',sans-serif;text-decoration:none;cursor:pointer}
+.btn-main{min-height:60px;background:var(--action);border-color:var(--action);color:#fff}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-secondary{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--primary)}
+.btn-tertiary{background:#fff;border-color:var(--primary);color:var(--primary);min-height:48px;font-size:16px}
+.btn-blanc{background:#fff;border-color:var(--border);color:var(--text);min-height:44px;font-size:15px}
 .btn-danger{background:#fff;border-color:var(--danger);color:var(--danger);min-height:48px;font-size:16px}
 .btn-on{background:var(--primary);border-color:var(--primary);color:#fff;min-height:48px;font-size:16px}
 .btn-close{width:44px;height:44px;border-radius:22px;background:var(--placeholder);display:inline-flex;align-items:center;justify-content:center;border:none}
@@ -60,7 +62,7 @@ label.lbl{font-weight:700;font-size:16px;display:block;margin-bottom:6px}
 .dot{width:10px;height:10px;border-radius:5px;display:inline-block}
 .cardlink{display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 16px;background:#fff;border:1px solid var(--divider);border-radius:20px;color:var(--text);text-decoration:none}
 .phone{width:360px;max-width:100%;background:var(--bg);border-radius:28px;border:1px solid var(--divider);overflow:hidden}
-.typo-row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--divider)}
+.typo-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--divider)}
 .typo-row:first-child{border-top:none}
 .typo-row small{color:var(--muted);font-size:12px;line-height:1.4}
 ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
@@ -73,9 +75,9 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <div class="wrap">
 
 <header>
-<div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--primary)">App Billy · V3 « Billy, le jeu »</div>
+<div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--primary)">Billy Flair · style « La piste »</div>
 <h1 style="margin-top:6px">Style guide</h1>
-<p class="lead">Couleurs, typographie, composants et règles d'écriture de l'app. Les tokens correspondent à <code>src/index.css</code> (<code>@theme</code>) et à <code>docs/maquettes/README.md</code>. Mis à jour le 22 octobre 2026 (rendu façon Komoot, spec V6 § 1 : graisses moyennes, retour en chevron, actions en texte, Stats, mini-cartes, tracés verts).</p>
+<p class="lead">Couleurs, typographie, composants et règles d'écriture de l'app. Les valeurs sont écrites une seule fois, dans <code>src/styles/tokens.css</code> ; le rangement du code est dans <code>docs/code.md</code>. Mis à jour le 22 octobre 2026 (rendu façon Komoot, spec V6 § 1 : graisses moyennes, retour en chevron, actions en texte, Stats, mini-cartes, tracés verts).</p>
 <nav class="toc" aria-label="Sommaire">
 <a href="#principes">Principes</a><a href="#piste">La piste</a><a href="#couleurs">Couleurs</a><a href="#territoires">Territoires</a><a href="#typo">Typographie</a><a href="#formes">Formes</a><a href="#boutons">Boutons</a><a href="#composants">Composants</a><a href="#jeu">Éléments de jeu</a><a href="#icones">Icônes</a><a href="#ecriture">Écriture</a><a href="#a11y">Accessibilité</a><a href="#mouvement">Mouvement</a>
 </nav>
@@ -170,17 +172,30 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 
 <section id="typo">
 <h2>Typographie</h2>
-<p class="note">Titres en <b>Bricolage Grotesque</b>, texte en <b>Figtree</b>. Graisses moyennes, façon Komoot : <b>jamais de 800</b>. Jamais moins de 16 px dans un champ (sinon Safari zoome au focus).</p>
+<p class="note">Titres en <b>Bricolage Grotesque</b> 700, texte en <b>Figtree</b>. Jamais moins de 16 px dans un champ (sinon Safari zoome au focus). Toutes les tailles suivent le réglage de texte de l’iPhone.</p>
+<h3>Les titres : une classe chacun</h3>
 <div class="card">
-<div class="typo-row"><small>Titre d'écran · <code>title-screen</code><br>Bricolage 600 · 28 px</small><div style="font:600 28px/1.15 'Bricolage Grotesque'">L'arbre de Billy</div></div>
-<div class="typo-row"><small>Titre de section · <code>title-section</code><br>Bricolage 600 · 22 px</small><div style="font:600 22px 'Bricolage Grotesque'">Son programme</div></div>
-<div class="typo-row"><small>Titre de carte · <code>title-card</code><br>Bricolage 500 · 17 px</small><div style="font:500 17px 'Bricolage Grotesque'">Boucle du parc</div></div>
-<div class="typo-row"><small>Gros chiffre (Stats, « 4 % découvert », os)<br>Bricolage 700 · chiffres à largeur fixe</small><div style="font:700 20px 'Bricolage Grotesque';font-variant-numeric:tabular-nums">2,1<span style="font-size:15px;font-weight:600">&#8239;km</span></div></div>
-<div class="typo-row"><small>Surtitre · <code>surtitre</code><br>Figtree 700 · 12 px · majuscules · +0,6 px</small><div style="font:700 12px 'Figtree';letter-spacing:.6px;text-transform:uppercase;color:var(--primary)">Balade avec Billy</div></div>
-<div class="typo-row"><small>Corps<br>Figtree 400–600 · 16–17 px · 1,45</small><div style="font-size:17px">Dites son mot de rappel une seule fois, d'une voix joyeuse.</div></div>
-<div class="typo-row"><small>Bouton<br>Figtree 700 · 17–19 px</small><div style="font:700 18px 'Figtree'">Noter ce qu'on a fait</div></div>
-<div class="typo-row"><small>Secondaire<br>Figtree 500–600 · 13–15 px · muted</small><div style="font-size:14px;color:var(--muted)">5 mois · 6 mois le 13 novembre</div></div>
-<div class="typo-row"><small>Source · <code>source-note</code><br>Figtree 400 · 12 px · muted</small><div style="font-size:12px;color:var(--muted)">Enregistré par l'Apple Watch · Météo : Open-Meteo · Lieux © OpenStreetMap</div></div>
+<div class="typo-row"><small>Grand titre d’onglet · <code>titre-hero</code><br>42 px, 58 px sur iPad, 54 puis 64 px sur ordinateur</small><div style="font:700 42px/1.04 'Bricolage Grotesque'">Le chemin de Billy</div></div>
+<div class="typo-row"><small>Écran de détail · <code>title-screen</code><br>38 px, 46 px dès l’iPad</small><div style="font:700 38px/1.08 'Bricolage Grotesque'">Ses progrès</div></div>
+<div class="typo-row"><small>Chose à faire · <code>title-mission</code><br>26 px</small><div style="font:700 26px/1.15 'Bricolage Grotesque'">Il regarde quand on l’appelle</div></div>
+<div class="typo-row"><small>Section · <code>title-section</code><br>22 px</small><div style="font:700 22px/1.2 'Bricolage Grotesque'">À venir</div></div>
+<div class="typo-row"><small>Carte · <code>title-card</code><br>17 px</small><div style="font:700 17px/1.25 'Bricolage Grotesque'">Les gobelets</div></div>
+<div class="typo-row"><small>Surtitre · <code>surtitre</code><br>Figtree 700 · 12 px · majuscules</small><div style="font:700 12px Figtree;letter-spacing:.6px;text-transform:uppercase;color:var(--primary)">La maison</div></div>
+</div>
+<h3>Le texte : onze tailles, une seule échelle</h3>
+<p class="note"><code>text-size-…</code> donne la taille ; l’interligne s’écrit à côté (<code>leading-…</code>). Aucune taille en chiffres dans un écran.</p>
+<div class="card">
+<div class="typo-row"><small>12 px · <code>text-size-tiny</code><br>Figtree</small><div style="font-size:12px;line-height:1.35">Surtitre, source d’une donnée</div></div>
+<div class="typo-row"><small>13 px · <code>text-size-caption</code><br>Figtree</small><div style="font-size:13px;line-height:1.35">Légende, étiquette</div></div>
+<div class="typo-row"><small>14 px · <code>text-size-small</code><br>Figtree</small><div style="font-size:14px;line-height:1.35">Précision sous un titre</div></div>
+<div class="typo-row"><small>15 px · <code>text-size-regular</code><br>Figtree</small><div style="font-size:15px;line-height:1.35">Texte courant d’une carte</div></div>
+<div class="typo-row"><small>16 px · <code>text-size-medium</code><br>Figtree</small><div style="font-size:16px;line-height:1.35">Texte de lecture, champs</div></div>
+<div class="typo-row"><small>17 px · <code>text-size-large</code><br>Figtree</small><div style="font-size:17px;line-height:1.35">Texte principal, boutons</div></div>
+<div class="typo-row"><small>18 px · <code>text-size-lead</code><br>Figtree</small><div style="font-size:18px;line-height:1.35">Phrase d’introduction</div></div>
+<div class="typo-row"><small>19 px · <code>text-size-subtitle</code><br>Figtree</small><div style="font-size:19px;line-height:1.35">Titre d’un groupe de champs</div></div>
+<div class="typo-row"><small>20 px · <code>text-size-title</code><br>Figtree</small><div style="font-size:20px;line-height:1.35">Petit titre de carte</div></div>
+<div class="typo-row"><small>26 px · <code>text-size-headline</code><br>Figtree</small><div style="font-size:26px;line-height:1.35">Titre de la chose à faire</div></div>
+<div class="typo-row"><small>30 px · <code>text-size-figure</code><br>Figtree</small><div style="font-size:30px;line-height:1.35">Chiffre mis en avant</div></div>
 </div>
 </section>
 
@@ -188,30 +203,35 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 <h2>Formes, espaces, ombres</h2>
 <table>
 <tr><th>Élément</th><th>Valeur</th><th>Remarque</th></tr>
-<tr><td>Rayon de carte</td><td><code>20 px</code> (grandes cartes d'étage 26 px)</td><td><code>--radius-card</code></td></tr>
+<tr><td>Rayon de carte</td><td><code>20 px</code></td><td><code>--radius-card</code></td></tr>
 <tr><td>Rayon de champ</td><td><code>14 px</code></td><td><code>--radius-field</code></td></tr>
 <tr><td>Boutons</td><td><code>14 px</code>, comme les champs</td><td><code>--radius-button</code>. Plus de bouton en pilule (28 décembre 2026)</td></tr>
 <tr><td>Pastilles de filtre et de tag</td><td>pilule (<code>999px</code>)</td><td>Seules les pastilles sont en pilule</td></tr>
-<tr><td>Marge de page</td><td><code>16 px</code> à gauche et à droite</td><td>Largeur cible 360–430 px</td></tr>
-<tr><td>Espace entre blocs</td><td><code>12–22 px</code></td><td>Plus grand entre sections qu'entre cartes</td></tr>
-<tr><td>Hauteurs</td><td>bouton principal 54–58 px · bouton secondaire 48 px · champ 52 px · pastille 44 px</td><td>Zone tactile ≥ 44 px</td></tr>
+<tr><td>Marge de page</td><td><code>20 px</code> sur téléphone, 32 px sur iPad, 40 à 44 px sur ordinateur</td><td><code>px-page</code> dès l’iPad. Le retour, « Annuler », le titre et le contenu partent de la même ligne</td></tr>
+<tr><td>Espace entre blocs</td><td><code>20 px</code>, 24 à 28 px sur ordinateur</td><td><code>--gap</code>, posé par <code>ScreenBody</code></td></tr>
+<tr><td>Encoche et barre d’accueil</td><td><code>pt-safe-…</code>, <code>pb-safe-…</code></td><td>Zone sûre + un multiple de 4 px : <code>pb-safe-10</code> ajoute 40 px</td></tr>
+<tr><td>Hauteurs</td><td>action principale 60 px · autres boutons et champs 52 px · pastille 44 px</td><td>Zone tactile ≥ 44 px</td></tr>
 <tr><td>Ombre de carte</td><td><code>0 1px 2px rgba(24,32,30,.06)</code></td><td><code>--shadow-card</code></td></tr>
 <tr><td>Ombre du bouton flottant</td><td><code>0 6px 16px rgba(30,90,80,.35)</code></td><td><code>--shadow-fab</code> · laisser une marge en bas des listes</td></tr>
-<tr><td>Barre d'onglets</td><td>88 px, 5 onglets : Carnet · Santé · <b>Accueil au centre</b> · Billy · Meute. Accueil = rond <code>primary</code> de 66 px, icône blanche, bord blanc 5 px, qui dépasse de 26 px</td><td>Onglet actif : icône dans une pilule <code>primary-soft</code> ; accueil actif : libellé en gras</td></tr>
+<tr><td>Navigation</td><td>4 onglets : Aujourd’hui · Apprendre · Journal · Santé. Barre du bas sur téléphone, menu à gauche dès 768 px</td><td>Onglet actif : pastille à la couleur de son terrain</td></tr>
 </table>
 </section>
 
 <section id="boutons">
 <h2>Boutons</h2>
-<p class="note">Classes utilitaires de <code>src/index.css</code> : <code>btn</code> + variante.</p>
+<p class="note">Classes de <code>src/styles/controls.css</code> : <code>btn</code> + variante.</p>
 <div class="grid g2">
 <div class="card stack">
 <div class="row"><a class="btn btn-main" href="#boutons">Noter ce qu'on a fait</a></div>
 <div><b>btn-main</b> — l'action principale, un seul par écran, en bas de l'écran ou en haut de la zone du pouce.</div>
 </div>
 <div class="card stack">
-<div class="row"><a class="btn btn-outline" href="#boutons">Faire un exercice</a><a class="btn btn-on" href="#boutons">Aujourd'hui</a></div>
-<div><b>btn-outline</b> — <b>un seul</b> choix secondaire important par écran, contour vert de 2 px. <b>btn-on</b> — choix sélectionné dans un groupe.</div>
+<div class="row"><a class="btn btn-secondary" href="#boutons">Plus tard</a><a class="btn btn-primary" href="#boutons">C’est fait</a></div>
+<div><b>btn-primary</b> et <b>btn-secondary</b> — deux actions côte à côte : même gabarit, sans icône, le principal à droite dès l’iPad. <b>btn-on</b> — choix sélectionné dans un groupe, même vert.</div>
+</div>
+<div class="card stack">
+<div class="row"><a class="btn btn-tertiary" href="#boutons">Ajouter une pesée</a></div>
+<div><b>btn-tertiary</b> — une action seule, moins importante : contour vert de 2 px. Sur un terrain de couleur : <b>btn-blanc</b>.</div>
 </div>
 <div class="card stack">
 <div class="row"><a href="#boutons" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:700 16px 'Figtree';color:var(--primary);text-decoration:none">Une autre idée</a><a href="#boutons" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:700 16px 'Figtree';color:var(--primary);text-decoration:none">Plus tard</a></div>
@@ -219,19 +239,15 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 </div>
 <div class="card stack">
 <div class="row"><a href="#boutons" style="display:inline-flex;align-items:center;gap:2px;min-height:44px;margin-left:-7px;font:600 16px 'Figtree';color:var(--primary);text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>Ses balades</a></div>
-<div><b>BackLink</b> (<code>components/BackLink.tsx</code>) — le retour : chevron et texte vert, sans cadre ni fond, 44 px de haut, le chevron aligné sur la marge de 16 px. Sur un en-tête coloré : en blanc. Plus jamais de pilule « ‹ Accueil ».</div>
+<div><b>BackLink</b> (<code>components/BackLink.tsx</code>) — le retour : chevron et texte vert, sans cadre ni fond, 44 px de haut, aligné sur le titre et le contenu. Posé par <code>ScreenBar</code>, jamais à la main.</div>
 </div>
 <div class="card stack">
-<div class="row"><a class="btn btn-quiet" href="#boutons">Changer</a><button class="btn-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F4946" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
-<div><b>btn-quiet</b> — annuler, petits réglages. <b>Fermer</b> : rond gris de 44 px en haut à droite.</div>
+<div class="row"><button class="btn-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F4946" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
+<div><b>Fermer</b> — rond de 44 px, dans une feuille ou la mission.</div>
 </div>
 <div class="card stack">
 <div class="row"><a class="btn btn-danger" href="#boutons">Décocher cette étape</a></div>
 <div><b>btn-danger</b> — action qui retire quelque chose. Toujours suivie d'un bandeau « Annuler », jamais d'une fenêtre système.</div>
-</div>
-<div class="card stack">
-<div class="row"><a class="btn" href="#boutons" style="background:var(--quartier);color:#fff;min-height:54px">▶ Commencer</a><a class="btn" href="#boutons" style="background:#9A4413;color:#fff;min-height:54px">▶ Commencer</a></div>
-<div><b>Bouton de mission</b> — seule exception à « principal = orange » : couleur du territoire de la mission (Grand Monde : <code>#9A4413</code>).</div>
 </div>
 <div class="card stack">
 <a class="cardlink" href="#boutons"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E5A50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span style="flex:1"><b>Questionnaire de départ</b><br><span style="font-size:14px;color:var(--muted)">Complété · revoir mes réponses</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5A50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></a>
@@ -242,7 +258,16 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 
 <section id="composants">
 <h2>Composants</h2>
-<div class="grid g2">
+<table>
+<tr><th>Je fais</th><th>Je pars de</th><th>Ce qu’il pose</th></tr>
+<tr><td>Un onglet</td><td><code>Shell</code></td><td>Le terrain, le menu, les marges</td></tr>
+<tr><td>Un écran de détail</td><td><code>Screen</code> › <code>ScreenBar</code> + <code>ScreenBody</code></td><td>Le retour, les marges, l’espace entre les blocs, la place du bouton fixé (<code>end="dock"</code>)</td></tr>
+<tr><td>Un formulaire</td><td><code>FormScreen</code></td><td>« Annuler », le titre, le bouton orange, deux colonnes dès l’iPad</td></tr>
+<tr><td>Une liste</td><td><code>RowCard</code> › <code>Row</code></td><td>Pastille, titre, précision, chevron ou action</td></tr>
+<tr><td>Un choix court</td><td><code>Segmented</code> ou <code>chip</code></td><td>Choisi : vert plein. Une catégorie de Santé prend sa couleur</td></tr>
+<tr><td>Une question avant d’agir</td><td><code>Sheet</code>, <code>ConfirmSheet</code></td><td>Le panneau qui monte du bas, centré dès l’iPad</td></tr>
+</table>
+<div class="grid g2" style="margin-top:12px">
 
 <div class="card stack">
 <h3 style="margin-top:0">Stats</h3>
@@ -293,7 +318,7 @@ ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
 
 <div class="card stack">
 <h3 style="margin-top:0">État vide</h3>
-<div style="border:1px solid var(--divider);border-radius:20px;padding:18px;text-align:center" class="stack"><b>Aucun rendez-vous véto à venir</b><a class="btn btn-outline" href="#composants" style="align-self:center">Ajouter un rendez-vous véto</a></div>
+<div style="border:1px solid var(--divider);border-radius:20px;padding:18px;text-align:center" class="stack"><b>Aucun rendez-vous véto à venir</b><a class="btn btn-tertiary" href="#composants" style="align-self:center">Ajouter un rendez-vous véto</a></div>
 <div style="font-size:14px;color:var(--muted)">Une phrase + le bouton qui remplit. Jamais « Bientôt disponible ».</div>
 </div>
 

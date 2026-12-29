@@ -12,8 +12,12 @@ permissions:
 
 jobs:
   safari:
-    runs-on: macos-15-intel
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-latest, macos-15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,5 +46,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-captures
+          name: iphone-captures-${{ matrix.mac }}
           path: iphone-captures

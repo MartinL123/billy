@@ -3,13 +3,16 @@ import { BackLink } from '../../components/BackLink'
 import { PasswordField } from '../../components/PasswordField'
 import { Terrain } from '../../components/Terrain'
 import { authErrorMessage, MIN_PASSWORD, signUp, type AuthMessage } from '../../firebase/auth'
-import { signupError } from '../../lib/signup'
+import { APP_NAME } from '../../appName'
+import { saveSource } from '../../firebase/db'
+import { signupError, SOURCES, type Source } from '../../lib/signup'
 
 /** Créer son compte (T-126) : un e-mail, un mot de passe, rien d’autre. Le chien vient juste après, au questionnaire. */
 export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { initialEmail: string; onBack: () => void; onSignIn: (email: string) => void; onPrivacy: () => void }) {
   const id = useId()
   const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
+  const [source, setSource] = useState<Source | ''>('')
   const [error, setError] = useState<AuthMessage | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -23,6 +26,7 @@ export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { 
     try {
       // Connecté dans la foulée : App affiche la suite.
       await signUp(email, password)
+      if (source) saveSource(source)
     } catch (err) {
       setError(authErrorMessage(err))
       setBusy(false)
@@ -64,6 +68,19 @@ export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { 
           )}
         </div>
         <PasswordField label={`Mot de passe (${MIN_PASSWORD} caractères au moins)`} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={error?.field === 'password' ? error.text : undefined} />
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={`${id}-source`} className="text-[0.8824rem] font-semibold">
+            Comment avez-vous connu {APP_NAME}{'\u00a0'}? <span className="font-normal text-muted">Facultatif</span>
+          </label>
+          <select id={`${id}-source`} value={source} onChange={(e) => setSource(e.target.value as Source | '')} className="field">
+            <option value="">Choisir</option>
+            {SOURCES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
         <div className="flex flex-col items-start text-[0.8824rem] leading-snug text-muted">
           <p>Votre e-mail sert seulement à vous connecter.</p>
           <button type="button" onClick={onPrivacy} className="btn-text -ml-1 min-h-11 px-1">

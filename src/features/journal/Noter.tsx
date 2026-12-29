@@ -5,6 +5,7 @@ import { Terrain } from '../../components/Terrain'
 import { FilePicker } from '../../components/FilePicker'
 import { PhotoIcon } from '../../components/Icons'
 import { useToast } from '../../components/Toast'
+import { gameById } from '../../content/games'
 import { SKILLS, stepPhrase } from '../../content/phrases'
 import { answerQuestion } from '../../firebase/db'
 import { saveImage } from '../../firebase/files'
@@ -57,7 +58,12 @@ export default function Noter() {
   // Depuis la quête du jour : la compétence vient de la quête, elle n’est pas modifiable.
   const [fromQuest] = useState(() => from === 'quete' && !today0.done && today0.quest.kind !== 'repos')
   const asked = fromQuest ? [today0.quest.bossId ?? ''] : (params.get('competences') ?? '').split(',')
-  const [text, setText] = useState(fromQuest ? today0.note : '')
+  const [text, setText] = useState(() => {
+    if (fromQuest) return today0.note
+    // T-147 : depuis un jeu, le souvenir commence par son nom.
+    const game = gameById(params.get('jeu') ?? '')
+    return game ? `Jeu : ${game.name}` : ''
+  })
   const [photos, setPhotos] = useState<Photo[]>([])
   // La date : aujourd’hui, l’adoption pour un souvenir du questionnaire, ou le jour de la sortie d’où l’on vient
   // (`quand=2026-12-27`). Elle se change ensuite dans le détail.

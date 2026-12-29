@@ -1008,6 +1008,156 @@ input::-webkit-date-and-time-value {
     clip-path: inset(-10px -20px);
   }
 }
+/* Le mot souligné d’un grand titre : le trait se tire, une fois par écran. */
+.mot-trace {
+  animation: mot-trace 500ms var(--ease-out) 250ms backwards;
+}
+@keyframes mot-trace {
+  from {
+    background-size: 0 0.16em;
+  }
+}
+/* Une étape de mission atteinte, une sortie tout juste notée. */
+.point-pose {
+  animation: point-pose var(--dur-in) var(--ease-spring);
+}
+@keyframes point-pose {
+  from {
+    transform: scale(0.4);
+  }
+}
+.sortie-notee {
+  animation: sortie-notee var(--dur-in) var(--ease-spring);
+}
+@keyframes sortie-notee {
+  from {
+    transform: scale(0.92);
+  }
+}
+
+/* ——— Billy vivant (T-143, src/features/training/dessin.tsx) ———
+   La première fois (`scene-neuve`), il arrive en marchant pendant que la piste se trace, puis la friandise et les flèches
+   apparaissent. À chaque visite, il remue la queue et cligne des yeux. Tout s’arrête en moins de 5 s (WCAG 2.2.2). */
+.scene {
+  -webkit-tap-highlight-color: transparent;
+}
+.chien-queue {
+  animation: chien-queue 220ms ease-in-out 900ms 10 alternate;
+}
+.chien-queue-sol {
+  animation-name: chien-queue-sol;
+}
+.chien-oeil {
+  animation: chien-oeil 1.8s linear 700ms 2;
+}
+.chien-oreille {
+  animation: chien-oreille 500ms ease-in-out 2.4s;
+}
+.chien-souffle {
+  animation: chien-souffle 1.2s ease-in-out 4 alternate;
+}
+.chien-flaire .chien-tete {
+  animation: chien-flaire 260ms ease-in-out 900ms 8 alternate;
+}
+.chien-donne {
+  animation: chien-donne 600ms var(--ease-out) 300ms 2 backwards;
+}
+.scene-neuve .chien-arrive {
+  animation: chien-arrive var(--dur-piste) ease-out backwards;
+}
+.scene-neuve .scene-avance {
+  animation: scene-avance var(--dur-piste) ease-out backwards;
+}
+.scene-neuve .chien-avance .chien-pas {
+  animation: chien-pas 225ms ease-in-out 4 alternate;
+}
+.scene-neuve .chien-avance .chien-pas-2 {
+  animation-name: chien-pas-2;
+}
+.scene-neuve .scene-friandise {
+  animation: anim-pop var(--dur-in) var(--ease-spring) 500ms backwards;
+}
+.scene-neuve .scene-geste {
+  animation: fade-in var(--dur-in) ease-out 800ms backwards;
+}
+@keyframes chien-queue {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes chien-queue-sol {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes chien-oeil {
+  0%,
+  44%,
+  56%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes chien-oreille {
+  40% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes chien-souffle {
+  to {
+    transform: scaleY(1.05);
+  }
+}
+@keyframes chien-flaire {
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes chien-donne {
+  0% {
+    transform: rotate(38deg);
+  }
+  60%,
+  100% {
+    transform: none;
+  }
+}
+/* En unités du dessin : quatre pour une de la scène. */
+@keyframes chien-arrive {
+  from {
+    transform: translateX(-180px);
+  }
+}
+@keyframes scene-avance {
+  from {
+    transform: translateX(-40px);
+  }
+}
+@keyframes chien-pas {
+  from {
+    transform: none;
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes chien-pas-2 {
+  from {
+    transform: none;
+  }
+  to {
+    transform: rotate(-14deg);
+  }
+}
 /* Fin de mission : les empreintes se posent l’une après l’autre. */
 .patte-pose {
   animation: patte-pose 300ms var(--ease-out) backwards;

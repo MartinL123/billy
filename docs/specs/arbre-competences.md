@@ -319,6 +319,9 @@ Les 3 compétences de cet étage sont des **compétences de peur**. Un moment «
 - Durée de séance : 3 min tant que Billy a moins de 6 mois (calculée depuis sa date de naissance), puis 5 min.
 - Les « temps estimés » restent dans ce document : l'app ne les affiche pas comme un délai.
 
+- À côté de l'arbre, « Des idées de jeux » (T-147, `games.ts`) : 43 jeux qui ne valident aucune étape. « S'arrêter au
+  trottoir » y est (Stop au bord du trottoir).
+
 ## À valider avec l'éducateur
 
 - Les 50 phrases d'étapes et les critères de validation.

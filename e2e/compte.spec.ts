@@ -53,6 +53,23 @@ test('T-126 · un inconnu comprend l’app, crée son compte et arrive aux quest
   await expect(page.getByRole('link', { name: /Présenter votre chien/ })).toBeVisible()
 })
 
+test('T-148 · « Comment avez-vous connu l’app ? » : facultatif, gardé dans le compte', async ({ page }) => {
+  const email = newEmail()
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Commencer' }).click()
+  await page.getByLabel(/^Comment avez-vous connu/).selectOption('ami')
+  await expect(page.getByRole('button', { name: 'Créer mon compte' })).toBeInViewport()
+  await page.getByLabel('E-mail').fill(email)
+  await page.getByLabel(/^Mot de passe \(/).fill(PASSWORD)
+  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  await expect(page).toHaveURL(/#\/questionnaire/, { timeout: 30_000 })
+  const uid = (await uidOf(email))!
+  await expect.poll(async () => {
+    const response = await fetch(docUrl(`users/${uid}`), { headers: owner })
+    return ((await response.json()) as { fields?: { source?: { stringValue: string } } }).fields?.source?.stringValue
+  }).toBe('ami')
+})
+
 test('T-148 · l’adresse se confirme par e-mail, sans bloquer l’app', async ({ page }) => {
   const codes = async (email: string) => {
     const response = await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-billy/oobCodes')

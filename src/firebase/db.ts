@@ -13,7 +13,7 @@ import {
   type DocumentData,
 } from 'firebase/firestore'
 import { db } from './app'
-import { newId, send, userCol, userDoc } from './paths'
+import { accountDoc, newId, send, userCol, userDoc } from './paths'
 import { deleteFile } from './files'
 import { unshareMoment } from './community'
 export { newId } from './paths'
@@ -24,6 +24,7 @@ import type { WalkWeather } from '../lib/walkHealth'
 import type { BillyDocument, BillyEvent, Dog, Entry, EntryPhoto, Weight, WithId } from './types'
 import { diffDays, todayISO, type ISODate } from '../lib/dates'
 import { nextAfterDone, nextOccurrence } from '../lib/recurrence'
+import type { Source } from '../lib/signup'
 import { logEvent } from './journal'
 import { isSelfMade } from './auth'
 
@@ -104,6 +105,11 @@ export function ensureMilestones(events: WithId<BillyEvent>[], name: string, dat
 /** « Modifier le profil » : seulement les champs du formulaire (vidé : effacé) ; tout le reste du profil est gardé. */
 export function saveProfile(fields: Partial<Record<keyof Dog, unknown>>): void {
   send(updateDoc(userDoc('dog', 'billy'), Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value ?? deleteField()]))))
+}
+
+/** Comment ce compte a connu l’app (T-148). */
+export function saveSource(source: Source): void {
+  send(setDoc(accountDoc(), { source }, { merge: true }))
 }
 
 /** Modifie quelques champs du profil sans toucher au reste. */

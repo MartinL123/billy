@@ -18,6 +18,8 @@ import TrimWalk from './features/trajets/TrimWalk'
 import WalkArrival from './features/trajets/WalkArrival'
 import WatchArrivalScreen from './features/trajets/WatchArrivalScreen'
 import Learn from './features/billy/Learn'
+import Games from './features/games/Games'
+import GameScreen from './features/games/GameScreen'
 import { WALK_MAP } from './features'
 import { AutoWalkOff } from './features/autowalk/AutoWalkOff'
 import Explorer from './features/balades/Explorer'
@@ -335,6 +337,8 @@ export default function App() {
             <Route path="balade/arrivee" element={<WatchArrivalScreen />} />
             <Route path="exercice" element={<Exercise />} />
             <Route path="mission" element={<Mission />} />
+            <Route path="jeux" element={<Games />} />
+            <Route path="jeux/:id" element={<GameScreen />} />
             <Route path="sante/evenements" element={<HealthEvents />} />
             <Route path="sante/poids" element={<HealthWeight />} />
             <Route path="sante/repas" element={<HealthMeals />} />

@@ -106,3 +106,59 @@ Questions :
 1. Pour Billy (peur des enfants, des rues étroites, des bruits) : par quelle compétence commencer, à quelle distance ?
 2. « 3 réussites sur 3 jours » : trop facile, trop dur, autre critère (8 sur 10) ?
 3. Quels exercices de la ligne 23 retireriez-vous ou remplaceriez-vous par les vôtres ?
+
+---
+
+## Idées de jeux (T-147, 29 décembre 2026) — pour l'éducateur
+
+43 jeux courts (`src/content/games.ts`), réécrits avec nos mots à partir des sources ci-dessous. Ils ne valident aucune
+étape des compétences. **Aucun n'est encore relu** : l'écran de chaque jeu dit « Jeu à vérifier avec votre éducateur ».
+À regarder en priorité : tirer à la corde avec un chiot, « Donne », les pattes et les oreilles, la sonnette, l'aspirateur.
+Écarté : les sauts, le « non », guider le chien de force, retirer la gamelle. Reddit, Instagram, LinkedIn et TikTok
+refusent la lecture automatique : rien n'en vient.
+
+| Jeu | Moment | Idée tirée de | OK | À changer | Commentaire |
+| --- | --- | --- | --- | --- | --- |
+| Les gobelets | À la maison | [PDSA](https://www.pdsa.org.uk/what-we-do/blog/how-to-teach-your-dog-the-cup-game) | ☐ | ☐ | |
+| Quelle main ? | À la maison | [The Royal Kennel Club](https://thekennelclub.org.uk/dog-training/getting-started-in-dog-training/dog-training-and-games/indoor-games-for-you-and-your-dog-during-winter) | ☐ | ☐ | |
+| Cache-cache | À la maison | [Esprit Dog](https://www.espritdog.com/stimulation-mentale-chien/) | ☐ | ☐ | |
+| D’une pièce à l’autre | À la maison | [Esprit Dog](https://www.espritdog.com/10-exercices-faciles-a-faire-a-la-maison-pour-stimuler-votre-chien/) | ☐ | ☐ | |
+| La chasse au trésor | À la maison | [Blue Cross](https://www.bluecross.org.uk/pet-advice/indoor-games-dogs) | ☐ | ☐ | |
+| Le nom de son jouet | À la maison | [Blue Cross](https://www.bluecross.org.uk/pet-advice/indoor-games-dogs) | ☐ | ☐ | |
+| Ranger ses jouets | À la maison | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |
+| Tirer à la corde | À la maison | [American Kennel Club](https://www.akc.org/expert-advice/training/is-tug-of-war-bad-for-dogs/) | ☐ | ☐ | |
+| Quatre pattes dans la boîte | À la maison | [American Kennel Club](https://www.akc.org/expert-advice/training/training-games-for-dogs/) | ☐ | ☐ | |
+| Le huit entre les jambes | À la maison | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |
+| Le parcours du salon | À la maison | [PDSA](https://www.pdsa.org.uk/what-we-do/blog/fun-games-for-dogs-at-home) | ☐ | ☐ | |
+| On joue, on se pose | À la maison | [American Kennel Club](https://www.akc.org/expert-advice/training/training-games-for-dogs/) | ☐ | ☐ | |
+| Le verre d’eau | À la maison | [American Kennel Club](https://www.akc.org/expert-advice/training/training-games-for-dogs/) | ☐ | ☐ | |
+| Suis-moi | À la maison | [PDSA](https://www.pdsa.org.uk/what-we-do/blog/fun-games-for-dogs-at-home) | ☐ | ☐ | |
+| Le dé des tours | À la maison | [American Kennel Club](https://www.akc.org/expert-advice/training/training-games-for-dogs/) | ☐ | ☐ | |
+| La boîte à fouiller | Au calme | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/make-your-own-dig-box) | ☐ | ☐ | |
+| Le torchon roulé | Au calme | [PDSA](https://www.pdsa.org.uk/what-we-do/blog/fun-games-for-dogs-at-home) | ☐ | ☐ | |
+| Le moule à muffins | Au calme | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |
+| Les petits paquets | Au calme | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |
+| Le repas éparpillé | Au calme | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |
+| La piste | Au calme | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |
+| Quelque chose à lécher | Au calme | [RSPCA Australie](https://kb.rspca.org.au/categories/companion-animals/dogs/caring-for-my-dog/how-can-i-create-low-cost-diy-enrichment-for-my-cat-or-dog) | ☐ | ☐ | |
+| Son poste à la fenêtre | Au calme | [RSPCA Australie](https://kb.rspca.org.au/categories/companion-animals/dogs/caring-for-my-dog/how-can-i-create-low-cost-diy-enrichment-for-my-cat-or-dog) | ☐ | ☐ | |
+| La balade du nez | En balade | [Esprit Dog](https://www.espritdog.com/stimulation-mentale-chien/) | ☐ | ☐ | |
+| Vite, lentement | En balade | [American Kennel Club](https://www.akc.org/expert-advice/training/dog-training-games-for-walks/) | ☐ | ☐ | |
+| Feu rouge, feu vert | En balade | [American Kennel Club](https://www.akc.org/expert-advice/training/dog-training-games-for-walks/) | ☐ | ☐ | |
+| Le parcours du promeneur | En balade | [American Kennel Club](https://www.akc.org/expert-advice/training/dog-training-games-for-walks/) | ☐ | ☐ | |
+| Un regard, une friandise | En balade | [American Kennel Club](https://www.akc.org/expert-advice/training/dog-training-games-for-walks/) | ☐ | ☐ | |
+| Cherche dans l’herbe | En balade | [Cornell, centre Riney pour la santé du chien](https://riney.vet.cornell.edu/member-benefits-health-tips/canine-enrichment-ideas) | ☐ | ☐ | |
+| Un endroit nouveau | En balade | [Esprit Dog](https://www.espritdog.com/stimulation-mentale-chien/) | ☐ | ☐ | |
+| L’exploration en longe | En balade | [Cornell, centre Riney pour la santé du chien](https://riney.vet.cornell.edu/member-benefits-health-tips/canine-enrichment-ideas) | ☐ | ☐ | |
+| La pause sur un banc | En balade | [Esprit Dog](https://www.espritdog.com/comment-concilier-vie-urbaine-et-bien-etre-canin/) | ☐ | ☐ | |
+| Les 20 croquettes du jour | Tous les jours | [American Kennel Club](https://www.akc.org/expert-advice/training/training-games-for-dogs/) | ☐ | ☐ | |
+| Au calme pendant qu’on mange | Tous les jours | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/training/basics/settle-training) | ☐ | ☐ | |
+| La main fermée | Tous les jours | [Susan Garrett](https://susangarrettdogagility.com/2020/04/itsyerchoice-vs-leave-it/) | ☐ | ☐ | |
+| « Donne », sans dispute | Tous les jours | [Battersea](https://www.battersea.org.uk/pet-advice/dog-advice/teaching-your-dog-drop-it) | ☐ | ☐ | |
+| Pattes, oreilles, brosse | Tous les jours | [Dogs Trust](https://www.dogstrust.org.uk/help-advice/training/how-to-handle-your-dog) | ☐ | ☐ | |
+| Le harnais, tout seul dedans | Tous les jours | [Battersea](https://www.battersea.org.uk/pet-advice/dog-advice/training-your-dog-wear-collar-lead-and-harness) | ☐ | ☐ | |
+| Stop au bord du trottoir | Tous les jours | [PDSA](https://www.pdsa.org.uk/what-we-do/blog/6-road-safety-tips-for-dog-owners) | ☐ | ☐ | |
+| Ding dong, au panier | Tous les jours | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/training/home/visitor-training) | ☐ | ☐ | |
+| L’aspirateur, même pas peur | Tous les jours | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/training/home/vacuum-cleaner) | ☐ | ☐ | |
+| La voiture qui ne part pas | Tous les jours | [Dogs Trust](https://www.dogstrust.org.uk/help-advice/training/car-travel) | ☐ | ☐ | |
+| La rotation des jouets | Tous les jours | [Dogs Trust](https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs) | ☐ | ☐ | |

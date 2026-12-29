@@ -151,7 +151,7 @@ test('cas 11 · position refusée : « La position n’est pas autorisée » et 
   fake.denied = true
   await goHash(app, '#/balade-en-cours?depart=1')
   await expect(app.getByRole('heading', { name: 'La position n’est pas autorisée' })).toBeVisible()
-  await expect(app.getByText('Réglages › Flair › Position › « Pendant l’utilisation de l’app »')).toBeVisible()
+  await expect(app.getByText('Réglages › Billy Flair › Position › « Pendant l’utilisation de l’app »')).toBeVisible()
   expect(fake.walk).toBeUndefined()
   await app.getByRole('button', { name: 'Retour à l’accueil' }).click()
   await expect(app).toHaveURL(/#\/$/)

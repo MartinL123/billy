@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useData } from '../../firebase/store'
+import { useFirstShow } from '../../lib/useFirstShow'
 import { Basket, Dog, Leash, Person } from './dessin'
 
 // Les scènes : elles montrent le geste, le texte donne le détail. Billy et son maître viennent de `dessin.tsx`
@@ -11,14 +12,14 @@ const BLUE = '#2559A8'
 const TREAT = '#D9661F'
 const GROUND = 96
 
-const Treat = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r="2.6" fill={TREAT} />
+const Treat = ({ x, y }: { x: number; y: number }) => <circle className="scene-friandise" cx={x} cy={y} r="2.6" fill={TREAT} style={{ transformOrigin: `${x}px ${y}px` }} />
 
 function Arrow({ d, dashed = false, both = false }: { d: string; dashed?: boolean; both?: boolean }) {
-  return <path d={d} fill="none" stroke={INK} strokeWidth="1.6" strokeLinecap="round" strokeDasharray={dashed ? '3 4' : undefined} markerEnd="url(#fleche)" markerStart={both ? 'url(#fleche-debut)' : undefined} />
+  return <path className="scene-geste" d={d} fill="none" stroke={INK} strokeWidth="1.6" strokeLinecap="round" strokeDasharray={dashed ? '3 4' : undefined} markerEnd="url(#fleche)" markerStart={both ? 'url(#fleche-debut)' : undefined} />
 }
 
 const Gaze = ({ from, to }: { from: [number, number]; to: [number, number] }) => (
-  <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={TREAT} strokeWidth="1.6" strokeDasharray="0.1 4" strokeLinecap="round" />
+  <line className="scene-geste" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={TREAT} strokeWidth="1.6" strokeDasharray="0.1 4" strokeLinecap="round" />
 )
 
 const Door = ({ x }: { x: number }) => (
@@ -96,16 +97,20 @@ const SCENES: Record<string, (name: string) => ReactNode> = {
   ),
   laisse: () => (
     <>
-      <Leash from={[134, 54]} to={[98, 54]} />
-      <Dog pose="marche" x={64} y={GROUND} />
-      <Person x={148} y={GROUND} hand={[134, 54]} bend={3} flip />
+      <g className="scene-avance">
+        <Leash from={[134, 54]} to={[98, 54]} />
+        <Dog pose="marche" x={64} y={GROUND} mene />
+        <Person x={148} y={GROUND} hand={[134, 54]} bend={3} flip />
+      </g>
       <Arrow d="M160 104h26" />
     </>
   ),
   pied: () => (
     <>
-      <Person x={92} y={GROUND} hand={[102, 56]} bend={3} flip />
-      <Dog pose="marche" x={88} y={GROUND} />
+      <g className="scene-avance">
+        <Person x={92} y={GROUND} hand={[102, 56]} bend={3} flip />
+        <Dog pose="marche" x={88} y={GROUND} mene />
+      </g>
       <Arrow d="M150 104h28" />
     </>
   ),
@@ -295,12 +300,18 @@ export function TerrainScene({ scene, className = '', clair = false }: { scene: 
   return <Scene scene={scene} name={dog.unnamed ? 'Viens' : dog.name} ground={clair ? 'rgba(255,255,255,.75)' : 'rgba(20,63,56,.32)'} className={`overflow-visible ${className}`} />
 }
 
-/** Le dessin lui-même, sans rien lire des données : il sert aussi avant la connexion. `ground` : la couleur du sol en pointillés. */
+/**
+ * Le dessin lui-même, sans rien lire des données : il sert aussi avant la connexion. `ground` : la couleur du sol en pointillés.
+ * Billy vit (T-143) : il arrive en marchant la première fois, puis remue la queue et cligne des yeux, moins de 5 s en tout.
+ * Le toucher le fait recommencer : un clin d’œil, jamais nécessaire, donc rien pour VoiceOver.
+ */
 export function Scene({ scene, name, ground, className = '' }: { scene: string; name: string; ground?: string; className?: string }) {
   const draw = SCENES[scene]
+  const fresh = useFirstShow(scene)
+  const [touched, setTouched] = useState(0)
   if (!draw) return null
   return (
-    <svg viewBox="0 0 200 112" aria-hidden="true" className={`block w-full ${className}`}>
+    <svg key={touched} viewBox="0 0 200 112" aria-hidden="true" onClick={() => setTouched((n) => n + 1)} className={`scene ${fresh || touched ? 'scene-neuve' : ''} block w-full ${className}`}>
       <defs>
         <marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M1,1 L9,5 L1,9" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

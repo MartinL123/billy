@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 // Billy et son maître (T-131, révision du 28 décembre 2026) : profil élancé, poitrail blanc, collier bleu.
 // Le sol est à y = 0. Le chien est dessiné quatre fois plus grand que la scène, puis réduit.
+// Les classes `chien-…` (T-143) : ce qui bouge, dans src/index.css. Sans elles, ou avec « Réduire les animations », le dessin est le même, immobile.
 
 interface Coat {
   fur: string
@@ -26,14 +27,31 @@ const TROUSERS_BACK = '#2B4F47'
 const SHOE = '#F6EFE4'
 const CARROT = '#BF5519'
 
+/** Une partie qui tourne autour de l’articulation (`x`, `y`). */
+const Joint = ({ part, x, y, children }: { part: string; x: number; y: number; children: ReactNode }) => (
+  <g className={part} style={{ transformOrigin: `${x}px ${y}px` } as CSSProperties}>
+    {children}
+  </g>
+)
+
 function Head({ x, y, turn = 0, coat, asleep = false }: { x: number; y: number; turn?: number; coat: Coat; asleep?: boolean }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-      <path d="M-4 6C-10 -14 0 -34 22 -38C36 -40 46 -34 52 -24C62 -20 76 -18 82 -14C87 -10 86 -2 81 1C72 6 56 8 44 9C36 18 22 26 8 26C2 22 -2 14 -4 6Z" fill={coat.fur} />
-      <path d="M52 -4C62 -5 76 -6 86 -8C86 -3 84 0 81 1C72 6 56 8 44 9C44 4 47 -2 52 -4Z" fill={coat.light} />
-      <path d="M76 -17C82 -18 88 -15 88 -11C88 -7 83 -6 79 -8C76 -10 75 -14 76 -17Z" fill={NOSE} />
-      {asleep ? <path d="M39 -19Q45 -15 51 -18" fill="none" stroke={NOSE} strokeWidth="3" strokeLinecap="round" /> : <path d="M41 -21C44 -24 49 -23 50 -19C47 -17 43 -17 41 -21Z" fill={NOSE} />}
-      <path d="M18 -36C6 -34 -4 -22 -8 -4C-10 8 -8 22 0 27C10 28 18 16 22 2C26 -12 28 -26 18 -36Z" fill={coat.ear} />
+      <Joint part="chien-tete" x={0} y={16}>
+        <path d="M-4 6C-10 -14 0 -34 22 -38C36 -40 46 -34 52 -24C62 -20 76 -18 82 -14C87 -10 86 -2 81 1C72 6 56 8 44 9C36 18 22 26 8 26C2 22 -2 14 -4 6Z" fill={coat.fur} />
+        <path d="M52 -4C62 -5 76 -6 86 -8C86 -3 84 0 81 1C72 6 56 8 44 9C44 4 47 -2 52 -4Z" fill={coat.light} />
+        <path d="M76 -17C82 -18 88 -15 88 -11C88 -7 83 -6 79 -8C76 -10 75 -14 76 -17Z" fill={NOSE} />
+        {asleep ? (
+          <path d="M39 -19Q45 -15 51 -18" fill="none" stroke={NOSE} strokeWidth="3" strokeLinecap="round" />
+        ) : (
+          <Joint part="chien-oeil" x={46} y={-20}>
+            <path d="M41 -21C44 -24 49 -23 50 -19C47 -17 43 -17 41 -21Z" fill={NOSE} />
+          </Joint>
+        )}
+        <Joint part="chien-oreille" x={15} y={-32}>
+          <path d="M18 -36C6 -34 -4 -22 -8 -4C-10 8 -8 22 0 27C10 28 18 16 22 2C26 -12 28 -26 18 -36Z" fill={coat.ear} />
+        </Joint>
+      </Joint>
     </g>
   )
 }
@@ -57,11 +75,17 @@ function Standing({ coat, walking = false, sniffing = false }: { coat: Coat; wal
   const step = walking ? 10 : 0
   return (
     <>
-      <path d="M-96 -132C-122 -140 -142 -160 -148 -190C-149 -199 -138 -201 -135 -194C-126 -176 -104 -166 -58 -168L-50 -130Z" fill={coat.fur} />
-      <BackLeg x={-52 + step} fill={coat.shade} />
-      <FrontLeg x={84 + step} fill={coat.shade} />
-      <Paw x={-58 + step} coat={coat} />
-      <Paw x={84 + step} coat={coat} />
+      <Joint part="chien-queue" x={-80} y={-148}>
+        <path d="M-96 -132C-122 -140 -142 -160 -148 -190C-149 -199 -138 -201 -135 -194C-126 -176 -104 -166 -58 -168L-50 -130Z" fill={coat.fur} />
+      </Joint>
+      <Joint part="chien-pas" x={-36} y={-116}>
+        <BackLeg x={-52 + step} fill={coat.shade} />
+        <Paw x={-58 + step} coat={coat} />
+      </Joint>
+      <Joint part="chien-pas chien-pas-2" x={96} y={-108}>
+        <FrontLeg x={84 + step} fill={coat.shade} />
+        <Paw x={84 + step} coat={coat} />
+      </Joint>
       {sniffing ? (
         <>
           <path d="M-98 -136C-98 -158 -82 -169 -56 -168C-10 -167 30 -162 66 -166C100 -168 140 -144 164 -112L134 -70C126 -84 118 -92 112 -92C100 -84 84 -81 66 -82C34 -80 4 -92 -20 -100C-50 -104 -96 -104 -98 -136Z" fill={coat.fur} />
@@ -73,10 +97,14 @@ function Standing({ coat, walking = false, sniffing = false }: { coat: Coat; wal
           <path d="M141 -164C134 -146 124 -134 116 -114C110 -96 96 -85 78 -83C92 -108 104 -140 122 -160Z" fill={coat.light} />
         </>
       )}
-      <BackLeg x={-82 - step} fill={coat.fur} />
-      <FrontLeg x={58 - step} fill={coat.fur} />
-      <Paw x={-88 - step} coat={coat} />
-      <Paw x={58 - step} coat={coat} />
+      <Joint part="chien-pas chien-pas-2" x={-66} y={-116}>
+        <BackLeg x={-82 - step} fill={coat.fur} />
+        <Paw x={-88 - step} coat={coat} />
+      </Joint>
+      <Joint part="chien-pas" x={68} y={-108}>
+        <FrontLeg x={58 - step} fill={coat.fur} />
+        <Paw x={58 - step} coat={coat} />
+      </Joint>
       {sniffing ? <Collar from={[142, -138]} to={[122, -88]} coat={coat} medal={false} /> : <Collar from={[105, -192]} to={[141, -161]} coat={coat} />}
       {sniffing ? <Head x={146} y={-92} turn={46} coat={coat} /> : <Head x={118} y={-198} coat={coat} />}
     </>
@@ -86,16 +114,18 @@ function Standing({ coat, walking = false, sniffing = false }: { coat: Coat; wal
 function Sitting({ coat, pawUp = false }: { coat: Coat; pawUp?: boolean }) {
   return (
     <>
-      <path d="M-50 -30C-84 -22 -108 -26 -130 -13C-137 -7 -131 2 -122 1C-100 -3 -80 0 -40 0Z" fill={coat.fur} />
+      <Joint part="chien-queue chien-queue-sol" x={-50} y={-8}>
+        <path d="M-50 -30C-84 -22 -108 -26 -130 -13C-137 -7 -131 2 -122 1C-100 -3 -80 0 -40 0Z" fill={coat.fur} />
+      </Joint>
       <path d="M10 -100C18 -70 17 -44 17 -1H36C36 -44 44 -80 52 -100Z" fill={coat.shade} />
       <Paw x={18} coat={coat} />
       <path d="M48 -206C42 -184 28 -168 8 -152C-28 -122 -68 -86 -71 -42C-72 -14 -58 0 -40 0H8C20 -28 40 -54 58 -84C76 -112 82 -142 80 -176Z" fill={coat.fur} />
       <path d="M79 -166C80 -138 74 -110 58 -84C52 -92 50 -104 53 -120C56 -138 60 -152 64 -166Z" fill={coat.light} />
       {pawUp ? (
-        <>
+        <Joint part="chien-donne" x={42} y={-94}>
           <path d="M34 -106C52 -100 82 -102 104 -112L112 -96C92 -80 60 -72 38 -76Z" fill={coat.fur} />
           <path d="M100 -110L108 -115C120 -120 127 -106 117 -99L108 -93Z" fill={coat.light} />
-        </>
+        </Joint>
       ) : (
         <>
           <path d="M14 -112C26 -76 32 -44 32 -1H51C51 -44 58 -72 66 -98Z" fill={coat.fur} />
@@ -114,12 +144,16 @@ function Sitting({ coat, pawUp = false }: { coat: Coat; pawUp?: boolean }) {
 function Lying({ coat, asleep = false }: { coat: Coat; asleep?: boolean }) {
   return (
     <>
-      <path d="M-104 -30C-126 -26 -146 -26 -164 -14C-170 -8 -164 1 -156 0C-136 -4 -116 0 -90 0Z" fill={coat.fur} />
+      <Joint part={asleep ? '' : 'chien-queue chien-queue-sol'} x={-100} y={-10}>
+        <path d="M-104 -30C-126 -26 -146 -26 -164 -14C-170 -8 -164 1 -156 0C-136 -4 -116 0 -90 0Z" fill={coat.fur} />
+      </Joint>
       {asleep ? (
         <>
           <path d="M60 -20H176C188 -18 192 -8 192 0H60Z" fill={coat.shade} />
           <path d="M168 -20H176C188 -18 192 -8 192 0H168Z" fill={coat.light} />
-          <path d="M-112 -30C-110 -60 -86 -78 -52 -78C-14 -78 24 -74 52 -64C72 -56 90 -44 100 -26L96 0H-88C-104 0 -114 -12 -112 -30Z" fill={coat.fur} />
+          <Joint part="chien-souffle" x={0} y={0}>
+            <path d="M-112 -30C-110 -60 -86 -78 -52 -78C-14 -78 24 -74 52 -64C72 -56 90 -44 100 -26L96 0H-88C-104 0 -114 -12 -112 -30Z" fill={coat.fur} />
+          </Joint>
         </>
       ) : (
         <>
@@ -152,9 +186,14 @@ const POSES: Record<Pose, (coat: Coat) => ReactNode> = {
   dort: (coat) => <Lying coat={coat} asleep />,
 }
 
-/** Le chien, tourné vers la droite. `y` : le sol de la scène. */
-export function Dog({ pose, x, y, flip = false, friend = false }: { pose: Pose; x: number; y: number; flip?: boolean; friend?: boolean }) {
-  return <g transform={`translate(${x} ${y}) scale(${flip ? -0.25 : 0.25} .25)`}>{POSES[pose](friend ? FRIEND : BILLY)}</g>
+/** Le chien, tourné vers la droite. `y` : le sol de la scène. `mene` : la scène avance avec lui, il n’arrive pas seul. */
+export function Dog({ pose, x, y, flip = false, friend = false, mene = false }: { pose: Pose; x: number; y: number; flip?: boolean; friend?: boolean; mene?: boolean }) {
+  const moves = pose === 'marche' || pose === 'flaire'
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -0.25 : 0.25} .25)`}>
+      <g className={`chien chien-${pose} ${moves ? 'chien-avance' : ''} ${moves && !mene ? 'chien-arrive' : ''}`}>{POSES[pose](friend ? FRIEND : BILLY)}</g>
+    </g>
+  )
 }
 
 const Torso = () => (

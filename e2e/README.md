@@ -2,7 +2,7 @@
 
 Deux projets, chacun sur son propre build (T-136) :
 
-- **`v1`** (port 4179) : l'app telle qu'elle est livrée, quatre onglets, sans carte ni GPS. `compte`, `depart`, `journal`, `partager` et `mois` (T-143).
+- **`v1`** (port 4179) : l'app telle qu'elle est livrée, quatre onglets, sans carte ni GPS. `compte`, `depart`, `journal`, `partager`, `mois` et `mouvement` (T-143), `jeux` (T-147).
 - **`carte`** (port 4180, `VITE_CARTE=1`) : la carte, le GPS et le suivi en direct, cachés mais gardés. `balade`, `panneau`, `situer`.
 
 `npx playwright test --project v1` n'en lance qu'un. La suite décrit surtout le projet `carte` (T-063).
@@ -35,7 +35,7 @@ l'arrêter après un changement du code de l'app pour que les tests voient la no
 | 4 · Hors ligne toute la balade | Réseau coupé avant le départ, Terminer, puis réseau rétabli | « Belle balade ! » hors ligne, copie gardée (`markSaved`), « En attente d'envoi » sur le souvenir, rien au serveur ; au retour du réseau : au serveur, copie effacée (`clearSent`) |
 | 5 · Réseau qui revient pendant l'enregistrement | Terminer hors ligne, réseau rétabli tout de suite | Une seule balade au serveur, copie effacée |
 | 9 · Rechargement du site | Pendant la balade ; après « Belle balade ! » ; juste après une fin hors ligne | Pendant : l'écran revient avec le tracé, pas de nouveau départ. Après : plus de `?depart=1`, retour à l'accueil, aucun second `startWalk` |
-| 11 · Position refusée | `startWalk` rejeté avec le code `denied` | « La position n'est pas autorisée », le chemin Réglages › Flair › Position, retour à l'accueil |
+| 11 · Position refusée | `startWalk` rejeté avec le code `denied` | « La position n'est pas autorisée », le chemin Réglages › Billy Flair › Position, retour à l'accueil |
 | T-087 · Partage en direct | Pendant la balade : « Partager en direct », un proche ajouté, « Partager » (feuille de partage simulée) ; le lien ouvert dans un autre navigateur, sans compte | `live/{jeton}` au serveur (seulement les champs prévus), « … est en balade depuis … · 100 m », « Mis à jour … » ; Terminer → `terminée`, position effacée, « Balade terminée à … » ; lien coupé → message calme |
 | 13 · Deux balades le même jour | A (partie il y a 60 min), puis B (il y a 15 min) | Deux balades au serveur, clés d'import différentes, pas d'os en double |
 | T-074 · Compte neuf hors ligne | Connexion d'un compte neuf (vrai premier lancement), réseau coupé 1,5 s puis rétabli | L'app reste stable (pas de remontage en boucle) ; le profil et les marques des trois rattrapages arrivent au serveur (R-093 : le profil n'est plus récrit en boucle) |

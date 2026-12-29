@@ -9,7 +9,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>fr</string>
 	<key>CFBundleDisplayName</key>
-	<string>Flair</string>
+	<string>Billy Flair</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -27,9 +27,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Flair lit vos marches, leur tracé et votre rythme cardiaque pour raconter chaque balade. Rien n’est partagé.</string>
+	<string>Billy Flair lit vos marches, leur tracé et votre rythme cardiaque pour raconter chaque balade. Rien n’est partagé.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Flair enregistre le tracé de la balade, même écran verrouillé, et, si vous l’avez choisi, dès que vous sortez de chez vous.</string>
+	<string>Billy Flair enregistre le tracé de la balade, même écran verrouillé, et, si vous l’avez choisi, dès que vous sortez de chez vous.</string>
 	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 	<dict>
 		<key>balade</key>
@@ -38,11 +38,11 @@
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSMotionUsageDescription</key>
-	<string>Flair regarde seulement quand vous marchez, jamais où.</string>
+	<string>Billy Flair regarde seulement quand vous marchez, jamais où.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Flair retrouve les photos prises pendant vos balades pour les ajouter à leurs souvenirs. Rien n’est partagé.</string>
+	<string>Billy Flair retrouve les photos prises pendant vos balades pour les ajouter à leurs souvenirs. Rien n’est partagé.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Flair enregistre le tracé de la balade, même écran verrouillé.</string>
+	<string>Billy Flair enregistre le tracé de la balade, même écran verrouillé.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

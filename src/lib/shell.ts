@@ -4,7 +4,7 @@ export type Section = 'aujourdhui' | 'apprendre' | 'journal' | 'sante' | 'profil
 const FULL = ['/mission', '/questionnaire', '/bienvenue', '/ouverture', '/invitation', '/balade-en-cours', '/balade']
 
 const SECTIONS: [Section, string[]][] = [
-  ['apprendre', ['/apprendre', '/competence', '/en-cours', '/billy', '/exercice']],
+  ['apprendre', ['/apprendre', '/competence', '/en-cours', '/billy', '/exercice', '/jeux']],
   ['journal', ['/journal', '/noter', '/sortie', '/souvenir', '/territoire', '/boucle']],
   ['sante', ['/sante', '/evenement', '/document']],
   ['profil', ['/profil', '/confidentialite', '/installer', '/mesure']],

@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../appName'
 import { useEffect, useState, type ReactNode } from 'react'
 import { POSTCARD_H, POSTCARD_W } from '../../lib/postcard'
 
@@ -73,7 +74,7 @@ export function ShareCard({ draw, alt, fileName, children }: { draw: () => Promi
           </button>
         )}
         <p role={note ? 'alert' : undefined} className="m-0 text-center text-[0.8824rem] leading-snug text-balance text-discret">
-          {note ?? 'Flair n’ajoute aucun lieu sur l’image. Vous choisissez à qui l’envoyer.'}
+          {note ?? `${APP_NAME} n’ajoute aucun lieu sur l’image. Vous choisissez à qui l’envoyer.`}
         </p>
       </div>
     </div>

@@ -52,7 +52,7 @@ export function ShareCard({ draw, alt, fileName, children }: { draw: () => Promi
           {image ? (
             <img src={image.url} width={POSTCARD_W} height={POSTCARD_H} alt={alt} className="size-full" />
           ) : (
-            <p role="status" className="px-6 text-center text-[1rem] text-muted">
+            <p role="status" className="px-6 text-center text-size-large text-muted">
               {failed ? 'La photo n’a pas pu se charger. Vérifiez votre connexion.' : 'La carte se prépare…'}
             </p>
           )}
@@ -73,7 +73,7 @@ export function ShareCard({ draw, alt, fileName, children }: { draw: () => Promi
             Partager
           </button>
         )}
-        <p role={note ? 'alert' : undefined} className="m-0 text-center text-[0.8824rem] leading-snug text-balance text-discret">
+        <p role={note ? 'alert' : undefined} className="m-0 text-center text-size-regular leading-snug text-balance text-discret">
           {note ?? `${APP_NAME} n’ajoute aucun lieu sur l’image. Vous choisissez à qui l’envoyer.`}
         </p>
       </div>

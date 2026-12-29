@@ -19,21 +19,21 @@ export default function ImportStrava() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-page">
-      <header className="flex items-center bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="flex items-center bg-bg px-4 pt-safe-1 pb-1">
         <BackLink label="La carte" onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+130px)]">
+      <main className="flex flex-col gap-4 px-5 pt-1 pb-safe-32.5">
         <div className="flex flex-col gap-1">
           <h1 className="title-screen">Importer vos balades Strava</h1>
-          <p className="text-[1rem] text-muted">Une fois par mois suffit. Les balades déjà importées sont sautées.</p>
+          <p className="text-size-large text-muted">Une fois par mois suffit. Les balades déjà importées sont sautées.</p>
         </div>
         <ol className="m-0 flex list-none flex-col gap-3 p-0">
           {STEPS.map((step, i) => (
             <li key={step.title} className="card flex items-start gap-3 p-4">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[1rem] font-bold text-white">{i + 1}</span>
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-size-large font-bold text-white">{i + 1}</span>
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="title-card">{step.title}</span>
-                <span className="text-[0.8824rem] leading-snug text-body">{step.text}</span>
+                <span className="text-size-regular leading-snug text-body">{step.text}</span>
                 {step.link && (
                   <a href={step.link.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 self-start font-bold text-primary underline">
                     {step.link.label}
@@ -44,7 +44,7 @@ export default function ImportStrava() {
             </li>
           ))}
         </ol>
-        <p className="rounded-field bg-primary-soft px-4 py-3 text-[0.8824rem] leading-snug text-primary-dark">{APP_NAME} garde le trajet et la durée. Le rythme cardiaque n’est jamais enregistré. Votre carte reste privée.</p>
+        <p className="rounded-field bg-primary-soft px-4 py-3 text-size-regular leading-snug text-primary-dark">{APP_NAME} garde le trajet et la durée. Le rythme cardiaque n’est jamais enregistré. Votre carte reste privée.</p>
       </main>
       <ImportFooter label="Choisir les fichiers" />
     </div>

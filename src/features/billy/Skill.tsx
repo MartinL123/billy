@@ -149,7 +149,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
       <header className="screen-bar flex items-center px-5 md:px-page">
         <BackLink label={overlay ? 'Retour' : 'Apprendre'} onClick={back} />
       </header>
-      <main className={`flex flex-col gap-6 px-5 pt-1 md:px-page md:pb-10 ${overlay ? 'max-md:pb-[calc(env(safe-area-inset-bottom)+40px)]' : 'max-md:pb-[calc(env(safe-area-inset-bottom)+170px)]'}`}>
+      <main className={`flex flex-col gap-6 px-5 pt-1 md:px-page md:pb-10 ${overlay ? 'max-md:pb-safe-10' : 'max-md:pb-safe-42.5'}`}>
         <Terrain
           scene={exercise?.scene && <TerrainScene scene={exercise.scene} className="h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />}
           sceneDes="ipad"
@@ -158,7 +158,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
         >
           <p className="eyebrow">{skill.name}</p>
           <h1 className="title-screen">{goalTitle(skill.id)}</h1>
-          <p className="text-[1rem] leading-[1.4] text-body">Touchez une étape pour la cocher ou la décocher.</p>
+          <p className="text-size-large leading-[1.4] text-body">Touchez une étape pour la cocher ou la décocher.</p>
         </Terrain>
         <Pending show={Boolean(stored?.pending)} />
 
@@ -189,14 +189,14 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
                   }
                 >
                   {now && (
-                    <span id="etape-en-cours" className="text-[0.8235rem] font-bold text-milestone-dark">
+                    <span id="etape-en-cours" className="text-size-small font-bold text-milestone-dark">
                       En ce moment
                     </span>
                   )}
-                  <span className="text-[1rem] leading-[1.3] font-bold">{phrase}</span>
-                  {acquired && <span className="text-[0.9412rem] text-discret">{whenOf(step)}</span>}
+                  <span className="text-size-large leading-[1.3] font-bold">{phrase}</span>
+                  {acquired && <span className="text-size-medium text-discret">{whenOf(step)}</span>}
                   {now && (
-                    <span className="mt-1 flex items-center gap-[5px] text-[0.9412rem] text-discret">
+                    <span className="mt-1 flex items-center gap-[5px] text-size-medium text-discret">
                       {[0, 1, 2].map((i) => (
                         <span key={i} className={`size-3 rounded-full border-2 border-solid border-encre ${i < left.done ? 'bg-encre' : 'bg-surface'}`} />
                       ))}
@@ -209,7 +209,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
           </ol>
         </div>
 
-        {mastered && <p className="rounded-card bg-gold-soft px-4 py-3 text-[1rem] leading-snug font-semibold text-gold-ink">À entretenir : elle revient de temps en temps dans la mission du jour.</p>}
+        {mastered && <p className="rounded-card bg-gold-soft px-4 py-3 text-size-large leading-snug font-semibold text-gold-ink">À entretenir : elle revient de temps en temps dans la mission du jour.</p>}
         {actions && (
           <div className="dock md:hidden">
             <div className="dock-in">{actions}</div>
@@ -224,8 +224,8 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
               {skill.name} · {whenOf(opened) === 'Il savait déjà le faire' ? place('il savait déjà le faire') : `acquise le ${whenOf(opened)}`}
             </p>
             <h2 className="title-section">{stepPhrase(skill.id, opened)}</h2>
-            <p className="text-[1rem] leading-snug">{place('Il ne le fait plus vraiment, ou c’était une erreur ? Décochez l’étape : elle redevient l’étape en cours. Le niveau sera recalculé.')}</p>
-            {opened < progress.level && <p className="rounded-field bg-[#FFF8E6] px-3.5 py-2.5 text-[0.8824rem] leading-snug text-gold-dark">Les étapes plus difficiles déjà cochées seront décochées aussi.</p>}
+            <p className="text-size-large leading-snug">{place('Il ne le fait plus vraiment, ou c’était une erreur ? Décochez l’étape : elle redevient l’étape en cours. Le niveau sera recalculé.')}</p>
+            {opened < progress.level && <p className="rounded-field bg-gold-pale px-3.5 py-2.5 text-size-regular leading-snug text-gold-dark">Les étapes plus difficiles déjà cochées seront décochées aussi.</p>}
             <DangerButton icon="none" onClick={() => setChecked(opened, false)} className="mt-1">
               Décocher cette étape
             </DangerButton>
@@ -239,7 +239,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
               {skill.name}
             </p>
             <h2 className="title-section">{stepPhrase(skill.id, opened)}</h2>
-            <p className="text-[1rem] leading-snug">
+            <p className="text-size-large leading-snug">
               {dog.name} sait déjà faire ça ? Cochez l’étape : elle sera notée « {place('Il savait déjà le faire')} ».{opened > current ? ' Les étapes plus faciles seront cochées aussi.' : ''}
             </p>
             <button type="button" onClick={() => setChecked(opened, true)} className="btn btn-primary mt-1">

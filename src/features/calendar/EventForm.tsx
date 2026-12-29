@@ -151,7 +151,7 @@ export default function EventForm() {
             />
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="note" className="text-[1rem] font-semibold">
+              <label htmlFor="note" className="text-size-large font-semibold">
                 Note
                 <Optional />
               </label>
@@ -167,7 +167,7 @@ export default function EventForm() {
 
             {linked.length > 0 && (
               <div className="flex flex-col gap-2">
-                <span className="text-[1rem] font-semibold">Documents joints</span>
+                <span className="text-size-large font-semibold">Documents joints</span>
                 <div className="card px-4 py-1">
                   {linked.map((document, i) => (
                     <Link
@@ -186,7 +186,7 @@ export default function EventForm() {
             <button
               type="button"
               onClick={attach}
-              className="flex h-[52px] items-center justify-center gap-2 rounded-field border-2 border-dashed border-line-strong bg-transparent text-[1rem] font-semibold text-primary"
+              className="flex h-[52px] items-center justify-center gap-2 rounded-field border-2 border-dashed border-line-strong bg-transparent text-size-large font-semibold text-primary"
             >
               <PaperclipIcon size={20} />
               Joindre un document
@@ -223,7 +223,7 @@ export default function EventForm() {
         }
       >
         <fieldset className="m-0 border-0 p-0">
-          <legend className="mb-2.5 p-0 text-[1rem] font-semibold">Type</legend>
+          <legend className="mb-2.5 p-0 text-size-large font-semibold">Type</legend>
           {/* T-111 : les pastilles communes (« chip »), chacune sur une ligne, jamais compressées ; les rangées passent à la ligne comme sur la maquette. */}
           <div className="flex flex-wrap gap-2">
             {EVENT_TYPE_ORDER.map((value) => {
@@ -236,7 +236,7 @@ export default function EventForm() {
                   onClick={() => chooseType(value)}
                   className={`chip ${active ? 'chip-on' : ''}`}
                 >
-                  <span className="size-2 rounded-full" style={{ background: active ? '#FFFFFF' : EVENT_TYPES[value].color }} />
+                  <span className="size-2 rounded-full" style={{ background: active ? 'var(--color-surface)' : EVENT_TYPES[value].color }} />
                   {EVENT_TYPES[value].label}
                 </button>
               )

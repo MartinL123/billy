@@ -1,0 +1,56 @@
+/*
+ * Titres (« La piste ») : Bricolage 700. Écran de détail : 38 px, 46 px ensuite · section : 22 px · chose à faire et carte
+ * colorée : 26 px · carte : 17 px. Le grand titre des onglets est `.titre-hero`, plus bas.
+ */
+@utility title-screen {
+  font-family: var(--font-display);
+  font-size: min(2.2353rem, 10.4vw);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  @media (min-width: 768px) {
+    font-size: 2.7059rem;
+  }
+}
+@utility title-section {
+  font-family: var(--font-display);
+  font-size: 1.2941rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@utility title-card {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+/* Surtitre : Figtree 700, 12 px, majuscules, +0,6 px. La couleur vient du contexte. */
+@utility surtitre {
+  font-family: var(--font-sans);
+  font-size: 0.7059rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+/* T-136 : le titre de la chose à faire (mission, soin), 26 px, et la petite ligne au-dessus, 14 px, à l’encre du terrain. */
+@utility title-mission {
+  font-family: var(--font-display);
+  font-size: 1.5294rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+@utility eyebrow {
+  font-size: 0.8235rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--encre);
+}
+/* Source d’une donnée (« Enregistré par l’Apple Watch », « Lieux © OpenStreetMap ») : 12 px, gris. */
+@utility source-note {
+  font-size: 0.7059rem;
+  line-height: 1.35;
+  color: var(--color-muted);
+}

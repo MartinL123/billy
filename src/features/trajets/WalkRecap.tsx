@@ -31,21 +31,21 @@ export function WalkRecap({ entryId, overline, subtitle, fallback }: { entryId: 
   const go = (to: string) => navigate(to, { replace: true })
 
   return (
-    <section aria-label="Belle balade" className="panel animate-sheet flex flex-col gap-3 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+20px)]">
+    <section aria-label="Belle balade" className="panel animate-sheet flex flex-col gap-3 px-5 pt-5 pb-safe-5">
       <div className="flex flex-col items-center gap-1 text-center">
         {overline && <span className="surtitre text-milestone-dark">{overline}</span>}
         <h1 className="title-screen">Belle balade !</h1>
-        <p className="text-[0.9412rem] text-body">{sniff ? place(sniff.charAt(0).toLocaleUpperCase('fr') + sniff.slice(1)) : `Avec ${dogName(dog)}${subtitle ? ` · ${subtitle}` : ''}`}</p>
+        <p className="text-size-medium text-body">{sniff ? place(sniff.charAt(0).toLocaleUpperCase('fr') + sniff.slice(1)) : `Avec ${dogName(dog)}${subtitle ? ` · ${subtitle}` : ''}`}</p>
       </div>
       <Stats items={recapStats({ distanceM: route?.distanceM ?? fallback.distanceM, ...(route?.durationMin ? { durationMin: route.durationMin } : {}), ...(newStreets !== undefined ? { newStreets } : {}) })} className="rounded-field bg-bg px-4 py-3" />
       {/* T-103 : les photos prises pendant la balade (app iOS, avec l’accord de la personne). */}
       {route && <RecapPhotos entryId={entryId} route={route} />}
       {untold > 0 && route ? (
         <>
-          <p className="text-[0.9412rem] font-bold">{stopsLine(stops, queue.filter((q) => q.kind === 'marker').length)}</p>
+          <p className="text-size-medium font-bold">{stopsLine(stops, queue.filter((q) => q.kind === 'marker').length)}</p>
           <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
             {stopChips(route).map((chip) => (
-              <li key={chip.label} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[0.8235rem] font-bold ${chip.todo ? 'bg-primary-soft text-primary-dark' : chip.hard ? 'bg-danger-soft text-danger' : 'bg-bg text-text'}`}>
+              <li key={chip.label} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-size-small font-bold ${chip.todo ? 'bg-primary-soft text-primary-dark' : chip.hard ? 'bg-danger-soft text-danger' : 'bg-bg text-text'}`}>
                 {chip.label}
               </li>
             ))}

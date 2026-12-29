@@ -1,0 +1,34 @@
+/* La pastille d’un onglet : elle prend la couleur de son terrain. */
+.pastille {
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 1280px) {
+  /* Menu avec les noms : toute la ligne se colore. */
+  .pastille-ligne {
+    position: relative;
+    isolation: isolate;
+  }
+  .pastille-ligne > .pastille {
+    position: static;
+    isolation: auto;
+  }
+}
+.pastille::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--terrain);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    transform var(--dur-move) var(--ease-trajet),
+    opacity var(--dur-move) var(--ease-trajet);
+}
+[aria-current='page'] > .pastille::before,
+.pastille[aria-current='page']::before {
+  opacity: 1;
+  transform: none;
+}

@@ -159,21 +159,21 @@ function AutoWalkSheet({ track, onDone, onLater }: { track: AutoTrack; onDone: (
   return (
     <Sheet label="Balade enregistrée" onClose={onLater}>
       <h2 className="title-section mt-1">Balade enregistrée</h2>
-      <p className="text-[0.9412rem] leading-snug text-body">
+      <p className="text-size-medium leading-snug text-body">
         {APP_NAME} vous a suivi en sortant de chez vous. Avec {name}&nbsp;?
       </p>
-      <div className="overflow-hidden rounded-card border border-solid border-[#E6EAE7]">
+      <div className="overflow-hidden rounded-card border border-solid border-divider">
         <RouteMap route={route} height={150} />
         <p className="flex flex-col px-4 py-3">
-          <b className="text-[1rem] leading-snug">{lines.when}</b>
-          <span className="text-[0.8824rem] leading-snug text-body">{lines.what}</span>
+          <b className="text-size-large leading-snug">{lines.when}</b>
+          <span className="text-size-regular leading-snug text-body">{lines.what}</span>
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={busy} onClick={() => void yes()} className="btn btn-primary min-h-11 flex-[1_1_9rem] px-3 text-[0.9412rem]">
+        <button type="button" disabled={busy} onClick={() => void yes()} className="btn btn-primary min-h-11 flex-[1_1_9rem] px-3 text-size-medium">
           C’était avec {name}
         </button>
-        <button type="button" disabled={busy} onClick={() => void no()} className="btn btn-tertiary min-h-11 flex-[1_1_7rem] px-3 text-[0.9412rem]">
+        <button type="button" disabled={busy} onClick={() => void no()} className="btn btn-tertiary min-h-11 flex-[1_1_7rem] px-3 text-size-medium">
           Pas avec lui
         </button>
       </div>
@@ -249,10 +249,10 @@ function useAutoWalkSetting() {
 function AutoWalkIntro({ busy, onContinue }: { busy: boolean; onContinue: () => void }) {
   return (
     <div className="flex flex-col gap-2.5 rounded-field bg-info-soft p-3.5">
-      <p className="text-[0.9412rem] leading-snug text-text">
+      <p className="text-size-medium leading-snug text-text">
         Pour enregistrer la balade sans rien lancer, {APP_NAME} doit savoir quand vous sortez de chez vous, même app fermée. iOS va demander la position «&nbsp;Toujours&nbsp;». Le GPS ne tourne que pendant les sorties.
       </p>
-      <button type="button" disabled={busy} onClick={onContinue} className="btn btn-primary min-h-11 self-start px-4 text-[0.9412rem]">
+      <button type="button" disabled={busy} onClick={onContinue} className="btn btn-primary min-h-11 self-start px-4 text-size-medium">
         Continuer
       </button>
     </div>
@@ -273,12 +273,12 @@ export function AutoWalkCard() {
   return (
     <section aria-label="Nouveau, balades enregistrées seules" className="card flex flex-col gap-2.5 p-[18px]">
       <span className="text-primary surtitre">Nouveau</span>
-      <p className="text-[1rem] font-bold leading-snug">Vos balades s’enregistrent seules quand vous partez de chez vous.</p>
+      <p className="text-size-large font-bold leading-snug">Vos balades s’enregistrent seules quand vous partez de chez vous.</p>
       {intro ? (
         <AutoWalkIntro busy={busy} onContinue={() => void turnOn()} />
       ) : (
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => setIntro(true)} className="btn btn-primary min-h-11 flex-1 px-4 text-[0.9412rem]">
+          <button type="button" onClick={() => setIntro(true)} className="btn btn-primary min-h-11 flex-1 px-4 text-size-medium">
             Activer
           </button>
           <button type="button" onClick={() => updateDog({ autoWalkCard: cardLater(dog.autoWalkCard, today) })} className="btn-text min-h-11 px-4">
@@ -287,7 +287,7 @@ export function AutoWalkCard() {
         </div>
       )}
       {message && (
-        <p role="status" className="text-[0.8824rem] leading-snug text-primary-dark">
+        <p role="status" className="text-size-regular leading-snug text-primary-dark">
           {message}
         </p>
       )}
@@ -335,8 +335,8 @@ export function AutoWalkSetting() {
       <div className="card flex flex-col gap-3 p-4">
         <label className="flex min-h-14 items-center justify-between gap-3.5 py-1">
           <span className="flex flex-col gap-0.5">
-            <span className="text-[1rem] font-bold">Enregistrer le tracé en partant de chez moi</span>
-            <span className="text-[0.8824rem] leading-snug text-muted">{APP_NAME} suit la balade tout seul, de la sortie au retour</span>
+            <span className="text-size-large font-bold">Enregistrer le tracé en partant de chez moi</span>
+            <span className="text-size-regular leading-snug text-muted">{APP_NAME} suit la balade tout seul, de la sortie au retour</span>
           </span>
           <input type="checkbox" role="switch" {...SWITCH} checked={on || intro} disabled={busy} onChange={() => (on ? void turnOff() : setIntro(!intro))} className="shrink-0 accent-primary" />
         </label>
@@ -351,14 +351,14 @@ export function AutoWalkSetting() {
         )}
         {on && (
           <div className="flex flex-col gap-1">
-            <h3 className="text-[0.8824rem] font-bold text-muted">Mes points de départ</h3>
+            <h3 className="text-size-regular font-bold text-muted">Mes points de départ</h3>
             <ul className="m-0 flex list-none flex-col p-0">
               {config.homes.map((h, i) => (
                 <li key={`${h.lat},${h.lng}`} className="flex min-h-14 items-center gap-3 border-0 border-b border-solid border-divider py-1.5 last:border-b-0">
                   <span aria-hidden="true" className="text-[1.2rem]">⌂</span>
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <input aria-label="Nom du point de départ" defaultValue={h.name} onBlur={(e) => rename(i, e.currentTarget.value)} className="min-h-11 w-full rounded-field border-0 bg-transparent px-0 text-[1rem] font-bold text-text" />
-                    <span className="text-[0.8235rem] text-muted">{i === 0 ? 'Votre départ habituel · 150 m autour' : '150 m autour'}</span>
+                    <input aria-label="Nom du point de départ" defaultValue={h.name} onBlur={(e) => rename(i, e.currentTarget.value)} className="min-h-11 w-full rounded-field border-0 bg-transparent px-0 text-size-large font-bold text-text" />
+                    <span className="text-size-small text-muted">{i === 0 ? 'Votre départ habituel · 150 m autour' : '150 m autour'}</span>
                   </span>
                   <button type="button" disabled={busy} aria-label={`Retirer ${h.name}`} onClick={() => void save(config.enabled, config.homes.filter((_, j) => j !== i))} className="btn-text min-h-11 px-2">
                     Retirer
@@ -369,12 +369,12 @@ export function AutoWalkSetting() {
             <button type="button" disabled={busy} onClick={addHere} className="btn-text min-h-11 self-start px-0">
               + Ajouter un point de départ (ma position)
             </button>
-            {config.homes.length === 0 && <p className="text-[0.8824rem] leading-snug text-muted">Ajoutez votre point de départ, là où vous êtes, pour que les balades s’enregistrent.</p>}
+            {config.homes.length === 0 && <p className="text-size-regular leading-snug text-muted">Ajoutez votre point de départ, là où vous êtes, pour que les balades s’enregistrent.</p>}
           </div>
         )}
-        <p className="text-[0.8824rem] leading-snug text-muted">Il faut l’accès à la position «&nbsp;Toujours&nbsp;». Le GPS ne tourne que pendant les sorties&nbsp;; dans la zone, rien n’est suivi.</p>
+        <p className="text-size-regular leading-snug text-muted">Il faut l’accès à la position «&nbsp;Toujours&nbsp;». Le GPS ne tourne que pendant les sorties&nbsp;; dans la zone, rien n’est suivi.</p>
         {message && (
-          <p role="status" className="text-[0.8824rem] leading-snug text-primary-dark">
+          <p role="status" className="text-size-regular leading-snug text-primary-dark">
             {message}
           </p>
         )}

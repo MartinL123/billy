@@ -62,7 +62,7 @@ export default function Opening() {
   }, [])
 
   return (
-    <main className={`relative mx-auto flex min-h-dvh max-w-page md:max-w-none flex-col items-center overflow-hidden bg-primary px-6 pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+32px)] text-white ${entering ? 'op-leave' : ''}`}>
+    <main className={`relative mx-auto flex min-h-dvh max-w-page md:max-w-none flex-col items-center overflow-hidden bg-primary px-6 pt-[env(safe-area-inset-top)] pb-safe-8 text-white ${entering ? 'op-leave' : ''}`}>
       {PAWS.map((paw, i) => (
         <span key={i} aria-hidden="true" className="op-paw pointer-events-none absolute" style={{ ...paw.style, ['--r' as string]: paw.r, animationDelay: paw.delay }}>
           <PawIcon size={paw.size} color="#FFFFFF" />
@@ -80,7 +80,7 @@ export default function Opening() {
         </span>
       </button>
       <span className="op-name mt-[18px] font-display text-[2.7059rem] leading-none font-semibold tracking-[-0.5px]">{dog.name}</span>
-      <button type="button" onClick={enter} className="whitespace-nowrap op-cta mt-3.5 flex min-h-[52px] items-center rounded-button border-0 bg-white/18 px-[26px] text-[1rem] font-bold text-white">
+      <button type="button" onClick={enter} className="whitespace-nowrap op-cta mt-3.5 flex min-h-[52px] items-center rounded-button border-0 bg-white/18 px-[26px] text-size-large font-bold text-white">
         Touchez sa photo pour entrer
       </button>
 
@@ -99,7 +99,7 @@ export default function Opening() {
           <ChevronRightIcon size={22} className="shrink-0" />
         </button>
       ) : (
-        <span className="mt-auto text-[0.8824rem] text-white/85">{APP_NAME}</span>
+        <span className="mt-auto text-size-regular text-white/85">{APP_NAME}</span>
       )}
     </main>
   )

@@ -52,7 +52,7 @@ function ContactRow({ role, contact, action }: { role: string; contact?: Contact
       detail={known ? role : 'Pas encore renseigné'}
       action={
         phone ? (
-          <a href={`tel:${phone}`} aria-label={`Appeler ${action}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark no-underline">
+          <a href={`tel:${phone}`} aria-label={`Appeler ${action}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-size-medium text-primary-dark no-underline">
             Appeler
           </a>
         ) : readOnly ? (
@@ -105,9 +105,9 @@ function DeleteAccountSheet({ dogName, online, onClose }: { dogName: string; onl
   return (
     <Sheet label="Supprimer mon compte" onClose={busy ? () => undefined : onClose}>
       <h2 className="title-section mt-1">Supprimer mon compte et mes données ?</h2>
-      <p className="text-[1rem] leading-snug">Tout ce qui concerne {dogName} sera effacé pour toujours : profil, carnet, photos, documents, calendrier et progression. On ne peut pas revenir en arrière.</p>
+      <p className="text-size-large leading-snug">Tout ce qui concerne {dogName} sera effacé pour toujours : profil, carnet, photos, documents, calendrier et progression. On ne peut pas revenir en arrière.</p>
       <label className="flex flex-col gap-1.5">
-        <span className="text-[0.8824rem] font-semibold">Votre mot de passe, pour confirmer</span>
+        <span className="text-size-regular font-semibold">Votre mot de passe, pour confirmer</span>
         <span className="flex gap-2">
           <input type={shown ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={error ? true : undefined} className={`field min-w-0 flex-1 ${error ? 'border-danger' : ''}`} />
           <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} className="btn btn-tertiary shrink-0 px-4">
@@ -116,7 +116,7 @@ function DeleteAccountSheet({ dogName, online, onClose }: { dogName: string; onl
         </span>
       </label>
       {error && (
-        <p role="alert" className="text-[0.8824rem] font-semibold text-danger">
+        <p role="alert" className="text-size-regular font-semibold text-danger">
           {error}
         </p>
       )}
@@ -153,7 +153,7 @@ export default function Profile() {
   const open = (to: string) => (readOnly ? {} : { to, back: 'Profil' })
 
   return (
-    <main className="mx-auto flex max-w-page flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+40px)] md:gap-(--gap) md:px-page md:pt-[calc(env(safe-area-inset-top)+36px)]">
+    <main className="mx-auto flex max-w-page flex-col gap-4 px-5 pb-safe-10 md:gap-(--gap) md:px-page md:pt-safe-9">
       <header className="screen-bar -mx-5 flex items-center justify-between px-5 md:px-page md:hidden">
         <BackLink label="Aujourd’hui" onClick={back} />
       </header>
@@ -165,7 +165,7 @@ export default function Profile() {
           </span>
           <div className="min-w-0 flex-1">
             <h1 className="title-screen [overflow-wrap:anywhere]">{dog.name}</h1>
-            <p className="text-[1rem] leading-[1.4] text-body">{[isValidISO(dog.birthDate) ? formatAgeShort(dog.birthDate, today) : '', breed].filter(Boolean).join(', ')}</p>
+            <p className="text-size-large leading-[1.4] text-body">{[isValidISO(dog.birthDate) ? formatAgeShort(dog.birthDate, today) : '', breed].filter(Boolean).join(', ')}</p>
           </div>
           {!readOnly && (
             <Link to="/profil/modifier" className="btn btn-blanc hidden px-6 md:flex">
@@ -199,7 +199,7 @@ export default function Profile() {
             <>
               <h2 className="title-section mt-2 -mb-1 md:mt-0">Vous</h2>
               {(pendingCount > 0 || !online || spaceLevel !== 'ok') && (
-                <div role="status" className="flex flex-col gap-1 rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug font-semibold text-info-ink">
+                <div role="status" className="flex flex-col gap-1 rounded-field bg-info-soft px-4 py-3 text-size-regular leading-snug font-semibold text-info-ink">
                   {!online && <p>Hors ligne. Tout reste gardé sur cet appareil.</p>}
                   {pendingCount > 0 && <p>{pendingCount > 1 ? `${pendingCount} éléments en attente d’envoi` : '1 élément en attente d’envoi'}</p>}
                   {spaceLevel !== 'ok' && <p>{spaceLevel === 'plein' ? FULL_MESSAGE : ALMOST_FULL_MESSAGE}</p>}
@@ -222,13 +222,13 @@ export default function Profile() {
               <button type="button" onClick={() => setDeleting(true)} className="btn-text min-h-11 self-center px-4 text-danger">
                 Supprimer mon compte
               </button>
-              <p className="text-center text-[0.8235rem] leading-snug [overflow-wrap:anywhere] text-muted">Connecté avec {email}</p>
+              <p className="text-center text-size-small leading-snug [overflow-wrap:anywhere] text-muted">Connecté avec {email}</p>
             </>
           )}
         </div>
       </div>
 
-      <p className="text-center text-[0.8235rem] text-muted">{versionLabel(new Date(__BUILD_TIME__))}</p>
+      <p className="text-center text-size-small text-muted">{versionLabel(new Date(__BUILD_TIME__))}</p>
 
       {setting === 'notifications' && (
         <Sheet label="Notifications" onClose={() => setSetting(undefined)}>

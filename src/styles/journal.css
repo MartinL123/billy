@@ -1,0 +1,25 @@
+/* Le fil du Journal : les jours reliés par une piste en pointillés. */
+.fil {
+  position: relative;
+  padding-left: 34px;
+}
+.fil::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 4px solid var(--encre);
+  border-radius: 9999px;
+  background: var(--color-surface);
+}
+.fil::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: -14px;
+  left: 7px;
+  border-left: 4px dotted var(--encre);
+}

@@ -1,0 +1,126 @@
+/* ——— Animations dans toute l'app (T-033) ——— */
+
+/* Le bandeau d'os glisse depuis le haut. */
+.toast-drop {
+  animation: toast-drop var(--dur-in) var(--ease-spring) both;
+}
+@keyframes toast-drop {
+  from {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+}
+/* « C'est fait » dessine sa coche. */
+.check-draw path {
+  stroke-dasharray: 24;
+  animation: check-draw 0.3s var(--ease-out) both;
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+/* Transitions d'écran : un écran ouvert glisse depuis la droite, au retour l'écran d'avant revient de la gauche,
+   les onglets passent en fondu. Pas de « forwards » : une fois finie, l'animation ne laisse aucun transform (sinon les
+   éléments « fixed » de l'écran ne seraient plus fixés à la fenêtre). */
+.screen-in {
+  animation: screen-in var(--dur-move) var(--ease-out) backwards;
+}
+.screen-back {
+  animation: screen-back var(--dur-move) var(--ease-out) backwards;
+}
+/* D’un onglet à l’autre, le terrain change de couleur sans s’effacer : seul ce qui est posé dessus passe en fondu. */
+.screen-fade :is(.terrain-fond, .terrain-crete) {
+  animation: terrain-change var(--dur-move) var(--ease-trajet);
+}
+.screen-fade :is(.terrain > :not(.terrain-fond, .terrain-bord), .terrain ~ *) {
+  animation: fade-in var(--dur-move) ease-out backwards;
+}
+@keyframes terrain-change {
+  from {
+    color: var(--terrain-avant, var(--terrain));
+  }
+}
+@keyframes screen-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes screen-back {
+  from {
+    transform: translateX(-30%);
+    opacity: 0.6;
+  }
+}
+/* La mission et un souvenir s’ouvrent en grandissant, comme un panneau. */
+.screen-open {
+  animation: screen-open var(--dur-in) var(--ease-panneau) backwards;
+}
+@keyframes screen-open {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+/* Squelettes de chargement : des blocs gris qui scintillent doucement. */
+.skeleton {
+  border-radius: 18px;
+  background: linear-gradient(100deg, #e6eae7 30%, #f3f5f2 50%, #e6eae7 70%) 0 0 / 300% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+@keyframes skeleton {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+/* Questionnaire : la question suivante arrive de la droite, la précédente de la gauche. */
+.q-next {
+  animation: q-slide var(--dur-move) var(--ease-out) backwards;
+  --from: 40px;
+}
+.q-prev {
+  animation: q-slide var(--dur-move) var(--ease-out) backwards;
+  --from: -40px;
+}
+@keyframes q-slide {
+  from {
+    transform: translateX(var(--from));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    background: #e6eae7;
+  }
+}
+
+/* Balade en cours (V5, T-051) : le point orange qui clignote doucement. Coupé avec « Réduire les animations ». */
+@keyframes live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: live-blink 1.4s ease-in-out infinite;
+}
+
+/* Billy (V5, T-052) : la patte de l’étape en cours respire, doucement (R-067 : 2,4 s, échelle 1,08). */
+@keyframes paw-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+.paw-breathe {
+  animation: paw-breathe 2.4s ease-in-out infinite;
+}

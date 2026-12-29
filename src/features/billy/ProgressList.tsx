@@ -30,11 +30,11 @@ export function ProgressList({ items, today, back }: { items: ProgressItem[]; to
       {items.map((item) => (
         <li key={item.id} className="col-span-3 grid grid-cols-subgrid border-0 border-b border-solid border-divider last:border-b-0">
           <Link to={item.to} state={{ retour: back }} className="tap col-span-3 grid min-h-11 grid-cols-subgrid items-start py-2.5 text-text no-underline">
-            <span className="pt-0.5 text-[0.7647rem] font-bold whitespace-nowrap text-muted">{progressDate(item.date, today)}</span>
+            <span className="pt-0.5 text-size-caption font-bold whitespace-nowrap text-muted">{progressDate(item.date, today)}</span>
             <Mark kind={item.kind} />
             <span className="flex min-w-0 flex-col">
               <span className="leading-snug font-semibold">{item.title}</span>
-              {item.detail && <span className="truncate text-[0.8235rem] text-muted">{item.detail}</span>}
+              {item.detail && <span className="truncate text-size-small text-muted">{item.detail}</span>}
             </span>
           </Link>
         </li>

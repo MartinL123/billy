@@ -58,16 +58,16 @@ export default function Mesure() {
 
   return (
     <SubScreen title="Mesure">
-      <p className="text-[0.8824rem] text-body">Journal privé, sous votre compte. Rien n’est envoyé ailleurs.</p>
+      <p className="text-size-regular text-body">Journal privé, sous votre compte. Rien n’est envoyé ailleurs.</p>
       {!journal ? (
-        <p className="text-[0.9412rem]">Lecture…</p>
+        <p className="text-size-medium">Lecture…</p>
       ) : (
         <>
           <ul className="card m-0 flex list-none flex-col p-0">
             {rows.map(([label, value], k) => (
               <li key={label} className={`flex flex-col gap-1 px-4 py-2.5 ${k ? 'border-0 border-t border-solid border-divider' : ''}`}>
-                <span className="text-[0.8824rem] font-semibold">{label}</span>
-                <span className="flex flex-wrap gap-x-4 gap-y-0.5 text-[0.8824rem] text-body">
+                <span className="text-size-regular font-semibold">{label}</span>
+                <span className="flex flex-wrap gap-x-4 gap-y-0.5 text-size-regular text-body">
                   {windows.map((w) => (
                     <span key={w.days}>
                       {w.days} j : <strong className="text-text">{value(w)}</strong>
@@ -77,16 +77,16 @@ export default function Mesure() {
               </li>
             ))}
           </ul>
-          <h2 className="mt-2 text-[1rem] font-bold">Aujourd’hui, {formatLong(today)}</h2>
+          <h2 className="mt-2 text-size-large font-bold">Aujourd’hui, {formatLong(today)}</h2>
           {todayEvents.length ? (
             /* R-084 : une ligne JSON passe à la ligne (n’importe où) ; la page ne défile jamais de côté. */
-            <ul className="m-0 flex min-w-0 list-none flex-col gap-1 p-0 font-mono text-[0.7647rem] [overflow-wrap:anywhere]">
+            <ul className="m-0 flex min-w-0 list-none flex-col gap-1 p-0 font-mono text-size-caption [overflow-wrap:anywhere]">
               {todayEvents.map((e, i) => (
                 <li key={i}>{JSON.stringify(e)}</li>
               ))}
             </ul>
           ) : (
-            <p className="text-[0.8824rem] text-muted">Aucun événement aujourd’hui.</p>
+            <p className="text-size-regular text-muted">Aucun événement aujourd’hui.</p>
           )}
         </>
       )}

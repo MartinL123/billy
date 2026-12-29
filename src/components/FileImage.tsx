@@ -40,7 +40,7 @@ export function FileImage({ fileId, alt, className = '', eager = false, contain 
         <span className="p-2">{offline ? 'Image indisponible hors ligne' : 'Image introuvable'}</span>
       ) : (
         // En cours de chargement : un fond avec une icône, pas un bloc gris muet.
-        <PhotoIcon size={28} className="text-[#A9B3AF]" aria-label="Photo en cours de chargement" />
+        <PhotoIcon size={28} className="text-off" aria-label="Photo en cours de chargement" />
       )}
     </div>
   )

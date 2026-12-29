@@ -131,10 +131,10 @@ export default function DocumentView() {
         <BackLink label="Retour" onClick={back} />
       </header>
 
-      <main className="flex flex-col gap-4 px-5 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-4 px-5 pb-safe-30 md:px-page md:pb-10">
         <Terrain>
           <h1 className="title-screen [overflow-wrap:anywhere]">{document_.title}</h1>
-          <p className="mt-1 text-[0.9412rem] text-body">
+          <p className="mt-1 text-size-medium text-body">
             {categoryLabel(document_.category)} · {formatLong(document_.date)}
           </p>
         </Terrain>

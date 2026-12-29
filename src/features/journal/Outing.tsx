@@ -49,9 +49,9 @@ export default function Outing() {
           </button>
         )}
       </header>
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+24px)] md:gap-(--gap) md:px-page">
+      <main className="flex flex-1 flex-col gap-4 px-5 pt-2 pb-safe-6 md:gap-(--gap) md:px-page">
         <Terrain>
-          <p className="text-[0.9412rem] text-body">{formatDayHeading(outing.date)}</p>
+          <p className="text-size-medium text-body">{formatDayHeading(outing.date)}</p>
           <h1 className="title-screen">{outing.name}</h1>
         </Terrain>
         <div className="cols">

@@ -84,18 +84,18 @@ export default function HealthEvents() {
                     aria-pressed={on}
                     onClick={() => setFilter(item.id)}
                     className="chip min-h-12"
-                    style={on ? { background: item.color, borderColor: item.color, color: '#FFFFFF' } : { background: '#FFFFFF', borderColor: '#C9D1CD', color: '#18201E' }}
+                    style={on ? { background: item.color, borderColor: item.color, color: 'var(--color-surface)' } : { background: 'var(--color-surface)', borderColor: '#C9D1CD', color: 'var(--color-text)' }}
                   >
-                    {item.id !== 'tout' && <span className="size-2.5 rounded-full" style={{ background: on ? '#FFFFFF' : item.color }} />}
+                    {item.id !== 'tout' && <span className="size-2.5 rounded-full" style={{ background: on ? 'var(--color-surface)' : item.color }} />}
                     {item.label}
-                    <span className="text-[0.7647rem] font-semibold">{count}</span>
+                    <span className="text-size-caption font-semibold">{count}</span>
                   </button>
                 )
               })}
             </div>}
             {next.length > 0 ? (
               <>
-                {filter !== 'tout' && <p className="text-[0.8824rem] font-semibold text-muted">{filterSummary(filter, next.length)}</p>}
+                {filter !== 'tout' && <p className="text-size-regular font-semibold text-muted">{filterSummary(filter, next.length)}</p>}
                 <div className="card overflow-hidden">
                   {next.map((event, i) => (
                     <CalendarEventRow key={event.id} event={event} today={today} first={i === 0} />
@@ -104,7 +104,7 @@ export default function HealthEvents() {
               </>
             ) : (
               <div className="card flex flex-col items-start gap-3 p-4">
-                <p className="text-[1rem] font-semibold">{info.empty}</p>
+                <p className="text-size-large font-semibold">{info.empty}</p>
                 {!readOnly && (
                   <Link to={info.type ? `/evenement/nouveau?type=${info.type}` : '/evenement/nouveau'} className="btn btn-tertiary">
                     {info.add}

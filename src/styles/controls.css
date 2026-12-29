@@ -1,0 +1,160 @@
+/* Champ de saisie : 52 px de haut, 16 px de texte (sinon Safari zoome au focus) */
+@utility field {
+  width: 100%;
+  min-height: 52px;
+  border-radius: var(--radius-field);
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  padding: 0 16px;
+  font-size: 0.9412rem;
+  color: var(--color-text);
+}
+
+/*
+ * Boutons (spec V3 § 6, T-106) : tout ce qui est cliquable ressemble à un bouton, 48 px de haut et 17 px de texte au
+ * minimum. Quatre sortes, une seule orange par écran :
+ *   btn-main (action)      orange plein, l’action de l’écran ;
+ *   btn-primary            vert plein ;
+ *   btn-secondary          fond vert clair ;
+ *   btn-tertiary           contour vert de 2 px ;
+ *   btn-blanc              blanc, sur un terrain de couleur ;
+ *   btn-danger             contour rouge (Supprimer…, Annuler la balade), toujours avec son icône (DangerButton).
+ * Un libellé de bouton tient sur une ligne ; avec un texte agrandi (réglage d’iOS), il peut passer à la ligne.
+ */
+@utility btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 20px;
+  border-radius: var(--radius-button);
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  & > svg {
+    flex-shrink: 0;
+  }
+  cursor: pointer;
+  /* Retour au toucher (T-033) : le bouton s'enfonce légèrement puis revient. */
+  transition: transform var(--dur-tap) var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+/* L'action principale : plein orange. */
+@utility btn-main {
+  min-height: 60px;
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: #ffffff;
+}
+/* Sur un terrain : blanc, texte vert. */
+@utility btn-blanc {
+  background: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+/* Primary : vert plein. */
+@utility btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+/* Secondary : fond vert clair, texte vert (7,3:1). */
+@utility btn-secondary {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+/* Tertiary : contour vert de 2 px, fond blanc. */
+@utility btn-tertiary {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+/*
+ * Action secondaire en texte (V6 § 1) : vert, gras, 16 px, sans contour ni fond, 44 px de zone tactile.
+ */
+@utility btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.9412rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--dur-tap) var(--ease-out);
+  &:active {
+    opacity: 0.55;
+  }
+}
+/* Supprimer, Annuler la balade : tertiary rouge (bordure et texte #B3261E sur blanc : 6,5:1). */
+@utility btn-danger {
+  background: var(--color-surface);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+/* Choix sélectionné : vert plein (comme primary). */
+@utility btn-on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+/*
+ * Pastille de filtre ou de choix (T-106) : 44 px, contour gris, toujours sur une ligne ; une rangée de pastilles défile
+ * à l’horizontale (scroll-row). Choisie : vert plein (chip-on).
+ */
+@utility chip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8824rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@utility chip-on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+/* Bouton posé sur une carte (« Affichage », « Me situer ») : pilule blanche, icône et texte (MapButton). */
+@utility map-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  color: var(--color-text);
+  font-size: 0.8235rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}

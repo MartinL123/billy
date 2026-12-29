@@ -27,16 +27,16 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
         <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
           Annuler
         </button>
-        <h1 className="min-w-0 text-center text-[1rem] leading-tight font-bold md:text-left md:title-screen">{title}</h1>
+        <h1 className="min-w-0 text-center text-size-large leading-tight font-bold md:text-left md:title-screen">{title}</h1>
         <div className="w-[76px] md:hidden" />
       </header>
       <Terrain />
-      <main className="flex flex-col gap-5 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pt-6 md:pb-10">
+      <main className="flex flex-col gap-5 px-5 pt-2 pb-safe-30 md:px-page md:pt-6 md:pb-10">
         <div className="cols">
           <div className="col">{children}</div>
           <div className="col">
             {side}
-            <div className={`dock ${long ? 'md:absolute md:inset-x-auto md:top-[calc(env(safe-area-inset-top)+48px)] md:right-(--gutter) md:bottom-auto md:w-60' : ''}`}>
+            <div className={`dock ${long ? 'md:absolute md:inset-x-auto md:top-safe-12 md:right-(--gutter) md:bottom-auto md:w-60' : ''}`}>
               <div className="dock-in">
                 <button type="submit" disabled={busy} aria-busy={busy || undefined} className="btn btn-main w-full">
                   {submitLabel}
@@ -63,7 +63,7 @@ export function TextField({ label, error, className = '', ...input }: TextFieldP
   const id = useId()
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-[0.8824rem] font-semibold">
+      <label htmlFor={id} className="text-size-regular font-semibold">
         {label}
       </label>
       {input.type === 'date' || input.type === 'time' ? (
@@ -98,7 +98,7 @@ interface SegmentedProps<T extends string> {
 export function Segmented<T extends string>({ legend, options, value, onChange, hint }: SegmentedProps<T>) {
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
-      <legend className="mb-2.5 p-0 text-[0.8824rem] font-semibold">{legend}</legend>
+      <legend className="mb-2.5 p-0 text-size-regular font-semibold">{legend}</legend>
       <div className="grid gap-1 rounded-field bg-placeholder p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
         {options.map((option) => {
           const active = option.value === value
@@ -108,14 +108,14 @@ export function Segmented<T extends string>({ legend, options, value, onChange, 
               type="button"
               aria-pressed={active}
               onClick={() => onChange(option.value)}
-              className={`min-h-12 rounded-[10px] border-0 px-1 text-[1rem] ${active ? 'bg-primary font-bold text-white' : 'bg-transparent font-semibold text-body'}`}
+              className={`min-h-12 rounded-[10px] border-0 px-1 text-size-large ${active ? 'bg-primary font-bold text-white' : 'bg-transparent font-semibold text-body'}`}
             >
               {option.label}
             </button>
           )
         })}
       </div>
-      {hint && <div className="mt-2 text-[0.7647rem] text-muted">{hint}</div>}
+      {hint && <div className="mt-2 text-size-caption text-muted">{hint}</div>}
     </fieldset>
   )
 }

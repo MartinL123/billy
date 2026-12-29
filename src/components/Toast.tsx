@@ -41,7 +41,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       onPointerCancel={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
-      className={`pointer-events-auto flex min-h-12 max-w-full items-center gap-2 rounded-2xl bg-text py-1 pr-1 pl-4 text-[0.8824rem] text-white shadow-lg ${toast.bones ? 'toast-drop' : 'animate-fade'}`}>
+      className={`pointer-events-auto flex min-h-12 max-w-full items-center gap-2 rounded-2xl bg-text py-1 pr-1 pl-4 text-size-regular text-white shadow-lg ${toast.bones ? 'toast-drop' : 'animate-fade'}`}>
       <span className="py-2">{toast.text}</span>
       {toast.action ? (
         <button
@@ -50,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             toast.action?.run()
             setToast(null)
           }}
-          className="whitespace-nowrap min-h-12 shrink-0 rounded-button border-2 border-solid border-white/70 bg-transparent px-4 text-[1rem] font-bold text-white"
+          className="whitespace-nowrap min-h-12 shrink-0 rounded-button border-2 border-solid border-white/70 bg-transparent px-4 text-size-large font-bold text-white"
         >
           {toast.action.label}
         </button>
@@ -64,10 +64,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={show}>
       {children}
       {/* Les os gagnés arrivent en haut, le reste en bas (au-dessus de la barre d’onglets). */}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 top-[calc(env(safe-area-inset-top)+12px)] z-40 flex justify-center">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 top-safe-3 z-40 flex justify-center">
         {toast?.bones && body}
       </div>
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+112px)] md:bottom-8 z-40 flex justify-center">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-safe-28 md:bottom-8 z-40 flex justify-center">
         {toast && !toast.bones && body}
       </div>
     </ToastContext.Provider>

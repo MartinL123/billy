@@ -68,13 +68,13 @@ function Rail() {
   const { pathname } = useLocation()
   const here = sectionOf(pathname)
   return (
-    <nav aria-label="Navigation principale" className="fixed inset-y-0 left-0 z-20 hidden w-(--rail) flex-col gap-3.5 overflow-y-auto border-r border-solid border-divider bg-surface pt-[calc(env(safe-area-inset-top)+32px)] pr-1 pb-[calc(env(safe-area-inset-bottom)+24px)] pl-[calc(env(safe-area-inset-left)+4px)] md:flex xl:gap-1.5 xl:pt-7 xl:pr-4 xl:pb-5 xl:pl-[calc(env(safe-area-inset-left)+16px)]">
-      <span className="hidden px-4 pb-4 font-display text-[1.5294rem] font-bold text-primary xl:block">{APP_NAME}</span>
+    <nav aria-label="Navigation principale" className="fixed inset-y-0 left-0 z-20 hidden w-(--rail) flex-col gap-3.5 overflow-y-auto border-r border-solid border-divider bg-surface pt-safe-8 pr-1 pb-safe-6 pl-[calc(env(safe-area-inset-left)+4px)] md:flex xl:gap-1.5 xl:pt-7 xl:pr-4 xl:pb-5 xl:pl-[calc(env(safe-area-inset-left)+16px)]">
+      <span className="hidden px-4 pb-4 font-display text-size-headline font-bold text-primary xl:block">{APP_NAME}</span>
       {RAIL.map(({ section, to, label, icon }) => {
         const on = section === here
         const dot = section === 'sante' ? due : undefined
         return (
-          <Link key={section} to={to} data-terrain={mondeOfSection(section)} aria-label={dot ? `${label}. ${dot}` : undefined} aria-current={on ? 'page' : undefined} className={`pastille-ligne tap flex min-h-[66px] shrink-0 flex-col items-center justify-center gap-1 text-[0.8235rem] leading-tight no-underline xl:min-h-[52px] xl:flex-row xl:justify-start xl:gap-3.5 xl:rounded-field xl:px-4 xl:text-[1rem] ${on ? 'font-bold text-primary-dark' : 'font-semibold text-body'}`}>
+          <Link key={section} to={to} data-terrain={mondeOfSection(section)} aria-label={dot ? `${label}. ${dot}` : undefined} aria-current={on ? 'page' : undefined} className={`pastille-ligne tap flex min-h-[66px] shrink-0 flex-col items-center justify-center gap-1 text-size-small leading-tight no-underline xl:min-h-[52px] xl:flex-row xl:justify-start xl:gap-3.5 xl:rounded-field xl:px-4 xl:text-size-large ${on ? 'font-bold text-primary-dark' : 'font-semibold text-body'}`}>
             <span className="pastille flex h-9 w-[60px] shrink-0 items-center justify-center rounded-full xl:size-6 xl:rounded-field">
               {icon}
               {dot && <span aria-hidden="true" className="absolute top-0.5 right-3 size-3 rounded-full border-2 border-solid border-surface bg-milestone xl:hidden" />}
@@ -87,8 +87,8 @@ function Rail() {
       <Link to="/profil" aria-label={`${dog.name}, son profil`} aria-current={here === 'profil' ? 'page' : undefined} className={`tap mt-auto flex shrink-0 items-center self-center rounded-full text-text no-underline xl:min-h-[60px] xl:gap-3 xl:self-stretch xl:rounded-field xl:px-2.5 ${here === 'profil' ? 'ring-3 ring-primary xl:bg-primary-soft xl:ring-0' : ''}`}>
         <DogPhoto size={48} />
         <span className="hidden min-w-0 flex-col leading-snug xl:flex">
-          <span className="truncate text-[0.9412rem] font-bold">{dog.name}</span>
-          <span className="text-[0.8824rem] text-body">Son profil</span>
+          <span className="truncate text-size-medium font-bold">{dog.name}</span>
+          <span className="text-size-regular text-body">Son profil</span>
         </span>
       </Link>
     </nav>
@@ -121,7 +121,7 @@ export function Shell({ children }: { children: ReactNode }) {
 export function TabLayout() {
   return (
     <>
-      <main className="mx-auto max-w-page pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+108px)] md:pt-[calc(env(safe-area-inset-top)+36px)] md:pb-10">
+      <main className="mx-auto max-w-page pt-safe-5 pb-safe-27 md:pt-safe-9 md:pb-10">
         <OfflineBanner />
         <VisitorBanner />
         {/* T-087 : tant qu’une balade est partagée en direct (app iOS). */}
@@ -140,7 +140,7 @@ export function TabHead({ title, mot, children, actions }: { title: string; /** 
       <header className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6 [.texte-tres-grand_&]:flex-col">
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <BigTitle mot={mot}>{title}</BigTitle>
-          {children && <p className="text-[1rem] leading-[1.4] text-body">{children}</p>}
+          {children && <p className="text-size-large leading-[1.4] text-body">{children}</p>}
         </div>
         {actions && <div className="flex shrink-0 gap-2.5 max-md:[&>*]:flex-1 max-[359px]:[&_svg]:hidden">{actions}</div>}
       </header>
@@ -149,7 +149,7 @@ export function TabHead({ title, mot, children, actions }: { title: string; /** 
 }
 
 const fabClass =
-  'fixed right-5 bottom-[calc(env(safe-area-inset-bottom)+104px)] z-20 flex md:hidden size-16 items-center justify-center rounded-full border-0 bg-primary text-white shadow-fab'
+  'fixed right-5 bottom-safe-26 z-20 flex md:hidden size-16 items-center justify-center rounded-full border-0 bg-primary text-white shadow-fab'
 
 /** Action principale de l’écran, sous le pouce. */
 export function Fab({ label, onClick }: { label: string; onClick: () => void }) {

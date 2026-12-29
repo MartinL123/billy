@@ -18,7 +18,7 @@ function Weeks({ tester, today }: { tester: Tester; today: string }) {
   return (
     <ol className="m-0 grid list-none grid-cols-4 gap-2 p-0">
       {weekStates(tester, today).map((state, i) => (
-        <li key={i} aria-label={`Semaine ${i + 1}\u00a0: ${STATES[state].label}`} className={`flex min-h-11 items-center justify-center gap-1 rounded-field border-2 border-solid text-[0.8824rem] font-bold ${STATES[state].look}`}>
+        <li key={i} aria-label={`Semaine ${i + 1}\u00a0: ${STATES[state].label}`} className={`flex min-h-11 items-center justify-center gap-1 rounded-field border-2 border-solid text-size-regular font-bold ${STATES[state].look}`}>
           <span aria-hidden="true">
             S{i + 1} {STATES[state].mark}
           </span>
@@ -48,11 +48,11 @@ export default function Testers() {
       <header className="screen-bar flex items-center px-5 md:px-page">
         <BackLink label="Aujourd’hui" onClick={back} />
       </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-10 md:px-page md:pb-10">
         <Terrain>
           <h1 className="title-screen">Qui revient</h1>
           {testers && testers.length > 0 && (
-            <p className="text-[1rem] leading-[1.4] text-body">
+            <p className="text-size-large leading-[1.4] text-body">
               <strong className="text-text">
                 {active} sur {testers.length} en semaine {TEST_WEEKS}.
               </strong>{' '}
@@ -70,21 +70,21 @@ export default function Testers() {
           </div>
         )}
         {!error && !testers && <p role="status">Lecture…</p>}
-        {!error && testers?.length === 0 && <p className="text-[1rem] leading-[1.4]">Personne n’a encore dit oui. La question s’affiche sur Aujourd’hui, chez chaque testeur.</p>}
+        {!error && testers?.length === 0 && <p className="text-size-large leading-[1.4]">Personne n’a encore dit oui. La question s’affiche sur Aujourd’hui, chez chaque testeur.</p>}
         {!error && testers && testers.length > 0 && (
           <>
             <ul className="m-0 flex list-none flex-col gap-3 p-0 md:grid md:grid-cols-2">
               {testers.map((t) => (
                 <li key={t.email} className="card flex flex-col gap-3 p-[18px]">
                   <div>
-                    <h2 className="text-[1rem] font-bold [overflow-wrap:anywhere]">{t.email}</h2>
-                    <p className="text-[0.9412rem] text-body">Depuis le {formatLong(t.startedOn)}</p>
+                    <h2 className="text-size-large font-bold [overflow-wrap:anywhere]">{t.email}</h2>
+                    <p className="text-size-medium text-body">Depuis le {formatLong(t.startedOn)}</p>
                   </div>
                   <Weeks tester={t} today={today} />
                 </li>
               ))}
             </ul>
-            <p className="text-[0.9412rem] leading-[1.4] text-body">Coche verte{'\u00a0'}: au moins une chose notée dans la semaine. Un testeur absent de la liste n’a pas dit oui.</p>
+            <p className="text-size-medium leading-[1.4] text-body">Coche verte{'\u00a0'}: au moins une chose notée dans la semaine. Un testeur absent de la liste n’a pas dit oui.</p>
           </>
         )}
       </main>

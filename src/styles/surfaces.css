@@ -1,0 +1,42 @@
+/* Surfaces : carte, carte cliquable, panneau, rangée qui défile. */
+@utility card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Un panneau qui monte du bas (feuille, panneau de la carte, balade en cours) : haut arrondi 24 px, ombre vers le haut. */
+@utility panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  box-shadow: var(--shadow-panel);
+}
+/* Carte blanche cliquable : toujours avec un chevron. */
+@utility card-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 14px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  text-decoration: none;
+  text-align: left;
+  transition: transform var(--dur-tap) var(--ease-out);
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Rangée qui défile à l'horizontale : jusqu'aux bords de l'écran, sans barre de défilement (iPhone et ordinateur). */
+@utility scroll-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

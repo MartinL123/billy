@@ -8,7 +8,7 @@ export function FeelingPicker({ value, onChange, disabled = false }: { value?: s
       {FEELINGS.map((f) => {
         const on = value === f.value
         return (
-          <button key={f.value} type="button" aria-pressed={on} disabled={disabled} onClick={() => onChange(on ? undefined : f.value)} className={`tap flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-field border-2 border-solid px-1 text-[0.9412rem] font-bold text-text ${on ? 'border-primary bg-primary-soft' : 'border-line-strong bg-surface'}`}>
+          <button key={f.value} type="button" aria-pressed={on} disabled={disabled} onClick={() => onChange(on ? undefined : f.value)} className={`tap flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-field border-2 border-solid px-1 text-size-medium font-bold text-text ${on ? 'border-primary bg-primary-soft' : 'border-line-strong bg-surface'}`}>
             <Face feeling={f.value} size={36} />
             {f.label}
           </button>

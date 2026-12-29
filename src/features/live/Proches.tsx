@@ -30,17 +30,17 @@ function Proches({ saved }: { saved: { proches?: Proche[]; ownerName?: string } 
   return (
     <section className="flex flex-col gap-2.5">
       <h2 className="title-section">Mes proches</h2>
-      <p className="text-[0.8824rem] leading-snug text-body">Pendant une balade, « Partager en direct » leur envoie un lien pour voir où vous êtes. Jamais automatique, jamais à la meute.</p>
+      <p className="text-size-regular leading-snug text-body">Pendant une balade, « Partager en direct » leur envoie un lien pour voir où vous êtes. Jamais automatique, jamais à la meute.</p>
       {proches.length > 0 && (
         <ul className="card m-0 flex list-none flex-col px-4 py-1">
           {proches.map((p, i) => (
             <li key={p.id} className={`flex min-h-14 items-center gap-3 py-2 ${i ? 'border-t border-divider' : ''}`}>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-base font-semibold">{p.name}</span>
-                {p.contact && <span className="truncate text-[0.7647rem] text-muted">{p.contact}</span>}
+                {p.contact && <span className="truncate text-size-caption text-muted">{p.contact}</span>}
                 {isNative() && <ProcheAddress proche={p} proches={proches} />}
               </span>
-              <button type="button" onClick={() => updateLivePrivate({ proches: proches.filter((x) => x.id !== p.id) })} aria-label={`Retirer ${p.name}`} className="btn-text min-h-11 px-3 text-[0.8824rem] text-danger">
+              <button type="button" onClick={() => updateLivePrivate({ proches: proches.filter((x) => x.id !== p.id) })} aria-label={`Retirer ${p.name}`} className="btn-text min-h-11 px-3 text-size-regular text-danger">
                 Retirer
               </button>
             </li>
@@ -84,7 +84,7 @@ function ProcheAddress({ proche, proches }: { proche: Proche; proches: Proche[] 
   }
   if (!editing)
     return (
-      <button type="button" onClick={() => setEditing(true)} aria-label={proche.address ? `Modifier l’adresse de ${proche.name}` : `Ajouter l’adresse de ${proche.name}`} className="btn-text -ml-1 min-h-11 self-start truncate px-1 text-left text-[0.8235rem]">
+      <button type="button" onClick={() => setEditing(true)} aria-label={proche.address ? `Modifier l’adresse de ${proche.name}` : `Ajouter l’adresse de ${proche.name}`} className="btn-text -ml-1 min-h-11 self-start truncate px-1 text-left text-size-small">
         {proche.address ? `${proche.address}${proche.home ? '' : ' (introuvable)'}` : '+ Son adresse'}
       </button>
     )

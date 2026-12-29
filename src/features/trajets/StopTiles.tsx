@@ -38,10 +38,10 @@ export function StopTiles({ stop, onPick, selected }: { stop: { lat: number; lng
           const color = tile.type ? routeMomentInfo(tile.type).color : '#5C6662'
           const on = selectedLabel === tile.label
           return (
-            <button key={tile.label} type="button" {...(selected ? { 'aria-pressed': on } : {})} onClick={() => (tile.type ? onPick(tile.type) : setOther(true))} className={`tap flex min-h-11 items-center gap-2 rounded-field border-2 border-solid px-2 py-1.5 text-left text-[0.8235rem] leading-tight font-bold text-text ${on ? 'bg-[#FBE6D4]' : 'bg-surface'}`} style={{ borderColor: on ? '#BF5519' : `${color}66` }}>
-              {tile.type ? <MomentIcon type={tile.type} size={24} /> : <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#5C6662] text-[0.8235rem] text-white">…</span>}
+            <button key={tile.label} type="button" {...(selected ? { 'aria-pressed': on } : {})} onClick={() => (tile.type ? onPick(tile.type) : setOther(true))} className={`tap flex min-h-11 items-center gap-2 rounded-field border-2 border-solid px-2 py-1.5 text-left text-size-small leading-tight font-bold text-text ${on ? 'bg-milestone-soft' : 'bg-surface'}`} style={{ borderColor: on ? '#BF5519' : `${color}66` }}>
+              {tile.type ? <MomentIcon type={tile.type} size={24} /> : <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#5C6662] text-size-small text-white">…</span>}
               <span className="min-w-0 flex-1">{tile.label}</span>
-              {on && <CheckIcon size={18} strokeWidth={2.6} className="shrink-0 text-[#BF5519]" />}
+              {on && <CheckIcon size={18} strokeWidth={2.6} className="shrink-0 text-action" />}
             </button>
           )
         })}
@@ -68,11 +68,11 @@ export function StopTiles({ stop, onPick, selected }: { stop: { lat: number; lng
 export function SuggestedMoment({ type, place, onConfirm }: { type: RouteMomentType; place?: string; onConfirm: (type: RouteMomentType) => void }) {
   const info = routeMomentInfo(type)
   return (
-    <button type="button" onClick={() => onConfirm(type)} aria-label={`Confirmer\u00a0: ${info.label}`} className="tap flex min-h-11 items-center gap-2 self-start rounded-full border-2 border-dashed bg-surface py-1 pr-3.5 pl-1 text-left text-[0.8824rem] leading-tight font-bold text-text" style={{ borderColor: `${info.color}99` }}>
+    <button type="button" onClick={() => onConfirm(type)} aria-label={`Confirmer\u00a0: ${info.label}`} className="tap flex min-h-11 items-center gap-2 self-start rounded-full border-2 border-dashed bg-surface py-1 pr-3.5 pl-1 text-left text-size-regular leading-tight font-bold text-text" style={{ borderColor: `${info.color}99` }}>
       <MomentIcon type={type} size={28} />
       <span className="flex flex-col">
         <span>{`${info.label}\u00a0?`}</span>
-        {place && <span className="text-[0.7647rem] font-medium text-muted">{`${place} · toucher pour confirmer`}</span>}
+        {place && <span className="text-size-caption font-medium text-muted">{`${place} · toucher pour confirmer`}</span>}
       </span>
     </button>
   )

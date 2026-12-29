@@ -42,7 +42,7 @@ export function WeightChart({ weights }: { weights: WithId<Weight>[] }) {
 
   return (
     <figure className="m-0 flex flex-col gap-1">
-      <div className="flex items-baseline justify-between gap-3 text-[0.7647rem]">
+      <div className="flex items-baseline justify-between gap-3 text-size-caption">
         <span aria-live="polite">
           <span className="font-bold text-text">{formatKg(active.kg)} kg</span>
           <span className="text-muted"> · {formatShort(active.date)}</span>
@@ -51,18 +51,18 @@ export function WeightChart({ weights }: { weights: WithId<Weight>[] }) {
       </div>
       <div ref={box}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="group" aria-label={`Courbe de poids, de ${formatKg(first.kg)} à ${formatKg(last.kg)} kilos${trend ? `, ${trend}` : ''}`}>
-          <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="#E6EAE7" strokeWidth="1" />
-          <line x1={x(active)} x2={x(active)} y1={PAD.top - 4} y2={H - PAD.bottom} stroke="#D3D9D6" strokeWidth="1" />
+          <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="var(--color-divider)" strokeWidth="1" />
+          <line x1={x(active)} x2={x(active)} y1={PAD.top - 4} y2={H - PAD.bottom} stroke="var(--color-border)" strokeWidth="1" />
           <polyline
             points={points.map((p) => `${x(p).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}
             fill="none"
-            stroke="#1E5A50"
+            stroke="var(--color-primary)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           {points.map((p) => (
-            <circle key={p.id} cx={x(p)} cy={y(p)} r={p.id === active.id ? 5 : 4} fill={p.id === active.id ? '#1E5A50' : '#FFFFFF'} stroke="#1E5A50" strokeWidth="2" />
+            <circle key={p.id} cx={x(p)} cy={y(p)} r={p.id === active.id ? 5 : 4} fill={p.id === active.id ? 'var(--color-primary)' : 'var(--color-surface)'} stroke="var(--color-primary)" strokeWidth="2" />
           ))}
           {/* Zones tactiles de 44 px autour des points. */}
           {points.map((p) => (
@@ -84,7 +84,7 @@ export function WeightChart({ weights }: { weights: WithId<Weight>[] }) {
           ))}
         </svg>
       </div>
-      <figcaption aria-hidden="true" className="flex justify-between text-[0.7647rem] text-muted">
+      <figcaption aria-hidden="true" className="flex justify-between text-size-caption text-muted">
         <span>{formatShort(first.date)}</span>
         <span>{formatShort(last.date)}</span>
       </figcaption>

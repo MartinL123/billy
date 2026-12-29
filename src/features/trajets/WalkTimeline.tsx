@@ -6,7 +6,7 @@ import { MomentIcon } from './momentIcons'
 
 /** Le rond d’une ligne de la frise : départ et retour en vert, arrêt numéroté, repère, moment rapide, cœur. */
 function EventDot({ event }: { event: TimelineEvent }) {
-  const base = 'flex size-[26px] shrink-0 items-center justify-center rounded-full text-[0.7059rem] font-bold text-white'
+  const base = 'flex size-[26px] shrink-0 items-center justify-center rounded-full text-size-tiny font-bold text-white'
   switch (event.kind) {
     case 'depart':
     case 'retour':
@@ -31,7 +31,7 @@ function EventDot({ event }: { event: TimelineEvent }) {
       )
     case 'heart':
       return (
-        <span aria-hidden="true" className={`${base} bg-[#C4423A]`}>
+        <span aria-hidden="true" className={`${base} bg-vet`}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" /></svg>
         </span>
       )
@@ -60,13 +60,13 @@ export function WalkTimeline({ events, startTime, preview = false, renderExtra, 
           const open = event.kind === 'stop' && onOpenStop ? () => onOpenStop(event.stopIndex) : undefined
           const head = (
             <>
-              {hasClock && <span className="pt-1 text-[0.7647rem] font-bold whitespace-nowrap text-muted tabular-nums">{clock}</span>}
+              {hasClock && <span className="pt-1 text-size-caption font-bold whitespace-nowrap text-muted tabular-nums">{clock}</span>}
               <EventDot event={event} />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-[0.9412rem] leading-snug font-semibold">{title}</span>
-                {detail && <span className="text-[0.8235rem] leading-snug text-muted">{detail}</span>}
+                <span className="text-size-medium leading-snug font-semibold">{title}</span>
+                {detail && <span className="text-size-small leading-snug text-muted">{detail}</span>}
                 {moment && (
-                  <span className="mt-1 flex items-center gap-1.5 self-start rounded-full py-0.5 pr-2.5 pl-0.5 text-[0.7647rem] font-bold whitespace-nowrap text-text" style={{ background: `${routeMomentInfo(moment.type).color}1F` }}>
+                  <span className="mt-1 flex items-center gap-1.5 self-start rounded-full py-0.5 pr-2.5 pl-0.5 text-size-caption font-bold whitespace-nowrap text-text" style={{ background: `${routeMomentInfo(moment.type).color}1F` }}>
                     <MomentIcon type={moment.type} size={20} />
                     {routeMomentInfo(moment.type).label}
                     {open && <PencilIcon size={13} className="opacity-60" />}

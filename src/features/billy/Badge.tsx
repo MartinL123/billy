@@ -14,7 +14,7 @@ const SEG = CIRC / MAX_LEVEL - GAP
 export function Badge({ bossId, acquired, size = 84, lit }: { bossId: string; acquired: number; size?: number; /** Couleur des segments allumés, à la place de celle du territoire. */ lit?: string }) {
   const territory = territoryOf(bossId)
   const mastered = acquired >= MAX_LEVEL
-  const litColor = mastered ? '#F2B544' : (lit ?? territory.color)
+  const litColor = mastered ? 'var(--color-gold)' : (lit ?? territory.color)
   const started = acquired > 0
   return (
     <span className="relative flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
@@ -33,9 +33,9 @@ export function Badge({ bossId, acquired, size = 84, lit }: { bossId: string; ac
             transform={`rotate(${-90 + (360 / MAX_LEVEL) * i + (GAP / 2 / CIRC) * 360} 42 42)`}
           />
         ))}
-        <circle cx="42" cy="42" r="28" fill={mastered ? '#F2B544' : started ? territory.color : territory.soft} />
+        <circle cx="42" cy="42" r="28" fill={mastered ? 'var(--color-gold)' : started ? territory.color : territory.soft} />
       </svg>
-      <span className="relative flex" style={{ color: mastered ? '#3D2A00' : started ? '#FFFFFF' : territory.color }}>
+      <span className="relative flex" style={{ color: mastered ? 'var(--color-gold-dark)' : started ? 'var(--color-surface)' : territory.color }}>
         <BossIcon bossId={bossId} size={Math.round(size * 0.34)} />
       </span>
     </span>

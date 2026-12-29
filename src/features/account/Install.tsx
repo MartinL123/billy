@@ -16,8 +16,8 @@ function Steps({ title, steps }: { title: string; steps: string[] }) {
       <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
         {steps.map((step, i) => (
           <li key={step} className="flex items-start gap-3">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-[0.8824rem] leading-none font-bold text-white">{i + 1}</span>
-            <span className="text-[1rem] leading-7">{step}</span>
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-size-regular leading-none font-bold text-white">{i + 1}</span>
+            <span className="text-size-large leading-7">{step}</span>
           </li>
         ))}
       </ol>
@@ -32,10 +32,10 @@ export function InstallGuide({ onBack, backLabel = 'Retour' }: { onBack: () => v
       <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label={backLabel} onClick={onBack} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-4 px-5 pt-1 pb-safe-10 md:px-page md:pb-10">
         <Terrain>
           <h1 className="title-screen">Mettre {APP_NAME} sur votre téléphone</h1>
-          <p className="mt-1.5 text-[1rem] leading-[1.4] text-body">Pas besoin de magasin d’applications : on l’ajoute à l’écran d’accueil, comme une app.</p>
+          <p className="mt-1.5 text-size-large leading-[1.4] text-body">Pas besoin de magasin d’applications : on l’ajoute à l’écran d’accueil, comme une app.</p>
         </Terrain>
         <div className="cols">
           <Steps

@@ -24,17 +24,17 @@ export function Bravo({ line, onClose, children }: { line: string; onClose: () =
         </span>
       ))}
       <main className="mx-auto flex w-full max-w-page flex-1 flex-col md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:gap-10 md:px-page md:py-10 land:grid land:grid-cols-[11fr_9fr] land:items-center land:gap-(--gap)">
-        <div className="relative flex flex-1 flex-col gap-3 px-5 pt-[calc(env(safe-area-inset-top)+10px)] md:flex-none md:px-0">
-          <button type="button" onClick={onClose} aria-label="Fermer la mission" className="mb-1 flex size-12 shrink-0 items-center justify-center self-end rounded-full border-0 bg-surface text-text md:fixed md:top-[calc(env(safe-area-inset-top)+24px)] md:right-(--gutter) md:z-10">
+        <div className="relative flex flex-1 flex-col gap-3 px-5 pt-safe-2.5 md:flex-none md:px-0">
+          <button type="button" onClick={onClose} aria-label="Fermer la mission" className="mb-1 flex size-12 shrink-0 items-center justify-center self-end rounded-full border-0 bg-surface text-text md:fixed md:top-safe-6 md:right-(--gutter) md:z-10">
             <CloseIcon size={22} />
           </button>
           <h1 className="titre-hero">Bravo à tous les deux</h1>
-          <p className="text-[1rem] leading-[1.4]">{line}</p>
+          <p className="text-size-large leading-[1.4]">{line}</p>
           <div className="mt-auto pt-3 pb-6 md:mt-0 md:pb-0">
             <TerrainScene scene="flair" clair className="h-[min(170px,20dvh)] md:h-[230px] [.texte-grand_&]:hidden" />
           </div>
         </div>
-        <section className="relative flex flex-col gap-3.5 rounded-t-panel bg-surface px-5 pt-6 pb-[calc(env(safe-area-inset-bottom)+16px)] text-text md:rounded-panel md:p-7">{children}</section>
+        <section className="relative flex flex-col gap-3.5 rounded-t-panel bg-surface px-5 pt-6 pb-safe-4 text-text md:rounded-panel md:p-7">{children}</section>
       </main>
     </div>
   )

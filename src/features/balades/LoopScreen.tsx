@@ -33,20 +33,20 @@ export default function LoopScreen() {
     <main className="fixed inset-0 mx-auto flex max-w-page flex-col bg-bg">
       <div className="relative min-h-0 flex-1">
         <WalkMap route={path} className="h-full" />
-        <div className="absolute top-0 left-0 z-10 px-4 pt-[calc(env(safe-area-inset-top)+4px)]">
+        <div className="absolute top-0 left-0 z-10 px-4 pt-safe-1">
           <span className="block rounded-full bg-surface/95 pr-1 shadow-float">
             <BackLink label="La carte" onClick={back} className="pl-[7px]" />
           </span>
         </div>
       </div>
-      <section aria-label={`Boucle pour ${dogName(dog)}`} className="panel flex flex-col gap-3 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+20px)]">
+      <section aria-label={`Boucle pour ${dogName(dog)}`} className="panel flex flex-col gap-3 px-5 pt-5 pb-safe-5">
         <div className="flex flex-col gap-0.5">
           <span className="text-primary surtitre">Boucle pour {dogName(dog)}</span>
           <h1 className="title-section">{item.name}</h1>
-          <p className="text-[0.9412rem] text-muted">{level} · déjà faite ensemble</p>
+          <p className="text-size-medium text-muted">{level} · déjà faite ensemble</p>
         </div>
         <Stats items={[{ value: formatRouteDistance(item.route.distanceM), label: 'Distance' }, { value: formatDuration(minutes), label: 'Durée' }]} />
-        <p className="text-[0.8824rem] leading-snug text-body">Le chemin reste affiché en pointillés pendant la balade.</p>
+        <p className="text-size-regular leading-snug text-body">Le chemin reste affiché en pointillés pendant la balade.</p>
         <Link to={`/balade-en-cours?depart=1&boucle=${encodeURIComponent(item.id)}`} className="tap btn btn-main">
           Partir en balade
         </Link>

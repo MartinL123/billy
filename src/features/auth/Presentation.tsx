@@ -18,7 +18,7 @@ const POINTS: { icon: ReactNode; tone: 'vert' | 'soin' | 'or'; title: string; te
  */
 export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; onSignIn: () => void }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-safe-6 pb-safe-5">
       {/* Petit écran (320 × 568) : le logo, le dessin et les précisions laissent la place à l’action principale. */}
       <Terrain className="md:hidden">
         <div className="flex items-center gap-3 [@media(max-height:640px)]:hidden">
@@ -28,7 +28,7 @@ export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; on
         <div className="mt-6 [@media(max-height:640px)]:mt-0">
           <BigTitle mot="même endroit">{APP_PITCH}</BigTitle>
         </div>
-        <p className="mt-1 text-[1.0588rem] leading-[1.4] text-body">Et chaque jour, un petit pas pensé pour lui.</p>
+        <p className="mt-1 text-size-lead leading-[1.4] text-body">Et chaque jour, un petit pas pensé pour lui.</p>
         <Scene scene="flair" name={APP_NAME} ground="rgba(20,63,56,.32)" className="mt-4 h-[130px] overflow-visible [.texte-grand_&]:hidden [@media(max-height:800px)]:hidden" />
       </Terrain>
       {/* Grand écran : la promesse est dans le panneau menthe. */}
@@ -38,14 +38,14 @@ export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; on
           <li key={p.title} className="flex items-center gap-3.5">
             <RoundIcon tone={p.tone}>{p.icon}</RoundIcon>
             <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-[1rem] font-bold">{p.title}</span>
-              <span className="text-[0.9412rem] leading-snug text-discret [@media(max-height:640px)]:hidden">{p.text}</span>
+              <span className="text-size-large font-bold">{p.title}</span>
+              <span className="text-size-medium leading-snug text-discret [@media(max-height:640px)]:hidden">{p.text}</span>
             </span>
           </li>
         ))}
       </ul>
       <div className="mt-auto flex flex-col gap-2 pt-5 md:pt-8">
-        <p className="mb-1 text-center text-[0.9412rem] text-balance text-discret">{onCreate ? 'Gratuit, et jamais de reproche.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
+        <p className="mb-1 text-center text-size-medium text-balance text-discret">{onCreate ? 'Gratuit, et jamais de reproche.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
         {onCreate && (
           <button type="button" onClick={onCreate} className="btn btn-main">
             Commencer

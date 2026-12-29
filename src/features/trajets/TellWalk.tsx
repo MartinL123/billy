@@ -60,12 +60,12 @@ export default function TellWalk() {
 
   if (done)
     return (
-      <main className="mx-auto flex min-h-dvh max-w-page flex-col justify-end gap-4 px-5 pt-[calc(env(safe-area-inset-top)+24px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+      <main className="mx-auto flex min-h-dvh max-w-page flex-col justify-end gap-4 px-5 pt-safe-6 pb-safe-6">
         <span className="anim-pop flex size-16 items-center justify-center self-center rounded-full bg-primary text-white">
           <CheckIcon size={34} />
         </span>
         <h1 className="title-screen text-center">C’est raconté !</h1>
-        <p className="text-center text-[0.9412rem] text-body">{placed.current ? `Ses arrêts ont leur histoire. Vous les retrouvez dans la fiche de la balade.` : `Rien de noté cette fois. Vous pourrez y revenir depuis la fiche de la balade.`}</p>
+        <p className="text-center text-size-medium text-body">{placed.current ? `Ses arrêts ont leur histoire. Vous les retrouvez dans la fiche de la balade.` : `Rien de noté cette fois. Vous pourrez y revenir depuis la fiche de la balade.`}</p>
         {SHOW_BONES && gained > 0 && <Stats items={[{ value: String(placed.current), label: placed.current > 1 ? 'Arrêts racontés' : 'Arrêt raconté' }, { value: `+${gained}`, label: 'Os gagnés' }]} className="self-stretch" />}
         <button type="button" onClick={back} className="btn btn-main mt-2 min-h-14">
           Voir la balade
@@ -93,18 +93,18 @@ export default function TellWalk() {
   const onlyStops = queue.every((q) => q.kind === 'stop')
   return (
     <div className="mx-auto flex min-h-dvh max-w-page flex-col">
-      <header className="flex items-center justify-between bg-bg px-4 pt-[calc(env(safe-area-inset-top)+4px)] pb-1">
+      <header className="flex items-center justify-between bg-bg px-4 pt-safe-1 pb-1">
         <BackLink label="La balade" onClick={back} />
-        <span className="text-[0.8235rem] font-semibold whitespace-nowrap text-muted tabular-nums" aria-live="polite">
+        <span className="text-size-small font-semibold whitespace-nowrap text-muted tabular-nums" aria-live="polite">
           {onlyStops ? 'Arrêt ' : ''}
           {step + 1} sur {queue.length}
         </span>
       </header>
       <WalkMap route={route} focus={{ lat: place.lat, lng: place.lng, ...(item.kind === 'stop' ? { number: item.stopIndex + 1 } : {}) }} className="h-[38dvh] min-h-[180px]" />
-      <main key={step} className="anim-in flex flex-1 flex-col gap-3 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+20px)]">
+      <main key={step} className="anim-in flex flex-1 flex-col gap-3 px-5 pt-4 pb-safe-5">
         <span className="surtitre text-primary">{item.kind === 'stop' ? `Arrêt ${item.stopIndex + 1}` : 'Repère posé pendant la balade'}</span>
         <h1 className="title-section -mt-2">Que s’est-il passé ici ?</h1>
-        <p className="-mt-1 text-[0.9412rem] text-muted">{[when, stop ? `${durationText(stop.durS)} d’arrêt` : undefined, street].filter(Boolean).join(' · ')}</p>
+        <p className="-mt-1 text-size-medium text-muted">{[when, stop ? `${durationText(stop.durS)} d’arrêt` : undefined, street].filter(Boolean).join(' · ')}</p>
         <StopTiles
           stop={place}
           {...(told ? { selected: told.type } : {})}
@@ -118,7 +118,7 @@ export default function TellWalk() {
         {told && (
           <div className="flex flex-wrap items-center gap-x-4">
             <ToProfile reaction={momentReaction(told)} />
-            <button type="button" onClick={removeTold} className="btn-text -ml-1 text-[0.8824rem] text-muted">
+            <button type="button" onClick={removeTold} className="btn-text -ml-1 text-size-regular text-muted">
               Retirer ce repère
             </button>
           </div>

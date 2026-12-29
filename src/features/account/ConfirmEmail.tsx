@@ -32,7 +32,7 @@ export function ConfirmEmail({ online }: { online: boolean }) {
     }
   }
   return (
-    <section aria-label="Confirmer votre e-mail" className="flex flex-col gap-2 rounded-field bg-info-soft px-4 py-3 text-[0.8824rem] leading-snug text-info-ink">
+    <section aria-label="Confirmer votre e-mail" className="flex flex-col gap-2 rounded-field bg-info-soft px-4 py-3 text-size-regular leading-snug text-info-ink">
       <p className="[overflow-wrap:anywhere]">
         <strong>Confirmez votre e-mail.</strong> Touchez le lien envoyé à {currentEmail()}. Cette adresse servira si vous oubliez votre mot de passe.
       </p>

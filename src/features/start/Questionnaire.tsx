@@ -46,11 +46,11 @@ import { BossIcon } from '../training/BossIcon'
 import { Result } from './Result'
 import { errorText } from '../../firebase/errors'
 
-const label = 'text-[1rem] font-bold'
-const input = 'field min-h-14 text-[1rem]'
+const label = 'text-size-large font-bold'
+const input = 'field min-h-14 text-size-large'
 const option = (on: boolean) =>
   `flex min-h-[64px] w-full items-center gap-3.5 rounded-field border-2 border-solid px-4 py-3 text-left ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`
-const chipClass = (on: boolean) => `min-h-12 rounded-full border-2 border-solid px-4 text-left text-[0.8824rem] leading-tight font-semibold ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`
+const chipClass = (on: boolean) => `min-h-12 rounded-full border-2 border-solid px-4 text-left text-size-regular leading-tight font-semibold ${on ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text'}`
 
 function Tick({ on }: { on: boolean }) {
   return (
@@ -293,7 +293,7 @@ export default function Questionnaire() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-4 px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+20px)] md:max-w-[680px] md:pt-10 md:pb-16">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-4 px-5 pt-safe-3 pb-safe-5 md:max-w-[680px] md:pt-10 md:pb-16">
       <Terrain>
         <header className="flex flex-col gap-3">
           {/* « Retour » toujours en haut à gauche, sur toutes les questions (audit R-019). */}
@@ -324,7 +324,7 @@ export default function Questionnaire() {
         {step.kind !== 'fin' && step.kind !== 'skill' && (
           <div className="flex flex-col gap-2">
             <h1 className="title-screen">{title}</h1>
-            {step.help && <p className="text-[1rem] leading-snug text-muted">{g(step.help)}</p>}
+            {step.help && <p className="text-size-large leading-snug text-muted">{g(step.help)}</p>}
           </div>
         )}
 
@@ -340,7 +340,7 @@ export default function Questionnaire() {
           />
         )}
 
-        {step.kind === 'longtext' && <textarea aria-label={title} rows={3} value={draft[step.id] ?? ''} onChange={(e) => set(step.id, e.target.value)} className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-[1rem] leading-[1.45] text-text" />}
+        {step.kind === 'longtext' && <textarea aria-label={title} rows={3} value={draft[step.id] ?? ''} onChange={(e) => set(step.id, e.target.value)} className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-size-large leading-[1.45] text-text" />}
 
         {step.kind === 'date' && (
           <div className="flex flex-col gap-2.5">
@@ -355,7 +355,7 @@ export default function Questionnaire() {
               return (
                 <button key={value} type="button" role="radio" aria-checked={on} onClick={() => set(step.id, on ? '' : value)} className={option(on)}>
                   <Tick on={on} />
-                  <span className="text-[1.1176rem] font-bold">{g(text)}</span>
+                  <span className="text-size-subtitle font-bold">{g(text)}</span>
                 </button>
               )
             })}
@@ -365,7 +365,7 @@ export default function Questionnaire() {
                   Quand ? <span className="font-normal text-muted">(facultatif)</span>
                 </span>
                 <NativePickerInput type="date" min={today} value={draft['sterilise-date'] ?? ''} onChange={(e) => set('sterilise-date', e.target.value)} className={`${input} px-3`} />
-                <span className="text-[0.8824rem] text-muted">{draft['sterilise-date'] ? 'Un rappel s’ajoutera dans Santé.' : 'Sans date, Santé vous rappellera de prendre rendez-vous.'}</span>
+                <span className="text-size-regular text-muted">{draft['sterilise-date'] ? 'Un rappel s’ajoutera dans Santé.' : 'Sans date, Santé vous rappellera de prendre rendez-vous.'}</span>
               </label>
             )}
           </div>
@@ -378,7 +378,7 @@ export default function Questionnaire() {
               return (
                 <button key={value} type="button" role="checkbox" aria-checked={on} onClick={() => set(step.id, (on ? choices.filter((c) => c !== value) : [...choices, value]).join('|'))} className={`${option(on)} gap-2.5 px-3`}>
                   <Tick on={on} />
-                  <span className="text-[1rem] leading-tight font-bold">{g(text)}</span>
+                  <span className="text-size-large leading-tight font-bold">{g(text)}</span>
                 </button>
               )
             })}
@@ -424,7 +424,7 @@ export default function Questionnaire() {
                   <NativePickerInput aria-label="Date de la prochaine séance" type="date" min={today} value={draft['educateur-date'] ?? ''} onChange={(e) => set('educateur-date', e.target.value)} className={`${input} min-w-0 px-3`} />
                   <NativePickerInput aria-label="Heure de la prochaine séance" type="time" value={draft['educateur-heure'] ?? ''} onChange={(e) => set('educateur-heure', e.target.value)} className={`${input} w-[120px] px-3`} />
                 </div>
-                <p className="text-[0.8824rem] text-muted">Elle s’ajoutera dans Santé.</p>
+                <p className="text-size-regular text-muted">Elle s’ajoutera dans Santé.</p>
               </fieldset>
             )}
           </>
@@ -440,7 +440,7 @@ export default function Questionnaire() {
               <ul className="card m-0 flex list-none flex-col p-0">
                 {reactions.map((reaction, i) => (
                   <li key={reaction.situation} className={`flex items-center gap-3 px-4 py-2.5 ${i ? 'border-t border-divider' : ''}`}>
-                    <span className="flex-1 text-[1rem] leading-snug">{reactionSentence(reaction)}</span>
+                    <span className="flex-1 text-size-large leading-snug">{reactionSentence(reaction)}</span>
                     <button type="button" aria-label={`Retirer : ${reaction.situation}`} onClick={() => setReactions(reactions.filter((r) => r !== reaction))} className="btn btn-tertiary min-h-12 shrink-0 px-3">
                       Retirer
                     </button>
@@ -449,7 +449,7 @@ export default function Questionnaire() {
               </ul>
             )}
             <fieldset className="m-0 flex flex-col gap-3 rounded-card border-2 border-dashed border-line-strong p-4">
-              <legend className="px-1 text-[1rem] font-bold">Ajouter une phrase</legend>
+              <legend className="px-1 text-size-large font-bold">Ajouter une phrase</legend>
               <label className="flex flex-col gap-2">
                 <span className={label}>Quand…</span>
                 <input value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={g('il croise un vélo')} autoComplete="off" className={input} />
@@ -491,7 +491,7 @@ export default function Questionnaire() {
                 return (
                   <button key={value} type="button" role="radio" aria-checked={on} onClick={() => setSkillDraft({ ...skillDraft, [skill.id]: value })} className={option(on)}>
                     <Tick on={on} />
-                    <span className="text-[1.1176rem] font-bold">{text}</span>
+                    <span className="text-size-subtitle font-bold">{text}</span>
                   </button>
                 )
               })}
@@ -505,7 +505,7 @@ export default function Questionnaire() {
               const below: SkillAnswer = i === 0 ? 'dehors' : 'anime'
               return (
                 <fieldset key={value} className="m-0 flex flex-col gap-2 border-0 p-0">
-                  <legend className="mb-2 p-0 text-[1.1176rem] font-bold">{question}</legend>
+                  <legend className="mb-2 p-0 text-size-subtitle font-bold">{question}</legend>
                   <div className="grid grid-cols-2 gap-2">
                     <button type="button" aria-pressed={yes} onClick={() => setSkillDraft({ ...skillDraft, [skill.id]: value })} className={`btn ${yes ? 'btn-on' : 'btn-tertiary'}`}>
                       Oui
@@ -523,7 +523,7 @@ export default function Questionnaire() {
         {step.kind === 'fin' && <Result />}
 
         {error && (
-          <p role="alert" className="text-[0.8824rem] font-semibold text-danger">
+          <p role="alert" className="text-size-regular font-semibold text-danger">
             {error}
           </p>
         )}

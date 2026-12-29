@@ -55,8 +55,8 @@ export function SpotDetails({ spot, votes, dogs, meters, children }: Props) {
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {tips.map((t) => (
               <li key={`${t.by}-${t.date}`} className="flex flex-col gap-0.5">
-                <p className="m-0 text-[1rem] leading-snug">« {t.text} »</p>
-                <p className="m-0 text-[0.8235rem] text-muted">
+                <p className="m-0 text-size-large leading-snug">« {t.text} »</p>
+                <p className="m-0 text-size-small text-muted">
                   {t.by} · {formatLong(t.date)}
                 </p>
               </li>
@@ -67,7 +67,7 @@ export function SpotDetails({ spot, votes, dogs, meters, children }: Props) {
       {pills.length > 0 && (
         <ul aria-label="Infos" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
           {pills.map((i) => (
-            <li key={i} className="rounded-full bg-primary-soft px-3 py-1 text-[0.8824rem] font-semibold text-primary-dark">
+            <li key={i} className="rounded-full bg-primary-soft px-3 py-1 text-size-regular font-semibold text-primary-dark">
               {i}
             </li>
           ))}

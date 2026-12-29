@@ -41,8 +41,8 @@ function DayHead() {
   return (
     <header className="mb-5 flex items-center gap-3">
       <div className="min-w-0 flex-1 leading-[1.35]">
-        <h1 className="text-[1rem] font-bold [overflow-wrap:anywhere]">La journée {ofDog(dog)}</h1>
-        <p className="text-[0.9412rem] text-body">{formatDayHeading(useToday())}</p>
+        <h1 className="text-size-large font-bold [overflow-wrap:anywhere]">La journée {ofDog(dog)}</h1>
+        <p className="text-size-medium text-body">{formatDayHeading(useToday())}</p>
       </div>
       <Link to="/profil" aria-label={`Le profil ${ofDog(dog)}`} className="tap flex rounded-full border-3 border-solid border-surface no-underline md:hidden">
         <DogPhoto size={50} />
@@ -65,7 +65,7 @@ function MissionTop({ allDone }: { allDone: boolean }) {
         <Terrain scene={<TerrainScene scene="flair" className={sceneClass} />}>
           {head}
           <BigTitle as="h2" mot={allDone ? undefined : 'faite'}>{allDone ? 'C’est tout pour aujourd’hui' : 'Sa mission est faite'}</BigTitle>
-          <p className="text-[1rem] leading-[1.4] text-body">{allDone ? `${name} a eu sa mission et ses trois sorties. Belle soirée à tous les deux.` : 'Bravo à tous les deux. Il reste ses sorties, à votre rythme.'}</p>
+          <p className="text-size-large leading-[1.4] text-body">{allDone ? `${name} a eu sa mission et ses trois sorties. Belle soirée à tous les deux.` : 'Bravo à tous les deux. Il reste ses sorties, à votre rythme.'}</p>
         </Terrain>
       </section>
     )
@@ -92,7 +92,7 @@ function MissionTop({ allDone }: { allDone: boolean }) {
           {head}
           <p className="eyebrow">Sa mission</p>
           <BigTitle as="h2">{mission.title}</BigTitle>
-          <p className="text-[1rem] leading-[1.4] text-body">{mission.detail}</p>
+          <p className="text-size-large leading-[1.4] text-body">{mission.detail}</p>
         </Terrain>
       </section>
     )
@@ -115,7 +115,7 @@ function MissionTop({ allDone }: { allDone: boolean }) {
           {first ? 'Sa première mission' : 'Sa mission'} · {minutes}{' '}min
         </p>
         <BigTitle as="h2">{missionTitle(exercise)}</BigTitle>
-        <p className="text-[1rem] leading-[1.4] text-body">{goalPurpose(quest.bossId)}</p>
+        <p className="text-size-large leading-[1.4] text-body">{goalPurpose(quest.bossId)}</p>
       </Terrain>
     </section>
   )
@@ -163,7 +163,7 @@ function useCareRow(): ReactNode {
       title={care.title}
       detail={plannedShort(care.date, today)}
       action={
-        <button type="button" onClick={check} aria-label={`C’est fait\u00a0: ${care.title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
+        <button type="button" onClick={check} aria-label={`C’est fait\u00a0: ${care.title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-size-medium text-primary-dark">
           C’est fait
         </button>
       }
@@ -185,7 +185,7 @@ function useWeighRow(): ReactNode {
       title={title}
       detail={last ? `Pesé le ${formatShort(last, parseISO(today).y)}` : 'Pour suivre sa croissance'}
       action={
-        <Link to="/sante/poids?ajouter=1" aria-label={`Peser\u00a0: ${title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
+        <Link to="/sante/poids?ajouter=1" aria-label={`Peser\u00a0: ${title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-size-medium text-primary-dark">
           Peser
         </Link>
       }
@@ -201,7 +201,7 @@ function NextToday({ outings, allDone }: { outings: ReactNode; allDone: boolean 
   const weigh = useWeighRow()
   return (
     <section aria-labelledby="ensuite" className="flex flex-col gap-4">
-      <h2 id="ensuite" className="title-section md:text-[1.5294rem]">
+      <h2 id="ensuite" className="title-section md:text-size-headline">
         {allDone ? 'Sa journée' : 'Ensuite, aujourd’hui'}
       </h2>
       <div className="flex flex-col gap-4 land:grid land:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] land:items-start land:gap-(--gap) [.texte-tres-grand_&]:flex">
@@ -239,7 +239,7 @@ function UnfinishedWalk() {
   return (
     <section aria-label="Balade en cours" className="card flex flex-col gap-3 p-[18px]">
       <h2 className="title-section">{walk.stoppedAt ? 'Balade à enregistrer' : `Balade en cours · ${minutes < 1 ? 'à l’instant' : minutesLabel(minutes)}`}</h2>
-      <p className="text-[1rem] leading-[1.4] text-body">{walk.stoppedAt ? 'Elle est gardée sur l’iPhone. Terminez-la pour l’ajouter au Journal.' : walk.recording ? 'Le GPS l’enregistre, même écran verrouillé.' : 'L’enregistrement s’est arrêté quand l’app s’est fermée.'}</p>
+      <p className="text-size-large leading-[1.4] text-body">{walk.stoppedAt ? 'Elle est gardée sur l’iPhone. Terminez-la pour l’ajouter au Journal.' : walk.recording ? 'Le GPS l’enregistre, même écran verrouillé.' : 'L’enregistrement s’est arrêté quand l’app s’est fermée.'}</p>
       <div className="flex gap-2.5">
         {WALK_MAP && !walk.stoppedAt && (
           <Link to="/balade-en-cours" className="btn btn-secondary flex-1 text-primary-dark">

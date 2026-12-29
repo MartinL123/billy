@@ -21,7 +21,7 @@ export function ProfileScreen({ title, children }: { title: string; children: Re
       <header className="screen-bar flex items-center px-5 md:px-page">
         <BackLink label="Profil" onClick={back} />
       </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-10 md:px-page md:pb-10">
         <Terrain>
           <h1 className="title-screen">{title}</h1>
         </Terrain>
@@ -97,11 +97,11 @@ export function DataAccount() {
     <section className="flex flex-col gap-3">
       <h2 className="title-section">Votre espace</h2>
       <div className="card flex flex-col gap-3 p-[18px]">
-        <p role="status" className={`flex items-center gap-2.5 text-[0.9412rem] font-semibold ${pendingCount ? 'text-info' : 'text-primary'}`}>
+        <p role="status" className={`flex items-center gap-2.5 text-size-medium font-semibold ${pendingCount ? 'text-info' : 'text-primary'}`}>
           {pendingCount ? <CloudPendingIcon size={20} className="shrink-0" /> : <CloudCheckIcon size={20} className="shrink-0" />}
           {pendingCount ? (pendingCount > 1 ? `${pendingCount} éléments en attente d’envoi` : '1 élément en attente d’envoi') : 'Tout est enregistré'}
         </p>
-        <p className="text-[0.9412rem] font-semibold">{usageLabel(space, quota)}</p>
+        <p className="text-size-medium font-semibold">{usageLabel(space, quota)}</p>
         <div className="h-2.5 overflow-hidden rounded-full bg-placeholder" role="img" aria-label={usageLabel(space, quota)}>
           <div className={`h-full rounded-full ${ok ? 'bg-primary' : 'bg-milestone'}`} style={{ width: `${Math.min(100, Math.max(2, (space / quota) * 100))}%` }} />
         </div>

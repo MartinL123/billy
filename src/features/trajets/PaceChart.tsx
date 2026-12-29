@@ -41,7 +41,7 @@ export function PaceChart({ route, onScrub }: { route: Route; onScrub: (at: { la
   return (
     <div className="flex flex-col gap-2">
       {/* La ligne du doigt : réservée (pas de saut de mise en page), vide tant qu’on ne touche pas. */}
-      <p aria-hidden="true" className="m-0 min-h-[1.3em] text-[0.8824rem] leading-snug font-semibold text-text">
+      <p aria-hidden="true" className="m-0 min-h-[1.3em] text-size-regular leading-snug font-semibold text-text">
         {info ? (
           <>
             <span className="tabular-nums">{[info.clock, kmhText(info.kmh)].filter(Boolean).join(' · ')}</span>
@@ -77,7 +77,7 @@ export function PaceChart({ route, onScrub }: { route: Route; onScrub: (at: { la
           })}
         </svg>
       </div>
-      <ul aria-hidden="true" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[0.8235rem] text-muted">
+      <ul aria-hidden="true" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-size-small text-muted">
         {(['tranquille', 'rapide', 'arret'] as const).map((c) => (
           <li key={c} className="flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-4 rounded-full" style={{ background: COLORS[c] }} />

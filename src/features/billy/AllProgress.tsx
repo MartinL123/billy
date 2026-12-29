@@ -22,7 +22,7 @@ export default function AllProgress() {
       <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="Apprendre" onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-4 px-5 pt-2 pb-safe-10 md:px-page md:pb-10">
         <Terrain>
           <h1 className="title-screen">Ses progrès</h1>
         </Terrain>

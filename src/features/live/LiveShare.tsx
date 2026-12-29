@@ -78,7 +78,7 @@ export function LiveShareBanner({ className = '' }: { className?: string }) {
   return (
     <div role="status" className={`flex min-h-11 items-center gap-2.5 rounded-field bg-primary-soft py-1 pr-1 pl-3.5 text-primary-dark ${className}`}>
       <span aria-hidden="true" className="live-dot size-2.5 shrink-0 rounded-full bg-primary" />
-      <span className="min-w-0 flex-1 text-[0.8824rem] font-semibold">Partagé en direct avec {withNames(share.with)}</span>
+      <span className="min-w-0 flex-1 text-size-regular font-semibold">Partagé en direct avec {withNames(share.with)}</span>
       <button
         type="button"
         onClick={() => {
@@ -101,7 +101,7 @@ export function LiveShareLine({ startedAt, points }: { startedAt: string; points
   return (
     <>
       <button type="button" role="switch" aria-checked="false" onClick={() => setOpen(true)} className="flex min-h-11 items-center gap-3 border-0 bg-transparent p-0 text-left">
-        <span className="flex-1 text-[0.9412rem] font-semibold">Partager en direct</span>
+        <span className="flex-1 text-size-medium font-semibold">Partager en direct</span>
         {/* Un interrupteur éteint : le toucher ouvre le choix des proches. */}
         <span aria-hidden="true" className="relative h-[31px] w-[51px] shrink-0 rounded-full bg-[#D5DCD9]">
           <span className="absolute top-[2px] left-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)]" />
@@ -195,8 +195,8 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
     return (
       <Sheet label="Lien à envoyer" onClose={onClose}>
         <h2 className="title-section mt-1">Lien à envoyer</h2>
-        <p className="text-[0.9412rem] leading-snug text-body">Envoyez-le par Messages ou WhatsApp. Il s’arrête à la fin de la balade.</p>
-        <p className="card px-4 py-3 text-[0.8824rem] break-all select-all" data-testid="lien-suivre">
+        <p className="text-size-medium leading-snug text-body">Envoyez-le par Messages ou WhatsApp. Il s’arrête à la fin de la balade.</p>
+        <p className="card px-4 py-3 text-size-regular break-all select-all" data-testid="lien-suivre">
           {link}
         </p>
         <button type="button" onClick={onClose} className="btn btn-main">
@@ -208,10 +208,10 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
   return (
     <Sheet label="Partager en direct" onClose={onClose}>
       <h2 className="title-section mt-1">Partager en direct</h2>
-      <p className="text-[0.9412rem] leading-snug text-body">Vos proches voient où vous êtes et depuis quand, sans compte. Rien d’autre. Le lien s’arrête à la fin de la balade.</p>
+      <p className="text-size-medium leading-snug text-body">Vos proches voient où vous êtes et depuis quand, sans compte. Rien d’autre. Le lien s’arrête à la fin de la balade.</p>
       {proches.length > 0 && (
         <fieldset className="m-0 flex flex-col border-0 p-0">
-          <legend className="mb-1 text-[0.8824rem] font-semibold">Une ou deux personnes</legend>
+          <legend className="mb-1 text-size-regular font-semibold">Une ou deux personnes</legend>
           {proches.map((p, i) => {
             const on = chosen.includes(p.id)
             return (
@@ -219,7 +219,7 @@ function LiveShareSheet({ startedAt, points, onClose }: { startedAt: string; poi
                 <input type="checkbox" checked={on} disabled={!on && chosen.length >= MAX_CHOSEN} onChange={() => toggle(p.id)} className="size-6 shrink-0 accent-primary" />
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-base font-semibold">{p.name}</span>
-                  {p.contact && <span className="truncate text-[0.7647rem] text-muted">{p.contact}</span>}
+                  {p.contact && <span className="truncate text-size-caption text-muted">{p.contact}</span>}
                 </span>
               </label>
             )

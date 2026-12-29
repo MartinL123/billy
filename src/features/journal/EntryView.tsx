@@ -56,9 +56,9 @@ export default function EntryView() {
       <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label={backLabel} onClick={back} />
       </header>
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-4 px-5 pt-2 pb-safe-10 md:px-page md:pb-10">
         <Terrain>
-          {route && <p className="text-[0.9412rem] text-body">{formatDayHeading(entry.date)}</p>}
+          {route && <p className="text-size-medium text-body">{formatDayHeading(entry.date)}</p>}
           <h1 className="title-screen [overflow-wrap:anywhere]">{route ? title || 'Balade' : `Le ${formatLong(entry.date).replace(' ', '\u00a0')}`}</h1>
         </Terrain>
         <div className="cols">
@@ -80,7 +80,7 @@ export default function EntryView() {
               </section>
             )}
             <Pending show={entry.pending} />
-            {text && <p className="text-[1.1176rem] leading-[1.45] whitespace-pre-wrap">{text}</p>}
+            {text && <p className="text-size-subtitle leading-[1.45] whitespace-pre-wrap">{text}</p>}
             <MomentChips entry={entry} />
             {/* Visiteur (T-048) : il regarde le souvenir, sans le partager ni le modifier. */}
             {!readOnly && (
@@ -124,14 +124,14 @@ export function SharedWithPack({ entry, dogName }: { entry: { id: string; date: 
   }
   if (!shared)
     return (
-      <button type="button" disabled={busy} onClick={share} className="btn-text min-h-12 self-start px-2 text-[0.8824rem] underline">
+      <button type="button" disabled={busy} onClick={share} className="btn-text min-h-12 self-start px-2 text-size-regular underline">
         Partager avec la meute
       </button>
     )
   return (
     <div className="flex items-center gap-3 rounded-field bg-primary-soft px-4 py-2">
-      <span className="flex-1 text-[0.8824rem] font-semibold text-primary-dark">Partagé avec la meute</span>
-      <button type="button" onClick={() => unshareMoment(entry.id)} className="btn-text min-h-11 px-3 text-[0.8824rem]">
+      <span className="flex-1 text-size-regular font-semibold text-primary-dark">Partagé avec la meute</span>
+      <button type="button" onClick={() => unshareMoment(entry.id)} className="btn-text min-h-11 px-3 text-size-regular">
         Retirer
       </button>
     </div>

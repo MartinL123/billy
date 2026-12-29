@@ -37,7 +37,7 @@ export function BonesGained({ amount, label }: { amount: number; label?: string 
     <span className="inline-flex items-center gap-1.5">
       {label && <span>{label}</span>}
       {amount > 0 && (
-        <span className="inline-flex items-center gap-1 font-bold text-[#F7D58A]">
+        <span className="inline-flex items-center gap-1 font-bold text-gold-light">
           <BoneIcon size={20} className="bone-jump" />+{amount} os
         </span>
       )}

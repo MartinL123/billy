@@ -67,8 +67,8 @@ export function Postcard({ input, date, onClose }: { input: PostcardInput; date:
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Carte postale de la balade" className="fixed inset-0 z-50 flex animate-fade flex-col bg-[#0F1412]">
-      <div className="flex items-center px-3 pt-[calc(env(safe-area-inset-top)+8px)]">
-        <button ref={closeRef} type="button" onClick={onClose} className="whitespace-nowrap flex min-h-12 items-center gap-2 rounded-full border-2 border-solid border-white/70 bg-black/40 px-4 text-[1rem] font-bold text-white">
+      <div className="flex items-center px-3 pt-safe-2">
+        <button ref={closeRef} type="button" onClick={onClose} className="whitespace-nowrap flex min-h-12 items-center gap-2 rounded-full border-2 border-solid border-white/70 bg-black/40 px-4 text-size-large font-bold text-white">
           <CloseIcon size={20} />
           Fermer
         </button>
@@ -77,12 +77,12 @@ export function Postcard({ input, date, onClose }: { input: PostcardInput; date:
         {image ? (
           <img src={image.url} width={POSTCARD_W} height={POSTCARD_H} alt={`Carte postale : ${input.title}, ${input.line}, ${input.dateLine}`} className="max-h-full w-auto max-w-full rounded-[12px] object-contain shadow-[0_8px_30px_rgba(0,0,0,0.4)]" />
         ) : (
-          <p role="status" className="text-center text-[1rem] text-white/85">
+          <p role="status" className="text-center text-size-large text-white/85">
             {failed ? 'La carte postale n’a pas pu se préparer. Réessayez dans un moment.' : 'La carte postale se prépare…'}
           </p>
         )}
       </div>
-      <div className="flex flex-col gap-2 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <div className="flex flex-col gap-2 px-5 pt-1 pb-safe-4">
         {image && (canShare ? (
           <button type="button" onClick={() => void share()} className="btn btn-main w-full">
             Partager
@@ -92,7 +92,7 @@ export function Postcard({ input, date, onClose }: { input: PostcardInput; date:
             Enregistrer l’image
           </a>
         ))}
-        {image && <p className="m-0 text-center text-[0.8824rem] leading-snug text-white/80">{note ?? (canShare ? 'Le début et la fin du trajet sont retirés : votre adresse ne se devine pas.' : 'Ou appuyez longuement sur l’image pour l’enregistrer dans Photos. Le début et la fin du trajet sont retirés.')}</p>}
+        {image && <p className="m-0 text-center text-size-regular leading-snug text-white/80">{note ?? (canShare ? 'Le début et la fin du trajet sont retirés : votre adresse ne se devine pas.' : 'Ou appuyez longuement sur l’image pour l’enregistrer dans Photos. Le début et la fin du trajet sont retirés.')}</p>}
       </div>
     </div>,
     document.body,

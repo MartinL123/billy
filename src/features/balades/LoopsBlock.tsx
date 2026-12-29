@@ -18,7 +18,7 @@ export function LoopsBlock({ loops, titles, picked, onPick, onHide, headRef }: {
         <h2 id="idees-titre" className="title-card">
           Idées de balade
         </h2>
-        <button type="button" onClick={onHide} className="-mr-2 min-h-11 border-0 bg-transparent px-2 text-[0.8235rem] font-bold text-primary">
+        <button type="button" onClick={onHide} className="-mr-2 min-h-11 border-0 bg-transparent px-2 text-size-small font-bold text-primary">
           Masquer
         </button>
       </div>
@@ -33,8 +33,8 @@ export function LoopsBlock({ loops, titles, picked, onPick, onHide, headRef }: {
               className={`tap flex h-full w-full flex-col overflow-hidden rounded-field border-2 border-solid bg-bg p-0 text-left text-text ${picked === loop.item.id ? 'border-primary' : 'border-transparent'}`}
             >
               <RouteMap route={{ points: loop.item.route.points, moments: [] }} height={58} pad={9} />
-              <span className="flex min-w-0 flex-col px-2 pt-1.5 pb-2 text-[0.7647rem] leading-tight text-body">
-                <b className="line-clamp-2 text-[0.8235rem] text-text">{titles[i]}</b>
+              <span className="flex min-w-0 flex-col px-2 pt-1.5 pb-2 text-size-caption leading-tight text-body">
+                <b className="line-clamp-2 text-size-small text-text">{titles[i]}</b>
                 <span>
                   {loop.duration}
                   {' '}min · {loopLevelShort(loop)}

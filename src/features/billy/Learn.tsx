@@ -65,8 +65,8 @@ function NowList({ tracks }: { tracks: Track[] }) {
         <Link key={track.id} to={`/competence/${track.id}`} state={{ retour: 'Apprendre' }} data-terrain={track.monde} className="tap flex min-h-[76px] items-stretch gap-3.5 border-x-0 border-b-0 py-3 text-text no-underline">
           <span aria-hidden="true" className="w-[5px] shrink-0 rounded-full bg-encre" />
           <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
-            <span className="text-[0.8824rem] leading-tight font-bold text-encre">{track.name}</span>
-            <span className="text-[1rem] leading-[1.25] font-bold [overflow-wrap:anywhere]">{track.step}</span>
+            <span className="text-size-regular leading-tight font-bold text-encre">{track.name}</span>
+            <span className="text-size-large leading-[1.25] font-bold [overflow-wrap:anywhere]">{track.step}</span>
           </span>
           <ChevronRightIcon size={20} className="shrink-0 self-center text-discret" />
         </Link>
@@ -107,13 +107,13 @@ export default function Learn() {
             {count > 0 ? (
               <>
                 <span className="font-display text-[4.2353rem] leading-[0.9] font-bold tracking-[-0.04em] tabular-nums md:text-[4.9412rem] land:text-[5.4rem]">{count}</span>
-                <span className="text-[1.0588rem] leading-tight font-bold">
+                <span className="text-size-lead leading-tight font-bold">
                   étape{count > 1 ? 's' : ''} acquise{count > 1 ? 's' : ''}
-                  {last && <span className="mt-0.5 block text-[0.9412rem] font-medium text-encre">La dernière, le {dayText(last, today)}</span>}
+                  {last && <span className="mt-0.5 block text-size-medium font-medium text-encre">La dernière, le {dayText(last, today)}</span>}
                 </span>
               </>
             ) : (
-              <span className="text-[1.0588rem] leading-snug text-body">Sa première étape l’attend.</span>
+              <span className="text-size-lead leading-snug text-body">Sa première étape l’attend.</span>
             )}
           </p>
         </header>
@@ -128,8 +128,8 @@ export default function Learn() {
           {/* T-147 : jouer, à côté du chemin. Le même gabarit que les lignes au-dessus. */}
           <Link to="/jeux" state={{ retour: 'Apprendre' }} data-terrain="miel" className="card tap flex min-h-[76px] items-center gap-3.5 px-[18px] py-3 text-text no-underline">
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-[1rem] leading-[1.25] font-bold">Des idées de jeux</span>
-              <span className="text-[0.9412rem] leading-[1.35] text-discret">{GAMES.length} jeux faciles, à la maison ou dehors</span>
+              <span className="text-size-large leading-[1.25] font-bold">Des idées de jeux</span>
+              <span className="text-size-medium leading-[1.35] text-discret">{GAMES.length} jeux faciles, à la maison ou dehors</span>
             </span>
             <ChevronRightIcon size={20} className="shrink-0 text-discret" />
           </Link>

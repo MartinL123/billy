@@ -53,13 +53,13 @@ export function RecapPhotos({ entryId, route }: { entryId: string; route: Route 
 
   if (state.kind === 'searching')
     return (
-      <p role="status" className="text-center text-[0.8824rem] text-muted">
+      <p role="status" className="text-center text-size-regular text-muted">
         Recherche des photos de la balade…
       </p>
     )
   if (state.kind === 'added')
     return (
-      <p role="status" className="flex flex-wrap items-center justify-center gap-x-1 text-center text-[0.8824rem] font-semibold">
+      <p role="status" className="flex flex-wrap items-center justify-center gap-x-1 text-center text-size-regular font-semibold">
         {photosAddedLine(state.photos.length)} ·
         <button
           type="button"
@@ -75,20 +75,20 @@ export function RecapPhotos({ entryId, route }: { entryId: string; route: Route 
     )
   if (state.kind === 'undone')
     return (
-      <p role="status" className="text-center text-[0.8824rem] text-muted">
+      <p role="status" className="text-center text-size-regular text-muted">
         Photos retirées.
       </p>
     )
   if (state.kind === 'denied')
     return (
-      <p role="status" className="text-center text-[0.8824rem] leading-snug text-muted">
+      <p role="status" className="text-center text-size-regular leading-snug text-muted">
         {`Accès aux photos refusé. Pour l’activer : Réglages › ${APP_NAME} › Photos.`}
       </p>
     )
   // Pas encore demandé, et rien n’a été cherché pour cette balade : on propose, sans insister.
   if (consent === undefined && !entry.photosSearchedAt)
     return (
-      <button type="button" onClick={() => void ask()} className="btn-text min-h-11 self-center px-4 text-[0.9412rem]">
+      <button type="button" onClick={() => void ask()} className="btn-text min-h-11 self-center px-4 text-size-medium">
         Ajouter les photos prises pendant la balade
       </button>
     )

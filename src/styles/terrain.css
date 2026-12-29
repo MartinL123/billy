@@ -1,0 +1,315 @@
+/* ——— « La piste » : terrain, grand titre, arrêts (T-136, src/components/Terrain.tsx) ——— */
+
+/* L’en-tête coloré : le fond déborde de la page, jusqu’aux bords et sous la barre d’état, et finit en colline. */
+.terrain {
+  position: relative;
+  padding-bottom: calc(var(--crete) + 14px);
+}
+.terrain-fond,
+.terrain-bord {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  width: calc(100vw - var(--rail));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.terrain-fond {
+  top: -600px;
+  bottom: calc(var(--crete) - 1px);
+  background: currentcolor;
+  color: var(--terrain);
+}
+.terrain-bord {
+  bottom: 0;
+  height: var(--crete);
+}
+.terrain-crete {
+  color: var(--terrain);
+}
+.terrain-piste {
+  color: var(--encre);
+  overflow: visible;
+}
+.piste-fil {
+  animation: piste-trace var(--dur-piste) var(--ease-out) both;
+}
+@keyframes piste-trace {
+  from {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+  to {
+    clip-path: inset(-10px 0 -10px 0);
+  }
+}
+/* Derrière le titre et le haut de la carte (Apprendre) : le terrain ne porte rien, il suit la hauteur du titre. */
+.terrain.terrain-derriere {
+  position: absolute;
+  inset: 0 0 -124px;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .terrain.terrain-derriere {
+    bottom: -170px;
+  }
+}
+@media (min-width: 1100px) {
+  :root:not(.texte-tres-grand) .terrain.terrain-derriere {
+    bottom: auto;
+    height: 400px;
+  }
+}
+/* Texte, dessin, action : à la suite sur téléphone ; l’action avant le dessin sur iPad debout ; le dessin à droite ensuite. */
+.terrain-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.terrain-texte,
+.terrain-action {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.terrain-dessin {
+  margin-inline: -20px;
+}
+/* Le dessin ou l’action n’apparaît qu’à partir de l’iPad (debout ou couché) : l’écran les place ailleurs avant. */
+@media (max-width: 767px) {
+  .terrain-scene > .des-ipad {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .terrain-scene > .des-land {
+    display: none;
+  }
+}
+/* Terrain sur téléphone seulement (connexion, départ) : ensuite, la couleur est à côté ou derrière la page. */
+@media (min-width: 768px) {
+  .terrain.terrain-tel {
+    padding-bottom: 0;
+  }
+  .terrain-tel > :is(.terrain-fond, .terrain-bord) {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .terrain:not(.terrain-tel) {
+    padding-bottom: calc(var(--crete) + 20px);
+  }
+  .terrain-action {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .terrain-dessin {
+    order: 1;
+    margin-inline: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .terrain-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: var(--gap);
+  }
+  .terrain-texte {
+    grid-row: 2;
+  }
+  .terrain-action {
+    grid-row: 3;
+  }
+  .terrain-dessin {
+    grid-area: 1 / 2 / -1;
+    align-self: end;
+    /* La ligne du sol part du dessin et file vers la droite. */
+    clip-path: inset(-20px -100vw -20px -16px);
+  }
+  .texte-tres-grand .terrain-scene {
+    display: flex;
+  }
+}
+@media (min-width: 1280px) {
+  .terrain:not(.terrain-tel) {
+    padding-bottom: calc(var(--crete) + 24px);
+  }
+}
+
+/* Le grand titre d’un onglet : 42 px, 58 px sur iPad debout, 54 puis 64 px ensuite ; il rétrécit sur un petit téléphone. */
+.titre-hero {
+  font-family: var(--font-display);
+  font-size: min(2.4706rem, 10.8vw);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  /* La place du trait sous le mot souligné. */
+  padding-bottom: 0.18em;
+}
+@media (min-width: 768px) {
+  .titre-hero {
+    font-size: 3.4118rem;
+  }
+}
+@media (min-width: 1100px) {
+  .titre-hero {
+    font-size: 3.1765rem;
+  }
+}
+@media (min-width: 1440px) {
+  .titre-hero {
+    font-size: 3.7647rem;
+  }
+}
+.mot-souligne {
+  padding-bottom: 0.14em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C38 4 82 3 118 5' fill='none' stroke='%23bf5519' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 0.16em;
+}
+
+/* Les arrêts de la journée : une piste debout sur téléphone, couchée à partir de l’iPad. */
+.arrets {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arret {
+  position: relative;
+  display: flex;
+  min-height: 72px;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 14px;
+}
+.arret:last-child {
+  min-height: 0;
+  padding-bottom: 0;
+}
+.arret > :not(.arret-rond) {
+  min-height: 44px;
+  margin-top: -3px;
+}
+.arret:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 2px;
+  left: 13px;
+  border-left: 4px dotted var(--encre);
+}
+.arret-rond {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--encre);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: #ffffff;
+}
+.arret-fait {
+  background: var(--encre);
+}
+@media (min-width: 768px) {
+  .arrets {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    max-width: 1000px;
+  }
+  .texte-grand .arrets {
+    grid-auto-flow: row;
+    gap: 20px;
+  }
+  .arret,
+  .arret:last-child {
+    min-height: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 16px 0 0;
+  }
+  .arret > :not(.arret-rond) {
+    max-width: 100%;
+    margin-top: 0;
+  }
+  /* Un titre sur deux lignes : les boutons restent sur la même ligne. */
+  .arret > .arret-rond + * + * {
+    margin-top: auto;
+  }
+  .arret:not(:last-child)::before {
+    top: 13px;
+    right: 6px;
+    bottom: auto;
+    left: 38px;
+    border-top: 4px dotted var(--encre);
+    border-left: 0;
+  }
+  .texte-grand .arret:not(:last-child)::before {
+    display: none;
+  }
+}
+/* Les blocs montent l’un après l’autre : 300 ms, 60 ms d’écart (`--n` : leur rang). */
+.bloc-entre {
+  animation: bloc-monte 300ms var(--ease-out) backwards;
+  animation-delay: calc(var(--n, 0) * 60ms);
+}
+@keyframes bloc-monte {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Les gestes d’un exercice : numérotés, reliés par la piste. */
+.pas > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: 2px;
+  left: 15px;
+  border-left: 4px dotted var(--encre);
+}
+/* Le chemin d’Apprendre : chaque piste se dessine de bas en haut, une fois. */
+.chemin-trace {
+  animation: chemin-trace var(--dur-piste) var(--ease-out) both;
+}
+@keyframes chemin-trace {
+  from {
+    clip-path: inset(100% -20px -10px);
+  }
+  to {
+    clip-path: inset(-10px -20px);
+  }
+}
+/* Le mot souligné d’un grand titre : le trait se tire, une fois par écran. */
+.mot-trace {
+  animation: mot-trace 500ms var(--ease-out) 250ms backwards;
+}
+@keyframes mot-trace {
+  from {
+    background-size: 0 0.16em;
+  }
+}
+/* Une étape de mission atteinte, une sortie tout juste notée. */
+.point-pose {
+  animation: point-pose var(--dur-in) var(--ease-spring);
+}
+@keyframes point-pose {
+  from {
+    transform: scale(0.4);
+  }
+}
+.sortie-notee {
+  animation: sortie-notee var(--dur-in) var(--ease-spring);
+}
+@keyframes sortie-notee {
+  from {
+    transform: scale(0.92);
+  }
+}

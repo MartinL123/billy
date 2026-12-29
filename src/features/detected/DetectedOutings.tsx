@@ -78,7 +78,7 @@ export function DetectedBanner() {
   return (
     <>
       {pending.length > 0 && (
-        <button type="button" onClick={() => setOpen(pending)} className="tap flex min-h-14 w-full items-center gap-3 rounded-2xl border-0 bg-info-soft px-3.5 py-3 text-left text-[0.8824rem] font-bold leading-snug text-info">
+        <button type="button" onClick={() => setOpen(pending)} className="tap flex min-h-14 w-full items-center gap-3 rounded-2xl border-0 bg-info-soft px-3.5 py-3 text-left text-size-regular font-bold leading-snug text-info">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="shrink-0">
             <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
             <path d="M11 18.5h2" />
@@ -116,27 +116,27 @@ function DetectedSheet({ outings, onClose }: { outings: PendingOuting[]; onClose
   return (
     <Sheet label="Sorties repérées" onClose={onClose}>
       <h2 className="title-section mt-1">Sorties repérées</h2>
-      <p className="text-[0.9412rem] leading-snug text-body">Votre iPhone vous a vu marcher. Avec {name}&nbsp;?</p>
+      <p className="text-size-medium leading-snug text-body">Votre iPhone vous a vu marcher. Avec {name}&nbsp;?</p>
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {outings.map((o) => {
           const done = answers[o.start]
           return (
-            <li key={o.start} className="flex flex-col gap-2.5 rounded-card border border-solid border-[#E6EAE7] px-4 py-3.5">
+            <li key={o.start} className="flex flex-col gap-2.5 rounded-card border border-solid border-divider px-4 py-3.5">
               <span className="flex flex-col">
-                <b className="text-[1rem] leading-snug">{outingCardLine(o)}</b>
-                <span className="text-[0.8824rem] leading-snug text-body">{sortieName(o.time)}</span>
+                <b className="text-size-large leading-snug">{outingCardLine(o)}</b>
+                <span className="text-size-regular leading-snug text-body">{sortieName(o.time)}</span>
               </span>
               {done ? (
-                <p role="status" className="flex min-h-11 items-center gap-2 text-[0.8824rem] font-bold text-primary">
+                <p role="status" className="flex min-h-11 items-center gap-2 text-size-regular font-bold text-primary">
                   {done.status === 'yes' ? `Notée avec ${name}${done.bones ? ` · +${done.bones} os` : ''}` : 'Pas notée'}
                 </p>
               ) : (
                 // Sur une ligne ; trop étroit (320 px, texte agrandi), l’un sous l’autre.
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => answer(o, 'yes')} className="btn btn-primary min-h-11 flex-[1_1_9rem] px-3 text-[0.9412rem]">
+                  <button type="button" onClick={() => answer(o, 'yes')} className="btn btn-primary min-h-11 flex-[1_1_9rem] px-3 text-size-medium">
                     C’était avec {name}
                   </button>
-                  <button type="button" onClick={() => answer(o, 'no')} className="btn btn-tertiary min-h-11 flex-[1_1_7rem] px-3 text-[0.9412rem]">
+                  <button type="button" onClick={() => answer(o, 'no')} className="btn btn-tertiary min-h-11 flex-[1_1_7rem] px-3 text-size-medium">
                     Pas avec lui
                   </button>
                 </div>

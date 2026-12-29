@@ -1,0 +1,121 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+/* Les terrains et les pistes débordent de la page : rien ne doit défiler de côté. */
+#root {
+  overflow-x: clip;
+}
+
+/*
+ * R-056 : la taille du texte suit le réglage d'iOS (Réglages › Accessibilité › Affichage et taille du texte).
+ * -apple-system-body vaut 17 px par défaut et grandit avec le réglage ; toutes les tailles de texte sont en rem
+ * sur cette base (17 px = 1rem). Ailleurs (ordinateur), la base reste 17 px : même rendu par défaut.
+ * Les espacements et les rayons restent en px (--spacing, --radius-* plus haut) : seul le texte grandit.
+ */
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 17px;
+}
+
+/* Texte agrandi : un libellé de bouton peut passer à la ligne plutôt que d’être coupé (HIG, Dynamic Type). */
+.texte-grand :is(.btn, .btn-text) {
+  white-space: normal;
+}
+
+/* Tailles d'accessibilité : comme dans iOS, les titres grandissent moins que le texte (sinon trois mots par écran). */
+.texte-tres-grand :is(h1, h2):is(.font-display, .title-screen, .title-section, .titre-hero, .title-mission) {
+  font-size: 1.15rem;
+}
+
+/* iPhone et iPad seulement : sur Mac, -apple-system-body vaut 13 px. */
+@media (pointer: coarse) {
+  @supports (font: -apple-system-body) {
+    html {
+      font: -apple-system-body;
+      font-family: var(--font-sans);
+    }
+  }
+}
+
+body {
+  margin: 0;
+  font-size: 0.9412rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-size: 0.9412rem;
+}
+
+/*
+ * R-081 : un appui long sur un bouton, un lien, un onglet, une poignée ou la carte ne sélectionne pas de texte et
+ * n'ouvre pas le menu « Copier » ou l'aperçu de lien (ça trahit la page web). Le texte qu'on lit et les champs restent
+ * sélectionnables.
+ */
+button,
+a,
+label,
+[role='button'],
+nav,
+.maplibregl-map {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button,
+a,
+label {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Texte d’exemple des champs : le gris du texte secondaire (celui du navigateur, trop clair, tombe à 3,3:1). */
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Champs date et heure natifs d'iOS : même allure que les champs texte */
+input[type='date'],
+input[type='time'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+}
+input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

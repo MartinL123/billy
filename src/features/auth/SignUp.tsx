@@ -35,17 +35,17 @@ export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { 
 
   const emailError = error?.field === 'email' ? error.text : undefined
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-[calc(env(safe-area-inset-top)+4px)] pb-[calc(env(safe-area-inset-bottom)+20px)]">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-safe-1 pb-safe-5">
       <div className="-ml-2 flex">
         <BackLink label="Retour" onClick={onBack} />
       </div>
       <Terrain className="terrain-tel">
         <h1 className="title-screen mt-3">Créer mon compte</h1>
-        <p className="mt-2 text-[1rem] leading-[1.4] text-body">Puis trois questions sur votre chien, et c’est parti.</p>
+        <p className="mt-2 text-size-large leading-[1.4] text-body">Puis trois questions sur votre chien, et c’est parti.</p>
       </Terrain>
       <form onSubmit={submit} noValidate className="mt-5 flex flex-1 flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={id} className="text-[0.8824rem] font-semibold">
+          <label htmlFor={id} className="text-size-regular font-semibold">
             E-mail
           </label>
           <input
@@ -69,7 +69,7 @@ export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { 
         </div>
         <PasswordField label={`Mot de passe (${MIN_PASSWORD} caractères au moins)`} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={error?.field === 'password' ? error.text : undefined} />
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${id}-source`} className="text-[0.8824rem] font-semibold">
+          <label htmlFor={`${id}-source`} className="text-size-regular font-semibold">
             Comment avez-vous connu {APP_NAME}{'\u00a0'}? <span className="font-normal text-muted">Facultatif</span>
           </label>
           <select id={`${id}-source`} value={source} onChange={(e) => setSource(e.target.value as Source | '')} className="field">
@@ -81,7 +81,7 @@ export default function SignUp({ initialEmail, onBack, onSignIn, onPrivacy }: { 
             ))}
           </select>
         </div>
-        <div className="flex flex-col items-start text-[0.8824rem] leading-snug text-muted">
+        <div className="flex flex-col items-start text-size-regular leading-snug text-muted">
           <p>Votre e-mail sert seulement à vous connecter.</p>
           <button type="button" onClick={onPrivacy} className="btn-text -ml-1 min-h-11 px-1">
             Vos données et vous

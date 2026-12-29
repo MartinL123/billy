@@ -34,19 +34,19 @@ export function PlaceCard({ selected, here, me, votes = [], dogs = 0, onClose, o
         {selected.mine.length > 0 &&
           (confirm ? (
             <div className="flex flex-col gap-2 rounded-field bg-bg p-3">
-              <p className="text-[0.8824rem] leading-snug">{at.createdBy === me ? 'Le spot disparaît de la carte, pour toute la meute.' : 'Votre marque disparaît ; le spot reste pour la meute.'} Les os gagnés restent.</p>
+              <p className="text-size-regular leading-snug">{at.createdBy === me ? 'Le spot disparaît de la carte, pour toute la meute.' : 'Votre marque disparaît ; le spot reste pour la meute.'} Les os gagnés restent.</p>
               <div className="flex gap-2">
                 <button type="button" onClick={() => setConfirm(false)} className="btn btn-tertiary min-h-12 flex-1">
                   Annuler
                 </button>
-                <button type="button" onClick={() => onRemove(at, selected.mine)} className="btn min-h-12 flex-1 bg-[#C4423A] text-white">
+                <button type="button" onClick={() => onRemove(at, selected.mine)} className="btn min-h-12 flex-1 bg-vet text-white">
                   Retirer
                 </button>
               </div>
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-x-4">
-              <p className="text-[0.8824rem] text-muted">Marqué par vous le {formatLong(selected.mine[0]!.date)}.</p>
+              <p className="text-size-regular text-muted">Marqué par vous le {formatLong(selected.mine[0]!.date)}.</p>
               <button type="button" onClick={() => setConfirm(true)} className="btn-text text-danger">
                 Retirer ce spot
               </button>

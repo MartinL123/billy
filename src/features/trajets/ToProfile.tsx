@@ -11,7 +11,7 @@ export function ToProfile({ reaction }: { reaction: ReturnType<typeof momentReac
   const today = useToday()
   if (!reaction) return null
   const current = dog.reactions ?? reactionsFromFears(dog.fears ?? [])
-  if (hasReaction(current, reaction)) return <span className="mt-1 text-[0.8824rem] font-semibold text-primary">✓ Dans « {place('Comment il réagit')} »</span>
+  if (hasReaction(current, reaction)) return <span className="mt-1 text-size-regular font-semibold text-primary">✓ Dans « {place('Comment il réagit')} »</span>
   const add = () => {
     const reactions = [...current, reaction]
     updateDog({ reactions, traits: deriveTraits(dog.traits ?? [], reactions, dog.homeMood, dog.birthDate, today) })

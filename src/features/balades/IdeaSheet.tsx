@@ -30,7 +30,7 @@ export function IdeaSheet({ item, title, backLabel, onBack, weatherAt, halfRef }
       <div className="flex flex-col gap-1">
         <span className="surtitre text-route-idea">Idée de balade</span>
         <h1 className="title-screen">{title}</h1>
-        <p className="text-[1rem] leading-snug text-muted tabular-nums">
+        <p className="text-size-large leading-snug text-muted tabular-nums">
           ≈{' '}{walkMinutes(item.route)}{' '}min · {formatRouteDistance(item.route.distanceM)}
         </p>
       </div>
@@ -38,8 +38,8 @@ export function IdeaSheet({ item, title, backLabel, onBack, weatherAt, halfRef }
         <dl className="m-0 grid grid-cols-2 gap-2">
           {rows.map((row) => (
             <div key={row.label} className="flex min-w-0 flex-col gap-0.5 rounded-field bg-bg px-3 py-2.5">
-              <dt className="text-[0.7647rem] font-bold text-body">{row.label}</dt>
-              <dd className="m-0 text-[0.9412rem] leading-snug font-bold">{row.value}</dd>
+              <dt className="text-size-caption font-bold text-body">{row.label}</dt>
+              <dd className="m-0 text-size-medium leading-snug font-bold">{row.value}</dd>
             </div>
           ))}
         </dl>

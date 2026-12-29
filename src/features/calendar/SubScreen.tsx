@@ -11,7 +11,7 @@ export function SubScreen({ title, children, action, info }: { title: string; ch
       <header className="screen-bar flex items-center px-4 md:px-page">
         <BackLink label="Santé" onClick={back} />
       </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pb-10">
+      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-30 md:px-page md:pb-10">
         <Terrain>
           <div className={`flex items-end justify-between gap-x-6 gap-y-1 ${action ? '' : 'flex-wrap'}`}>
             <h1 className="title-screen">{title}</h1>

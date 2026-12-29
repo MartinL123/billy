@@ -58,10 +58,10 @@ function PhotoCard({ row, beside }: { row: JournalRow; beside?: Beside }) {
       <FileImage fileId={row.thumb!} alt="" className="h-[190px] w-full" hideMissing />
       <span className="flex items-center gap-3 px-[18px] py-3.5">
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="line-clamp-2 text-[1rem] leading-[1.35] font-bold">{row.title}</span>
-          {row.line && row.icon === 'sortie' && <span className="text-[0.9412rem] text-discret">{row.line}</span>}
+          <span className="line-clamp-2 text-size-large leading-[1.35] font-bold">{row.title}</span>
+          {row.line && row.icon === 'sortie' && <span className="text-size-medium text-discret">{row.line}</span>}
         </span>
-        {feeling && <span className="shrink-0 rounded-full bg-gold-soft px-3 py-1 text-[0.8235rem] font-bold text-gold-ink">{feeling}</span>}
+        {feeling && <span className="shrink-0 rounded-full bg-gold-soft px-3 py-1 text-size-small font-bold text-gold-ink">{feeling}</span>}
       </span>
     </Link>
   )
@@ -173,14 +173,14 @@ export default function Journal() {
         >
           <p className="eyebrow">Le journal {ofDog(dog)}</p>
           <BigTitle mot="commence ici">Son histoire commence ici</BigTitle>
-          <p className="text-[1rem] leading-[1.4] text-body">{readOnly ? 'Rien n’est encore noté.' : 'Une photo ou quelques mots suffisent. Vous les retrouverez toujours ici.'}</p>
+          <p className="text-size-large leading-[1.4] text-body">{readOnly ? 'Rien n’est encore noté.' : 'Une photo ou quelques mots suffisent. Vous les retrouverez toujours ici.'}</p>
         </Terrain>
         <ul className="m-0 hidden list-none grid-cols-3 gap-(--gap) p-0 md:grid">
           {PROMISES.map(({ icon, tone, title, text }) => (
             <li key={title} className="card flex flex-col gap-2 p-5">
               <RoundIcon tone={tone}>{icon}</RoundIcon>
               <h2 className="title-section">{title}</h2>
-              <p className="text-[1rem] leading-[1.4] text-body">{text}</p>
+              <p className="text-size-large leading-[1.4] text-body">{text}</p>
             </li>
           ))}
         </ul>
@@ -215,9 +215,9 @@ export default function Journal() {
       <section aria-label="En bref" className="card flex flex-col px-[18px] py-1 md:flex-row md:items-center md:gap-(--gap) md:py-2">
         {week && (
           <p className="flex flex-1 flex-wrap items-baseline gap-x-2 py-3">
-            <span className="font-display text-[1.7647rem] leading-[1.1] font-bold whitespace-nowrap">{week.time}</span>
-            <span className="text-[1rem] leading-[1.35] text-body">{week.label}</span>
-            <span className="w-full text-[0.9412rem] leading-[1.35] text-discret">{week.detail}</span>
+            <span className="font-display text-size-figure leading-[1.1] font-bold whitespace-nowrap">{week.time}</span>
+            <span className="text-size-large leading-[1.35] text-body">{week.label}</span>
+            <span className="w-full text-size-medium leading-[1.35] text-discret">{week.detail}</span>
           </p>
         )}
         {story && (
@@ -229,19 +229,19 @@ export default function Journal() {
 
       <div role="group" aria-label="Filtrer le journal" className="scroll-row -mx-5 flex gap-2 px-5 md:mx-0 md:px-0">
         {JOURNAL_FILTERS.map((f) => (
-          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setParams(f.id === 'tout' ? {} : { voir: f.id }, { replace: true })} className={`chip px-4 text-[0.9412rem] ${filter === f.id ? 'chip-on' : ''}`}>
+          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setParams(f.id === 'tout' ? {} : { voir: f.id }, { replace: true })} className={`chip px-4 text-size-medium ${filter === f.id ? 'chip-on' : ''}`}>
             {f.label}
           </button>
         ))}
       </div>
 
-      {days.length === 0 && <p className="text-[1rem] leading-[1.4] text-body">{EMPTY_FILTER[filter]}</p>}
+      {days.length === 0 && <p className="text-size-large leading-[1.4] text-body">{EMPTY_FILTER[filter]}</p>}
       {/* Téléphone : une colonne. iPad debout : deux colonnes de jours. Ensuite : la liste, et le moment ouvert à droite. */}
       <div className={opened ? 'grid grid-cols-[5fr_6fr] items-start gap-(--gap)' : 'contents'}>
         <div className="contents md:block md:columns-2 md:gap-(--gap) land:columns-1">
           {days.map((day) => (
             <section key={day.date} aria-label={day.label} className="fil bloc-entre flex flex-col gap-2.5 md:mb-(--gap) md:break-inside-avoid">
-              <h2 className="text-[1rem] font-bold text-body">{day.label}</h2>
+              <h2 className="text-size-large font-bold text-body">{day.label}</h2>
               <DayRows rows={day.rows} beside={beside} />
             </section>
           ))}

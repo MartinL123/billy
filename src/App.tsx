@@ -11,6 +11,7 @@ import EntryForm from './features/journal/EntryForm'
 import EntryView, { ReplayRedirect } from './features/journal/EntryView'
 import ShareEntry from './features/journal/ShareEntry'
 import Journal from './features/journal/Journal'
+import Month from './features/journal/Month'
 import Outing from './features/journal/Outing'
 import TellWalk from './features/trajets/TellWalk'
 import TrimWalk from './features/trajets/TrimWalk'
@@ -49,6 +50,7 @@ import DocumentForm from './features/profile/DocumentForm'
 import DocumentView from './features/profile/DocumentView'
 import Profile, { ProfileEditScreen } from './features/profile/Profile'
 import { DailyLife, DataAccount, ShareWith } from './features/profile/ProfileScreens'
+import { DailyReminder } from './features/profile/DailyReminder'
 import Opening from './features/start/Opening'
 import Start from './features/start/Start'
 import Welcome from './features/start/Welcome'
@@ -306,6 +308,7 @@ export default function App() {
             <Route path="profil/modifier" element={<ProfileEditScreen />} />
             <Route path="profil/quotidien" element={<DailyLife />} />
             <Route path="profil/proches" element={<ShareWith />} />
+            <Route path="profil/rappel" element={<DailyReminder />} />
             {/* Anciennes adresses : rien n’est perdu, tout a une nouvelle place. */}
             <Route path="calendrier" element={<Navigate to="/sante" replace />} />
             <Route path="dressage" element={<Navigate to="/apprendre" replace />} />
@@ -314,6 +317,7 @@ export default function App() {
             <Route path="evenement/nouveau" element={<EventForm />} />
             <Route path="evenement/:id" element={<EventForm />} />
             <Route path="souvenir/nouveau" element={<Navigate to="/noter" replace />} />
+            <Route path="journal/mois/:month" element={<Month />} />
             <Route path="sortie/:id" element={<Outing />} />
             <Route path="souvenir/:id" element={<EntryView />} />
             <Route path="souvenir/:id/partager" element={<ShareEntry />} />

@@ -4,7 +4,7 @@ import { APP_NAME } from '../../appName'
 import { BackLink } from '../../components/BackLink'
 import { Terrain } from '../../components/Terrain'
 import { DangerButton } from '../../components/Buttons'
-import { CalendarIcon, HeartIcon, InfoIcon, LockIcon, NoteIcon, PawIcon, PhoneIcon, ShareIcon } from '../../components/Icons'
+import { CalendarIcon, HeartIcon, InfoIcon, LockIcon, MoonIcon, NoteIcon, PawIcon, PhoneIcon, ShareIcon } from '../../components/Icons'
 import { Pending } from '../../components/Pending'
 import { Row, RowCard } from '../../components/Rows'
 import { ConfirmSheet, Sheet } from '../../components/Sheet'
@@ -14,6 +14,7 @@ import { authErrorMessage, confirmPassword, deleteAccount, logOut } from '../../
 import { leavePack } from '../../firebase/community'
 import { eraseUserData, setClosingAccount } from '../../firebase/erase'
 import { accountQuota } from '../../firebase/files'
+import { stopPushHere } from '../../firebase/push'
 import { useData } from '../../firebase/store'
 import type { Contact } from '../../firebase/types'
 import { useReadOnly } from '../../firebase/viewer'
@@ -205,6 +206,7 @@ export default function Profile() {
               )}
               <RowCard label="Vous">
                 <Row icon={<HeartIcon />} title="Partager avec un proche" detail="Il voit tout, sans rien modifier" to="/profil/proches" />
+                {!isNative() && <Row icon={<MoonIcon />} title="Le rappel du soir" detail="Un seul par jour, si vous voulez" to="/profil/rappel" back="Profil" />}
                 {isNative() && <Row icon={<InfoIcon />} title="Notifications" detail="Missions, soins, sorties" onClick={() => setSetting('notifications')} />}
                 {isNative() && WALK_MAP && <Row icon={<PawIcon size={22} color="currentColor" />} title="Balades détectées" detail="Apple Watch et iPhone" onClick={() => setSetting('detectees')} />}
                 {isNative() && WALK_MAP && <Row icon={<ShareIcon />} title="Partage en direct" detail="Les proches qui suivent la balade" onClick={() => setSetting('proches')} />}
@@ -262,7 +264,7 @@ export default function Profile() {
           }
           confirmLabel="Se déconnecter"
           onCancel={() => setConfirmLogout(false)}
-          onConfirm={() => void logOut()}
+          onConfirm={() => void stopPushHere().finally(() => logOut())}
         />
       )}
     </main>

@@ -13,7 +13,7 @@ const WRITE_ROUTES = [
   /^\/exercice$/,
   /^\/mission$/,
   /^\/en-cours$/,
-  /^\/profil\/(modifier|quotidien|proches)$/,
+  /^\/profil\/(modifier|quotidien|proches|rappel)$/,
   /^\/evenement\//,
   /^\/souvenir\/[^/]+\/(modifier|partager)$/,
   /^\/souvenir\/[^/]+\/recadrer$/,

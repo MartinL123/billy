@@ -1,13 +1,13 @@
 name: Rappel du soir
 
-# Envoie la notification « carnet du soir » aux appareils qui l'ont activée (Profil › Rappel du soir).
-# Les tâches planifiées GitHub peuvent avoir plusieurs minutes de retard : le script envoie encore jusqu'à 3 h après
-# l'heure choisie, jamais avant. Secrets du repo : FIREBASE_SERVICE_ACCOUNT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY.
-# Gelé (T-072) : plus de déclenchement planifié (l'app iPhone a ses notifications locales ; c'était le plus gros poste
-# de lectures Firestore hors de l'app). Le lancement à la main reste possible.
+# Une notification au plus par jour aux appareils qui l'ont demandée (Profil › Le rappel du soir, T-143), entre 18 h et 22 h.
+# Les tâches planifiées gratuites partent souvent avec des heures de retard : plusieurs passages, et le script n'envoie
+# qu'une fois. Secrets du repo : FIREBASE_SERVICE_ACCOUNT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY.
+# GitHub coupe les tâches planifiées d'un dépôt resté 60 jours sans activité.
 on:
-  # schedule:
-  #   - cron: '*/15 * * * *'
+  schedule:
+    - cron: '7 16-20 * * *'
+    - cron: '37 16-20 * * *'
   workflow_dispatch:
 
 permissions:

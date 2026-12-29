@@ -104,7 +104,7 @@ describe('import avec cœur, pas, dénivelé, météo, énergie (T-080)', () => 
     expect(walk.ascentM).toBe(30)
   })
 
-  it('la balade du GPS de Flair prend cœur, pas et énergie de Santé, sinon rien', () => {
+  it('la balade du GPS de l’app prend cœur, pas et énergie de Santé, sinon rien', () => {
     const points = watchWalk().points.map(({ lat, lng, time }) => ({ lat, lng, time }))
     const withHealth = toImported(gpsActivity(points, START, { hr: [{ time: at(30), bpm: 88 }], steps: 900, energy: 40 }))!
     expect(withHealth).toMatchObject({ hr: [88], steps: 900, energyKcal: 40 })

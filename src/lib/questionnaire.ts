@@ -303,7 +303,7 @@ export function questionnaireStatus(questionnaire: Questionnaire | undefined): Q
 /** « À compléter · 6 réponses sur 40 » ou « Complété · revoir mes réponses ». */
 export function statusLabel(status: QuestionnaireStatus): string {
   if (status.complete) return 'Complété · revoir mes réponses'
-  if (status.answered === 0) return `À compléter · ${status.total} questions`
+  if (status.answered === 0) return `À votre rythme · ${status.total} questions`
   return `À compléter · ${status.answered} réponse${status.answered > 1 ? 's' : ''} sur ${status.total}`
 }
 

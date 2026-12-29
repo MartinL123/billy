@@ -59,14 +59,14 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
           </button>
         )}
         <button type="button" onClick={() => void installReminders()} className="btn btn-tertiary">
-          Recevoir les rappels
+          Ajouter à mon calendrier
         </button>
         {message && (
           <p role="status" className="text-sm text-muted">
             {message}
           </p>
         )}
-        {editing && <MealsSheet feeding={feeding} onClose={() => setEditing(false)} onSaved={(moved) => setMessage(moved ? 'Rappels déjà installés ? Supprimez les anciens dans l’app Calendrier, puis touchez « Recevoir les rappels ».' : '')} />}
+        {editing && <MealsSheet feeding={feeding} onClose={() => setEditing(false)} onSaved={(moved) => setMessage(moved ? 'Rappels déjà installés ? Supprimez les anciens dans l’app Calendrier, puis touchez « Ajouter à mon calendrier ».' : '')} />}
       </section>
   )
 }

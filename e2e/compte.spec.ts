@@ -150,3 +150,16 @@ for (const inPack of [false, true]) {
     }
   })
 }
+
+test('T-142 · « Commencer » reste à l’écran quand le texte est agrandi', async ({ page }) => {
+  await page.goto('./')
+  const start = page.getByRole('button', { name: 'Commencer' })
+  await expect(start).toBeVisible({ timeout: 30_000 })
+  for (const size of ['22px', '34px']) {
+    await page.evaluate((s) => {
+      document.documentElement.style.fontSize = s
+      window.dispatchEvent(new Event('resize'))
+    }, size)
+    await expect(start).toBeInViewport({ ratio: 1 })
+  }
+})

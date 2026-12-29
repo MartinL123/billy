@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { PlusIcon } from '../../components/Icons'
 import { Fab } from '../../components/TabBar'
 import { useData } from '../../firebase/store'
-import { CARE_FILTERS, filterInfo, filterSummary, matchesFilter, upcoming, type CareFilter } from '../../lib/events'
+import { CARE_FILTERS, filterInfo, filterSummary, matchesFilter, isPastStep, upcoming, type CareFilter } from '../../lib/events'
 import { useToday } from '../../lib/useToday'
 import { CalendarEventRow } from './EventRows'
 import { SubScreen } from './SubScreen'
@@ -43,7 +43,7 @@ export default function HealthEvents() {
   const allNext = upcoming(events, today)
   const next = allNext.filter((e) => matchesFilter(e, filter))
   const info = filterInfo(filter)
-  const done = events.filter((e) => e.done && matchesFilter(e, filter)).sort((a, b) => (b.doneAt ?? b.date).localeCompare(a.doneAt ?? a.date))
+  const done = events.filter((e) => (e.done || isPastStep(e, today)) && matchesFilter(e, filter)).sort((a, b) => (b.doneAt ?? b.date).localeCompare(a.doneAt ?? a.date))
 
   return (
     <SubScreen

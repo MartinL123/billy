@@ -51,6 +51,27 @@
   }
 }
 
+/* L’action principale d’un écran sans barre : dans la page, mais jamais plus bas que l’écran du téléphone. */
+@utility action-bas {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-inline: -20px;
+  padding-inline: 20px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+  background: var(--color-bg);
+  @media (min-width: 768px) {
+    position: static;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
+    background: transparent;
+  }
+}
+
 /* L’action principale d’un écran : fixée sous le pouce sur téléphone, à la suite du contenu ensuite. */
 @utility dock {
   position: fixed;

@@ -28,7 +28,7 @@ export default function Welcome() {
   }, [])
   return (
     <div className="md:bg-terrain">
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-safe-8 pb-safe-5 md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col gap-5 px-5 pt-safe-8 md:pb-safe-5 md:max-w-[calc(var(--page)+2*var(--gutter))] md:justify-center md:px-page">
       <div className="cols md:items-center">
         <div className="col">
           <Terrain className="terrain-tel">
@@ -40,7 +40,8 @@ export default function Welcome() {
               <p className="text-size-large leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
             </div>
           </Terrain>
-          <div className="order-2 mt-auto flex md:order-none md:mt-0 flex-col gap-2 pt-2">
+          {/* L’action reste en bas de l’écran, même quand le texte agrandi fait défiler la page (T-142). */}
+          <div className="action-bas order-2 mt-auto pt-2 md:order-none md:mt-0">
             <Link to={exercise ? '/mission' : '/'} replace className="btn btn-main">
               Commencer
             </Link>

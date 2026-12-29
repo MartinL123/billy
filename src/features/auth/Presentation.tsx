@@ -18,7 +18,7 @@ const POINTS: { icon: ReactNode; tone: 'vert' | 'soin' | 'or'; title: string; te
  */
 export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; onSignIn: () => void }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-safe-6 pb-safe-5">
+    <main className="mx-auto flex min-h-dvh max-w-page flex-col px-5 pt-safe-6 md:pb-safe-5">
       {/* Petit écran (320 × 568) : le logo, le dessin et les précisions laissent la place à l’action principale. */}
       <Terrain className="md:hidden">
         <div className="flex items-center gap-3 [@media(max-height:640px)]:hidden">
@@ -44,8 +44,9 @@ export function Presentation({ onCreate, onSignIn }: { onCreate?: () => void; on
           </li>
         ))}
       </ul>
-      <div className="mt-auto flex flex-col gap-2 pt-5 md:pt-8">
-        <p className="mb-1 text-center text-size-medium text-balance text-discret">{onCreate ? 'Gratuit, et jamais de reproche.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
+      <p className="mt-auto mb-0 pt-5 text-center text-size-medium text-balance text-discret md:pt-8">{onCreate ? 'Gratuit, et jamais de reproche.' : `${APP_NAME} est en test privé : les accès s’ouvrent petit à petit, sur invitation.`}</p>
+      {/* L’action reste en bas de l’écran, même quand le texte agrandi fait défiler la page (T-142). */}
+      <div className="action-bas pt-3">
         {onCreate && (
           <button type="button" onClick={onCreate} className="btn btn-main">
             Commencer

@@ -49,9 +49,13 @@ interface Schedulable {
   date: ISODate
   time?: string
   done: boolean
+  type?: string
 }
 
-export const isOverdue = (e: Schedulable, today: ISODate) => !e.done && !!e.date && diffDays(e.date, today) > 0
+/** R-068 : une étape de vie passée (« Billy a 6 mois ») n’est jamais « à faire » : elle est derrière lui. */
+export const isPastStep = (e: Schedulable, today: ISODate) => e.type === 'etape' && !e.done && !!e.date && diffDays(e.date, today) > 0
+
+export const isOverdue = (e: Schedulable, today: ISODate) => e.type !== 'etape' && !e.done && !!e.date && diffDays(e.date, today) > 0
 
 /** « En retard de 3 jours » (audit R-002) ; vide si ce n’est pas en retard. */
 export function lateLabel(date: ISODate | '', today: ISODate): string {
@@ -62,7 +66,7 @@ export function lateLabel(date: ISODate | '', today: ISODate): string {
 /** Événements non faits et datés : retards d’abord (du plus ancien au plus récent), puis à venir. */
 export function upcoming<T extends Schedulable>(events: T[], today: ISODate): T[] {
   return events
-    .filter((e) => !e.done && e.date)
+    .filter((e) => !e.done && e.date && !isPastStep(e, today))
     .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? ''))
     .sort((a, b) => Number(isOverdue(b, today)) - Number(isOverdue(a, today)))
 }

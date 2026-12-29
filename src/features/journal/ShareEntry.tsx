@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useParams } from 'react-router-dom'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { SWITCH } from '../../components/Form'
 import { Terrain } from '../../components/Terrain'
 import { useData } from '../../firebase/store'
@@ -40,11 +40,9 @@ function Card({ entry }: { entry: { id: string; date: string; text: string; phot
   const dateLine = formatLong(entry.date)
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-4 md:px-page">
-        <BackLink label={backLabel} onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-2 pb-safe-7 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back={backLabel} onBack={back} />
+      <ScreenBody>
         <Terrain>
           <h1 className="title-screen">Votre carte est prête</h1>
         </Terrain>
@@ -56,7 +54,7 @@ function Card({ entry }: { entry: { id: string; date: string; text: string; phot
             </label>
           )}
         </ShareCard>
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }

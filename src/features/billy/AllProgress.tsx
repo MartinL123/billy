@@ -1,4 +1,4 @@
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { useData } from '../../firebase/store'
 import { progressFeed } from '../../lib/billyPage'
@@ -18,11 +18,9 @@ export default function AllProgress() {
   const half = Math.ceil(items.length / 2)
   const parts = two ? [items.slice(0, half), items.slice(half)] : [items]
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-4 md:px-page">
-        <BackLink label="Apprendre" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-safe-10 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Apprendre" onBack={back} />
+      <ScreenBody>
         <Terrain>
           <h1 className="title-screen">Ses progrès</h1>
         </Terrain>
@@ -37,7 +35,7 @@ export default function AllProgress() {
         ) : (
           <p className="text-muted">Ses étapes acquises et ses séances « Super » s’afficheront ici.</p>
         )}
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }

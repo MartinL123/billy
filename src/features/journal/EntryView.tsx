@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Stats } from '../../components/Stats'
@@ -52,11 +52,9 @@ export default function EntryView() {
   const text = route ? words.join('\n').trim() : entry.text
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-4 md:px-page">
-        <BackLink label={backLabel} onClick={back} />
-      </header>
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-safe-10 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back={backLabel} onBack={back} />
+      <ScreenBody>
         <Terrain>
           {route && <p className="text-size-medium text-body">{formatDayHeading(entry.date)}</p>}
           <h1 className="title-screen [overflow-wrap:anywhere]">{route ? title || 'Balade' : `Le ${formatLong(entry.date).replace(' ', '\u00a0')}`}</h1>
@@ -98,9 +96,9 @@ export default function EntryView() {
             )}
           </div>
         </div>
-      </main>
+      </ScreenBody>
       {viewer !== null && <PhotoViewer photos={entry.photos} start={viewer} onClose={() => setViewer(null)} />}
-    </div>
+    </Screen>
   )
 }
 

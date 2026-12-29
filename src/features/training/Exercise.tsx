@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRightIcon } from '../../components/Icons'
 import { Sheet } from '../../components/Sheet'
@@ -147,12 +147,9 @@ export default function Exercise() {
   )
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Retour" onClick={back} />
-      </header>
-
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-42.5 md:gap-(--gap) md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Retour" onBack={back} />
+      <ScreenBody end="dock-double">
         <Terrain scene={exercise.scene && <TerrainScene scene={exercise.scene} className="h-[180px] md:h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />} action={actions} actionDes="ipad">
           <h1 className="title-screen">{exercise.name}</h1>
           <p className="text-size-large leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
@@ -220,7 +217,7 @@ export default function Exercise() {
             </p>
           </div>
         </div>
-      </main>
+      </ScreenBody>
 
       <div className="dock md:hidden">
         <div className="dock-in">{actions}</div>
@@ -263,6 +260,6 @@ export default function Exercise() {
           </div>
         </Sheet>
       )}
-    </div>
+    </Screen>
   )
 }

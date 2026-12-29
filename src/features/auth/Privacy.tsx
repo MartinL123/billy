@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { APP_NAME } from '../../appName'
 import { PRIVATE_TEST, WALK_MAP } from '../../features'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { contactEmail, signupOpen } from '../../lib/signup'
 
@@ -54,11 +54,9 @@ const SECTIONS = [
 export function Privacy({ onBack, backLabel = 'Retour', children }: { onBack: () => void; backLabel?: string; /** Depuis le profil : son espace, l’envoi en cours, l’export. */ children?: ReactNode }) {
   const contact = contactEmail(import.meta.env)
   return (
-    <div className="wide mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-4 md:px-page">
-        <BackLink label={backLabel} onClick={onBack} />
-      </header>
-      <main className="flex flex-col gap-6 px-5 pt-1 pb-safe-10 md:px-page md:pb-10">
+    <Screen wide>
+      <ScreenBar back={backLabel} onBack={onBack} />
+      <ScreenBody>
         <Terrain>
           <h1 className="title-screen">Vos données et vous</h1>
         </Terrain>
@@ -93,7 +91,7 @@ export function Privacy({ onBack, backLabel = 'Retour', children }: { onBack: ()
             )}
           </section>
         </div>
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }

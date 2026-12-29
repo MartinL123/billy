@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { DangerButton } from '../../components/Buttons'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Link, useParams } from 'react-router-dom'
 import { CheckIcon } from '../../components/Icons'
 import { Pending } from '../../components/Pending'
@@ -145,11 +145,9 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
   )
 
   return (
-    <div data-terrain={mondeOf(territory)} className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label={overlay ? 'Retour' : 'Apprendre'} onClick={back} />
-      </header>
-      <main className={`flex flex-col gap-6 px-5 pt-1 md:px-page md:pb-10 ${overlay ? 'max-md:pb-safe-10' : 'max-md:pb-safe-42.5'}`}>
+    <Screen terrain={mondeOf(territory)}>
+      <ScreenBar back={overlay ? 'Retour' : 'Apprendre'} onBack={back} />
+      <ScreenBody end={overlay ? 'page' : 'dock-double'}>
         <Terrain
           scene={exercise?.scene && <TerrainScene scene={exercise.scene} className="h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />}
           sceneDes="ipad"
@@ -215,7 +213,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
             <div className="dock-in">{actions}</div>
           </div>
         )}
-      </main>
+      </ScreenBody>
 
       {opened !== null &&
         (opened <= progress.level ? (
@@ -250,6 +248,6 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
             </button>
           </Sheet>
         ))}
-    </div>
+    </Screen>
   )
 }

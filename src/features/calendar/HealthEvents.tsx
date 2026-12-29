@@ -83,8 +83,8 @@ export default function HealthEvents() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setFilter(item.id)}
-                    className="chip min-h-12"
-                    style={on ? { background: item.color, borderColor: item.color, color: 'var(--color-surface)' } : { background: 'var(--color-surface)', borderColor: '#C9D1CD', color: 'var(--color-text)' }}
+                    className={`chip min-h-12 ${on ? 'chip-on' : ''}`}
+                    style={on ? { background: item.color, borderColor: item.color } : undefined}
                   >
                     {item.id !== 'tout' && <span className="size-2.5 rounded-full" style={{ background: on ? 'var(--color-surface)' : item.color }} />}
                     {item.label}

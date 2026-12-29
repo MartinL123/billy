@@ -1,4 +1,4 @@
-/* Tokens repris de docs/maquettes/README.md */
+/* Toutes les valeurs de l’app, écrites une seule fois : couleurs, tailles, arrondis, ombres, terrains (docs/code.md). */
 @theme {
   /* R-056 : espacements et rayons en px (ils ne suivent pas la taille du texte) ; tailles nommées sur la base 17 px. */
   --spacing: 4px;
@@ -84,6 +84,8 @@
   --color-route-stop: #9aa5a0;
   /* T-118 : une idée de balade (pas encore faite), sur la carte : indigo, bien distinct du vert des balades faites. */
   --color-route-idea: #4f46e5;
+  /* « Me situer » actif : le bleu du point de position d’iOS. */
+  --color-locate: #2f7bf6;
 
   /* T-136 : le texte discret (14 et 15 px), lisible sur les quatre terrains. */
   --color-discret: #4a5551;

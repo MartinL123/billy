@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { CheckIcon } from '../../components/Icons'
 import { useToast } from '../../components/Toast'
@@ -38,14 +38,9 @@ export default function EnCours() {
   }
 
   return (
-    <div className="relative mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center justify-between px-4 md:px-page">
-        <BackLink label="Apprendre" onClick={back} className="min-w-[92px]" />
-        <span className="text-lg font-bold md:hidden">En cours</span>
-        <div className="w-[92px] md:hidden" />
-      </header>
-
-      <main className="flex flex-col gap-4 px-5 pt-2 pb-safe-32.5 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Apprendre" onBack={back} />
+      <ScreenBody end="dock">
         <Terrain>
           <h1 className="title-screen md:pr-72">Sur quoi travailler en ce moment ?</h1>
         </Terrain>
@@ -107,7 +102,7 @@ export default function EnCours() {
             </section>
           ))}
         </div>
-      </main>
+      </ScreenBody>
 
       <div className="dock md:absolute md:inset-x-auto md:top-safe-16 md:right-(--gutter) md:bottom-auto md:w-64">
         <div className="dock-in">
@@ -121,6 +116,6 @@ export default function EnCours() {
           </button>
         </div>
       </div>
-    </div>
+    </Screen>
   )
 }

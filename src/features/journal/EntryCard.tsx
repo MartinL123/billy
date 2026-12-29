@@ -77,7 +77,7 @@ export function EntryCard({ entry, today, activeTag, onOpenPhoto }: EntryCardPro
           {/* Avec des photos, le trajet est une petite vignette ronde à côté de la date. */}
           {route && photos.length > 0 && <RouteThumb points={route.points} moments={route.moments} size={36} round />}
           <span className="text-sm font-semibold text-muted">{entryDateLabel(entry.date, today)}</span>
-          {route && <span className="text-sm font-bold text-[#9A4413]">{formatRouteDistance(route.distanceM)}</span>}
+          {route && <span className="text-sm font-bold text-milestone-dark">{formatRouteDistance(route.distanceM)}</span>}
           <Pending show={entry.pending} />
         </span>
         {/* Sans photo, la mini-carte du trajet prend la place de la photo. */}

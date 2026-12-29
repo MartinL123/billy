@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FeelingPicker } from '../../components/FeelingPicker'
+import { FormBar } from '../../components/Form'
 import { Terrain } from '../../components/Terrain'
 import { FilePicker } from '../../components/FilePicker'
 import { PhotoIcon } from '../../components/Icons'
@@ -204,13 +205,7 @@ export default function Noter() {
       }}
       className="mx-auto max-w-page"
     >
-      <header className="screen-bar flex items-center justify-between px-4 md:flex-col md:items-start md:gap-1 md:px-page">
-        <button type="button" onClick={leave} className="btn-text -ml-1 min-w-[76px] justify-start">
-          Annuler
-        </button>
-        <h1 className="text-lg font-bold md:title-screen">{fromQuest ? 'Sa mission' : 'Un souvenir'}</h1>
-        <div className="w-[76px] md:hidden" />
-      </header>
+      <FormBar title={fromQuest ? 'Sa mission' : 'Un souvenir'} onCancel={leave} />
       <Terrain />
 
       <main className="flex flex-col gap-6 px-5 pt-2 pb-safe-32.5 md:px-page md:pb-10">

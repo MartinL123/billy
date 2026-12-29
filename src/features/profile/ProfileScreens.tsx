@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { CloudCheckIcon, CloudPendingIcon } from '../../components/Icons'
 import { accountQuota, setUsage, storageUsed } from '../../firebase/files'
@@ -17,17 +17,15 @@ import { WalkSettings } from './WalkSettings'
 export function ProfileScreen({ title, children }: { title: string; children: ReactNode }) {
   const back = useBack('/profil')
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Profil" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-10 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Profil" onBack={back} />
+      <ScreenBody>
         <Terrain>
           <h1 className="title-screen">{title}</h1>
         </Terrain>
         {children}
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }
 

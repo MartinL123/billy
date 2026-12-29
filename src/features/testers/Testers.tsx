@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { readTesters } from '../../firebase/testWeeks'
 import { formatLong } from '../../lib/dates'
@@ -44,11 +44,9 @@ export default function Testers() {
 
   const { active, pending } = lastWeek(testers ?? [], today)
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Aujourd’hui" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-10 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Aujourd’hui" onBack={back} />
+      <ScreenBody>
         <Terrain>
           <h1 className="title-screen">Qui revient</h1>
           {testers && testers.length > 0 && (
@@ -87,7 +85,7 @@ export default function Testers() {
             <p className="text-size-medium leading-[1.4] text-body">Coche verte{'\u00a0'}: au moins une chose notée dans la semaine. Un testeur absent de la liste n’a pas dit oui.</p>
           </>
         )}
-      </main>
-    </div>
+      </ScreenBody>
+    </Screen>
   )
 }

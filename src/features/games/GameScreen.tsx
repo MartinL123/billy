@@ -1,6 +1,6 @@
 import { type CSSProperties } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { Terrain } from '../../components/Terrain'
 import { gameById, GAME_MOMENTS } from '../../content/games'
 import { useReadOnly } from '../../firebase/viewer'
@@ -27,11 +27,9 @@ export default function GameScreen() {
   )
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Retour" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-safe-30 md:gap-(--gap) md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Retour" onBack={back} />
+      <ScreenBody end="dock">
         <Terrain scene={<TerrainScene scene={game.scene} className="h-[170px] md:h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />} action={action} actionDes="ipad">
           <h1 className="title-screen">{game.name}</h1>
           <p className="text-size-large leading-[1.4] text-body">{place(game.why)}</p>
@@ -88,12 +86,12 @@ export default function GameScreen() {
             </p>
           </div>
         </div>
-      </main>
+      </ScreenBody>
       {action && (
         <div className="dock md:hidden">
           <div className="dock-in">{action}</div>
         </div>
       )}
-    </div>
+    </Screen>
   )
 }

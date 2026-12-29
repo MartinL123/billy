@@ -15,6 +15,19 @@ interface FormScreenProps {
   long?: boolean
 }
 
+/** La barre du haut d’un formulaire : « Annuler », aligné sur les champs, et le titre centré ; à partir de l’iPad, le titre en grand dessous. */
+export function FormBar({ title, onCancel }: { title: string; onCancel: () => void }) {
+  return (
+    <header className="screen-bar flex items-center justify-between px-5 md:px-page md:flex-col md:items-start md:gap-1">
+      <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
+        Annuler
+      </button>
+      <h1 className="min-w-0 text-center text-size-large leading-tight font-bold md:text-left md:title-screen">{title}</h1>
+      <div className="w-[76px] md:hidden" />
+    </header>
+  )
+}
+
 /** Formulaire plein écran : « Annuler » en haut à gauche, titre centré, bouton fixé en bas ; à partir de l’iPad, deux colonnes et le bouton à la suite. */
 export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, children, side, long }: FormScreenProps) {
   const submit = (e: FormEvent) => {
@@ -23,13 +36,7 @@ export function FormScreen({ title, submitLabel, onCancel, onSubmit, busy, child
   }
   return (
     <form onSubmit={submit} noValidate className="relative mx-auto max-w-page">
-      <header className="screen-bar flex items-center justify-between px-4 md:px-page md:flex-col md:items-start md:gap-1">
-        <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
-          Annuler
-        </button>
-        <h1 className="min-w-0 text-center text-size-large leading-tight font-bold md:text-left md:title-screen">{title}</h1>
-        <div className="w-[76px] md:hidden" />
-      </header>
+      <FormBar title={title} onCancel={onCancel} />
       <Terrain />
       <main className="flex flex-col gap-5 px-5 pt-2 pb-safe-30 md:px-page md:pt-6 md:pb-10">
         <div className="cols">

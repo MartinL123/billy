@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DangerButton } from '../../components/Buttons'
 import { Terrain } from '../../components/Terrain'
-import { BackLink } from '../../components/BackLink'
+import { Screen, ScreenBar, ScreenBody } from '../../components/Screen'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ImportIcon } from '../../components/Icons'
 import { Pending } from '../../components/Pending'
@@ -126,12 +126,9 @@ export default function DocumentView() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-4 md:px-page">
-        <BackLink label="Retour" onClick={back} />
-      </header>
-
-      <main className="flex flex-col gap-4 px-5 pb-safe-30 md:px-page md:pb-10">
+    <Screen>
+      <ScreenBar back="Retour" onBack={back} />
+      <ScreenBody end="dock">
         <Terrain>
           <h1 className="title-screen [overflow-wrap:anywhere]">{document_.title}</h1>
           <p className="mt-1 text-size-medium text-body">
@@ -184,7 +181,7 @@ export default function DocumentView() {
             )}
           </div>
         </div>
-      </main>
+      </ScreenBody>
 
       {confirmDelete && (
         <ConfirmSheet
@@ -198,6 +195,6 @@ export default function DocumentView() {
           }}
         />
       )}
-    </div>
+    </Screen>
   )
 }

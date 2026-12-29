@@ -30,6 +30,7 @@ Pour coder, lire dans cet ordre : `design/contexte-flair.md`, puis `../CLAUDE.md
 | Je veux | Guide |
 | --- | --- |
 | Créer un compte de testeur, ou fermer les inscriptions | `setup/test-prive.md` |
+| Voir quels testeurs reviennent (éteint, T-139) | `setup/qui-revient.md` |
 | Filmer l'app avec Oslo | `setup/demo.md` |
 | Revenir à la version d'avant | `setup/revenir-en-arriere.md` |
 | Installer Firebase | `setup/setup-firebase.md` |

@@ -43,6 +43,7 @@ export default function HealthWeight() {
     >
       <section className="card flex flex-col gap-3 p-4 md:grid md:grid-cols-2 md:items-start md:gap-x-10 md:p-6">
         <div className="flex flex-col gap-3">
+          {!lastWeight && <p className="text-[1rem] leading-[1.4]">Quelques pesées suffisent{'\u00a0'}: sa courbe se dessine ici.</p>}
           {lastWeight && <Pending show={lastWeight.pending} />}
           <WeightChart weights={weights} />
         </div>

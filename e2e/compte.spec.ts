@@ -53,6 +53,29 @@ test('T-126 · un inconnu comprend l’app, crée son compte et arrive aux quest
   await expect(page.getByRole('link', { name: /Présenter votre chien/ })).toBeVisible()
 })
 
+test('T-148 · l’adresse se confirme par e-mail, sans bloquer l’app', async ({ page }) => {
+  const codes = async (email: string) => {
+    const response = await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-billy/oobCodes')
+    const { oobCodes = [] } = (await response.json()) as { oobCodes?: { email: string; requestType: string; oobLink: string }[] }
+    return oobCodes.filter((c) => c.email === email.toLowerCase() && c.requestType === 'VERIFY_EMAIL')
+  }
+  const email = newEmail()
+  await page.goto('./')
+  await signUp(page, email)
+  await expect(page).toHaveURL(/#\/questionnaire/, { timeout: 30_000 })
+  await expect.poll(async () => (await codes(email)).length).toBe(1)
+  await page.evaluate(() => (location.hash = '#/profil'))
+  const box = page.getByRole('region', { name: 'Confirmer votre e-mail' })
+  await box.getByRole('button', { name: 'Renvoyer l’e-mail' }).click()
+  await expect(box.getByText('E-mail envoyé')).toBeVisible()
+  await expect.poll(async () => (await codes(email)).length).toBe(2)
+  // Le lien touché, le message disparaît au retour sur le profil.
+  await fetch((await codes(email)).at(-1)!.oobLink)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Changer mon mot de passe' })).toBeVisible()
+  await expect(box).toHaveCount(0)
+})
+
 test('T-126 · les erreurs disent quoi faire, et la page sur les données ne vide pas le formulaire', async ({ page }) => {
   const known = await newUser()
   await page.goto('./')
@@ -86,6 +109,10 @@ for (const inPack of [false, true]) {
     await put(`live/${token}`, { ownerUid: text(uid), dogName: text('Rex') })
     await put(`viewers/proche-${uid}`, { owner: text(uid) })
     await put(`invites/code-${uid}`, { owner: text(uid) })
+    // T-139 : il partage ses semaines du test privé.
+    await page.getByRole('button', { name: 'Retour' }).click()
+    await page.getByRole('button', { name: 'D’accord' }).click()
+    await expect.poll(() => exists(`testWeeks/${uid}`)).toBe(true)
     if (inPack) {
       await put(`community/meute/members/${uid}`, { dogName: text('Rex') })
       await put(`community/meute/marks/${uid}`, { uid: text(uid) })
@@ -101,7 +128,7 @@ for (const inPack of [false, true]) {
 
     expect(await uidOf(email)).toBeUndefined()
     expect(await leftovers(uid)).toEqual([])
-    for (const path of [`live/${token}`, `viewers/proche-${uid}`, `invites/code-${uid}`, `community/meute/members/${uid}`, `community/meute/marks/${uid}`, `community/meute/challenges/2026-10-12/rows/${uid}`]) {
+    for (const path of [`testWeeks/${uid}`, `live/${token}`, `viewers/proche-${uid}`, `invites/code-${uid}`, `community/meute/members/${uid}`, `community/meute/marks/${uid}`, `community/meute/challenges/2026-10-12/rows/${uid}`]) {
       expect(await exists(path), path).toBe(false)
     }
   })

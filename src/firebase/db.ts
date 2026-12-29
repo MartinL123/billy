@@ -200,6 +200,7 @@ export function undoEventDone(eventId: string, createdNextId: string | undefined
 
 export function saveWeight(id: string, weight: Weight): void {
   send(setDoc(userDoc('weights', id), weight))
+  logEvent({ type: 'noted', what: 'poids' })
 }
 
 export function deleteWeight(id: string): void {
@@ -287,6 +288,7 @@ export function saveDocument(id: string, document: BillyDocument, previousEventI
   }
   if (document.eventId) batch.update(userDoc('events', document.eventId), { documentIds: arrayUnion(id) })
   send(batch.commit())
+  logEvent({ type: 'noted', what: 'document' })
 }
 
 export function updateDocumentMeta(id: string, patch: Partial<BillyDocument>): void {

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { CheckIcon, HeartIcon, PlusIcon, TargetIcon } from '../../components/Icons'
+import { CheckIcon, HeartIcon, PlusIcon, StarIcon, TargetIcon } from '../../components/Icons'
 import { Row, RowCard } from '../../components/Rows'
 import { BigTitle, Stops, Terrain, type Stop } from '../../components/Terrain'
 import { APP_NAME } from '../../appName'
@@ -9,7 +9,7 @@ import { WALK_MAP } from '../../features'
 import { completeQuest, skipQuest } from '../../firebase/training'
 import { useData } from '../../firebase/store'
 import { useReadOnly } from '../../firebase/viewer'
-import { formatDayHeading } from '../../lib/dates'
+import { formatDayHeading, formatShort, parseISO } from '../../lib/dates'
 import { dogName, ofDog } from '../../lib/dogName'
 import { careOfDay, isFresh, plannedShort } from '../../lib/home'
 import { canCheck } from '../../lib/healthScreen'
@@ -19,6 +19,7 @@ import { QUEST_XP } from '../../lib/quest'
 import { useToday } from '../../lib/useToday'
 import { dayBudget, minutesOfDay, walkDayPlan, walksOfDay } from '../../lib/walkDay'
 import { sortieName, timeToMinutes, walkTimes, type WalkSlot } from '../../lib/walks'
+import { weighingDue } from '../../lib/weighing'
 import { isNative } from '../../native'
 import { isStandalone } from '../account/Install'
 import { AutoWalkCard, AutoWalkPrompt } from '../autowalk/AutoWalk'
@@ -26,6 +27,7 @@ import { useCurrentWalk } from '../balades/useCurrentWalk'
 import { useToggleDone } from '../calendar/EventRows'
 import { DetectedBanner } from '../detected/DetectedOutings'
 import { DogPhoto } from '../shop/DogPhoto'
+import { TestConsentCard } from '../testers/TestConsent'
 import { TerrainScene } from '../training/Illustration'
 import { NoteSheet, type ToNote } from './NoteSheet'
 import { OutingsCard } from './Outings'
@@ -169,11 +171,34 @@ function useCareRow(): ReactNode {
   )
 }
 
+/** T-013 : une pesée par mois tant qu’il grandit. Une ligne discrète, « Peser » ouvre la pesée ; elle part une fois le poids noté. */
+function useWeighRow(): ReactNode {
+  const { dog, weights } = useData()
+  const today = useToday()
+  const last = weights[0]?.date
+  if (useReadOnly() || !weighingDue({ today, birthDate: dog.birthDate, lastWeighed: last })) return null
+  const title = last ? 'Sa pesée du mois' : 'Sa première pesée'
+  return (
+    <Row
+      icon={<StarIcon />}
+      tone="soin"
+      title={title}
+      detail={last ? `Pesé le ${formatShort(last, parseISO(today).y)}` : 'Pour suivre sa croissance'}
+      action={
+        <Link to="/sante/poids?ajouter=1" aria-label={`Peser\u00a0: ${title}`} className="btn btn-secondary min-h-11 shrink-0 px-4 text-[0.9412rem] text-primary-dark">
+          Peser
+        </Link>
+      }
+    />
+  )
+}
+
 /** « Ensuite, aujourd’hui » : ses sorties, le prochain soin, un souvenir. Une fois tout fait : sa journée, et demain. */
 function NextToday({ outings, allDone }: { outings: ReactNode; allDone: boolean }) {
   const readOnly = useReadOnly()
   const { quest, tomorrow, minutes } = useQuest()
   const care = useCareRow()
+  const weigh = useWeighRow()
   return (
     <section aria-labelledby="ensuite" className="flex flex-col gap-4">
       <h2 id="ensuite" className="title-section md:text-[1.5294rem]">
@@ -188,7 +213,12 @@ function NextToday({ outings, allDone }: { outings: ReactNode; allDone: boolean 
               <Row icon={<TargetIcon />} title="Demain" detail={tomorrow.planned ? `${missionTitle(tomorrow.planned.exercise)}, ${minutes}\u00a0min` : 'Journée de repos'} to="/apprendre" />
             </RowCard>
           )}
-          {care && <RowCard label="Son prochain soin">{care}</RowCard>}
+          {(care || weigh) && (
+            <RowCard label="Sa santé">
+              {care}
+              {weigh}
+            </RowCard>
+          )}
           {!readOnly && (
             <Link to="/noter" className="btn btn-tertiary min-h-14">
               <PlusIcon size={20} />
@@ -263,6 +293,7 @@ export default function Today() {
         <MissionTop allDone={allDone} />
       )}
       {!readOnly && <UnfinishedWalk />}
+      <TestConsentCard />
       {fresh ? <NextSteps onNote={() => note(firstOuting)} /> : <NextToday allDone={allDone} outings={<OutingsCard plan={plan} times={times} {...(budget ? { advised: budget.next } : {})} onNote={note} />} />}
 
       {/* Sorties repérées et balades enregistrées seules (app iOS) : hors de la première version. */}

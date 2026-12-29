@@ -1,6 +1,6 @@
 # Maquettes V1
 
-Toile en ligne (cliquable en mode Play) : https://claude.ai/artifact/GogZ3ooQc324nEY46DsGZw
+Écrans `V1-`, `V3-` et `V4-` de « Flair — toutes les maquettes » : https://claude.ai/artifact/3Tg6sSoK86qXZCyisRjN1X
 
 Les fichiers `.dc.html` de ce dossier sont les sources des écrans, à utiliser comme référence
 visuelle (couleurs, tailles, espacements, textes) pour coder les composants React.

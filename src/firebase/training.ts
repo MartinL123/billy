@@ -1,5 +1,6 @@
 import { deleteDoc, setDoc, writeBatch, type DocumentData } from 'firebase/firestore'
 import { db } from './app'
+import { logEvent } from './journal'
 import { newId, send, userDoc } from './paths'
 import type { BossProgress, DailyQuestDoc, Entry, Exposure, XpEntry } from './types'
 import { bossById } from '../content/training'
@@ -133,7 +134,7 @@ export function removeAward(id: string): void {
 /** Jour de repos ou balade reniflage : un seul par jour. */
 export function declareRest(date: ISODate, sniff: boolean, xp: number): { undo: () => void } {
   const id = `repos-${date}`
-  awardOnce(id, { date, kind: 'repos', xp, key: sniff ? 'reniflage' : 'repos', label: sniff ? 'Balade reniflage' : 'Jour de repos' })
+  awardOnce(id, { date, kind: 'repos', xp, key: sniff ? 'reniflage' : 'repos', label: sniff ? 'Sortie reniflage' : 'Jour de repos' })
   return { undo: () => removeAward(id) }
 }
 
@@ -159,6 +160,8 @@ export function completeQuest(date: ISODate, quest: { kind: 'exercice' | 'revisi
     batch.set(xpRef(`quete-jour-${date}`), strip<XpEntry>({ date, kind: 'quete', xp, bossId: quest.bossId, label: 'Mission du jour', createdAt: now() }))
   }
   send(batch.commit())
+  // Une mission faite a déjà `session_done`.
+  if (quest.kind === 'repos') logEvent({ type: 'noted', what: 'repos' })
 }
 
 // ——— Noter ce qu’on a fait (V3) ———

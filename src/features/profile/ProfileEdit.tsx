@@ -125,7 +125,7 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
                 Ajouter un repas
               </button>
             )}
-            <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, touchez à nouveau « Recevoir les rappels » dans Santé, Repas.</p>
+            <p className="text-[0.7647rem] leading-snug text-muted">Après un changement d’heure, touchez à nouveau « Ajouter à mon calendrier » dans Santé, Repas.</p>
           </fieldset>
 
           <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">

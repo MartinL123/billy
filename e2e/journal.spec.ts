@@ -71,6 +71,20 @@ test('T-136 · une balade déjà enregistrée reste dans le Journal, avec son tr
   expect((await serverDoc(user.uid, 'entries/balade-e2e'))?.route).toEqual(before!.route)
 })
 
+test('T-100 · depuis Aujourd’hui, une sortie faite avec une balade ouvre la fiche de cette balade', async ({ context }) => {
+  await skipOpening(context)
+  const user = await newUser()
+  await seedLife(user)
+  const slot = (value: string) => ({ mapValue: { fields: { matin: text(value) } } })
+  await seedDoc(user.uid, 'entries/balade-e2e', { ...(await serverDoc(user.uid, 'entries/balade-e2e'))!, walkSlot: { mapValue: { fields: { date: text(day()), creneau: text('matin') } } } })
+  await seedDoc(user.uid, `walks/${day()}`, { date: text(day()), done: slot('08:10') })
+  const page = await context.newPage()
+  await login(page, user)
+  await page.getByRole('region', { name: 'Ensuite, aujourd’hui' }).getByRole('link', { name: /Sortie du matin, faite, 27/ }).click()
+  await expect(page).toHaveURL(/#\/souvenir\/balade-e2e$/)
+  await expect(page.getByRole('heading', { name: 'Bords de Seine' })).toBeVisible()
+})
+
 test('T-136 · les anciennes adresses de la carte mènent au Journal', async ({ context }) => {
   const { page } = await open(context)
   for (const [from, to] of [

@@ -12,6 +12,8 @@ export type JournalEvent =
   | { type: 'care_done'; at: string; lateDays: number }
   | { type: 'session_start'; at: string; skill?: string }
   | { type: 'session_done'; at: string; skill?: string; sec?: number }
+  /** T-139 : ce qui n’a pas d’autre événement (un souvenir, une pesée, un document, un jour de repos). */
+  | { type: 'noted'; at: string; what: 'souvenir' | 'poids' | 'document' | 'repos' }
   | { type: 'app_open'; at: string; native: boolean }
   | { type: 'crash_reload'; at: string; reason: string }
 

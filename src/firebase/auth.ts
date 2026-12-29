@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, deleteUser, updatePassword, EmailAuthProvider, onAuthStateChanged, reauthenticateWithCredential, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth'
+import { createUserWithEmailAndPassword, deleteUser, updatePassword, EmailAuthProvider, onAuthStateChanged, reauthenticateWithCredential, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth'
 import { FirebaseError } from 'firebase/app'
 import { auth } from './app'
 
@@ -16,11 +16,25 @@ export const isSelfMade = () => selfMade
 export async function signUp(email: string, password: string): Promise<void> {
   selfMade = true
   try {
-    await createUserWithEmailAndPassword(auth, email.trim(), password)
+    const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password)
+    // Une adresse mal tapée rendrait le compte irrécupérable. L’envoi ne bloque pas l’entrée : le profil le repropose.
+    sendEmailVerification(user).catch(() => undefined)
   } catch (error) {
     selfMade = false
     throw error
   }
+}
+
+/** L’adresse du compte connecté est-elle confirmée ? Relu au serveur ; sans réseau, ce que l’appareil sait. */
+export async function emailConfirmed(): Promise<boolean> {
+  const user = auth.currentUser
+  if (!user) return true
+  if (!user.emailVerified) await reload(user).catch(() => undefined)
+  return user.emailVerified
+}
+
+export async function resendConfirmation(): Promise<void> {
+  if (auth.currentUser) await sendEmailVerification(auth.currentUser)
 }
 
 export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email.trim())

@@ -25,9 +25,11 @@ async function deleteAll(refs: DocumentReference[]): Promise<void> {
 
 /**
  * Ce que le compte a laissé hors de users/{uid} : les liens « Suivre » (balades partagées en direct), les proches qui
- * regardent et les invitations. À faire avant d’effacer `private`, qui garde les jetons des partages.
+ * regardent, les invitations et ses semaines du test privé. À faire avant d’effacer `private`, qui garde les jetons des partages.
  */
 async function eraseShared(): Promise<void> {
+  // T-139 : ses semaines du test privé, seulement s’il les partage.
+  if ((await getDocFromServer(userDoc('dog', 'billy'))).data()?.testConsent?.startedOn) await deleteDoc(doc(db, 'testWeeks', selfUid()))
   const shares: unknown = (await getDocFromServer(userDoc('private', 'live'))).data()?.liveShares
   const tokens = Array.isArray(shares) ? shares.map((s: { token?: unknown }) => s.token).filter((t): t is string => typeof t === 'string') : []
   // Un par un : un partage déjà effacé est refusé par les règles, et ferait échouer tout un lot.

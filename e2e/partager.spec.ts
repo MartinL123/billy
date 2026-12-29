@@ -52,7 +52,8 @@ test('T-143 · partager un souvenir avec sa photo, puis cacher la phrase', async
   expect(await page.evaluate(() => (window as unknown as { shared: string[] }).shared)).toEqual(['souvenir-25-decembre-2026.jpg image/jpeg true'])
   await page.getByRole('switch', { name: 'Montrer ma phrase' }).click()
   await expect(card).not.toHaveAccessibleName(/Premier bain/)
-  expect(await card.getAttribute('src')).not.toBe(first)
+  // L’image se redessine un instant après le changement de texte.
+  await expect.poll(() => card.getAttribute('src')).not.toBe(first)
   await page.getByRole('button', { name: 'Souvenir' }).click()
   await expect(page.getByRole('heading', { name: /25 décembre 2026/ })).toBeVisible()
 })

@@ -133,7 +133,7 @@ export function removeAward(id: string): void {
 /** Jour de repos ou balade reniflage : un seul par jour. */
 export function declareRest(date: ISODate, sniff: boolean, xp: number): { undo: () => void } {
   const id = `repos-${date}`
-  awardOnce(id, { date, kind: 'repos', xp, key: sniff ? 'reniflage' : 'repos', label: sniff ? 'Balade reniflage' : 'Jour de repos' })
+  awardOnce(id, { date, kind: 'repos', xp, key: sniff ? 'reniflage' : 'repos', label: sniff ? 'Sortie reniflage' : 'Jour de repos' })
   return { undo: () => removeAward(id) }
 }
 

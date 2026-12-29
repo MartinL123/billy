@@ -228,20 +228,20 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'up-down', name: 'Le regard qui remonte', bossIds: ['lien'], traits: ['craintif'], verified: true, scene: 'regard',
     steps: ['Posez une friandise au sol devant lui.', 'Il la mange puis relève la tête vers vous : « oui ! », nouvelle friandise au sol.', 'Le regard vient de lui : ne l’appelez pas.'],
-    levels: ['À la maison', 'Porte d’entrée ouverte', 'À un point calme de la balade', 'Dans un nouveau lieu calme', 'Quand ce qui lui fait peur est visible très loin, sans s’en approcher'],
+    levels: ['À la maison', 'Porte d’entrée ouverte', 'À un point calme de la sortie', 'Dans un nouveau lieu calme', 'Quand ce qui lui fait peur est visible très loin, sans s’en approcher'],
     source: { name: 'Leslie McDevitt, via Wag’n Train', url: 'https://www.wagntrain.com/?p=240' },
   },
   {
     id: 'touche', name: 'Touche-main', bossIds: ['lien', 'rappel'], traits: ['chiot'], verified: true, scene: 'touche',
     steps: ['Présentez votre paume, toujours de la même façon.', 'Il la touche du museau : « oui ! », friandise.', 'Sert aussi à l’éloigner de ce qui lui fait peur.'],
-    levels: ['Paume près du museau', 'Paume à un pas', 'À plusieurs mètres', 'En balade, dans un lieu calme', 'En balade, avec des distractions'],
+    levels: ['Paume près du museau', 'Paume à un pas', 'À plusieurs mètres', 'En sortie, dans un lieu calme', 'En sortie, avec des distractions'],
     source: { name: 'AKC', url: 'https://www.akc.org/expert-advice/training/teaching-targeting-to-your-dog/' },
   },
   {
     id: 'cherche', name: 'Cherche !', bossIds: ['calme', 'nouveaute', 'ville'], traits: ['chiot', 'craintif'], verified: false, scene: 'flair',
     needs: 'Quelques croquettes',
     steps: ['Éparpillez quelques croquettes au sol et dites « cherche ».', 'Laissez-le renifler à son rythme, sans l’aider.', 'En rue, c’est une sortie de secours : on s’arrête et on cherche.'],
-    levels: ['Entre ses pattes', 'À 1 m', 'Dans l’herbe', 'En balade, lieu calme', 'En balade, ce qui lui fait peur visible très loin'],
+    levels: ['Entre ses pattes', 'À 1 m', 'Dans l’herbe', 'En sortie, lieu calme', 'En sortie, ce qui lui fait peur visible très loin'],
     source: { name: 'Fiche décrite de mémoire' },
   },
   {
@@ -309,7 +309,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'rappel-ping-pong', name: 'Rappel ping-pong', bossIds: ['rappel'], verified: true, scene: 'rappel',
     needs: 'Une longe de 10 m dehors, une deuxième personne si possible',
-    steps: ['Un mot de rappel réservé, dit d’une voix joyeuse.', 'Il arrive : fête et friandises.', 'Jamais de rappel pour le gronder ou finir la balade.'],
+    steps: ['Un mot de rappel réservé, dit d’une voix joyeuse.', 'Il arrive : fête et friandises.', 'Jamais de rappel pour le gronder ou finir la sortie.'],
     levels: ['Dans le salon', 'D’une pièce à l’autre', 'Dans la cour', 'En longe, au parc', 'En longe, avec une distraction'],
     source: { name: 'SF SPCA', url: 'https://sfhumanesociety.org/wp-content/uploads/2024/02/Teaching-a-Reliable-Recall.pdf' },
   },

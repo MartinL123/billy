@@ -38,7 +38,7 @@ export function isDue(settings: ReminderSettings, now: Date): boolean {
 export function reminderText(dogName: string, restDay: boolean): { title: string; body: string } {
   const name = dogName.trim() || 'votre chien'
   return restDay
-    ? { title: 'Journée repos', body: `Journée repos pour ${name} : un mot sur sa balade ?` }
+    ? { title: 'Journée repos', body: `Journée repos pour ${name} : un mot sur sa sortie ?` }
     : { title: 'Le carnet du soir', body: `Comment s’est passée la journée avec ${name} ? Notez-le en 30 secondes.` }
 }
 

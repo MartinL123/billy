@@ -195,15 +195,15 @@ export interface Territory {
 export const TERRITORIES: Territory[] = [
   {
     tier: 'fondations', name: 'La Maison', floor: 'Étage 1 · les racines', subtitle: 'Là où tout commence', color: '#1E5A50', soft: '#DCEBE6',
-    link: { to: 'quotidien', label: 'Mène au Quartier', text: 'Le lien et le calme préparent les balades' },
+    link: { to: 'quotidien', label: 'Mène au Quartier', text: 'Le lien et le calme préparent les sorties' },
   },
   {
-    tier: 'quotidien', name: 'Le Quartier', floor: 'Étage 2 · le tronc', subtitle: 'Les balades de tous les jours', color: '#2559A8', soft: '#E3EAF8',
+    tier: 'quotidien', name: 'Le Quartier', floor: 'Étage 2 · le tronc', subtitle: 'Les sorties de tous les jours', color: '#2559A8', soft: '#E3EAF8',
     link: { to: 'monde', label: 'Mène au Grand Monde', text: 'Laisse et rappel ouvrent la ville et les rencontres' },
   },
   {
     tier: 'monde', name: 'Le Grand Monde', floor: 'Étage 3 · les branches', subtitle: 'La ville, les gens, les autres chiens', color: '#C2571A', soft: '#FBE6D4',
-    link: { to: 'quotidien', label: 'Vient du Quartier', text: 'Un moment difficile ? On revient aux balades calmes', up: true },
+    link: { to: 'quotidien', label: 'Vient du Quartier', text: 'Un moment difficile ? On revient aux sorties calmes', up: true },
   },
 ]
 

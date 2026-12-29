@@ -1,29 +1,21 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { BackLink } from '../../components/BackLink'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { CheckIcon, ChevronRightIcon } from '../../components/Icons'
+import { ChevronRightIcon } from '../../components/Icons'
 import { Sheet } from '../../components/Sheet'
 import { Terrain } from '../../components/Terrain'
-import { useToast } from '../../components/Toast'
 import { stepPhrase } from '../../content/phrases'
 import { bossById, EXERCISES, exerciseById, MAX_LEVEL, type Exercise as ExerciseInfo } from '../../content/training'
 import { useData } from '../../firebase/store'
-import { completeQuest } from '../../firebase/training'
 import { activeSkills } from '../../lib/active'
-import { QUEST_XP, REST_IDEAS } from '../../lib/quest'
 import { currentDifficulty } from '../../lib/session'
 import { formatCountdown, secondsLeft } from '../../lib/timer'
 import { currentExercise, exercisesForStep, neededTreats, SESSION_MINUTES } from '../../lib/training-plan'
 import { useBack } from '../../lib/useBack'
-import { useToday } from '../../lib/useToday'
-import { BonesGained } from '../../components/BoneIcon'
-import { BONES } from '../../lib/bones'
 import { SkillPill } from '../billy/SkillPill'
-import { useQuest } from '../today/useQuest'
 import { TerrainScene } from './Illustration'
 import { place } from '../../lib/garden'
 import { sessionStart } from '../../firebase/journal'
-import { dogName } from '../../lib/dogName'
 
 const GENERIC_TIP = 'S’il ne mange plus, il est trop stressé : arrêtez et revenez plus facile la prochaine fois.'
 
@@ -104,83 +96,20 @@ function useTimer(minutes: number) {
   return { running: endsAt !== null, left, finished, start, stop, dismiss: () => setFinished(false) }
 }
 
-/** Journée de repos : une page simple, sans minuteur. Elle compte comme une vraie action. */
-function RestDay() {
-  const today = useToday()
-  const { quest, skips, done } = useQuest()
-  const { dog } = useData()
-  const back = useBack('/')
-  const toast = useToast()
-  const finish = () => {
-    completeQuest(today, { kind: 'repos' }, skips, QUEST_XP)
-    toast(<BonesGained label="Journée de repos notée" amount={BONES.mission + BONES.rest} />, undefined, { bones: true })
-    back()
-  }
-  return (
-    <div className="mx-auto min-h-dvh max-w-page">
-      <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label="Aujourd’hui" onClick={back} />
-      </header>
-      <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+120px)] md:px-page md:pb-10">
-        <Terrain scene={<TerrainScene scene="nuit" className="h-[170px] md:h-[270px] [.texte-grand_&]:hidden" />}>
-          <p className="eyebrow">Mission du jour</p>
-          <h1 className="title-screen">Aujourd’hui, repos</h1>
-          <p className="text-[1rem] leading-[1.4] text-body">{quest.afterHardDay ? 'Hier était difficile : aujourd’hui, on souffle.' : 'Un jour sans exercice l’aide à retenir ce qu’il apprend.'}</p>
-        </Terrain>
-        <div className="flex flex-col gap-4 md:max-w-[620px]">
-          <h2 className="title-section">Des idées pour {dogName(dog)}</h2>
-          <ul className="card m-0 flex list-none flex-col p-0">
-            {REST_IDEAS.map((idea, i) => (
-              <li key={idea} className={`px-4 py-3.5 text-[1rem] leading-snug ${i ? 'border-t border-divider' : ''}`}>
-                {idea}
-              </li>
-            ))}
-          </ul>
-          <p className="text-[0.9412rem] leading-[1.4] text-discret">Aucun exercice aujourd’hui. Le repos compte comme une vraie action.</p>
-          <div className="dock">
-            <div className="dock-in">
-              {done ? (
-                <p className="flex min-h-[60px] items-center justify-center gap-2 rounded-button bg-gold-soft text-[1rem] font-bold text-gold-ink">
-                  <CheckIcon size={22} strokeWidth={3} />
-                  Journée de repos notée
-                </p>
-              ) : (
-                <button type="button" onClick={finish} className="btn btn-main w-full">
-                  C’est fait !
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  )
-}
-
 /**
- * L’écran d’un exercice : celui de la quête du jour, ou celui de l’étape en cours d’une compétence (« S’entraîner »).
- * Le geste, le réglage du jour, un minuteur, puis on le note.
+ * L’écran d’un exercice, ouvert depuis une compétence (« S’entraîner ») : le geste, le réglage, un minuteur, puis on le note.
+ * T-068 : la mission du jour, elle, ne se lance que dans Mission.tsx, pas à pas.
  */
 export default function Exercise() {
   const [params] = useSearchParams()
-  const today0 = useQuest()
-  // On fige d’où l’on vient : la quête peut être marquée faite pendant qu’on est sur l’écran.
-  const [fromQuest] = useState(() => params.get('depuis') === 'quete')
-  if (fromQuest && today0.quest.kind === 'repos') return <RestDay />
-  return <ExerciseScreen fromQuest={fromQuest && Boolean(today0.quest.planned)} />
-}
-
-function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
-  const [params] = useSearchParams()
   const { dog, sessions, bossProgress } = useData()
-  const { quest } = useQuest()
   const navigate = useNavigate()
   const back = useBack('/')
 
-  // La compétence : celle de la quête, celle demandée, sinon la première compétence en cours.
-  const [skillId] = useState(() => (fromQuest && quest.bossId) || params.get('competence') || activeSkills(dog.activeSkills, dog.traits ?? [], bossProgress)[0] || 'lien')
+  // La compétence : celle demandée, sinon la première compétence en cours.
+  const [skillId] = useState(() => params.get('competence') || activeSkills(dog.activeSkills, dog.traits ?? [], bossProgress)[0] || 'lien')
   const acquired = bossProgress[skillId]?.level ?? 0
-  const [exercise, setExercise] = useState<ExerciseInfo>(() => (fromQuest && quest.planned?.exercise) || exerciseById(params.get('exercice') ?? '') || currentExercise(skillId, acquired)?.exercise || EXERCISES[0]!)
+  const [exercise, setExercise] = useState<ExerciseInfo>(() => exerciseById(params.get('exercice') ?? '') || currentExercise(skillId, acquired)?.exercise || EXERCISES[0]!)
   const [picking, setPicking] = useState(false)
   // T-066 : début de séance (sa durée est notée quand le moment est enregistré).
   useEffect(() => sessionStart(skillId), []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -188,14 +117,14 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   const timer = useTimer(minutes)
 
   // Le réglage vient de l’étape en cours ; pour un autre exercice, celui de sa dernière séance.
-  const planned = (fromQuest && quest.planned?.exercise.id === exercise.id ? quest.planned : undefined) ?? exercisesForStep(skillId, acquired).find((p) => p.exercise.id === exercise.id)
+  const planned = exercisesForStep(skillId, acquired).find((p) => p.exercise.id === exercise.id)
   const level = planned?.level ?? currentDifficulty(sessions, exercise.id)
   const setting = place(exercise.levels[level - 1] ?? '')
   const easier = level > 1 ? place(exercise.levels[level - 2] ?? '') : undefined
   const skill = exercise.bossIds.includes(skillId) ? skillId : exercise.bossIds[0]!
   const step = Math.min(MAX_LEVEL, (bossProgress[skill]?.level ?? 0) + 1)
   const pill = 'flex min-h-9 items-center rounded-full bg-surface px-3.5 py-1 text-[0.9412rem] font-bold'
-  const note = () => navigate(fromQuest ? '/noter?depuis=quete' : `/noter?depuis=exercice&competences=${skill}`)
+  const note = () => navigate(`/noter?depuis=exercice&competences=${skill}`)
 
   const actions = (
     <>
@@ -220,12 +149,11 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
   return (
     <div className="mx-auto min-h-dvh max-w-page">
       <header className="screen-bar flex items-center px-5 md:px-page">
-        <BackLink label={fromQuest ? 'Aujourd’hui' : 'Retour'} onClick={back} />
+        <BackLink label="Retour" onClick={back} />
       </header>
 
       <main className="flex flex-col gap-5 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+170px)] md:gap-(--gap) md:px-page md:pb-10">
         <Terrain scene={exercise.scene && <TerrainScene scene={exercise.scene} className="h-[180px] md:h-[270px] land:h-[290px] [.texte-grand_&]:hidden" />} action={actions} actionDes="ipad">
-          {fromQuest && <p className="eyebrow">Mission du jour</p>}
           <h1 className="title-screen">{exercise.name}</h1>
           <p className="text-[1rem] leading-[1.4] text-body">Étape « {stepPhrase(skill, step)} »</p>
           <div className="flex flex-wrap gap-2">
@@ -271,12 +199,10 @@ function ExerciseScreen({ fromQuest }: { fromQuest: boolean }) {
               {!exercise.verified && <p className="text-[0.9412rem]">Exercice à vérifier avec votre éducateur.</p>}
             </section>
 
-            {!fromQuest && (
-              <button type="button" onClick={() => setPicking(true)} className="card-link order-2 w-full md:order-none">
+            <button type="button" onClick={() => setPicking(true)} className="card-link order-2 w-full md:order-none">
                 <span className="flex-1 text-[1rem] font-bold">Choisir un autre exercice</span>
                 <ChevronRightIcon size={20} className="shrink-0 text-muted" />
               </button>
-            )}
 
             <p className="order-2 flex min-h-11 flex-wrap items-center gap-x-1 text-[0.9412rem] text-discret md:order-none">
               Source :{' '}

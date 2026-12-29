@@ -262,7 +262,7 @@ export default function Noter() {
                   setText(e.target.value)
                   setError('')
                 }}
-                placeholder={`Une balade, un jeu, un progrès ${ofName(dog.name)}…`}
+                placeholder={`Une sortie, un jeu, un progrès ${ofName(dog.name)}…`}
                 className="resize-none rounded-field border-2 border-solid border-border bg-surface px-4 py-3.5 text-[1rem] leading-[1.45] text-text focus:border-primary"
               />
             </label>

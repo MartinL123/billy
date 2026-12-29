@@ -34,13 +34,13 @@ function DoneButton({ event, onToggle }: { event: Event; onToggle: (event: Event
   return (
     <button
       type="button"
-      aria-label={event.done ? `Remettre « ${event.title} » à faire` : `Marquer « ${event.title} » comme fait`}
-      aria-pressed={event.done}
+      aria-label={event.done ? `Remettre à faire\u00a0: ${event.title}` : `Marquer comme fait\u00a0: ${event.title}`}
       onClick={() => onToggle(event)}
-      className={`btn min-h-12 px-4 ${event.done ? 'btn-on' : 'btn-tertiary'}`}
+      className="btn btn-tertiary min-h-12 px-4"
     >
-      <CheckIcon size={20} />
-      {event.done ? 'Fait' : 'Marquer fait'}
+      {/* Un bouton dit ce qu’il fait : la liste « Faits » montre déjà que c’est fait. */}
+      {!event.done && <CheckIcon size={20} />}
+      {event.done ? 'Remettre à faire' : 'Marquer comme fait'}
     </button>
   )
 }

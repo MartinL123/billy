@@ -10,7 +10,7 @@ export interface MissionStep {
   seconds?: number
 }
 
-const capital = (text: string) => text.replace(/^./, (c) => c.toLocaleUpperCase('fr'))
+const capital = (text: string) => text.replace(/^(?:«[ \u00a0])?./u, (c) => c.toLocaleUpperCase('fr'))
 
 /** « La laisse se tend : vous vous arrêtez. » → consigne « La laisse se tend », aide « Vous vous arrêtez. » */
 function split(raw: string): MissionStep {

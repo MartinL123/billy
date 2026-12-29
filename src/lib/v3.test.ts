@@ -54,7 +54,7 @@ describe('questionnaire de départ', () => {
     const status = questionnaireStatus({ answers: { nom: 'ok', photo: 'ok', naissance: 'ok' } })
     expect(status).toMatchObject({ answered: 3, total: STEPS.length, complete: false, resumeAt: 3 })
     expect(statusLabel(status)).toBe(`À compléter · 3 réponses sur ${STEPS.length}`)
-    expect(statusLabel(questionnaireStatus(undefined))).toBe(`À compléter · ${STEPS.length} questions`)
+    expect(statusLabel(questionnaireStatus(undefined))).toBe(`À votre rythme · ${STEPS.length} questions`)
   })
 
   it('garde les réponses de l’ancien questionnaire quand elles ont un équivalent', () => {

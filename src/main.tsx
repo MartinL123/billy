@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/figtree'
 import '@fontsource-variable/bricolage-grotesque'
 import './index.css'
+import { DEMO } from './features'
 import { isConfigured } from './firebase/config'
 import { Splash } from './features/auth/Splash'
 import { isNative } from './native'
@@ -15,7 +16,7 @@ import { canReloadNow, pathOfHash } from './lib/appUpdate'
 // on revérifie donc à chaque retour au premier plan.
 // Dans l’app iOS, le site en ligne est chargé tel quel (même app que le navigateur) et garde son service worker ;
 // seul le paquet de secours embarqué (adresse capacitor://) n’en a pas.
-if (!(isNative() && window.location.protocol === 'capacitor:')) {
+if (!DEMO && !(isNative() && window.location.protocol === 'capacitor:')) {
   let updating = false
   const reload = () => {
     if (updating) return
@@ -63,9 +64,10 @@ window.addEventListener('resize', markTextSize)
 
 const root = createRoot(document.getElementById('root')!)
 
-if (isConfigured) {
-  // Firebase n’est chargé que s’il est configuré.
-  void import('./App').then(({ default: App }) =>
+if (DEMO || isConfigured) {
+  // Firebase n’est chargé que s’il est configuré ; la démo (T-159) pose Oslo dans la mémoire de la page avant l’app.
+  const ready = import.meta.env.VITE_DEMO === '1' ? import('./demo/start').then(({ start }) => start()) : Promise.resolve()
+  void ready.then(() => import('./App')).then(({ default: App }) =>
     root.render(
       <StrictMode>
         <App />

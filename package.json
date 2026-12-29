@@ -13,6 +13,8 @@
     "test:e2e": "playwright test",
     "emulators": "firebase emulators:start --project demo-billy",
     "demo": "node scripts/demo.mjs",
+    "demo:build": "tsc --noEmit && VITE_DEMO=1 vite build --outDir dist-demo --emptyOutDir",
+    "demo:dev": "VITE_DEMO=1 vite --port 5174 --strictPort",
     "sauvegarde": "node scripts/sauvegarde.mjs",
     "restaurer": "node scripts/restaurer.mjs",
     "emulators:user": "node scripts/create-emulator-user.mjs",

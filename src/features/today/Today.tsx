@@ -5,7 +5,7 @@ import { Row, RowCard } from '../../components/Rows'
 import { BigTitle, Stops, Terrain, type Stop } from '../../components/Terrain'
 import { APP_NAME } from '../../appName'
 import { goalPurpose, missionTitle } from '../../content/phrases'
-import { WALK_MAP } from '../../features'
+import { DEMO, WALK_MAP } from '../../features'
 import { completeQuest, skipQuest } from '../../firebase/training'
 import { useData } from '../../firebase/store'
 import { useReadOnly } from '../../firebase/viewer'
@@ -124,7 +124,7 @@ function MissionTop({ allDone }: { allDone: boolean }) {
 /** Compte tout neuf : trois choses à faire ensuite, chacune disparaît une fois faite. */
 function NextSteps({ onNote }: { onNote: () => void }) {
   const { dog, documents } = useData()
-  const install = !isNative() && !isStandalone()
+  const install = !DEMO && !isNative() && !isStandalone()
   const items: Stop[] = [
     ...(essentialsDone(dog.questionnaire) ? [] : [{ key: 'chien', title: 'Présenter votre chien', detail: 'Trois questions', to: '/questionnaire' }]),
     { key: 'sortie', title: 'Noter sa première sortie', detail: 'En deux touchers', onClick: onNote },

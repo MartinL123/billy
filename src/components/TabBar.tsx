@@ -7,6 +7,7 @@ import { hasRail, mondeOfPath, mondeOfSection, sectionOf, type Monde, type Secti
 import { useToday } from '../lib/useToday'
 import { DogPhoto } from '../features/shop/DogPhoto'
 import { LiveShareBanner } from '../features/live/LiveShare'
+import { DemoBanner } from '../features/visitor/DemoBanner'
 import { VisitorBanner } from '../features/visitor/VisitorBanner'
 import { HeartIcon, HomeIcon, NoteIcon, PlusIcon, TargetIcon } from './Icons'
 import { OfflineBanner } from './OfflineBanner'
@@ -122,8 +123,12 @@ export function TabLayout() {
   return (
     <>
       <main className="mx-auto max-w-page pt-safe-5 pb-safe-27 md:pt-safe-9 md:pb-10">
-        <OfflineBanner />
-        <VisitorBanner />
+        {/* Au-dessus du terrain : à l’arrivée depuis l’ouverture, son fond passait devant et cachait ces bandeaux. */}
+        <div className="relative z-1">
+          <OfflineBanner />
+          <VisitorBanner />
+          <DemoBanner />
+        </div>
         {/* T-087 : tant qu’une balade est partagée en direct (app iOS). */}
         <LiveShareBanner className="mx-4 mb-3 md:mx-(--gutter)" />
         <Outlet />

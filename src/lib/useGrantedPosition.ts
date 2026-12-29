@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { DEMO } from '../features'
 
 /** La position, seulement si elle est déjà autorisée : on ne la demande jamais pour ça. Rien n’est enregistré. */
 export function useGrantedPosition() {
   const [here, setHere] = useState<{ lat: number; lng: number }>()
   useEffect(() => {
+    if (DEMO) return
     let live = true
     navigator.permissions
       ?.query({ name: 'geolocation' })

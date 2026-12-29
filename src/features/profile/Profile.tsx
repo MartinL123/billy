@@ -29,6 +29,7 @@ import { useToday } from '../../lib/useToday'
 import { versionLabel } from '../../lib/version'
 import { isNative } from '../../native'
 import { isStandalone } from '../account/Install'
+import { ConfirmEmail } from '../account/ConfirmEmail'
 import { PasswordSheet } from '../account/PasswordSheet'
 import { AutoWalkSetting } from '../autowalk/AutoWalk'
 import { WatchOptIn } from '../balades/WatchOptIn'
@@ -204,6 +205,7 @@ export default function Profile() {
                   {spaceLevel !== 'ok' && <p>{spaceLevel === 'plein' ? FULL_MESSAGE : ALMOST_FULL_MESSAGE}</p>}
                 </div>
               )}
+              <ConfirmEmail online={online} />
               <RowCard label="Vous">
                 <Row icon={<HeartIcon />} title="Partager avec un proche" detail="Il voit tout, sans rien modifier" to="/profil/proches" />
                 {!isNative() && <Row icon={<MoonIcon />} title="Le rappel du soir" detail="Un seul par jour, si vous voulez" to="/profil/rappel" back="Profil" />}

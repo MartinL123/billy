@@ -3,6 +3,8 @@ import { auth } from './app'
 import { send, userDoc, viewedOwnerUid } from './paths'
 import { todayISO } from '../lib/dates'
 import type { JournalEvent } from '../lib/journal'
+import { isActivity } from '../lib/testWeeks'
+import { markActiveWeek } from './testWeeks'
 
 // T-066 : le journal privé, sous users/{uid}/journal/{AAAA-MM-JJ}. Une écriture par événement, jamais pour un
 // visiteur, jamais ailleurs que dans le compte. Hors ligne, l'écriture part au retour du réseau, comme le reste.
@@ -15,6 +17,8 @@ export function logEvent(event: NewEvent): void {
     const now = new Date()
     const day = todayISO(now)
     send(setDoc(userDoc('journal', day), { date: day, events: arrayUnion({ ...event, at: now.toISOString() }) }, { merge: true }))
+    // T-139 : pendant le test privé, et avec l’accord du testeur, la semaine devient active.
+    if (isActivity(event)) markActiveWeek(day)
   } catch {
     // Le journal ne fait jamais échouer ce qu'il mesure.
   }

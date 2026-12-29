@@ -29,7 +29,7 @@ export default function Invitation() {
   return (
     <Splash title={state === 'error' ? 'Invitation impossible' : 'Une invitation'}>
       <div className="flex flex-col gap-4">
-        <p>{state === 'error' ? error : 'On vous invite à suivre un chien : ses balades, ses souvenirs, sa santé et ses progrès. Vous regardez, sans rien modifier.'}</p>
+        <p>{state === 'error' ? error : 'On vous invite à suivre un chien : ses sorties, ses souvenirs, sa santé et ses progrès. Vous regardez, sans rien modifier.'}</p>
         {state !== 'error' && (
           <button type="button" onClick={accept} disabled={state === 'busy'} className="btn btn-main">
             {state === 'busy' ? 'Un instant…' : 'Accepter'}

@@ -48,7 +48,7 @@ export function FamilySection() {
 
   return (
     <section className="flex flex-col gap-2.5">
-      <p className="text-[0.8824rem] leading-snug text-body">Un proche suit {dogName(dog)} depuis son compte : balades, souvenirs, santé et progrès, sans rien pouvoir modifier. Les documents restent privés.</p>
+      <p className="text-[0.8824rem] leading-snug text-body">Un proche suit {dogName(dog)} depuis son compte : sorties, souvenirs, santé et progrès, sans rien pouvoir modifier. Les documents restent privés.</p>
       {viewers.length > 0 && (
         <ul className="card m-0 flex list-none flex-col px-4 py-1">
           {viewers.map((viewer, i) => (

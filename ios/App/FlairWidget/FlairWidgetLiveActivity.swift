@@ -171,7 +171,7 @@ struct WalkLockScreen: View {
             if state.recording {
                 MarkerButton()
             } else {
-                Text("Arrêtée. Ouvrez Flair pour garder la balade.")
+                Text("Arrêtée. Ouvrez Billy Flair pour garder la balade.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

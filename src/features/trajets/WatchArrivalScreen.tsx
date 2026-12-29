@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../appName'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { useData } from '../../firebase/store'
@@ -41,5 +42,5 @@ export default function WatchArrivalScreen() {
   if (found) return <Navigate to={`/balade/recap/${found.id}`} replace />
   // Sur le web, rien n’arrive de la Watch : on n’attend pas (T-142).
   if (givenUp || !isNative()) return <Navigate to="/territoire" replace />
-  return <Splash title="La balade arrive…">Flair la lit dans Santé.</Splash>
+  return <Splash title="La balade arrive…">{APP_NAME} la lit dans Santé.</Splash>
 }

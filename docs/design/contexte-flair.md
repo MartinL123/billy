@@ -1,11 +1,11 @@
-# Flair — contexte du projet (mis à jour le 28 décembre 2026)
+# Billy Flair — contexte du projet (mis à jour le 28 décembre 2026)
 
 À lire avant toute proposition ou tout code. En cas de désaccord, la décision la plus récente de Martin l'emporte.
 La version d'octobre est dans `docs/archives/contexte-flair-2026-10-22.md`.
 
 ## 1. Le produit
 
-- **Flair** est l'app ; **Billy** est le chien de Martin. Le chien inventé des tests s'appelle Oslo.
+- **Billy Flair** est l'app ; **Billy** est le chien de Martin. Le chien inventé des tests s'appelle Oslo.
 - Promesse : « Toute la vie de votre chien au même endroit, et chaque jour un petit pas pensé pour lui. »
 - **Un site web responsive**, hébergé sur GitHub Pages, à installer sur l'écran d'accueil. Pas d'app iPhone.
 - **Gratuite.** Des publicités pourront la financer plus tard. Ne jamais écrire « sans publicité ».
@@ -52,9 +52,9 @@ Les balades et les tracés déjà enregistrés ne doivent jamais être effacés.
 
 | Quoi | Où |
 | --- | --- |
-| Vue d'ensemble, décisions, points à compléter | [La Bible de Flair](https://claude.ai/artifact/PLNGEztheeQcwJ2ckZTdaZ) |
-| Maquettes et style guide | [Flair — toutes les maquettes](https://claude.ai/artifact/3Tg6sSoK86qXZCyisRjN1X), rien dans Figma |
-| Marketing et concurrents | [Plan marketing de Flair](https://claude.ai/artifact/Az3vEVGeTsyyu4CJCYL2CQ) |
+| Vue d'ensemble, décisions, points à compléter | [La Bible de Billy Flair](https://claude.ai/artifact/PLNGEztheeQcwJ2ckZTdaZ) |
+| Maquettes et style guide | [Billy Flair — toutes les maquettes](https://claude.ai/artifact/3Tg6sSoK86qXZCyisRjN1X), rien dans Figma |
+| Marketing et concurrents | [Plan marketing de Billy Flair](https://claude.ai/artifact/Az3vEVGeTsyyu4CJCYL2CQ) |
 | Tickets | [Kanban Notion](https://app.notion.com/p/3a5fb2fe22de80148c4fc02c248000af), projet Billy |
 | Audits | [Journal des audits UX](https://app.notion.com/p/3fdfb2fe22de8020beb5e944b63ef8fd) |
 | App en ligne | https://martinl123.github.io/billy/ |
@@ -73,7 +73,7 @@ Un seul document par sujet : ajouter une page à un document existant, ne pas en
 | Pas de marketing avant un usage prouvé | |
 | Trois étapes : 10 testeurs, 100 invités, ouverture à tous | |
 
-Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Flair au public demande l'accord de Martin.
+Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Billy Flair au public demande l'accord de Martin.
 
 **Choix de Claude, à confirmer** : la mission dure 3 minutes pour tous les chiens, comme promis (« Trois minutes par
 jour »). En ligne depuis le 28 décembre 2026 ; à valider par l'éducateur ou l'éducatrice (T-069).

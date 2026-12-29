@@ -63,7 +63,7 @@ describe('R-104 · alerte d’expiration de l’app iOS', () => {
     const a = expiryNotification(new Date('2026-11-10T12:00:00.000Z'))
     const b = expiryNotification(new Date('2026-11-12T08:00:00.000Z'))
     expect(a.at.toISOString()).toBe('2026-11-16T12:00:00.000Z')
-    expect(a.title).toBe('Flair expire demain')
+    expect(a.title).toBe('Billy Flair expire demain')
     expect(a.id).toBe(b.id)
   })
 })

@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   appId: 'fr.lanrezac.billy',
   // Même nom que APP_NAME (src/appName.ts) : la CLI Capacitor ne sait pas importer ce fichier, il est recopié ici.
   // L'identifiant, lui, ne change jamais.
-  appName: 'Flair',
+  appName: 'Billy Flair',
   webDir: 'dist',
   backgroundColor: '#1E5A50',
   server: devUrl

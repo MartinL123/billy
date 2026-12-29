@@ -1,7 +1,9 @@
-# Flair — l'app de suivi de mon chien
+# Billy Flair — l'app de suivi de mon chien
 
 Site web responsive (PWA) pour suivre la vie d'un chien : mission du jour, journal, santé, documents.
-Billy, croisé épagneul-labrador né le 13/05/2026, est le premier chien suivi ; « Billy » reste le nom du dépôt et du projet Notion.
+Billy, croisé épagneul-labrador né le 13/05/2026, est le premier chien suivi.
+**Un seul nom : « Billy Flair »** (T-149, 29 décembre 2026), jamais « Flair » seul ; dans un écran, passer par `APP_NAME`. Le chien, lui, s’appelle Billy.
+Le dépôt et l’adresse (`billy`), le projet Notion « Billy » et les noms du code (`FlairNative`) ne changent pas.
 Produit conçu pour des inconnus (personas Martin, Josiane, Léo, les Moreau ; voir `docs/design/contexte-flair.md`),
 l'**iPhone** d'abord, puis l'iPad et l'ordinateur ; les inscriptions sont fermées, je crée chaque compte.
 
@@ -13,14 +15,14 @@ Ne jamais passer en Done ce qui doit être vérifié sur l'iPhone de Martin. Les
 
 ## Une seule cible : le web
 
-Décision du 28 décembre 2026 (T-128) : Flair est un site web hébergé sur GitHub Pages (`npm run build`, base `/billy/`,
+Décision du 28 décembre 2026 (T-128) : Billy Flair est un site web hébergé sur GitHub Pages (`npm run build`, base `/billy/`,
 service worker). **L'app iPhone est abandonnée.** Son code reste (`ios/`, `src/native.ts`, `docs/ios.md`) : ne pas l'étendre,
 et garder la protection `isNative()` autour du code natif existant.
 
 ## Version 1 (T-136)
 
 Quatre onglets : **Aujourd'hui, Apprendre, Journal, Santé** ; le profil s'ouvre par la photo du chien.
-La mission du jour reste toujours en haut d'Aujourd'hui. Les maquettes validées (« Flair — toutes les maquettes ») font foi.
+La mission du jour reste toujours en haut d'Aujourd'hui. Les maquettes validées (« Billy Flair — toutes les maquettes ») font foi.
 Carte, GPS, suivi en direct et boutique sont **cachés, pas supprimés** : `WALK_MAP` dans `src/features.ts`
 (`VITE_CARTE=1` au build les remontre). Ne jamais effacer les balades ni leurs tracés déjà enregistrés.
 Le style est « La piste » (`docs/style-guide.html#piste`) : un terrain de couleur par onglet, posé par `data-terrain` dans `Shell` ;
@@ -181,6 +183,6 @@ sécurité : la protection vient de `firestore.rules`). Ajouter `<user>.github.i
 ## Façon de travailler
 
 - Avancer sur les recommandations de Claude, et ne me poser que les vraies questions. Une maquette avant tout changement de design.
-- Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Flair au public demande mon accord.
+- Mettre en ligne pour tester est permis. Ouvrir les inscriptions ou lancer Billy Flair au public demande mon accord.
 - Une fonctionnalité = un commit clair.
 - Si une décision UX n'est pas couverte par les maquettes, prendre l'option la plus simple et me la signaler.

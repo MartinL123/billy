@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../appName'
 import { useEffect, useState } from 'react'
 import { SWITCH } from '../../components/Form'
 import { updateDog } from '../../firebase/db'
@@ -60,7 +61,7 @@ export function NotificationSettings() {
         ))}
         {permission === 'denied' && (
           <p role="status" className="mt-2 text-[0.8824rem] leading-snug text-primary-dark">
-            Les notifications sont coupées pour Flair, les interrupteurs restent éteints. Pour les recevoir : Réglages › Notifications › Flair.
+            Les notifications sont coupées pour {APP_NAME}, les interrupteurs restent éteints. Pour les recevoir : Réglages › Notifications › {APP_NAME}.
           </p>
         )}
       </div>

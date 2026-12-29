@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../appName'
 import { useEffect, useRef, useState } from 'react'
 import { addMarker, cameraMs, createMap, dot, fitPoints, lngLat, ROUTE_COLOR, setLine, whenReady, type LatLng, type MapLibreMap, type Marker } from '../../components/maplibre'
 import { watchLive } from '../../firebase/live'
@@ -117,7 +118,7 @@ export default function Follow({ token }: { token: string }) {
   }, [])
 
   useEffect(() => {
-    document.title = live ? `La balade de ${live.dogName}` : 'Flair'
+    document.title = live ? `La balade de ${live.dogName}` : APP_NAME
   }, [live])
 
   if (live === undefined)

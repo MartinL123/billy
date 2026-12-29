@@ -55,3 +55,10 @@ l'arrêter après un changement du code de l'app pour que les tests voient la no
   branche poussée (sauf `main`). Le détail d’un échec est dans l’archive `playwright-report` de l’exécution.
 - En local avec Chromium : `E2E_NAVIGATEUR=chromium E2E_CHEMIN=/chemin/vers/chrome npm run test:e2e`.
 - Les émulateurs de `firebase-tools` 14 marchent avec Java 21 ; les versions récentes demandent une version de Java plus récente.
+
+## Dans un iPhone simulé
+
+Pousser une branche `iphone-…` (ou lancer « iPhone simulé » dans Actions) ouvre le site dans le vrai Safari d'un iPhone simulé,
+sur un Mac de GitHub, avec le compte de démonstration : 14 écrans, puis un souvenir écrit et relu
+(`scripts/iphone-simulateur.mjs`). Le Mac peut se faire attendre. Le clavier, les photos et l'écran d'accueil restent à essayer
+sur un vrai iPhone.

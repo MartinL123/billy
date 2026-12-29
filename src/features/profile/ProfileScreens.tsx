@@ -14,7 +14,7 @@ import { FamilySection } from '../visitor/Family'
 import { ExportButton } from './ExportButton'
 import { WalkSettings } from './WalkSettings'
 
-function ProfileScreen({ title, children }: { title: string; children: ReactNode }) {
+export function ProfileScreen({ title, children }: { title: string; children: ReactNode }) {
   const back = useBack('/profil')
   return (
     <div className="mx-auto min-h-dvh max-w-page">

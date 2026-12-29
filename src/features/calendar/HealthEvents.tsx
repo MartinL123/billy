@@ -72,7 +72,8 @@ export default function HealthEvents() {
 
           <section className="flex flex-col gap-3">
             <h2 className="title-section">À venir</h2>
-            <div role="group" aria-label="Filtrer par catégorie" className="scroll-row -mx-5 flex gap-2 px-5 pt-0.5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+            {/* Rien à trier tant qu’il n’y a rien : seul reste le bouton qui ajoute. */}
+            {events.length > 0 && <div role="group" aria-label="Filtrer par catégorie" className="scroll-row -mx-5 flex gap-2 px-5 pt-0.5 pb-1 md:mx-0 md:flex-wrap md:px-0">
               {CARE_FILTERS.map((item) => {
                 const on = filter === item.id
                 const count = allNext.filter((e) => matchesFilter(e, item.id)).length
@@ -91,7 +92,7 @@ export default function HealthEvents() {
                   </button>
                 )
               })}
-            </div>
+            </div>}
             {next.length > 0 ? (
               <>
                 {filter !== 'tout' && <p className="text-[0.8824rem] font-semibold text-muted">{filterSummary(filter, next.length)}</p>}
@@ -136,7 +137,7 @@ export default function HealthEvents() {
         </div>
       </div>
 
-      {!readOnly && <Fab label="Ajouter un rendez-vous ou un soin" onClick={() => navigate('/evenement/nouveau')} />}
+      {!readOnly && events.length > 0 && <Fab label="Ajouter un rendez-vous ou un soin" onClick={() => navigate('/evenement/nouveau')} />}
     </SubScreen>
   )
 }

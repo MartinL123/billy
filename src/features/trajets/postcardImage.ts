@@ -135,7 +135,7 @@ export async function drawPostcard(input: PostcardInput): Promise<Blob> {
   ctx.fillStyle = C.text
   ctx.fillText(fitText(ctx, input.line, 600, SANS, 40, 30, width), left, MAP_H + 222)
   ctx.fillStyle = C.muted
-  ctx.fillText(fitText(ctx, input.dateLine, 500, SANS, 34, 26, width - 140), left, MAP_H + 278)
+  ctx.fillText(fitText(ctx, input.dateLine, 500, SANS, 34, 26, width - 230), left, MAP_H + 278)
   ctx.fillStyle = C.primary
   ctx.font = `700 34px ${DISPLAY}`
   ctx.textAlign = 'right'

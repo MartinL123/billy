@@ -1,4 +1,4 @@
-# Flair, première version publique (T-126)
+# Billy Flair, première version publique (T-126)
 
 Demande de Martin (27 décembre 2026) : aller au bout de ses projets et voir s'ils prennent. Lecture retenue : une
 version **gratuite, sur le web, assez petite pour être finie**. L'app iOS n'en fait pas partie (compte Apple gratuit :

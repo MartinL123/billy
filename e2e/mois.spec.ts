@@ -78,7 +78,7 @@ test('T-143 · le rappel du soir : sur iPhone, il faut d’abord l’écran d’
   await expect(page.getByRole('switch')).toHaveCount(0)
   await expect(page.getByText('Un moment avec Rex')).toBeVisible()
   await page.getByRole('link', { name: 'Voir comment faire' }).click()
-  await expect(page.getByRole('heading', { name: /Mettre Flair sur votre téléphone/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Mettre Billy Flair sur votre téléphone/ })).toBeVisible()
 })
 
 test('T-143 · le rappel du soir s’allume, se retrouve allumé, et s’éteint', async ({ context }) => {

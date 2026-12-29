@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../appName'
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { isNative } from '../../native'
@@ -174,7 +175,7 @@ export default function Explorer() {
   const locate = () => {
     const failed = () => {
       setLocating(false)
-      toast('Position introuvable. Vérifiez que la localisation est autorisée pour Flair.')
+      toast(`Position introuvable. Vérifiez que la localisation est autorisée pour ${APP_NAME}.`)
     }
     if (!navigator.geolocation) return failed()
     setLocating(true)

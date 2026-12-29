@@ -1,4 +1,4 @@
-# Flair en test privé (T-127)
+# Billy Flair en test privé (T-127)
 
 Décision de Martin (28 décembre 2026) : l'app n'est ouverte qu'aux personnes qu'il choisit. Les inscriptions sont fermées
 côté serveur, dans Firebase : sans compte créé par Martin, personne n'entre. La liste des comptes est donc la liste des

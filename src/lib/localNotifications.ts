@@ -1,3 +1,4 @@
+import { APP_NAME } from '../appName'
 import { addDays, todayISO, type ISODate } from './dates'
 import { ofName } from './gender'
 import { formatHour, walkName, WALK_SLOTS, type WalkSlot, type WalkTimes } from './walks'
@@ -111,5 +112,5 @@ export const EXPIRY_WARN_DAYS = 6
  * elle remplace la précédente) : elle ne sonne que si l’app n’a plus été ouverte depuis 6 jours.
  */
 export function expiryNotification(now: Date): PlannedNotification {
-  return { id: notificationId('expiration'), kind: 'expiration', at: new Date(now.getTime() + EXPIRY_WARN_DAYS * 86_400_000), title: 'Flair expire demain', body: 'Relancez-le depuis Xcode pour que les balades de la Watch continuent d’arriver.' }
+  return { id: notificationId('expiration'), kind: 'expiration', at: new Date(now.getTime() + EXPIRY_WARN_DAYS * 86_400_000), title: `${APP_NAME} expire demain`, body: 'Relancez-le depuis Xcode pour que les balades de la Watch continuent d’arriver.' }
 }

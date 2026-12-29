@@ -2,7 +2,7 @@
 
 Deux projets, chacun sur son propre build (T-136) :
 
-- **`v1`** (port 4179) : l'app telle qu'elle est livrée, quatre onglets, sans carte ni GPS. `compte`, `depart`, `journal`, `partager` et `mois` (T-143).
+- **`v1`** (port 4179) : l'app telle qu'elle est livrée, quatre onglets, sans carte ni GPS. `compte`, `depart`, `journal`, `partager`, `mois` et `mouvement` (T-143).
 - **`carte`** (port 4180, `VITE_CARTE=1`) : la carte, le GPS et le suivi en direct, cachés mais gardés. `balade`, `panneau`, `situer`.
 
 `npx playwright test --project v1` n'en lance qu'un. La suite décrit surtout le projet `carte` (T-063).

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckIcon } from '../../components/Icons'
 import { useData } from '../../firebase/store'
@@ -20,6 +20,8 @@ export function OutingsCard({ plan, times, advised, onNote }: { plan: WalkDayPla
   const { entries, online } = useData()
   const today = useToday()
   const readOnly = useReadOnly()
+  // Une sortie notée à l’instant dessine sa coche ; celles d’avant sont déjà là.
+  const [before] = useState(() => new Set(plan.slots.filter((s) => s.state === 'faite').map((s) => s.slot)))
   const allDone = plan.slots.every((s) => s.state === 'faite')
   const note = outingsNote(allDone, advised)
 
@@ -44,7 +46,7 @@ export function OutingsCard({ plan, times, advised, onNote }: { plan: WalkDayPla
             const time = minutes ? minutesLabel(minutes) : ''
             // Une ancienne coche sans durée n’a pas de détail à ouvrir.
             const to = walkId ? `/souvenir/${walkId}` : minutes ? `/sortie/${encodeURIComponent(outingId(today, slot))}` : undefined
-            const cls = `${box} border-primary-soft bg-primary-soft`
+            const cls = `${box} border-primary-soft bg-primary-soft ${before.has(slot) ? '' : 'sortie-notee check-draw'}`
             const inside = body(
               <>
                 <CheckIcon size={16} strokeWidth={2.5} />

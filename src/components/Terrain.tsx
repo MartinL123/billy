@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Territory } from '../content/phrases'
 import type { Monde } from '../lib/shell'
+import { useFirstShow } from '../lib/useFirstShow'
 import { splitLast } from '../lib/words'
 import { CheckIcon, ChevronRightIcon } from './Icons'
 
@@ -11,14 +12,9 @@ import { CheckIcon, ChevronRightIcon } from './Icons'
 /** La couleur d’une compétence : la Maison en menthe, le Quartier en ciel, le Grand Monde en pêche. */
 export const mondeOf = (territory: Territory): Monde => (territory.tier === 'fondations' ? 'menthe' : territory.tier === 'quotidien' ? 'ciel' : 'peche')
 
-/** Les écrans dont la piste s’est déjà tracée depuis l’ouverture de l’app : elle ne se trace qu’une fois. */
-const traced = new Set<string>()
-
-/** La colline et sa piste en pointillés, au bas d’un en-tête. */
+/** La colline et sa piste en pointillés, au bas d’un en-tête. La piste ne se trace qu’une fois par écran. */
 function Crest() {
-  const [screen] = useState(() => window.location.hash.split('?')[0]!)
-  const [fresh] = useState(() => !traced.has(screen))
-  useEffect(() => void traced.add(screen), [screen])
+  const fresh = useFirstShow('piste')
   return (
     <>
       <svg aria-hidden="true" viewBox="0 0 390 40" preserveAspectRatio="none" className="terrain-bord terrain-crete">
@@ -57,12 +53,13 @@ export function Terrain({ children, scene, action, sceneDes, actionDes, monde, c
 
 /** Le grand titre d’un écran, avec un seul mot souligné : `mot`, sinon le dernier. */
 export function BigTitle({ children, mot, as: Tag = 'h1' }: { children: string; mot?: string; as?: 'h1' | 'h2' }) {
+  const fresh = useFirstShow(children)
   const at = mot ? children.lastIndexOf(mot) : -1
   const [before, word, after] = mot && at >= 0 ? [children.slice(0, at), mot, children.slice(at + mot.length)] : splitLast(children)
   return (
     <Tag className="titre-hero">
       {before}
-      <span className="mot-souligne">{word}</span>
+      <span className={`mot-souligne ${fresh ? 'mot-trace' : ''}`}>{word}</span>
       {after}
     </Tag>
   )
@@ -127,12 +124,14 @@ export function Stops({ items, label }: { items: Stop[]; label: string }) {
 
 /** Des points reliés en pointillés : les étapes d’une compétence ou d’une mission. Pleins jusqu’à `filled`. */
 export function Dots({ total, filled }: { total: number; filled: number }) {
+  // Le point qu’on vient d’atteindre se pose ; ceux qui étaient déjà là ne bougent pas.
+  const [start] = useState(filled)
   return (
     <span aria-hidden="true" className="flex items-center gap-[5px]">
       {Array.from({ length: total }, (_, i) => (
         <Fragment key={i}>
           {i > 0 && <span className="flex-1 border-0 border-t-4 border-dotted border-encre" />}
-          <span className={`size-5 shrink-0 rounded-full border-[3px] border-solid border-encre transition-colors duration-300 ${i < filled ? 'bg-encre' : 'bg-surface'}`} />
+          <span className={`size-5 shrink-0 rounded-full border-[3px] border-solid border-encre transition-colors duration-300 ${i < filled ? 'bg-encre' : 'bg-surface'} ${i < filled && i >= start ? 'point-pose' : ''}`} />
         </Fragment>
       ))}
     </span>

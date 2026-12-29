@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckIcon, ChevronRightIcon, StarIcon } from '../../components/Icons'
 import { BigTitle, Terrain } from '../../components/Terrain'
+import { GAMES } from '../../content/games'
 import { stepShort } from '../../content/phrases'
 import { bossById, MAX_LEVEL } from '../../content/training'
 import { useData } from '../../firebase/store'
@@ -124,6 +125,14 @@ export default function Learn() {
         <div className="relative flex flex-col gap-4 land:col-start-1">
           <h2 className="title-section mt-1 land:sr-only">En ce moment</h2>
           <NowList tracks={tracks} />
+          {/* T-147 : jouer, à côté du chemin. Le même gabarit que les lignes au-dessus. */}
+          <Link to="/jeux" state={{ retour: 'Apprendre' }} data-terrain="miel" className="card tap flex min-h-[76px] items-center gap-3.5 px-[18px] py-3 text-text no-underline">
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-[1rem] leading-[1.25] font-bold">Des idées de jeux</span>
+              <span className="text-[0.9412rem] leading-[1.35] text-discret">{GAMES.length} jeux faciles, à la maison ou dehors</span>
+            </span>
+            <ChevronRightIcon size={20} className="shrink-0 text-discret" />
+          </Link>
         </div>
       </div>
 

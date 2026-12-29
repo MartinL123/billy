@@ -40,6 +40,9 @@ npm run restaurer -- --vrai                        # la vraie base, tout
 npm run restaurer -- ~/Flair-sauvegardes/flair-….jsonl.gz --vrai   # une copie précise
 ```
 
+Sur un appareil déjà utilisé, une sortie ou une séance restaurée de plus de 14 jours peut mettre jusqu'à 7 jours à réapparaître
+(l'app ne relit tout qu'une fois par semaine, T-135). Elle est bien en ligne : un appareil neuf la montre tout de suite.
+
 - Seul ce qui **manque** est remis ; ce qui existe en ligne ne change pas. `--ecraser` remplace aussi ce qui a changé
   depuis la copie : à garder pour des données abîmées.
 - `--vrai` demande de taper le nom du projet avant d'écrire.

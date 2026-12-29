@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FileImage } from '../../components/FileImage'
-import { HeartIcon, NoteIcon, PawIcon, PlusIcon, StarIcon, TargetIcon } from '../../components/Icons'
+import { HeartIcon, NoteIcon, PawIcon, PhotoIcon, PlusIcon, StarIcon, TargetIcon } from '../../components/Icons'
 import { RoundIcon, Row, RowCard } from '../../components/Rows'
 import { TabHead } from '../../components/TabBar'
 import { BigTitle, Terrain } from '../../components/Terrain'
 import { useToast } from '../../components/Toast'
 import { useData } from '../../firebase/store'
 import { useReadOnly } from '../../firebase/viewer'
-import { ofDog } from '../../lib/dogName'
+import { dogName, ofDog } from '../../lib/dogName'
 import { likelySlot, openSlots } from '../../lib/home'
 import { EMPTY_FILTER, JOURNAL_FILTERS, journalDays, journalFilter, journalRows, type JournalRow } from '../../lib/journalTab'
 import { feelingLabel } from '../../lib/moment'
+import { monthName, monthStory, monthTeaser, monthToOffer, storyMonths, weekOutside } from '../../lib/monthStory'
 import { notedOutings } from '../../lib/notedOutings'
 import { useToday } from '../../lib/useToday'
 import { walkBudget } from '../../lib/walkBudget'
@@ -122,10 +123,17 @@ export default function Journal() {
   const wide = useMedia(LAND)
   const more = useRef<HTMLDivElement>(null)
 
+  const routes = useMemo(() => walkItems(entries), [entries])
+  const outings = useMemo(() => notedOutings(walks, entries, walkTimes(dog.walkTimes)), [walks, entries, dog.walkTimes])
   const rows = useMemo(
-    () => journalRows({ walks: walkItems(entries), outings: notedOutings(walks, entries, walkTimes(dog.walkTimes)), entries, events, weights, xpLog, progress: bossProgress }).filter((r) => r.date <= today),
-    [entries, walks, dog.walkTimes, events, weights, xpLog, bossProgress, today],
+    () => journalRows({ walks: routes, outings, entries, events, weights, xpLog, progress: bossProgress }).filter((r) => r.date <= today),
+    [routes, outings, entries, events, weights, xpLog, bossProgress, today],
   )
+  const week = useMemo(() => weekOutside(routes, outings, today), [routes, outings, today])
+  const story = useMemo(() => {
+    const month = monthToOffer(storyMonths(rows, today), today)
+    return month ? monthStory({ rows, walks: routes, outings, weights, entries }, month) : undefined
+  }, [rows, routes, outings, weights, entries, today])
   const { days, total } = useMemo(() => journalDays(rows, filter, today, count), [rows, filter, today, count])
 
   useEffect(() => setCount(PAGE), [filter])
@@ -202,6 +210,22 @@ export default function Journal() {
       >
         Ses sorties, ses souvenirs et ses progrès, jour après jour.
       </TabHead>
+
+      {/* T-143 : sa semaine en un seul chiffre, et son mois à revoir. */}
+      <section aria-label="En bref" className="card flex flex-col px-[18px] py-1 md:flex-row md:items-center md:gap-(--gap) md:py-2">
+        {week && (
+          <p className="flex flex-1 flex-wrap items-baseline gap-x-2 py-3">
+            <span className="font-display text-[1.7647rem] leading-[1.1] font-bold whitespace-nowrap">{week.time}</span>
+            <span className="text-[1rem] leading-[1.35] text-body">{week.label}</span>
+            <span className="w-full text-[0.9412rem] leading-[1.35] text-discret">{week.detail}</span>
+          </p>
+        )}
+        {story && (
+          <div className={`flex-1 ${week ? 'border-0 border-t border-solid border-divider md:border-t-0' : ''}`}>
+            <Row icon={<PhotoIcon size={22} />} title={`${monthName(story.month, today)} avec ${dogName(dog)}`} detail={monthTeaser(story)} to={`/journal/mois/${story.month}`} back="Journal" />
+          </div>
+        )}
+      </section>
 
       <div role="group" aria-label="Filtrer le journal" className="scroll-row -mx-5 flex gap-2 px-5 md:mx-0 md:px-0">
         {JOURNAL_FILTERS.map((f) => (

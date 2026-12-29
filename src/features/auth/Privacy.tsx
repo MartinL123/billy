@@ -22,7 +22,7 @@ const POSITION = WALK_MAP
 const SECTIONS = [
   {
     title: `Ce que ${APP_NAME} garde`,
-    text: ['Votre e-mail et ce que vous notez sur votre chien\u00a0: profil, santé, sorties, photos et documents.', 'Un journal de votre utilisation (ouvertures, exercices faits) reste aussi dans votre compte.'],
+    text: ['Votre e-mail et ce que vous notez sur votre chien\u00a0: profil, santé, sorties, photos et documents.', 'Un journal de votre utilisation (ouvertures, exercices faits) reste aussi dans votre compte.', 'Si vous activez le rappel du soir, une adresse d’envoi pour cet appareil est gardée aussi. La notification, avec le nom de votre chien, passe par le service de votre téléphone (Apple ou Google).'],
   },
   {
     title: 'Pourquoi, et combien de temps',

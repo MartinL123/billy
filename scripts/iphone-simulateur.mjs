@@ -25,7 +25,22 @@ const until = async (what, script, ms = 60_000) => {
 }
 const shot = async (name) => writeFileSync(`${OUT}/${name}.png`, Buffer.from(await call('GET', `${session}/screenshot`), 'base64'))
 const element = async (css) => Object.values(await call('POST', `${session}/element`, { using: 'css selector', value: css }))[0]
-const type = async (css, text) => call('POST', `${session}/element/${await element(css)}/value`, { text })
+// Le clavier de l'iPhone simulé met un moment à s'ouvrir : on relit le champ, et on recommence si rien n'est arrivé.
+const type = async (css, text) => {
+  let read = ''
+  for (let i = 0; i < 4; i++) {
+    const id = await element(css)
+    await call('POST', `${session}/element/${id}/click`, {})
+    await wait(1200)
+    await call('POST', `${session}/element/${id}/value`, { text })
+    await wait(500)
+    read = await js('return document.querySelector(arguments[0]).value', css)
+    if (read === text) return
+    console.log(`Champ ${css} : « ${read} » au lieu de « ${text} », essai ${i + 1}`)
+    await call('POST', `${session}/element/${id}/clear`, {})
+  }
+  throw new Error(`Champ ${css} : la saisie n'arrive pas (« ${read} »)`)
+}
 const press = (text) => js(`[...document.querySelectorAll('button')].find((b) => b.textContent.includes(arguments[0])).click()`, text)
 
 mkdirSync(OUT, { recursive: true })

@@ -18,19 +18,22 @@ jusqu'au lendemain ; rien n'est facturé.
 | 10 testeurs | 10 × 20 Mo = 200 Mo, plus 10 anciens comptes à 80 Mo au pire : 1 000 Mo sur 1 024 | 10 × 4 ouvertures × 200 = 8 000 | Ça tient |
 | 100 invités | 100 × 20 Mo = 2 000 Mo si tous sont pleins | 100 × 4 × 200 = 80 000 | **Ne tient pas** |
 
-« 200 lectures » : à l'ouverture, l'app relit tout le compte (`src/firebase/store.tsx`), une lecture par document, dès
+« 200 lectures », avant T-135 : à l'ouverture, l'app relisait tout le compte (`src/firebase/store.tsx`), une lecture par document, dès
 que la dernière ouverture date de plus de 30 minutes. Le compte de démonstration, 6 semaines de vie, a 184 documents ;
 un compte grossit de 4 documents par jour environ. « 4 ouvertures par jour » est une hypothèse.
 
 ## Avant les 100 invités (T-135)
 
-1. Relire moins à l'ouverture. « 60 jours » ne suffirait pas : un compte invité depuis moins de deux mois est relu en entier
-   quand même (mesure du 29 décembre 2026 : 184 documents à 6 semaines). Piste retenue : écouter le serveur sur les
-   14 derniers jours, lire le reste dans la mémoire de l'appareil (`onSnapshot` avec `source: 'cache'`), et tout relire une
-   fois par semaine. Estimation : 4 × 70 + 200 / 7, soit 310 lectures par personne et par jour, 31 000 pour 100 personnes.
-   À régler avant de coder : un vieux souvenir modifié ou supprimé sur un autre appareil doit se voir tout de suite (une
-   marque dans le document du compte, qui déclenche la relecture complète).
-2. Relever le stockage réel des testeurs, puis choisir : 8 Mo par compte, ou passer au plan payant avec un plafond.
+1. **Relire moins à l'ouverture : codé le 29 décembre 2026** (`src/firebase/sync.ts`, `src/lib/fullSync.ts`). Les suivis datés
+   (séances, sorties, expositions, missions, points, os) ne changent plus une fois passés : le serveur n'est lu que sur 14 jours,
+   le reste vient de la mémoire de l'appareil, et tout est relu une fois par semaine, ou tout de suite si la mémoire a perdu des
+   éléments. Souvenirs, soins, poids et documents sont toujours relus en entier : on peut les modifier longtemps après.
+   - Mesuré sur le compte de démonstration (6 semaines) : 184 lectures par ouverture avant, 105 après.
+   - Calculé à 4 ouvertures par jour : environ 430 lectures par personne au lieu de 740, soit 115 personnes par jour au lieu
+     de 65 dans l'offre gratuite. L'écart grandit avec l'âge du compte, car les suivis n'augmentent plus les lectures.
+   - Limite : une sortie de plus de 14 jours modifiée ou restaurée ailleurs peut mettre jusqu'à 7 jours à se voir ici.
+2. Relever le stockage réel des testeurs. Martin garde l'offre gratuite (29 décembre 2026) : il faudra donc baisser la place par
+   compte, à 8 Mo par exemple, avant 100 invités.
 
 ## Limiter la place dans les règles, et pas seulement dans l'app (étudié le 29 décembre 2026, T-148)
 

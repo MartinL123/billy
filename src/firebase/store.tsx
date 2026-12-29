@@ -4,6 +4,7 @@ import { ensureProfile, watchAll, watchCollection, watchDog } from './db'
 import { setKnownUsage } from './files'
 import { accountDoc, viewedOwnerUid } from './paths'
 import { isClosingAccount } from './erase'
+import { watchLog } from './sync'
 import type { Bone } from '../lib/bones'
 import type { WalkDay } from '../lib/walks'
 import { isExposure, isTrainingSession, type BillyDocument, type BillyEvent, type BossProgress, type DailyQuestDoc, type Dog, type FogZone, type InventoryItem, type Entry, type Exposure, type TrainingSession, type Weight, type WithId, type XpEntry } from './types'
@@ -109,13 +110,13 @@ export function DataProvider({ children, fallback }: { children: ReactNode; fall
       // Visiteur (T-048) : les documents (papiers, ordonnances) restent privés.
       viewedOwnerUid() ? (setDocuments([]), () => undefined) : watchCollection<BillyDocument>('documents', 'desc', (items) => setDocuments([...items].sort(byCreation))),
       // Les documents d’avant la spec V2 du dressage n’ont pas la bonne forme : ils sont ignorés, pas supprimés.
-      watchCollection<TrainingSession>('sessions', 'desc', (items) => setSessions(items.filter(isTrainingSession).sort(byCreation))),
-      watchCollection<Exposure>('exposures', 'desc', (items) => setExposures(items.filter(isExposure).sort(byCreation))),
+      watchLog<TrainingSession>('sessions', (items) => setSessions(items.filter(isTrainingSession).sort(byCreation))),
+      watchLog<Exposure>('exposures', (items) => setExposures(items.filter(isExposure).sort(byCreation))),
       watchAll<BossProgress>('bossProgress', setBossProgress),
-      watchCollection<XpEntry>('xpLog', 'desc', setXpLog),
-      watchCollection<DailyQuestDoc>('dailyQuest', 'desc', setDailyQuests),
-      watchCollection<Bone>('bones', 'desc', setBones),
-      watchCollection<WalkDay>('walks', 'desc', setWalks),
+      watchLog<XpEntry>('xpLog', setXpLog),
+      watchLog<DailyQuestDoc>('dailyQuest', setDailyQuests),
+      watchLog<Bone>('bones', setBones),
+      watchLog<WalkDay>('walks', setWalks),
       onSnapshot(accountDoc(), (snap) => {
         const account = snap.data() as { usage?: { bytes?: number }; watchSyncedAt?: unknown } | undefined
         setWatchSyncedAt(typeof account?.watchSyncedAt === 'string' ? account.watchSyncedAt : undefined)

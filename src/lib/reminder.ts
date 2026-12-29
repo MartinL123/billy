@@ -1,18 +1,13 @@
-// Rappel du soir (Web Push envoyé par une tâche planifiée GitHub). Ce fichier n’importe rien :
-// il est lu tel quel par le script d’envoi (scripts/rappel-soir.mjs) et par les tests.
+// Le rappel du soir (T-143, T-008) : un Web Push au plus par jour, envoyé par une tâche planifiée GitHub. Ce fichier
+// n’importe rien : il est lu tel quel par le script d’envoi (scripts/rappel-soir.mjs) et par les tests.
 
-export interface ReminderSettings {
-  /** Heure choisie, « HH:MM », dans le fuseau ci-dessous. */
-  time: string
-  timeZone: string
-  /** Jour du dernier envoi (YYYY-MM-DD, heure locale) : une seule notification par jour et par appareil. */
-  lastSent?: string
-}
-
-export const DEFAULT_REMINDER_TIME = '21:00'
 export const REMINDER_TIME_ZONE = 'Europe/Paris'
-/** Les tâches planifiées GitHub ont du retard : on envoie encore jusqu’à 3 heures après l’heure choisie, jamais avant. */
-export const LATE_TOLERANCE_MINUTES = 180
+/**
+ * Entre 18 h et 22 h, sans heure précise : les tâches planifiées gratuites de GitHub partent avec des heures de retard
+ * (mesuré du 14 au 21 octobre 2026 : toutes les 2 à 5 h au lieu de 15 min). On ne promet donc pas une heure.
+ */
+export const REMINDER_FROM = 18 * 60
+export const REMINDER_UNTIL = 22 * 60
 
 /** La date et l’heure locales d’un instant, dans un fuseau (heure d’été et d’hiver gérées par le système). */
 export function localParts(now: Date, timeZone: string): { date: string; minutes: number } {
@@ -21,25 +16,17 @@ export function localParts(now: Date, timeZone: string): { date: string; minutes
   return { date: `${get('year')}-${get('month')}-${get('day')}`, minutes: Number(get('hour')) * 60 + Number(get('minute')) }
 }
 
-const toMinutes = (time: string) => {
-  const [h, m] = time.split(':').map(Number)
-  return (h ?? 0) * 60 + (m ?? 0)
+/** Faut-il s’en occuper maintenant ? Le rappel est activé, c’est le soir, et rien n’est parti aujourd’hui (`lastSent`). */
+export function isDue(device: { daily?: boolean; timeZone?: string; lastSent?: string }, now: Date): boolean {
+  if (device.daily !== true) return false
+  const local = localParts(now, device.timeZone || REMINDER_TIME_ZONE)
+  return device.lastSent !== local.date && local.minutes >= REMINDER_FROM && local.minutes < REMINDER_UNTIL
 }
 
-/** Faut-il envoyer maintenant ? Oui si l’heure choisie est passée (depuis moins de 3 h) et que rien n’est parti aujourd’hui. */
-export function isDue(settings: ReminderSettings, now: Date): boolean {
-  const local = localParts(now, settings.timeZone || REMINDER_TIME_ZONE)
-  if (settings.lastSent === local.date) return false
-  const late = local.minutes - toMinutes(settings.time || DEFAULT_REMINDER_TIME)
-  return late >= 0 && late < LATE_TOLERANCE_MINUTES
-}
-
-/** Le texte de la notification : jamais de reproche, pas de relance. */
-export function reminderText(dogName: string, restDay: boolean): { title: string; body: string } {
+/** Le texte de la notification : une invitation, jamais un reproche. */
+export function reminderText(dogName: string): { title: string; body: string } {
   const name = dogName.trim() || 'votre chien'
-  return restDay
-    ? { title: 'Journée repos', body: `Journée repos pour ${name} : un mot sur sa balade ?` }
-    : { title: 'Le carnet du soir', body: `Comment s’est passée la journée avec ${name} ? Notez-le en 30 secondes.` }
+  return { title: `Un moment avec ${name}\u00a0?`, body: 'Sa mission de 3\u00a0minutes, ou un mot dans son journal.' }
 }
 
 /** Clé VAPID publique (base64 « URL ») → octets, pour créer l’abonnement push. */

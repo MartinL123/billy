@@ -50,6 +50,7 @@ import DocumentForm from './features/profile/DocumentForm'
 import DocumentView from './features/profile/DocumentView'
 import Profile, { ProfileEditScreen } from './features/profile/Profile'
 import { DailyLife, DataAccount, ShareWith } from './features/profile/ProfileScreens'
+import { DailyReminder } from './features/profile/DailyReminder'
 import Opening from './features/start/Opening'
 import Start from './features/start/Start'
 import Welcome from './features/start/Welcome'
@@ -307,6 +308,7 @@ export default function App() {
             <Route path="profil/modifier" element={<ProfileEditScreen />} />
             <Route path="profil/quotidien" element={<DailyLife />} />
             <Route path="profil/proches" element={<ShareWith />} />
+            <Route path="profil/rappel" element={<DailyReminder />} />
             {/* Anciennes adresses : rien n’est perdu, tout a une nouvelle place. */}
             <Route path="calendrier" element={<Navigate to="/sante" replace />} />
             <Route path="dressage" element={<Navigate to="/apprendre" replace />} />

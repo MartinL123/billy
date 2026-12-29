@@ -14,9 +14,6 @@ export type WalkTimes = Record<WalkSlot, string>
 
 export const DEFAULT_WALK_TIMES: WalkTimes = { matin: '08:00', midi: '13:00', soir: '19:00' }
 
-/** Après l’heure d’un créneau, la notification part encore pendant 90 minutes (retard des tâches planifiées), jamais avant. */
-export const WALK_TOLERANCE_MINUTES = 90
-
 /** users/{uid}/walks/{date} : l’heure (« HH:MM ») à laquelle chaque sortie a été cochée. */
 export interface WalkDay {
   date: string
@@ -53,15 +50,6 @@ export function walkState(time: string, doneAt: string | undefined, nowMinutes: 
   return nowMinutes >= timeToMinutes(time) ? 'a-faire' : 'plus-tard'
 }
 
-/** Créneaux à rappeler maintenant : heure passée depuis moins de 90 min, sortie pas cochée, rappel pas encore envoyé. */
-export function dueWalkSlots(times: WalkTimes, done: Partial<Record<WalkSlot, string>>, alreadySent: string[], nowMinutes: number): WalkSlot[] {
-  return WALK_SLOTS.map((s) => s.id).filter((slot) => {
-    if (done[slot] || alreadySent.includes(slot)) return false
-    const late = nowMinutes - timeToMinutes(times[slot])
-    return late >= 0 && late < WALK_TOLERANCE_MINUTES
-  })
-}
-
 /**
  * « la sortie du matin », « de midi », « de l’après-midi », « du soir » : le nom suit l'heure réglée, pas le créneau
  * (audit R-025 : une sortie réglée à 14 h 30 n'est plus « de midi »).
@@ -81,17 +69,6 @@ export const sortieName = (time: string) => walkName(time).replace(/^la s/, 'S')
 export function formatHour(time: string): string {
   const [h, m] = time.split(':')
   return m === '00' ? `${Number(h)} h` : `${Number(h)} h ${m}`
-}
-
-/** Le texte de la notification : une invitation, jamais un reproche. */
-export function walkReminderText(dogName: string, slot: WalkSlot, time: string): { title: string; body: string; tag: string; url: string } {
-  const name = dogName.trim() || 'votre chien'
-  return {
-    title: `${formatHour(time)} : ${walkName(time)}`,
-    body: `C’est l’heure de sortir ${name} 🐾 Hors du jardin, même 15 minutes.`,
-    tag: `sortie-${slot}`,
-    url: './#/',
-  }
 }
 
 /**

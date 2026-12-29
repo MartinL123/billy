@@ -10,7 +10,7 @@ const MAP_SPECS = /(balade|panneau|situer)\.spec\.ts/
 
 const server = (name: keyof typeof PORTS, env = '') => ({
   // Un build branché sur les émulateurs, dans son propre dossier (dist reste celui de la production).
-  command: `${env} VITE_USE_EMULATORS=true VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/${name} --emptyOutDir --bypass-lock && npx vite preview --outDir .e2e-dist/${name} --host 127.0.0.1 --port ${PORTS[name]} --strictPort --bypass-lock`,
+  command: `${env} VITE_USE_EMULATORS=true VITE_VAPID_PUBLIC_KEY=AQID VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/${name} --emptyOutDir --bypass-lock && npx vite preview --outDir .e2e-dist/${name} --host 127.0.0.1 --port ${PORTS[name]} --strictPort --bypass-lock`,
   url: url(PORTS[name]),
   reuseExistingServer: !process.env.CI,
   timeout: 240_000,

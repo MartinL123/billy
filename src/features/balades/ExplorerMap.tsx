@@ -312,12 +312,19 @@ export function ExplorerMap({ cells, tracks, frame, frameKey, me, meAccuracy, lo
     else if (me) whenReady(m, () => m.easeTo({ center: [me[1], me[0]], zoom: 15, duration: cameraMs(500) }))
   }, [frameKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Ma position : un point bleu.
+  // Ma position : un seul point bleu, qui se déplace (le recréer à chaque position le faisait clignoter).
+  const meMarker = useRef<Marker | null>(null)
   useEffect(() => {
     const m = map.current
     if (!m || !me) return
-    const marker = addMarker(m, me, dot('#2F7BF6', 20, 'Vous êtes ici'))
-    return () => void marker.remove()
+    meMarker.current = addMarker(m, me, dot('#2F7BF6', 20, 'Vous êtes ici'))
+    return () => {
+      meMarker.current?.remove()
+      meMarker.current = null
+    }
+  }, [!me]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (me) meMarker.current?.setLngLat(lngLat(me))
   }, [me?.[0], me?.[1]]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // R-114 : le cercle de précision autour du point bleu.

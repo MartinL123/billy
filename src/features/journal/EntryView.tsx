@@ -59,7 +59,7 @@ export default function EntryView() {
       <main className="flex flex-col gap-4 px-5 pt-2 pb-[calc(env(safe-area-inset-bottom)+40px)] md:px-page md:pb-10">
         <Terrain>
           {route && <p className="text-[0.9412rem] text-body">{formatDayHeading(entry.date)}</p>}
-          <h1 className="title-screen [overflow-wrap:anywhere]">{route ? title || 'Balade' : `Le ${formatLong(entry.date)}`}</h1>
+          <h1 className="title-screen [overflow-wrap:anywhere]">{route ? title || 'Balade' : `Le ${formatLong(entry.date).replace(' ', '\u00a0')}`}</h1>
         </Terrain>
         <div className="cols">
           {entry.photos.length > 0 && <div className="col">

@@ -47,6 +47,13 @@ test('R-114 · Me situer : la carte se centre sur moi à chaque toucher, le poin
 
   // Je marche : le point bleu suit (watchPosition, pendant 2 min).
   const before = await dotAt(page)
-  await context.setGeolocation({ ...NANTES, latitude: NANTES.latitude + 0.002 })
-  await expect.poll(async () => (await dotAt(page)).y).toBeLessThan(before.y - 20)
+  // Plusieurs positions de suite, comme un vrai GPS : une seule peut tomber avant que le suivi soit branché.
+  let north = 0.002
+  await expect
+    .poll(async () => {
+      north += 0.0001
+      await context.setGeolocation({ ...NANTES, latitude: NANTES.latitude + north })
+      return (await dotAt(page)).y
+    })
+    .toBeLessThan(before.y - 20)
 })

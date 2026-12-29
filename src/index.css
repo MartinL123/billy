@@ -632,6 +632,12 @@ button {
   cursor: pointer;
 }
 
+/* Texte d’exemple des champs : le gris du texte secondaire (celui du navigateur, trop clair, tombe à 3,3:1). */
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

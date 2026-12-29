@@ -55,7 +55,7 @@ export function healthStatus(events: Dated[], today: ISODate): string {
   const next = nextThing(events, today)
   if (!next || !next.date) return 'Tout est à jour. Rien de prévu pour l’instant.'
   if (next.date === today) return 'Tout est à jour. Une chose prévue aujourd’hui.'
-  return `Tout est à jour. Rien à prévoir avant le ${formatLong(next.date)}.`
+  return `Tout est à jour. Rien à prévoir avant le ${formatLong(next.date).replace(' ', '\u00a0')}.`
 }
 
 /** Le jour et le mois court d’une date : « 3 », « janv. ». */

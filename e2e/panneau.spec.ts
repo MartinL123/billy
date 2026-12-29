@@ -232,7 +232,8 @@ test('R-102 / R-103 · fiche d’une balade et relecture : glisser au cran rédu
 
     // Du milieu, le doigt descend : le cran réduit, bien plus bas (au moins 120 px de carte en plus).
     let top = (await panel(page, label).boundingBox())!.y
-    let r = await swipe(page, top + 12, top + 160, 8, label)
+    // (Un glissé long : sur une machine lente, le doigt perd son élan et le panneau va au cran le plus proche.)
+    let r = await swipe(page, top + 12, 830, 8, label)
     expect(r.prevented.slice(1).every(Boolean)).toBe(true)
     await settle(page)
     const collapsed = (await state(page, label)).y

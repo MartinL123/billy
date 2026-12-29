@@ -7,6 +7,7 @@ describe('mission pas à pas', () => {
     expect(steps).toHaveLength(4)
     expect(steps[0]).toEqual({ title: 'La laisse se tend', help: 'Vous vous arrêtez, immobile comme un arbre.' })
     expect(steps[2]).toEqual({ title: 'Récompensez à hauteur de votre jambe' })
+    expect(missionSteps(['Il jette un coup d’œil : «\u00a0oui\u00a0!\u00a0», friandise.'], 3)[0]!.help).toBe('«\u00a0Oui\u00a0!\u00a0», friandise.')
     expect(steps[3]).toMatchObject({ title: 'À vous : 3 minutes', seconds: 180 })
   })
 })

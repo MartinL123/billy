@@ -320,3 +320,41 @@ describe('T-087 : partage en direct (live/{jeton})', () => {
     await assertFails(setDoc(doc(parent, 'live/ParentParentParentPare'), live({ ownerUid: 'parent' })))
   })
 })
+
+describe('test privé (T-139) : testWeeks', () => {
+  const line = { email: 'alice@exemple.fr', startedOn: '2027-02-01', weeks: [1] }
+  const alice = () => env.authenticatedContext('alice', { email: 'alice@exemple.fr' }).firestore()
+
+  it('le testeur écrit, relit et efface sa ligne, avec ces trois champs seulement', async () => {
+    const ref = doc(alice(), 'testWeeks/alice')
+    await assertSucceeds(setDoc(ref, line))
+    await assertSucceeds(updateDoc(ref, { weeks: [1, 2] }))
+    await assertSucceeds(getDoc(ref))
+    await assertFails(updateDoc(ref, { text: 'Balade' }))
+    await assertFails(updateDoc(ref, { weeks: [5] }))
+    await assertFails(updateDoc(ref, { weeks: ['Balade'] }))
+    await assertFails(updateDoc(ref, { email: 'bob@exemple.fr' }))
+    await assertSucceeds(deleteDoc(ref))
+  })
+
+  it('un autre testeur ne lit rien et n’écrit rien', async () => {
+    await assertSucceeds(setDoc(doc(alice(), 'testWeeks/alice'), line))
+    const bob = env.authenticatedContext('bob', { email: 'bob@exemple.fr' }).firestore()
+    await assertFails(getDoc(doc(bob, 'testWeeks/alice')))
+    await assertFails(getDocs(collection(bob, 'testWeeks')))
+    await assertFails(setDoc(doc(bob, 'testWeeks/alice'), line))
+    await assertFails(deleteDoc(doc(bob, 'testWeeks/alice')))
+    // Il ne peut pas non plus se donner le droit de lire.
+    await assertFails(setDoc(doc(bob, 'admins/bob'), {}))
+  })
+
+  it('Martin lit la liste, sans rien voir de plus dans les comptes', async () => {
+    await assertSucceeds(setDoc(doc(alice(), 'testWeeks/alice'), line))
+    await env.withSecurityRulesDisabled((admin) => setDoc(doc(admin.firestore(), 'admins/martin'), {}))
+    const martin = env.authenticatedContext('martin', { email: 'martin@exemple.fr' }).firestore()
+    await assertSucceeds(getDocs(collection(martin, 'testWeeks')))
+    await assertFails(updateDoc(doc(martin, 'testWeeks/alice'), { weeks: [] }))
+    await assertFails(getDocs(collection(martin, 'users/alice/entries')))
+    await assertFails(getDocs(collection(martin, 'users/alice/journal')))
+  })
+})

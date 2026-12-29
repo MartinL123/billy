@@ -86,6 +86,10 @@ for (const inPack of [false, true]) {
     await put(`live/${token}`, { ownerUid: text(uid), dogName: text('Rex') })
     await put(`viewers/proche-${uid}`, { owner: text(uid) })
     await put(`invites/code-${uid}`, { owner: text(uid) })
+    // T-139 : il partage ses semaines du test privé.
+    await page.getByRole('button', { name: 'Retour' }).click()
+    await page.getByRole('button', { name: 'D’accord' }).click()
+    await expect.poll(() => exists(`testWeeks/${uid}`)).toBe(true)
     if (inPack) {
       await put(`community/meute/members/${uid}`, { dogName: text('Rex') })
       await put(`community/meute/marks/${uid}`, { uid: text(uid) })
@@ -101,7 +105,7 @@ for (const inPack of [false, true]) {
 
     expect(await uidOf(email)).toBeUndefined()
     expect(await leftovers(uid)).toEqual([])
-    for (const path of [`live/${token}`, `viewers/proche-${uid}`, `invites/code-${uid}`, `community/meute/members/${uid}`, `community/meute/marks/${uid}`, `community/meute/challenges/2026-10-12/rows/${uid}`]) {
+    for (const path of [`testWeeks/${uid}`, `live/${token}`, `viewers/proche-${uid}`, `invites/code-${uid}`, `community/meute/members/${uid}`, `community/meute/marks/${uid}`, `community/meute/challenges/2026-10-12/rows/${uid}`]) {
       expect(await exists(path), path).toBe(false)
     }
   })

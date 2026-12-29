@@ -24,5 +24,10 @@ un compte grossit de 4 documents par jour environ. « 4 ouvertures par jour » e
 
 ## Avant les 100 invités (T-135)
 
-1. Ne lire à l'ouverture que les 60 derniers jours ; le reste à la demande.
+1. Relire moins à l'ouverture. « 60 jours » ne suffirait pas : un compte invité depuis moins de deux mois est relu en entier
+   quand même (mesure du 29 décembre 2026 : 184 documents à 6 semaines). Piste retenue : écouter le serveur sur les
+   14 derniers jours, lire le reste dans la mémoire de l'appareil (`onSnapshot` avec `source: 'cache'`), et tout relire une
+   fois par semaine. Estimation : 4 × 70 + 200 / 7, soit 310 lectures par personne et par jour, 31 000 pour 100 personnes.
+   À régler avant de coder : un vieux souvenir modifié ou supprimé sur un autre appareil doit se voir tout de suite (une
+   marque dans le document du compte, qui déclenche la relecture complète).
 2. Relever le stockage réel des testeurs, puis choisir : 8 Mo par compte, ou passer au plan payant avec un plafond.

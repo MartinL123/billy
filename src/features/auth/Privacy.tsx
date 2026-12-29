@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { APP_NAME } from '../../appName'
-import { WALK_MAP } from '../../features'
+import { PRIVATE_TEST, WALK_MAP } from '../../features'
 import { BackLink } from '../../components/BackLink'
 import { Terrain } from '../../components/Terrain'
 import { contactEmail } from '../../lib/signup'
@@ -24,11 +24,26 @@ const SECTIONS = [
     title: `Ce que ${APP_NAME} garde`,
     text: ['Votre e-mail et ce que vous notez sur votre chien\u00a0: profil, santé, sorties, photos et documents.', 'Un journal de votre utilisation (ouvertures, exercices faits) reste aussi dans votre compte.', 'Si vous activez le rappel du soir, une adresse d’envoi pour cet appareil est gardée aussi. La notification, avec le nom de votre chien, passe par le service de votre téléphone (Apple ou Google).'],
   },
+  {
+    title: 'Pourquoi, et combien de temps',
+    text: ['Pour faire marcher votre compte et améliorer l’app, rien d’autre.', 'Tant que votre compte existe. Vous pouvez le supprimer quand vous voulez.'],
+  },
   POSITION,
   {
     title: 'Où c’est rangé',
     text: [`Chez Google (Firebase). Vous seul et les proches que vous invitez le voient. Martin, qui gère ${APP_NAME}, peut techniquement y accéder.`, 'Martin en garde aussi des copies de secours sur son ordinateur, pour pouvoir tout remettre en cas de panne.'],
   },
+  ...(PRIVATE_TEST
+    ? [
+        {
+          title: 'Pendant le test privé',
+          text: [
+            'Seulement si vous dites oui, Martin voit votre e-mail et les semaines où vous avez noté au moins une chose, pendant 4 semaines. Il s’en sert pour savoir si l’app est utile.',
+            'Cette liste ne dit pas ce que vous avez noté. Elle ne contient ni texte, ni photo, ni document. Vous pouvez arrêter quand vous voulez, depuis cette page dans votre profil.',
+          ],
+        },
+      ]
+    : []),
   {
     title: 'Tout effacer',
     text: ['Dans son profil, « Supprimer mon compte » efface tout ce qui est en ligne, tout de suite et pour toujours. Les copies de secours sont remplacées ensuite, ou effacées si vous le demandez. Vous pouvez aussi modifier ou supprimer chaque élément un par un.'],
@@ -59,15 +74,24 @@ export function Privacy({ onBack, backLabel = 'Retour', children }: { onBack: ()
             </section>
           ))}
           <div className="contents md:mb-7 md:block md:break-inside-avoid">{children}</div>
-          {contact && (
-            <section className="flex flex-col gap-2 md:break-inside-avoid">
-              <h2 className="title-section">Une question</h2>
-              <p className="text-[1rem] leading-snug text-body">Pour demander une copie de vos données, les corriger ou les faire effacer, écrivez à Martin, responsable de {APP_NAME}. Vous pouvez aussi vous adresser à la CNIL.</p>
+          {/* T-141 : l’adresse n’est montrée que si elle est réglée (VITE_CONTACT_EMAIL) ; pendant le test privé, elle est dans le message de bienvenue. */}
+          <section className="flex flex-col gap-2 md:break-inside-avoid">
+            <h2 className="title-section">Vos droits</h2>
+            <p className="text-[1rem] leading-snug text-body">Vous pouvez demander à voir vos données, les corriger, en recevoir une copie ou les faire effacer.</p>
+            <p className="text-[1rem] leading-snug text-body">
+              Martin, qui a créé {APP_NAME}, en est responsable{'\u00a0'}: {contact ? 'écrivez-lui.' : 'écrivez à l’adresse de votre message de bienvenue.'} Si sa réponse ne vous convient pas, vous pouvez vous adresser à la{' '}
+              <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">
+                CNIL
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+              .
+            </p>
+            {contact && (
               <a href={`mailto:${contact}`} className="btn btn-tertiary break-all">
                 {contact}
               </a>
-            </section>
-          )}
+            )}
+          </section>
         </div>
       </main>
     </div>

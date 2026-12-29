@@ -1,7 +1,7 @@
 # Prompt Claude Code — Accueil tableau de bord, ouverture animée, animations (18 octobre)
 
-Lis `CLAUDE.md` et `docs/style-guide.html`. Maquette validée par Martin : canvas « Flair — Accueil et ouverture »
-(https://claude.ai/artifact/8EHfNAHWsHyGxCGe5PeKBf), artboards `Main` (ouverture, interactive) et `Accueil` (arrivée animée).
+Lis `CLAUDE.md` et `docs/style-guide.html`. Maquette validée par Martin : rangée dans « Flair — toutes les maquettes »
+(https://claude.ai/artifact/3Tg6sSoK86qXZCyisRjN1X), écrans `Acc-Main` (ouverture, interactive) et `Acc-Accueil` (arrivée animée).
 Tickets Notion : T-031, T-032, T-033. Un commit par ticket, numéro dans le message. **Ne supprime aucune donnée.**
 
 ## Règles de mouvement (à poser une fois, dans `src/index.css` et le style guide)

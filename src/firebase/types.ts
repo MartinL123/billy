@@ -1,3 +1,4 @@
+import type { TestConsent } from '../lib/testWeeks'
 import type { AutoWalkCardState } from '../lib/autoWalk'
 import type { Bytes } from 'firebase/firestore'
 import type { ISODate } from '../lib/dates'
@@ -90,6 +91,8 @@ export interface Dog {
   seedVersion?: number
   /** T-103 : « Retrouver les photos de mes balades » (app iOS) : vrai si accepté, faux si refusé ; absent : pas encore demandé. */
   walkPhotos?: boolean
+  /** T-139 : la réponse à « Aider Martin à améliorer l’app ? ». Absent : pas encore répondu. */
+  testConsent?: TestConsent
 }
 
 /** users/{uid}/events/{id} — `date` vide = date à compléter. */

@@ -1,7 +1,7 @@
 # Flair · maquettes validées du 22 octobre 2026
 
 Toutes les pages actives de Flair, validées par Martin le 22/10/2026. **Elles font foi pour le développement.**
-Canevas Claude Design d'origine : https://claude.ai/artifact/CkPRvwqYPPGvaZyzxAefWn (privé).
+Écrans `P22-` de « Flair — toutes les maquettes » : https://claude.ai/artifact/3Tg6sSoK86qXZCyisRjN1X (privé).
 
 - `index.html` : ouvre-le dans un navigateur pour voir toutes les pages côte à côte, avec leur statut.
 - `sources/` : **un fichier par écran** (`.dc.html`). C'est ici qu'on modifie une maquette.

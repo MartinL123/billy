@@ -13,7 +13,7 @@ export const MAX_SKIPS = 3
 /** Une révision d’une compétence maîtrisée revient environ 1 jour sur 5. */
 const REVISION_EVERY = 5
 
-export const REST_IDEAS = ['Une balade tranquille, à son rythme', 'Dix minutes de reniflage dans l’herbe', 'Câlins et jeux calmes à la maison']
+export const REST_IDEAS = ['Une sortie tranquille, à son rythme', 'Dix minutes de reniflage dans l’herbe', 'Câlins et jeux calmes à la maison']
 
 export interface Quest {
   kind: QuestKind

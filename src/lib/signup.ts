@@ -25,3 +25,13 @@ export function signupError(email: string, password: string, minPassword: number
 }
 
 export const MANAGER_NOTE = 'Vos données restent privées. Martin, qui gère l’app, peut techniquement y accéder.'
+
+/** « Comment avez-vous connu l’app ? » (T-148), facultatif : gardé dans le compte (`users/{uid}.source`), jamais ailleurs. */
+export const SOURCES = [
+  { value: 'ami', label: 'Par un ami ou la famille' },
+  { value: 'reseaux', label: 'Sur les réseaux sociaux' },
+  { value: 'recherche', label: 'En cherchant sur Internet' },
+  { value: 'pro', label: 'Par un vétérinaire ou un éducateur' },
+  { value: 'autre', label: 'Autrement' },
+] as const
+export type Source = (typeof SOURCES)[number]['value']

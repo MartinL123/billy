@@ -31,3 +31,16 @@ un compte grossit de 4 documents par jour environ. « 4 ouvertures par jour » e
    À régler avant de coder : un vieux souvenir modifié ou supprimé sur un autre appareil doit se voir tout de suite (une
    marque dans le document du compte, qui déclenche la relecture complète).
 2. Relever le stockage réel des testeurs, puis choisir : 8 Mo par compte, ou passer au plan payant avec un plafond.
+
+## Limiter la place dans les règles, et pas seulement dans l'app (étudié le 29 décembre 2026, T-148)
+
+Aujourd'hui, l'app refuse un fichier quand l'espace est plein, mais quelqu'un qui contourne l'app peut écrire autant qu'il veut
+dans son propre compte. Les règles Firestore ne savent pas additionner la taille des documents d'un compte. Il faudrait :
+
+1. écrire chaque fichier et le compteur `usage.bytes` dans le même envoi, et vérifier les deux ensemble (`getAfter`) ;
+2. interdire de baisser le compteur sans supprimer un fichier, donc retirer le recalcul fait par l'app (`setUsage`) ;
+3. limiter aussi le nombre et la taille des autres documents, sinon la place se remplit par les textes.
+
+Les appareils gardant une ancienne version de l'app ne pourraient plus ajouter de photo. **Pas codé** : beaucoup de risque
+pour les comptes actuels, et inutile tant que les inscriptions sont fermées. Avant l'ouverture, commencer par App Check et
+une alerte de dépense, qui protègent mieux pour moins de changements.

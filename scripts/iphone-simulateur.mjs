@@ -24,22 +24,16 @@ const until = async (what, script, ms = 60_000) => {
   throw new Error(`Jamais arrivé : ${what}. À l'écran : ${await js('return document.body.innerText.slice(0, 300)')}`)
 }
 const shot = async (name) => writeFileSync(`${OUT}/${name}.png`, Buffer.from(await call('GET', `${session}/screenshot`), 'base64'))
-const element = async (css) => Object.values(await call('POST', `${session}/element`, { using: 'css selector', value: css }))[0]
-// Le clavier de l'iPhone simulé met un moment à s'ouvrir : on relit le champ, et on recommence si rien n'est arrivé.
+// Le pilote de Safari n'arrive pas à taper dans l'iPhone simulé (champ actif mais vide) : on remplit le champ comme le
+// ferait le remplissage automatique. Le clavier lui-même reste à essayer sur un vrai iPhone.
 const type = async (css, text) => {
-  let read = ''
-  for (let i = 0; i < 4; i++) {
-    const id = await element(css)
-    await call('POST', `${session}/element/${id}/click`, {})
-    await wait(1200)
-    await call('POST', `${session}/element/${id}/value`, { text })
-    await wait(500)
-    read = await js('return document.querySelector(arguments[0]).value', css)
-    if (read === text) return
-    console.log(`Champ ${css} : « ${read} » au lieu de « ${text} », essai ${i + 1}`)
-    await call('POST', `${session}/element/${id}/clear`, {})
-  }
-  throw new Error(`Champ ${css} : la saisie n'arrive pas (« ${read} »)`)
+  const read = await js(
+    `const e = document.querySelector(arguments[0]);
+     const proto = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+     Object.getOwnPropertyDescriptor(proto, 'value').set.call(e, arguments[1]);
+     e.dispatchEvent(new Event('input', { bubbles: true }));
+     return e.value`, css, text)
+  if (read !== text) throw new Error(`Champ ${css} : « ${read} » au lieu de « ${text} »`)
 }
 const press = (text) => js(`[...document.querySelectorAll('button')].find((b) => b.textContent.includes(arguments[0])).click()`, text)
 
@@ -66,7 +60,7 @@ try {
     if (seen.wide > 1) faults.push(`${route} : dépasse de ${seen.wide} px`)
     await shot(`${String(i + 2).padStart(2, '0')}${route.replaceAll('/', '-')}`)
   }
-  // Écrire pour de vrai avec le clavier de l'iPhone : un souvenir, relu dans le Journal après un rechargement.
+  // Un souvenir écrit, relu dans le Journal après un rechargement.
   await js('location.hash = "/noter"')
   await until('Un souvenir', `return !!document.querySelector('textarea')`)
   await type('textarea', 'Essai Safari')

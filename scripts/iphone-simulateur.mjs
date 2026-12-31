@@ -15,7 +15,19 @@ async function call(method, path, body) {
   return value
 }
 
-const created = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } })
+// Sur un Mac de GitHub lent, Safari met parfois trop de temps à s'ouvrir la première fois : on redemande, trois fois au plus.
+const open = async (tries) => {
+  try {
+    return await call('POST', '/session', CAPABILITIES)
+  } catch (error) {
+    if (tries <= 1) throw error
+    console.log('Safari ne s’est pas ouvert, nouvel essai :', error.message.slice(0, 120))
+    await wait(10_000)
+    return open(tries - 1)
+  }
+}
+const CAPABILITIES = { capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } }
+const created = await open(3)
 const session = `/session/${created.sessionId}`
 console.log('Appareil :', JSON.stringify(created.capabilities))
 const js = (script, ...args) => call('POST', `${session}/execute/sync`, { script, args })

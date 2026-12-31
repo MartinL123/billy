@@ -7,6 +7,7 @@ import { awardBone } from '../../firebase/training'
 import { welcomeBone } from '../../lib/bones'
 import { startReason } from '../../lib/depart'
 import { dogName } from '../../lib/dogName'
+import { missionNeeds } from '../../lib/training-plan'
 import { useToday } from '../../lib/useToday'
 import { DogPhoto } from '../shop/DogPhoto'
 import { useQuest } from '../today/useQuest'
@@ -37,7 +38,7 @@ export default function Welcome() {
                 <DogPhoto size={112} />
               </span>
               <BigTitle mot={dogName(dog)}>{`Tout est prêt pour ${dogName(dog)}`}</BigTitle>
-              <p className="text-size-large leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. Quelques friandises suffisent.</p>
+              <p className="text-size-large leading-[1.4] text-balance text-body">Sa première mission dure {minutes === 3 ? 'trois' : minutes} minutes. {exercise?.needs ? `Il vous faut\u00a0: ${missionNeeds(dog.treats, exercise.needs)}.` : 'Quelques friandises suffisent.'}</p>
             </div>
           </Terrain>
           {/* L’action reste en bas de l’écran, même quand le texte agrandi fait défiler la page (T-142). */}

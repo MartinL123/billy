@@ -308,7 +308,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'rappel-ping-pong', name: 'Rappel ping-pong', bossIds: ['rappel'], verified: true, scene: 'rappel',
-    needs: 'Une longe de 10 m dehors, une deuxième personne si possible',
+    needs: 'Une longe de 10 m dehors, une deuxième personne si possible',
     steps: ['Un mot de rappel réservé, dit d’une voix joyeuse.', 'Il arrive : fête et friandises.', 'Jamais de rappel pour le gronder ou finir la sortie.'],
     levels: ['Dans le salon', 'D’une pièce à l’autre', 'Dans la cour', 'En longe, au parc', 'En longe, avec une distraction'],
     source: { name: 'SF SPCA', url: 'https://sfhumanesociety.org/wp-content/uploads/2024/02/Teaching-a-Reliable-Recall.pdf' },

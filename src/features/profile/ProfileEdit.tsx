@@ -169,7 +169,7 @@ export function ProfileEdit({ dog, onClose }: { dog: WithId<Dog>; onClose: () =>
 
       <TextField label="Nom" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} autoComplete="off" />
       <TextField label="Race" value={breed} onChange={(e) => setBreed(e.target.value)} autoComplete="off" />
-      <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1">
+      <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1 [.texte-grand_&]:grid-cols-1">
         <TextField label="Naissance" type="date" max={today} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} error={errors.birthDate} className="px-3" />
         <TextField label="Adoption" type="date" max={today} value={adoptionDate} onChange={(e) => setAdoptionDate(e.target.value)} error={errors.adoptionDate} className="px-3" />
       </div>

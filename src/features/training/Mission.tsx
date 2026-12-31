@@ -10,7 +10,7 @@ import { FeelingPicker } from '../../components/FeelingPicker'
 import type { Feeling } from '../../lib/moment'
 import { dogName } from '../../lib/dogName'
 import { missionSteps } from '../../lib/missionSteps'
-import { neededTreats } from '../../lib/training-plan'
+import { missionNeeds } from '../../lib/training-plan'
 import { useQuest } from '../today/useQuest'
 import { missionTitle } from '../../content/phrases'
 import { Bravo } from './Bravo'
@@ -71,7 +71,7 @@ export default function Mission() {
     setAnnounce(finished ? 'Mission finie. Comment c’était\u00a0?' : `Étape ${index + 1} sur ${steps.length}\u00a0: ${step.title}`)
   }, [index]) // eslint-disable-line react-hooks/exhaustive-deps
   const reminder = exercise ? missionTitle(exercise) : mission.title
-  const needs = [neededTreats(dog.treats).replace(/^Ses friandises préférées/, 'friandises'), exercise?.needs].filter(Boolean).join(', ').toLocaleLowerCase('fr')
+  const needs = missionNeeds(dog.treats, exercise?.needs)
 
   // « Comment c’était ? » : le ressenti part avec la mission notée.
   const [feeling, setFeeling] = useState<Feeling>()

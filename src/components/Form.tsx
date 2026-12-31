@@ -18,12 +18,12 @@ interface FormScreenProps {
 /** La barre du haut d’un formulaire : « Annuler », aligné sur les champs, et le titre centré ; à partir de l’iPad, le titre en grand dessous. */
 export function FormBar({ title, onCancel }: { title: string; onCancel: () => void }) {
   return (
-    <header className="screen-bar flex items-center justify-between px-5 md:px-page md:flex-col md:items-start md:gap-1">
-      <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] justify-start">
+    <header className="screen-bar flex items-center justify-between px-5 md:px-page md:flex-col md:items-start md:gap-1 [.texte-grand_&]:gap-2 [.texte-tres-grand_&]:flex-col [.texte-tres-grand_&]:items-start">
+      <button type="button" onClick={onCancel} className="btn-text -ml-1 min-w-[76px] shrink-0 justify-start">
         Annuler
       </button>
-      <h1 className="min-w-0 text-center text-size-large leading-tight font-bold md:text-left md:title-screen">{title}</h1>
-      <div className="w-[76px] md:hidden" />
+      <h1 className="min-w-0 text-center text-size-large leading-tight font-bold md:text-left md:title-screen [.texte-tres-grand_&]:text-left">{title}</h1>
+      <div className="w-[76px] md:hidden [.texte-tres-grand_&]:hidden" />
     </header>
   )
 }
@@ -106,7 +106,8 @@ export function Segmented<T extends string>({ legend, options, value, onChange, 
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
       <legend className="mb-2.5 p-0 text-size-regular font-semibold">{legend}</legend>
-      <div className="grid gap-1 rounded-field bg-placeholder p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+      {/* Texte agrandi : un choix par ligne, sinon les mots se chevauchent (R-056). */}
+      <div className="grid gap-1 rounded-field bg-placeholder p-1 [.texte-tres-grand_&]:grid-cols-1! max-[359px]:[.texte-grand_&]:grid-cols-2!" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
         {options.map((option) => {
           const active = option.value === value
           return (

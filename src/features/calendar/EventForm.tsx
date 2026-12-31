@@ -119,7 +119,7 @@ export default function EventForm() {
       <FormScreen title={existing ? "Modifier l’événement" : 'Nouvel événement'} submitLabel="Enregistrer" onCancel={back} onSubmit={save}
         side={
           <>
-            <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1 [.texte-tres-grand_&]:grid-cols-1">
+            <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1 [.texte-grand_&]:grid-cols-1">
               <TextField label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} error={errors.date} className="px-3" />
               <TextField
                 label={
@@ -186,7 +186,7 @@ export default function EventForm() {
             <button
               type="button"
               onClick={attach}
-              className="flex h-[52px] items-center justify-center gap-2 rounded-field border-2 border-dashed border-line-strong bg-transparent text-size-large font-semibold text-primary"
+              className="flex min-h-[52px] items-center justify-center gap-2 rounded-field border-2 border-dashed border-line-strong bg-transparent text-size-large font-semibold text-primary"
             >
               <PaperclipIcon size={20} />
               Joindre un document

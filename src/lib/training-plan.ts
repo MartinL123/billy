@@ -35,6 +35,10 @@ export function neededTreats(treats: string | undefined): string {
   return name && name !== 'Les friandises' ? `Ses friandises préférées (${name})` : 'Ses friandises préférées'
 }
 
+/** « Il vous faut » d’une mission : les friandises d’abord, puis ce que l’exercice demande. */
+export const missionNeeds = (treats: string | undefined, needs: string | undefined): string =>
+  [neededTreats(treats).replace(/^Ses friandises préférées/, 'friandises'), needs].filter(Boolean).join(', ').toLocaleLowerCase('fr')
+
 /** Une réponse bidon, tapée pour essayer (« test », « xxx », « ? ») : comme si rien n’était renseigné (R-053). */
 const PLACEHOLDER = /^(test|tests|essai|xx+|a+|\?+|-+|\.+)$/i
 

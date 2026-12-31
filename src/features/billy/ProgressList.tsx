@@ -33,7 +33,7 @@ export function ProgressList({ items, today, back }: { items: ProgressItem[]; to
             <span className="pt-0.5 text-size-caption font-bold whitespace-nowrap text-muted">{progressDate(item.date, today)}</span>
             <Mark kind={item.kind} />
             <span className="flex min-w-0 flex-col">
-              <span className="leading-snug font-semibold">{item.title}</span>
+              <span className="leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{item.title}</span>
               {item.detail && <span className="text-size-small text-muted">{item.detail}</span>}
             </span>
           </Link>

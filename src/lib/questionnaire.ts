@@ -259,6 +259,18 @@ export const isPuppy = (birthDate: ISODate, today: ISODate) => {
   return age.years === 0 && age.months < 6
 }
 
+/** « Il est âgé » se déduit aussi de la date de naissance. */
+export const isSenior = (birthDate: ISODate, today: ISODate) => isValidISO(birthDate) && ageAt(birthDate, today).years >= SENIOR_YEARS
+
+/**
+ * Les traits du profil, avec ce que dit son âge. Le départ ne demande que sa date de naissance : sans cela, un chien
+ * de dix ans recevait la même première mission qu’un chiot (T-162). Rien n’est retiré de ce qui est enregistré.
+ */
+export function withAgeTraits(traits: Trait[], birthDate: ISODate, today: ISODate): Trait[] {
+  const byAge: Trait[] = [...(isPuppy(birthDate, today) ? (['chiot'] as const) : []), ...(isSenior(birthDate, today) ? (['senior'] as const) : [])]
+  return [...new Set([...byAge, ...traits])]
+}
+
 /**
  * Plus d’étiquettes à cocher : l’app déduit. Deux peurs ou plus → chien craintif ; « très excité » → énergique ;
  * peur des autres chiens → réactif ; chiot et âgé viennent de la date de naissance.
@@ -272,7 +284,7 @@ export function deriveTraits(existing: Trait[], reactions: Reaction[], mood: str
   if (fears.length >= 2) derived.push('craintif')
   if (mood === 'Très excité') derived.push('energique')
   if (fears.some((r) => r.bossId === 'congeneres')) derived.push('reactif-chiens')
-  if (isValidISO(birthDate) && ageAt(birthDate, today).years >= SENIOR_YEARS) derived.push('senior')
+  if (isSenior(birthDate, today)) derived.push('senior')
   return [...new Set([...derived, ...kept])]
 }
 

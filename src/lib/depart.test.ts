@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { SKILLS } from '../content/phrases'
 import { bravoLine } from './bravo'
-import { START_CHOICES, startSkills } from './depart'
+import { activeSkills } from './active'
+import { START_CHOICES, startReason, startSkills } from './depart'
 import { withoutMap } from './mapPanel'
 import { dailyQuest } from './quest'
+import { isSenior, withAgeTraits } from './questionnaire'
 
 describe('le départ en trois questions (T-136)', () => {
   it('chaque choix donne trois compétences qui existent, « Je ne sais pas » laisse Flair proposer', () => {
@@ -26,6 +28,26 @@ describe('le départ en trois questions (T-136)', () => {
       expect(quest.planned?.exercise.id).toBe('prenom')
     }
     expect(dailyQuest({ ...base, active: startSkills('laisse')!, today: '2026-12-28' }).bossId).toBe('laisse')
+  })
+})
+
+describe('la première mission selon l’âge (T-162)', () => {
+  const today = '2026-12-31'
+  const firstFor = (choice: 'rappel' | 'conseil', birthDate: string) =>
+    dailyQuest({ today, active: activeSkills(startSkills(choice, isSenior(birthDate, today)), withAgeTraits([], birthDate, today), {}), progress: {}, moments: [], rests: [], first: true })
+
+  it('un chiot commence par son prénom, un chien de dix ans non', () => {
+    for (const choice of ['rappel', 'conseil'] as const) expect(firstFor(choice, '2026-09-01').planned?.exercise.id).toBe('prenom')
+    expect(firstFor('rappel', '2016-09-01').bossId).toBe('rappel')
+    expect(firstFor('conseil', '2016-09-01').bossId).toBe('soins')
+  })
+  it('sans date de naissance, rien ne change', () => {
+    expect(withAgeTraits(['craintif'], '', today)).toEqual(['craintif'])
+    expect(startSkills('rappel', isSenior('', today))![0]).toBe('lien')
+  })
+  it('la raison affichée correspond à la mission', () => {
+    expect(startReason('rappel', 'lien')).toMatch(/base du rappel/)
+    expect(startReason('rappel', 'rappel')).toBeUndefined()
   })
 })
 

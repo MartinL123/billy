@@ -56,7 +56,7 @@ export default function Welcome() {
               <p className="eyebrow">Sa première mission</p>
               <h2 className="title-mission">{missionTitle(exercise)}</h2>
               {exercise.scene && <Illustration scene={exercise.scene} className="h-[140px] bg-bg md:h-[240px] [@media(max-height:40em)]:hidden [.texte-grand_&]:hidden" />}
-              <p className="text-size-large leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart) ?? goalPurpose(quest.bossId)}</p>
+              <p className="text-size-large leading-[1.4] text-body">{startReason(dog.questionnaire?.answers?.depart, quest.bossId) ?? goalPurpose(quest.bossId)}</p>
             </section>
           )}
         </div>

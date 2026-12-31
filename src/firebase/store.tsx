@@ -9,6 +9,8 @@ import type { Bone } from '../lib/bones'
 import type { WalkDay } from '../lib/walks'
 import { isExposure, isTrainingSession, type BillyDocument, type BillyEvent, type BossProgress, type DailyQuestDoc, type Dog, type FogZone, type InventoryItem, type Entry, type Exposure, type TrainingSession, type Weight, type WithId, type XpEntry } from './types'
 import { setFemale, setNoGarden } from '../lib/garden'
+import { todayISO } from '../lib/dates'
+import { withAgeTraits } from '../lib/questionnaire'
 import { isFemale } from '../lib/gender'
 import type { Commune } from '../lib/commune'
 import { removeOversizedCommunes } from './communes'
@@ -169,7 +171,8 @@ export function DataProvider({ children, fallback }: { children: ReactNode; fall
     const pendingCount = [dog, ...events, ...weights, ...entries, ...documents, ...sessions, ...exposures, ...bossProgress].filter((item) => item.pending).length
     const progressById = Object.fromEntries(bossProgress.map((p) => [p.id, p]))
     // Tant que le nom n’est pas donné, l’interface dit « Votre chien ».
-    const named = dog.name?.trim() ? dog : { ...dog, name: 'Votre chien', unnamed: true }
+    const aged = { ...dog, traits: withAgeTraits(dog.traits ?? [], dog.birthDate, todayISO()) }
+    const named = dog.name?.trim() ? aged : { ...aged, name: 'Votre chien', unnamed: true }
     // Sans jardin : les textes du dressage parlent de couloir, palier, parc vide.
     setNoGarden(dog.garden === 'Non')
     setFemale(isFemale(dog.sex))

@@ -18,6 +18,7 @@ import { dayText } from '../../lib/home'
 import { lastDone } from '../../lib/health'
 import { compressImage, PHOTO } from '../../lib/image'
 import { LAST_CARES, type LastCareType } from '../../lib/lastCare'
+import { isSenior } from '../../lib/questionnaire'
 import { useToday } from '../../lib/useToday'
 
 const STEPS = 3
@@ -126,7 +127,7 @@ export default function Depart() {
 
   const saveChoice = () => {
     if (!choice) return
-    const skills = startSkills(choice)
+    const skills = startSkills(choice, isSenior(birth, today))
     answerQuestion('depart', choice, skills ? { activeSkills: skills } : {})
     go(3)
   }

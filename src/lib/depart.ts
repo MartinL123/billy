@@ -23,7 +23,11 @@ const SKILLS_OF: Record<Exclude<StartChoice, 'conseil'>, string[]> = {
  * Les trois compétences en cours qui en découlent, la première étant celle de la première mission. « Je ne sais pas » :
  * rien n’est choisi, Flair garde son ordre conseillé.
  */
-export const startSkills = (choice: StartChoice): string[] | undefined => (choice === 'conseil' ? undefined : SKILLS_OF[choice])
+export function startSkills(choice: StartChoice, senior = false): string[] | undefined {
+  if (choice === 'conseil') return undefined
+  // Un chien âgé connaît son nom depuis longtemps : il commence par le rappel lui-même (T-162).
+  return choice === 'rappel' && senior ? ['rappel', 'lien', 'calme'] : SKILLS_OF[choice]
+}
 
 /** Pourquoi la première mission répond à ce qu’il a choisi, quand le lien ne va pas de soi. */
-export const startReason = (choice: string | undefined): string | undefined => (choice === 'rappel' ? 'C’est la base du rappel\u00a0: il vous regarde quand il entend son nom.' : undefined)
+export const startReason = (choice: string | undefined, skillId: string | undefined): string | undefined => (choice === 'rappel' && skillId === 'lien' ? 'C’est la base du rappel\u00a0: il vous regarde quand il entend son nom.' : undefined)

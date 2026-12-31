@@ -54,7 +54,7 @@ export default function HealthWeight() {
                 <button
                   key={weight.id}
                   type="button"
-                  aria-label={`Modifier la pesée du ${formatLong(weight.date)}`}
+                  aria-label={`${formatKg(weight.kg)} kg le ${formatLong(weight.date)}. Modifier cette pesée`}
                   disabled={readOnly}
                   onClick={() => setWeightSheet({ editing: weight })}
                   className="flex min-h-12 items-center gap-3 border-0 border-t border-solid border-divider bg-transparent px-0 text-left text-size-large text-text"

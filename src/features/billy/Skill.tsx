@@ -168,11 +168,12 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
               const acquired = step <= progress.level
               const now = step === current
               const phrase = stepPhrase(skill.id, step)
+              const remaining = left.done === 0 ? '3 jours à réussir' : `encore ${left.needed - left.done} fois`
               return (
                 <Step
                   key={step}
                   index={step - 1}
-                  label={now ? `En ce moment : ${phrase}. Toucher pour la cocher` : `${phrase}. ${acquired ? 'Cochée' : 'Pas encore cochée'}`}
+                  label={now ? `En ce moment : ${phrase}, ${remaining}. Toucher pour la cocher` : `${phrase}. ${acquired ? `Cochée. ${whenOf(step)}` : 'Pas encore cochée'}`}
                   onOpen={() => setOpened(step)}
                   circle={
                     now ? (
@@ -198,7 +199,7 @@ export function SkillPath({ id, onBack, overlay = false }: { id: string; onBack:
                       {[0, 1, 2].map((i) => (
                         <span key={i} className={`size-3 rounded-full border-2 border-solid border-encre ${i < left.done ? 'bg-encre' : 'bg-surface'}`} />
                       ))}
-                      <span className="ml-0.5">{left.done === 0 ? '3 jours à réussir' : `encore ${left.needed - left.done} fois`}</span>
+                      <span className="ml-0.5">{remaining}</span>
                     </span>
                   )}
                 </Step>

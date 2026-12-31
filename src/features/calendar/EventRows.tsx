@@ -82,7 +82,7 @@ export function CalendarEventRow({ event, today, first }: { event: Event; today:
     <div className={`flex flex-col gap-2.5 px-4 py-3.5 ${first ? '' : 'border-t border-divider'}`}>
       <Link to={`/evenement/${event.id}`} className="flex min-h-12 min-w-0 items-center gap-3.5 text-text no-underline">
         {shown ? (
-          <span className="flex w-[52px] shrink-0 flex-col items-center text-center leading-[1.15] whitespace-nowrap">
+          <span className="flex w-[max(52px,1.8rem)] shrink-0 flex-col items-center text-center leading-[1.15] whitespace-nowrap">
             <span className={`text-xs font-semibold ${overdue ? 'text-care-ink' : 'text-muted'}`}>{weekdayAbbr(shown)}</span>
             <span className={`text-xl font-bold ${dateTone}`}>{parseISO(shown).d}</span>
             {otherMonth && (
@@ -94,13 +94,13 @@ export function CalendarEventRow({ event, today, first }: { event: Event; today:
             )}
           </span>
         ) : (
-          <span className="flex w-[52px] shrink-0 justify-center text-xl font-bold text-milestone">?</span>
+          <span className="flex w-[max(52px,1.8rem)] shrink-0 justify-center text-xl font-bold text-milestone">?</span>
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={`text-base leading-snug [overflow-wrap:anywhere] font-semibold ${event.done ? 'text-muted line-through' : ''}`}>{event.title}</span>
+          <span className={`text-base leading-snug hyphens-auto [overflow-wrap:anywhere] font-semibold ${event.done ? 'text-muted line-through' : ''}`}>{event.title}</span>
           <span className={`flex items-center gap-1.5 text-size-caption ${overdue ? 'font-semibold text-care-ink' : 'text-muted'}`}>
             <span className="size-2 shrink-0 rounded-full" style={{ background: info.color }} />
-            <span className="truncate">{event.date ? details.join(' · ') : event.done ? 'Date inconnue' : 'Date à compléter'}</span>
+            <span className="truncate [.texte-grand_&]:whitespace-normal">{event.date ? details.join(' · ') : event.done ? 'Date inconnue' : 'Date à compléter'}</span>
           </span>
           <Pending show={event.pending} />
         </span>

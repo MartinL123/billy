@@ -38,7 +38,7 @@ function TrackColumn({ track, flip, fresh }: { track: Track; flip: boolean; fres
   const got = track.level ? `${track.level} étape${track.level > 1 ? 's' : ''} acquise${track.level > 1 ? 's' : ''} sur ce chemin` : 'première étape en cours'
   return (
     <Link to={`/competence/${track.id}`} state={{ retour: 'Apprendre' }} data-terrain={track.monde} aria-label={`${track.name}\u00a0: ${got}`} className="tap flex min-w-0 flex-1 flex-col text-encre no-underline">
-      <span className="flex min-h-12 items-center justify-center px-1 text-center font-display text-[clamp(0.9412rem,4.6vw,1.1765rem)] leading-tight font-bold">{track.name}</span>
+      <span className="flex min-h-12 items-center justify-center px-1 text-center font-display text-[clamp(0.9412rem,4.6vw,1.1765rem)] [.texte-tres-grand_&]:text-[min(0.9412rem,5.6vw)] leading-tight font-bold">{track.name}</span>
       <span aria-hidden="true" className="relative mt-9 mb-8 block h-[280px] md:h-[380px] land:h-[clamp(300px,46dvh,460px)]">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={`absolute inset-0 size-full overflow-visible ${fresh ? 'chemin-trace' : ''}`}>
           {steps.map(({ line }, i) => line && <path key={i} d={line.d} fill="none" stroke="currentColor" strokeWidth={line.done ? 7 : 3.5} strokeLinecap="round" strokeDasharray={line.done ? undefined : '0.1 9'} vectorEffect="non-scaling-stroke" />)}
@@ -99,11 +99,11 @@ export default function Learn() {
   return (
     <div className="flex flex-col gap-4 px-5 md:gap-(--gap) md:px-page">
       <div className="relative flex flex-col gap-4 md:gap-(--gap) land:grid land:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] land:grid-rows-[auto_1fr] land:gap-y-6 [.texte-tres-grand_&]:flex">
-        <header className="relative flex flex-col gap-3.5 md:flex-row md:items-end md:justify-between md:gap-6 land:static land:flex-col land:items-start land:justify-start land:gap-5">
+        <header className="relative flex flex-col gap-3.5 md:flex-row md:items-end md:justify-between md:gap-6 land:static land:flex-col land:items-start land:justify-start land:gap-5 [.texte-tres-grand_&]:flex-col [.texte-tres-grand_&]:items-stretch">
           {/* La couleur descend derrière le haut de la carte ; sur grand écran, derrière les deux colonnes. */}
           <Terrain className="terrain-derriere" />
           <BigTitle mot={ofDog(dog).replace(/^(de |d’)/, '')}>{`Le chemin ${ofDog(dog)}`}</BigTitle>
-          <p className="flex shrink-0 items-center gap-3.5">
+          <p className="flex shrink-0 items-center gap-3.5 [.texte-tres-grand_&]:flex-wrap [.texte-tres-grand_&]:gap-y-1">
             {count > 0 ? (
               <>
                 <span className="font-display text-[4.2353rem] leading-[0.9] font-bold tracking-[-0.04em] tabular-nums md:text-[4.9412rem] land:text-[5.4rem]">{count}</span>

@@ -119,7 +119,7 @@ export default function EventForm() {
       <FormScreen title={existing ? "Modifier l’événement" : 'Nouvel événement'} submitLabel="Enregistrer" onCancel={back} onSubmit={save}
         side={
           <>
-            <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1">
+            <div className="grid grid-cols-2 gap-3 md:max-land:grid-cols-1 [.texte-tres-grand_&]:grid-cols-1">
               <TextField label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} error={errors.date} className="px-3" />
               <TextField
                 label={

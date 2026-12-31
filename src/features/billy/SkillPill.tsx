@@ -32,8 +32,8 @@ export function SkillPill({ bossId, see = false }: { bossId: string; /** T-111 (
   return (
     <>
       {see ? (
-        <button type="button" onClick={() => setOpen(true)} aria-label={`${label}, pour : ${goal}`} className="btn-text -my-1 max-w-full self-start px-0">
-          <span className="min-w-0 truncate">{label}</span>
+        <button type="button" onClick={() => setOpen(true)} aria-label={`${label}, pour : ${goal}`} className="btn-text -my-1 max-w-full self-start px-0 text-left">
+          <span className="min-w-0 truncate [.texte-grand_&]:whitespace-normal">{label}</span>
           <ChevronRightIcon size={16} className="shrink-0" />
         </button>
       ) : (

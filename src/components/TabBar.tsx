@@ -142,7 +142,7 @@ export function TabHead({ title, mot, children, actions }: { title: string; /** 
           <BigTitle mot={mot}>{title}</BigTitle>
           {children && <p className="text-size-large leading-[1.4] text-body">{children}</p>}
         </div>
-        {actions && <div className="flex shrink-0 gap-2.5 max-md:[&>*]:flex-1 max-[359px]:[&_svg]:hidden">{actions}</div>}
+        {actions && <div className="flex shrink-0 gap-2.5 max-md:[&>*]:flex-1 [.texte-tres-grand_&]:flex-col max-[359px]:[&_svg]:hidden">{actions}</div>}
       </header>
     </Terrain>
   )

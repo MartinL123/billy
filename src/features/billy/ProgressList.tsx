@@ -34,7 +34,7 @@ export function ProgressList({ items, today, back }: { items: ProgressItem[]; to
             <Mark kind={item.kind} />
             <span className="flex min-w-0 flex-col">
               <span className="leading-snug font-semibold">{item.title}</span>
-              {item.detail && <span className="truncate text-size-small text-muted">{item.detail}</span>}
+              {item.detail && <span className="text-size-small text-muted">{item.detail}</span>}
             </span>
           </Link>
         </li>

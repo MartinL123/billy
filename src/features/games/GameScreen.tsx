@@ -54,7 +54,7 @@ export default function GameScreen() {
                 {game.steps.map((text, i) => (
                   <li key={text} className="bloc-entre relative flex min-h-16 items-start gap-3.5 pb-4 last:min-h-0 last:pb-0" style={{ '--n': i } as CSSProperties}>
                     <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-terrain text-size-large leading-none font-bold text-encre">{i + 1}</span>
-                    <span className="pt-[3px] text-size-large leading-7">{place(text)}</span>
+                    <span className="pt-[3px] text-size-large leading-[1.647]">{place(text)}</span>
                   </li>
                 ))}
               </ol>

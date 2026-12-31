@@ -41,11 +41,12 @@ export function Meals({ dogName, feeding, today }: { dogName: string; feeding: F
 
   return (
       <section aria-label="Repas" className="card flex flex-col gap-3 p-4">
-        <ul className="m-0 grid list-none gap-2 p-0" style={{ gridTemplateColumns: `repeat(${Math.max(1, meals.length)}, minmax(0, 1fr))` }}>
+        {/* Texte agrandi : un repas par ligne, sinon les heures se chevauchent (R-056). */}
+        <ul className="m-0 grid list-none gap-2 p-0 [.texte-grand_&]:grid-cols-1!" style={{ gridTemplateColumns: `repeat(${Math.max(1, meals.length)}, minmax(0, 1fr))` }}>
           {meals.map((meal, i) => {
             const isNext = i === next
             return (
-              <li key={`${meal.time}-${i}`} className={`flex flex-col items-center gap-0.5 rounded-field px-1 py-2.5 text-center ${isNext ? 'bg-primary-soft' : 'bg-bg'}`}>
+              <li key={`${meal.time}-${i}`} className={`flex flex-col items-center gap-0.5 rounded-field px-1 py-2.5 text-center [.texte-grand_&]:flex-row [.texte-grand_&]:flex-wrap [.texte-grand_&]:items-baseline [.texte-grand_&]:gap-x-3 [.texte-grand_&]:px-3.5 ${isNext ? 'bg-primary-soft' : 'bg-bg'}`}>
                 <span className={`font-display text-xl font-bold ${isNext ? 'text-primary-dark' : 'text-text'}`}>{formatTime(meal.time)}</span>
                 <span className="text-size-caption text-muted">{meal.label}</span>
                 {isNext && <span className="text-size-caption font-semibold text-primary-dark">Prochain</span>}

@@ -17,7 +17,7 @@ function Steps({ title, steps }: { title: string; steps: string[] }) {
         {steps.map((step, i) => (
           <li key={step} className="flex items-start gap-3">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-size-regular leading-none font-bold text-white">{i + 1}</span>
-            <span className="text-size-large leading-7">{step}</span>
+            <span className="min-w-0 text-size-large leading-[1.45] [overflow-wrap:anywhere]">{step}</span>
           </li>
         ))}
       </ol>

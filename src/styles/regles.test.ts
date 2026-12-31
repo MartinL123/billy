@@ -21,6 +21,11 @@ describe('styles : rien en dur dans un écran', () => {
     expect(find(/text-\[[\d.]+(rem|px)\]/g, ['4.2353rem]', '4.9412rem]', '5.4rem]', '2.7059rem]', '1.6471rem]', '1.4118rem]'])).toEqual([])
   })
 
+  it('un interligne suit la taille du texte', () => {
+    // En pixels (leading-7, leading-[28px]), les lignes se chevauchent quand le texte est agrandi (R-056).
+    expect(find(/leading-(\d+|\[[\d.]+px\])(?![\d.])/g)).toEqual([])
+  })
+
   it('une couleur passe par son nom', () => {
     // Le fond noir de la visionneuse de photos et le rond de l'ouverture.
     expect(find(/(text|bg|border|fill|stroke)-\[#[0-9a-f]{3,8}\]/gi, ['[#0F1413]', '[#F6D9C2]'])).toEqual([])

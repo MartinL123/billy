@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isDue, localParts, reminderText, vapidKeyBytes } from './reminder'
+import { isDue, localParts, minutesToWait, reminderText, vapidKeyBytes } from './reminder'
 
 const on = { daily: true, timeZone: 'Europe/Paris' }
 
@@ -16,6 +16,14 @@ describe('rappel du soir', () => {
     expect(isDue(on, new Date('2026-12-28T17:00:00Z'))).toBe(true)
     expect(isDue(on, new Date('2026-12-28T20:59:00Z'))).toBe(true)
     expect(isDue(on, new Date('2026-12-28T21:00:00Z'))).toBe(false)
+  })
+
+  it('un passage arrivé entre 16 h et 18 h attend 18 h ; plus tôt ou plus tard, il n’attend pas', () => {
+    expect(minutesToWait(new Date('2026-12-28T14:59:00Z'))).toBe(0)
+    expect(minutesToWait(new Date('2026-12-28T15:00:00Z'))).toBe(120)
+    expect(minutesToWait(new Date('2026-12-28T16:50:00Z'))).toBe(10)
+    expect(minutesToWait(new Date('2026-12-28T17:00:00Z'))).toBe(0)
+    expect(minutesToWait(new Date('2026-07-14T15:50:00Z'))).toBe(10)
   })
 
   it('une seule notification par jour et par appareil', () => {

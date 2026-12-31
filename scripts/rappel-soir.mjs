@@ -6,7 +6,7 @@
 import { cert, initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 import * as webpush from 'web-push'
-import { isDue, localParts, reminderText, REMINDER_TIME_ZONE } from '../src/lib/reminder.ts'
+import { isDue, localParts, minutesToWait, reminderText, REMINDER_TIME_ZONE } from '../src/lib/reminder.ts'
 
 const { FIREBASE_SERVICE_ACCOUNT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT } = process.env
 if (!FIREBASE_SERVICE_ACCOUNT || !VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) {
@@ -18,8 +18,17 @@ initializeApp({ credential: cert(JSON.parse(FIREBASE_SERVICE_ACCOUNT)) })
 const db = getFirestore()
 webpush.setVapidDetails(VAPID_SUBJECT || 'https://martinl123.github.io/billy/', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY)
 
+let devices = await db.collectionGroup('push').get()
+const wanted = () => devices.docs.filter((d) => d.data().daily === true).length
+
+// Un passage automatique arrivé un peu tôt attend 18 h, puis relit tout : la journée a pu être notée entre-temps.
+const wait = process.env.GITHUB_EVENT_NAME === 'schedule' && wanted() ? minutesToWait(new Date()) : 0
+if (wait) {
+  console.log(`Il est trop tôt : envoi dans ${wait} min.`)
+  await new Promise((resolve) => setTimeout(resolve, wait * 60_000))
+  devices = await db.collectionGroup('push').get()
+}
 const now = new Date()
-const devices = await db.collectionGroup('push').get()
 let sent = 0
 let failed = 0
 
@@ -50,5 +59,5 @@ for (const device of devices.docs) {
   await device.ref.update({ lastSent: today })
 }
 
-console.log(`${devices.size} appareil(s), ${sent} notification(s) envoyée(s), ${failed} échec(s).`)
+console.log(`${devices.size} appareil(s), ${wanted()} avec le rappel allumé, ${sent} notification(s) envoyée(s), ${failed} échec(s).`)
 if (failed) process.exitCode = 1

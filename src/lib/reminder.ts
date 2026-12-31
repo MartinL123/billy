@@ -4,10 +4,13 @@
 export const REMINDER_TIME_ZONE = 'Europe/Paris'
 /**
  * Entre 18 h et 22 h, sans heure précise : les tâches planifiées gratuites de GitHub partent avec des heures de retard
- * (mesuré du 14 au 21 octobre 2026 : toutes les 2 à 5 h au lieu de 15 min). On ne promet donc pas une heure.
+ * (mesuré du 14 au 21 octobre 2026 : toutes les 2 à 5 h au lieu de 15 min ; le 30 décembre, six heures de retard). On ne
+ * promet donc pas une heure.
  */
 export const REMINDER_FROM = 18 * 60
 export const REMINDER_UNTIL = 22 * 60
+/** Un passage arrivé un peu avant 18 h attend sur place : le suivant pourrait n’arriver qu’après 22 h. */
+export const REMINDER_MAX_WAIT = 120
 
 /** La date et l’heure locales d’un instant, dans un fuseau (heure d’été et d’hiver gérées par le système). */
 export function localParts(now: Date, timeZone: string): { date: string; minutes: number } {
@@ -21,6 +24,12 @@ export function isDue(device: { daily?: boolean; timeZone?: string; lastSent?: s
   if (device.daily !== true) return false
   const local = localParts(now, device.timeZone || REMINDER_TIME_ZONE)
   return device.lastSent !== local.date && local.minutes >= REMINDER_FROM && local.minutes < REMINDER_UNTIL
+}
+
+/** Combien de minutes attendre avant 18 h : 0 si c’est déjà le soir, ou si c’est trop tôt pour attendre. */
+export function minutesToWait(now: Date): number {
+  const wait = REMINDER_FROM - localParts(now, REMINDER_TIME_ZONE).minutes
+  return wait > 0 && wait <= REMINDER_MAX_WAIT ? wait : 0
 }
 
 /** Le texte de la notification : une invitation, jamais un reproche. */

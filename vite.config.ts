@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -7,10 +8,19 @@ import { APP_NAME, APP_PITCH, APP_TAGLINE } from './src/appName'
 // Deux cibles : le web (GitHub Pages, https://<user>.github.io/billy/) et l'app iOS (Capacitor, VITE_TARGET=ios),
 // servie depuis le paquet de l'app : chemins relatifs, et pas de service worker.
 const ios = process.env.VITE_TARGET === 'ios'
-const base = ios ? './' : '/billy/'
+// T-159 : la démo sans compte (VITE_DEMO=1), un site à part, à poser dans n'importe quel dossier : Firebase est remplacé par
+// src/demo, pas de service worker, et le navigateur lui-même refuse toute requête vers un autre site.
+const demo = process.env.VITE_DEMO === '1'
+const base = ios || demo ? './' : '/billy/'
+const inDemo = (file: string) => fileURLToPath(new URL(`./src/demo/${file}`, import.meta.url))
+const DEMO_HEAD = [
+  { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: "connect-src 'self' data: blob:" }, injectTo: 'head-prepend' as const },
+  { tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' as const },
+]
 
 export default defineConfig({
   base,
+  resolve: demo ? { alias: { 'firebase/firestore': inDemo('firestore.ts'), 'firebase/auth': inDemo('auth.ts'), 'firebase/app': inDemo('auth.ts') } } : {},
   define: {
     // Affichée dans le profil, pour savoir quelle version tourne sur l'iPhone.
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
@@ -20,9 +30,11 @@ export default defineConfig({
   plugins: [
     // Le nom de l'app dans index.html (titre, nom sur l'écran d'accueil), repris de src/appName.ts.
     { name: 'app-name', transformIndexHtml: (html: string) => html.replaceAll('%APP_NAME%', APP_NAME).replaceAll('%APP_TAGLINE%', APP_TAGLINE).replaceAll('%APP_PITCH%', APP_PITCH) },
+    ...(demo ? [{ name: 'demo-head', transformIndexHtml: () => DEMO_HEAD }] : []),
     react(),
     tailwindcss(),
     VitePWA({
+      disable: demo,
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {

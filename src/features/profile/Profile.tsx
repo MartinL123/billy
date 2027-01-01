@@ -8,7 +8,7 @@ import { CalendarIcon, HeartIcon, InfoIcon, LockIcon, MoonIcon, NoteIcon, PawIco
 import { Pending } from '../../components/Pending'
 import { Row, RowCard } from '../../components/Rows'
 import { ConfirmSheet, Sheet } from '../../components/Sheet'
-import { WALK_MAP } from '../../features'
+import { DEMO, WALK_MAP } from '../../features'
 import { auth } from '../../firebase/app'
 import { authErrorMessage, confirmPassword, deleteAccount, logOut } from '../../firebase/auth'
 import { leavePack } from '../../firebase/community'
@@ -36,6 +36,7 @@ import { WatchOptIn } from '../balades/WatchOptIn'
 import { ProchesSection } from '../live/Proches'
 import { NotificationSettings } from '../notifications/NotificationSettings'
 import { DogPhoto } from '../shop/DogPhoto'
+import { DemoAccount } from '../visitor/DemoBanner'
 import { VisitorAccount } from '../visitor/Family'
 import { ProfileEdit } from './ProfileEdit'
 import { WalkPhotosSetting } from './WalkPhotosSetting'
@@ -193,7 +194,9 @@ export default function Profile() {
           </RowCard>
         </div>
         <div className="col">
-          {readOnly ? (
+          {DEMO ? (
+            <DemoAccount />
+          ) : readOnly ? (
             <VisitorAccount />
           ) : (
             <>

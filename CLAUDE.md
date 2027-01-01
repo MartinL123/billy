@@ -117,6 +117,7 @@ npm run test:e2e           # parcours Playwright (deux builds : v1 et carte, voi
 npm run emulators:user     # crée le compte de test de l'émulateur
 npm run dev:emu            # serveur local branché sur les émulateurs
 npm run demo               # compte de démonstration Oslo, dans les émulateurs
+npm run demo:build         # la démo sans compte (T-159), un site à part dans dist-demo/, pas encore publique
 ```
 
 Configuration Firebase dans `.env.local` (variables `VITE_FIREBASE_*`), jamais commitée.
@@ -140,6 +141,7 @@ src/
   content/      # catalogue commun du dressage (boss, paliers, exercices, traits), le même pour tous
   styles/       # les styles, un fichier par sujet ; toutes les valeurs dans tokens.css
   components/   # composants UI partagés (Button, Sheet, TabBar, EmptyState, Field…)
+  demo/         # la démo sans compte : Oslo dans la mémoire de la page, sans Firebase (docs/setup/demo.md)
   native.ts     # isNative() : seul point d'entrée du code propre à l'app iOS
   lib/          # utilitaires (âge, récurrences, compression d'image, découpage de fichiers, export .ics, XP, paliers, météo)
 firestore.rules

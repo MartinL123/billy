@@ -2,15 +2,16 @@ import { defineConfig, devices } from '@playwright/test'
 
 // T-063 : tests de bout en bout de la balade (protocole de casse, docs/profondeur/03-protocole-casse.md).
 // WebKit, iPhone 390 × 844, faux pont iOS (e2e/fakeIphone.ts), émulateurs Firebase. Voir e2e/README.md.
-// Deux builds du même code (T-136) : la première version, telle qu’en ligne, et celle avec la carte (VITE_CARTE=1) pour
-// que les parcours de balade, gelés, restent vérifiés.
-const PORTS = { v1: 4179, carte: 4180 }
+// Trois builds du même code (T-136) : la première version, telle qu’en ligne, et celle avec la carte (VITE_CARTE=1) pour
+// que les parcours de balade, gelés, restent vérifiés ; et la démo sans compte (T-159).
+const PORTS = { v1: 4179, carte: 4180, demo: 4181 }
 const url = (port: number) => `http://127.0.0.1:${port}/billy/`
 const MAP_SPECS = /(balade|panneau|situer)\.spec\.ts/
+const DEMO_SPECS = /demo\.spec\.ts/
 
 const server = (name: keyof typeof PORTS, env = '') => ({
   // Un build branché sur les émulateurs, dans son propre dossier (dist reste celui de la production).
-  command: `${env} VITE_USE_EMULATORS=true VITE_VAPID_PUBLIC_KEY=AQID VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/${name} --emptyOutDir --bypass-lock && npx vite preview --outDir .e2e-dist/${name} --host 127.0.0.1 --port ${PORTS[name]} --strictPort --bypass-lock`,
+  command: `${env} VITE_USE_EMULATORS=true VITE_VAPID_PUBLIC_KEY=AQID VITE_SIGNUP_OPEN=true VITE_CONTACT_EMAIL=contact@exemple.fr npx vite build --outDir .e2e-dist/${name} --emptyOutDir --bypass-lock && npx vite preview --base /billy/ --outDir .e2e-dist/${name} --host 127.0.0.1 --port ${PORTS[name]} --strictPort --bypass-lock`,
   url: url(PORTS[name]),
   reuseExistingServer: !process.env.CI,
   timeout: 240_000,
@@ -39,8 +40,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'v1', testIgnore: MAP_SPECS, use: { baseURL: url(PORTS.v1) } },
+    { name: 'v1', testIgnore: [MAP_SPECS, DEMO_SPECS], use: { baseURL: url(PORTS.v1) } },
     { name: 'carte', testMatch: MAP_SPECS, use: { baseURL: url(PORTS.carte) } },
+    // T-159 : la démo sans compte, sans émulateur ni Firebase.
+    { name: 'demo', testMatch: DEMO_SPECS, use: { baseURL: url(PORTS.demo) } },
   ],
-  webServer: [server('v1', 'VITE_TEST_PRIVE=1'), server('carte', 'VITE_CARTE=1')],
+  webServer: [server('v1', 'VITE_TEST_PRIVE=1'), server('carte', 'VITE_CARTE=1'), server('demo', 'VITE_DEMO=1')],
 })

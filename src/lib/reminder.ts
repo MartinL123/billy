@@ -10,7 +10,7 @@ export const REMINDER_TIME_ZONE = 'Europe/Paris'
 export const REMINDER_FROM = 18 * 60
 export const REMINDER_UNTIL = 22 * 60
 /** Un passage arrivé un peu avant 18 h attend sur place : le suivant pourrait n’arriver qu’après 22 h. */
-export const REMINDER_MAX_WAIT = 120
+export const REMINDER_MAX_WAIT = 180
 
 /** La date et l’heure locales d’un instant, dans un fuseau (heure d’été et d’hiver gérées par le système). */
 export function localParts(now: Date, timeZone: string): { date: string; minutes: number } {

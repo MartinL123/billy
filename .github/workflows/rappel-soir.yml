@@ -3,7 +3,7 @@ name: Rappel du soir
 # Une notification au plus par jour aux appareils qui l'ont demandée (Profil › Le rappel du soir, T-143), entre 18 h et 22 h.
 # Les tâches planifiées gratuites partent souvent avec des heures de retard : plusieurs passages, et le script n'envoie
 # qu'une fois. Le 30 décembre 2026, les passages prévus dès 17 h sont partis vers 23 h : on demande donc un passage toute la
-# journée, et celui qui arrive entre 16 h et 18 h attend 18 h (2 h au plus). Gratuit tant que le dépôt est public ; en privé,
+# journée, et celui qui arrive entre 15 h et 18 h attend 18 h (3 h au plus). Gratuit tant que le dépôt est public ; en privé,
 # cette attente compterait dans les 2 000 minutes gratuites par mois. Secrets du repo : FIREBASE_SERVICE_ACCOUNT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY.
 # GitHub coupe les tâches planifiées d'un dépôt resté 60 jours sans activité.
 on:
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   envoyer:
     runs-on: ubuntu-latest
-    timeout-minutes: 135
+    timeout-minutes: 195
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
